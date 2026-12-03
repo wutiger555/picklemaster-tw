@@ -56,6 +56,8 @@ export interface MatchResult {
   /** 模擬的比賽時間（秒） */
   seconds: number;
   longestRally: number;
+  /** 兩隊各打出幾次組合技 */
+  combos: [number, number];
 }
 
 const IDLE: InputState = { moveX: 0, moveY: 0, held: null };
@@ -85,6 +87,7 @@ export const simulateMatch = (o: SimOptions): MatchResult => {
 
     const points: PointRecord[] = [];
     let kinds: ShotKind[] = [];
+    const combos: [number, number] = [0, 0];
     const maxSeconds = o.maxSeconds ?? 3600;
     const dt = 1 / 60;
     let real = 0;
@@ -94,6 +97,7 @@ export const simulateMatch = (o: SimOptions): MatchResult => {
       if (e.replay) e.skipReplay();
       for (const ev of e.drainEvents() as GameEvent[]) {
         if (ev.type === 'hit') kinds.push(ev.kind);
+        else if (ev.type === 'combo') combos[ev.team]++;
         else if (ev.type === 'point') {
           points.push({
             i: points.length,
@@ -117,7 +121,7 @@ export const simulateMatch = (o: SimOptions): MatchResult => {
       }
     }
     if (e.phase !== 'over') throw new Error(`seed ${o.seed}: 模擬 ${maxSeconds}s 還沒打完（${e.match.score.join('-')}）`);
-    return { points, winner: e.match.winner!, score: [e.match.score[0], e.match.score[1]], seconds: e.time, longestRally: e.longestRally };
+    return { points, winner: e.match.winner!, score: [e.match.score[0], e.match.score[1]], seconds: e.time, longestRally: e.longestRally, combos };
   } finally {
     Math.random = orig;
   }

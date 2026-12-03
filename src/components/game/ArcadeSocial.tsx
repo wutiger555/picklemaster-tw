@@ -186,8 +186,8 @@ export const AccountSheet = ({ open, onClose, onChanged }: { open: boolean; onCl
 // ───────────────────────────── 歷史排行榜 ─────────────────────────────
 
 const BOARDS: { id: ArcadeBoard; label: string; unit: string; desc: string }[] = [
-  { id: 'points', label: '積分', unit: '分', desc: '歷史累計：贏新手 1 分、球友 2 分、高手 4 分、今日挑戰 3 分' },
-  { id: 'pro', label: '擊敗高手', unit: '勝', desc: '歷史累計贏了高手電腦幾場' },
+  { id: 'points', label: '積分', unit: '分', desc: '歷史累計：贏新手 1、球友 2、高手 4、職業 6、傳奇 8 分，今日挑戰 3 分' },
+  { id: 'pro', label: '擊敗高手', unit: '勝', desc: '歷史累計贏了高手以上（高手、職業、傳奇）電腦幾場' },
   { id: 'dink', label: 'Dink', unit: '拍', desc: 'Dink 挑戰的最長連續拍數' },
   { id: 'survival', label: '生存賽', unit: '關', desc: '連勝生存賽最多過了幾關' },
 ];
@@ -378,7 +378,7 @@ export const LeaderboardSheet = ({ open, onClose, onSignIn }: { open: boolean; o
 // ───────────────────────────── 球友卡 ─────────────────────────────
 
 const MODE_LABEL: Record<ArcadePlayerCard['recent'][number]['mode'], string> = { match: '對戰', daily: '今日挑戰', dink: 'Dink', survival: '生存賽' };
-const DIFF_LABEL = { rookie: '新手', club: '球友', pro: '高手' } as const;
+const DIFF_LABEL = { rookie: '新手', club: '球友', pro: '高手', elite: '職業', legend: '傳奇' } as const;
 const venueName = (id: string) => VENUES.find((v) => v.id === id)?.short ?? id;
 const paddleName = (id: string) => PADDLES.find((p) => p.id === id)?.name ?? id;
 
@@ -490,7 +490,12 @@ export const PlayerCardSheet = ({ id, isMe, onClose }: { id: string | null; isMe
   }, [id]);
   const titles = card ? titlesOf(card) : [];
   const next = card ? nextTitle(card) : null;
-  const diffs = card ? (['rookie', 'club', 'pro'] as const).map((d) => ({ d, ...(card.byDifficulty[d] ?? { wins: 0, plays: 0 }) })) : [];
+  // 職業、傳奇打過才列出來，免得新球友的卡上一排「沒打過」
+  const diffs = card
+    ? (['rookie', 'club', 'pro', 'elite', 'legend'] as const)
+        .map((d) => ({ d, ...(card.byDifficulty[d] ?? { wins: 0, plays: 0 }) }))
+        .filter((x) => x.plays > 0 || (x.d !== 'elite' && x.d !== 'legend'))
+    : [];
   const top3 = !!card?.rank && card.rank <= 3;
 
   return (

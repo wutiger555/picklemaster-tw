@@ -4,8 +4,12 @@ import { type ShotButton, SMASH_HEIGHT } from './shots';
 import { teamSide } from './rules';
 import { clamp, gauss, hypot2 } from './vec';
 import type { Athlete, GameEngine } from './game';
+import { readyCombo } from './combos';
 
-export type Difficulty = 'rookie' | 'club' | 'pro';
+export type Difficulty = 'rookie' | 'club' | 'pro' | 'elite' | 'legend';
+/** 由弱到強；職業要先贏過高手、傳奇要先贏過職業才解鎖 */
+export const DIFFICULTIES: Difficulty[] = ['rookie', 'club', 'pro', 'elite', 'legend'];
+export const UNLOCK_BY: Partial<Record<Difficulty, Difficulty>> = { elite: 'pro', legend: 'elite' };
 
 export interface AIProfile {
   label: string;
@@ -27,6 +31,8 @@ export interface AIProfile {
   /** 回合中往網前推進的意願 */
   netRush: number;
   serveSigma: number;
+  /** 鋪好組合技（dink 誘敵、Reset 後）時，抓機會收尾的機率 */
+  comboRate: number;
 }
 
 export const AI_PROFILES: Record<Difficulty, AIProfile> = {
@@ -43,6 +49,7 @@ export const AI_PROFILES: Record<Difficulty, AIProfile> = {
     outJudgement: 0.5,
     netRush: 0.45,
     serveSigma: 0.06,
+    comboRate: 0,
   },
   club: {
     label: '球友',
@@ -57,6 +64,7 @@ export const AI_PROFILES: Record<Difficulty, AIProfile> = {
     outJudgement: 0.78,
     netRush: 0.8,
     serveSigma: 0.04,
+    comboRate: 0.25,
   },
   pro: {
     label: '高手',
@@ -71,6 +79,37 @@ export const AI_PROFILES: Record<Difficulty, AIProfile> = {
     outJudgement: 0.93,
     netRush: 1,
     serveSigma: 0.025,
+    comboRate: 0.5,
+  },
+  elite: {
+    label: '職業',
+    rating: 'DUPR 5.5',
+    reaction: 0.14,
+    maxSpeed: 4.9,
+    skill: 1.05,
+    timingSigma: 0.016,
+    aggression: 0.9,
+    dropRate: 0.88,
+    lobRate: 0.09,
+    outJudgement: 0.97,
+    netRush: 1,
+    serveSigma: 0.018,
+    comboRate: 0.75,
+  },
+  legend: {
+    label: '傳奇',
+    rating: 'DUPR 6.5',
+    reaction: 0.11,
+    maxSpeed: 5.1,
+    skill: 0.92,
+    timingSigma: 0.012,
+    aggression: 0.95,
+    dropRate: 0.93,
+    lobRate: 0.1,
+    outJudgement: 0.99,
+    netRush: 1,
+    serveSigma: 0.014,
+    comboRate: 0.95,
   },
 };
 
@@ -284,7 +323,10 @@ export const chooseShot = (eng: GameEngine, a: Athlete, rand: () => number): AIS
   const above = h - netTop;
   // 高於網的球積極進攻；在網高附近偶爾冒險加速（speed-up），從網下硬打失誤率很高
   const attack = above > 0.1 ? prof.aggression * clamp(above / 0.4, 0.3, 1) : above > -0.12 ? prof.aggression * 0.22 : 0;
-  if (rand() < attack) {
+  // 鋪好組合技（互 dink 兩拍、剛 Reset 完）：程度越高越會抓這顆稍高的球收尾
+  const combo = readyCombo(eng.rally.seq[a.team]);
+  const comboGo = (combo === 'dinkBait' || combo === 'resetCounter') && above > -0.12 && rand() < prof.comboRate;
+  if (comboGo || rand() < attack) {
     // 高於網的球才加速：打對手腳下或身體
     return { button: 'drive', charge: 0.55 + rand() * 0.4, aimX: aimAt(opp.x + (rand() - 0.5)), aimDepth: 0 };
   }

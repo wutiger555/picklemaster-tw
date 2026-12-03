@@ -121,6 +121,13 @@ for (const d of diffs) scenarios.push({ id: `doubles-${d}`, desc: `雙打 ${d} �
 scenarios.push({ id: 'arcade-singles-club', desc: '熱血版單打：阿灰對城主，club 對 club，必殺與絕招全開', games: N(120), opts: { difficulty: ['club', 'club'], specials: true, characters: ['p1', 'p2'] } });
 scenarios.push({ id: 'arcade-singles-pro', desc: '熱血版單打：狐面對虎爺，pro 對 pro', games: N(80), opts: { difficulty: ['pro', 'pro'], specials: true, characters: ['anna', 'tiger'] } });
 scenarios.push({ id: 'arcade-doubles-club', desc: '熱血版雙打：帽哥＋黑框 對 酸黃瓜＋包子武士，club', games: N(80), opts: { difficulty: ['club', 'club'], specials: true, doubles: true, characters: ['p5', 'cucumber', 'p4', 'bao'] } });
+// 職業、傳奇：附在最後，前面情境的種子不變
+scenarios.push({ id: 'singles-pro-elite', desc: '單打 pro 對 elite（職業），中性素質，正規版', games: N(60), opts: { difficulty: ['pro', 'elite'] } });
+scenarios.push({ id: 'singles-elite-elite', desc: '單打 elite 對 elite，中性素質，正規版', games: N(60), opts: { difficulty: ['elite', 'elite'] } });
+scenarios.push({ id: 'singles-elite-legend', desc: '單打 elite 對 legend（傳奇），中性素質，正規版', games: N(60), opts: { difficulty: ['elite', 'legend'] } });
+scenarios.push({ id: 'singles-legend-legend', desc: '單打 legend 對 legend，中性素質，正規版', games: N(60), opts: { difficulty: ['legend', 'legend'] } });
+for (const d of ['elite', 'legend'] as Difficulty[]) scenarios.push({ id: `doubles-${d}`, desc: `雙打 ${d} 對 ${d}，中性素質，正規版`, games: N(40), opts: { difficulty: [d, d], doubles: true } });
+scenarios.push({ id: 'arcade-singles-legend', desc: '熱血版單打：狐面對虎爺，legend 對 legend', games: N(60), opts: { difficulty: ['legend', 'legend'], specials: true, characters: ['anna', 'tiger'] } });
 
 const mean = (xs: number[]) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : 0);
 const median = (xs: number[]) => {
@@ -159,6 +166,7 @@ const summarize = (sc: Scenario, results: ReturnType<typeof simulateMatch>[]) =>
     avgRallyHits: r3(mean(pts.map((p) => p.rallyHits))),
     medianRallyHits: median(pts.map((p) => p.rallyHits)),
     longestRallyMean: r3(mean(results.map((r) => r.longestRally))),
+    combosPerGame: r3(mean(results.map((r) => r.combos[0] + r.combos[1]))),
     faultRate: r3(count((p) => p.faultTeam !== null && FAULTS.has(p.reason))),
     unforcedErrorRate: r3(count(unforced)),
     outRate: r3(count((p) => p.reason === 'out')),
@@ -194,6 +202,7 @@ writeJson('fixtures/bands.json', {
       winnerRate: '致勝球或對手沒接到',
       aceRate: '發球直接得分',
       shotMix: '所有擊球裡各球路的比例',
+      combosPerGame: '一場兩隊合計觸發幾次組合技（正規版效果減半但照樣觸發）',
       team0: 'athletes[0] 那一隊（網頁版的玩家位置）',
     },
   },

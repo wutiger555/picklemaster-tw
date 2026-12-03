@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "commit": "741c65715820e268733fb0f85ed062a2cee24bae",
+    "commit": "0999fef08c9ac91e34654643b41319cdd9fd7400",
     "doubles": false,
     "target": 7,
     "winBy": 2,
@@ -11,10 +11,8 @@
     0,
     1,
     0,
-    1,
     0,
     1,
-    0,
     0,
     0,
     0,
@@ -82,21 +80,7 @@
     },
     {
       "score": [
-        0,
-        0
-      ],
-      "serving": 1,
-      "serverNumber": 1,
-      "rightPlayer": [
-        0,
-        1
-      ],
-      "serverIdx": 0,
-      "call": "0 - 0"
-    },
-    {
-      "score": [
-        0,
+        1,
         0
       ],
       "serving": 0,
@@ -106,11 +90,11 @@
         1
       ],
       "serverIdx": 0,
-      "call": "0 - 0"
+      "call": "1 - 0"
     },
     {
       "score": [
-        0,
+        1,
         0
       ],
       "serving": 1,
@@ -120,21 +104,7 @@
         1
       ],
       "serverIdx": 0,
-      "call": "0 - 0"
-    },
-    {
-      "score": [
-        0,
-        0
-      ],
-      "serving": 0,
-      "serverNumber": 1,
-      "rightPlayer": [
-        0,
-        1
-      ],
-      "serverIdx": 0,
-      "call": "0 - 0"
+      "call": "0 - 1"
     },
     {
       "score": [

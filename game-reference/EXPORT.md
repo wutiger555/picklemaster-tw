@@ -1,7 +1,7 @@
 # 參考包匯出紀錄
 
-- 來源 commit：`741c65715820e268733fb0f85ed062a2cee24bae`（加上同一個 PR 裡 engine/game.ts 的分身 lastHitter 修正；合併後重跑結果相同）
-- 匯出日期：2026-11-05
+- 來源 commit：`0999fef08c9ac91e34654643b41319cdd9fd7400`
+- 匯出日期：2026-12-03
 - 引擎原始碼：`src/components/game/engine/`（同一個 commit）
 - 重新產生：`npm run reference:export`（約 15 分鐘）；`npm run reference:check` 用同種子驗證引擎沒被改到
 

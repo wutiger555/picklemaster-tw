@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "commit": "741c65715820e268733fb0f85ed062a2cee24bae",
+    "commit": "0999fef08c9ac91e34654643b41319cdd9fd7400",
     "opts": {
       "seed": 101,
       "difficulty": [
@@ -11,11 +11,11 @@
     "note": "只有同一份 TS 引擎同種子才會逐字相同；手機版不比這個，比 bands.json 與 rules/"
   },
   "score": [
-    4,
+    6,
     11
   ],
   "winner": 1,
-  "seconds": 300.633,
+  "seconds": 346.879,
   "points": [
     {
       "winner": 0,
@@ -146,52 +146,108 @@
       "call": "6 - 3"
     },
     {
+      "winner": 0,
+      "reason": "net",
+      "faultTeam": 1,
+      "rallyHits": 7,
+      "kinds": "serve,drive,drop,dink,dink,dink,dink",
+      "call": "3 - 6"
+    },
+    {
       "winner": 1,
       "reason": "net",
       "faultTeam": 0,
-      "rallyHits": 20,
-      "kinds": "serve,drive,drop,dink,dink,dink,dink,dink,lob,drop,dink,dink,dink,dink,dink,lob,smash,lob,punch,dink",
+      "rallyHits": 7,
+      "kinds": "serve,drive,drop,dink,lob,drop,dink",
+      "call": "6 - 3"
+    },
+    {
+      "winner": 1,
+      "reason": "winner",
+      "faultTeam": null,
+      "rallyHits": 3,
+      "kinds": "serve,drive,drive",
       "call": "7 - 3"
     },
     {
       "winner": 1,
-      "reason": "out",
-      "faultTeam": 0,
-      "rallyHits": 2,
-      "kinds": "serve,drive",
-      "call": "8 - 3"
-    },
-    {
-      "winner": 1,
       "reason": "net",
       "faultTeam": 0,
-      "rallyHits": 28,
-      "kinds": "serve,drive,drive,lob,drop,dink,dink,dink,dink,dink,dink,dink,dink,dink,dink,lob,drop,dink,dink,dink,dink,dink,dink,dink,dink,dink,dink,dink",
-      "call": "9 - 3"
-    },
-    {
-      "winner": 0,
-      "reason": "winner",
-      "faultTeam": null,
-      "rallyHits": 2,
-      "kinds": "serve,drive",
-      "call": "3 - 9"
+      "rallyHits": 4,
+      "kinds": "serve,drive,drive,dink",
+      "call": "8 - 3"
     },
     {
       "winner": 0,
       "reason": "net",
       "faultTeam": 1,
-      "rallyHits": 10,
-      "kinds": "serve,drive,drive,dink,dink,dink,dink,dink,dink,dink",
-      "call": "4 - 9"
+      "rallyHits": 3,
+      "kinds": "serve,drive,drop",
+      "call": "3 - 8"
+    },
+    {
+      "winner": 0,
+      "reason": "winner",
+      "faultTeam": null,
+      "rallyHits": 17,
+      "kinds": "serve,drive,drive,dink,dink,dink,dink,punch,dink,dink,dink,dink,dink,dink,dink,dink,smash",
+      "call": "4 - 8"
     },
     {
       "winner": 1,
       "reason": "net",
       "faultTeam": 0,
-      "rallyHits": 3,
-      "kinds": "serve,drive,drop",
+      "rallyHits": 5,
+      "kinds": "serve,drive,drive,block,drop",
+      "call": "8 - 4"
+    },
+    {
+      "winner": 1,
+      "reason": "net",
+      "faultTeam": 0,
+      "rallyHits": 10,
+      "kinds": "serve,drive,drive,block,dink,dink,dink,dink,dink,dink",
       "call": "9 - 4"
+    },
+    {
+      "winner": 1,
+      "reason": "net",
+      "faultTeam": 0,
+      "rallyHits": 12,
+      "kinds": "serve,drive,drive,block,dink,dink,dink,dink,dink,dink,dink,dink",
+      "call": "10 - 4"
+    },
+    {
+      "winner": 0,
+      "reason": "out",
+      "faultTeam": 1,
+      "rallyHits": 3,
+      "kinds": "serve,drive,lob",
+      "call": "4 - 10"
+    },
+    {
+      "winner": 0,
+      "reason": "net",
+      "faultTeam": 1,
+      "rallyHits": 4,
+      "kinds": "serve,drive,drive,dink",
+      "call": "5 - 10"
+    },
+    {
+      "winner": 0,
+      "reason": "net",
+      "faultTeam": 1,
+      "rallyHits": 8,
+      "kinds": "serve,drive,drive,dink,lob,lob,drop,dink",
+      "call": "6 - 10"
+    },
+    {
+      "winner": 1,
+      "reason": "winner",
+      "faultTeam": null,
+      "rallyHits": 10,
+      "kinds": "serve,drive,drop,dink,dink,dink,dink,dink,lob,smash",
+      "call": "10 - 6"
     },
     {
       "winner": 1,
@@ -199,15 +255,7 @@
       "faultTeam": 0,
       "rallyHits": 2,
       "kinds": "serve,drive",
-      "call": "10 - 4"
-    },
-    {
-      "winner": 1,
-      "reason": "winner",
-      "faultTeam": null,
-      "rallyHits": 7,
-      "kinds": "serve,drive,drop,dink,lob,lob,smash",
-      "call": "11 - 4"
+      "call": "11 - 6"
     }
   ]
 }

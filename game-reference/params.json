@@ -1,8 +1,8 @@
 {
   "_meta": {
     "source": "picklemaster-tw src/components/game",
-    "commit": "741c65715820e268733fb0f85ed062a2cee24bae",
-    "exportedAt": "2026-11-05",
+    "commit": "0999fef08c9ac91e34654643b41319cdd9fd7400",
+    "exportedAt": "2026-12-03",
     "units": "SI：公尺、秒、公斤；角度以座標系：x 橫跨球場、y 向上、z 沿長邊，球網在 z=0，玩家隊在 z>0"
   },
   "court": {
@@ -68,7 +68,8 @@
       "lobRate": 0.05,
       "outJudgement": 0.5,
       "netRush": 0.45,
-      "serveSigma": 0.06
+      "serveSigma": 0.06,
+      "comboRate": 0
     },
     "club": {
       "label": "球友",
@@ -82,7 +83,8 @@
       "lobRate": 0.07,
       "outJudgement": 0.78,
       "netRush": 0.8,
-      "serveSigma": 0.04
+      "serveSigma": 0.04,
+      "comboRate": 0.25
     },
     "pro": {
       "label": "高手",
@@ -96,7 +98,38 @@
       "lobRate": 0.08,
       "outJudgement": 0.93,
       "netRush": 1,
-      "serveSigma": 0.025
+      "serveSigma": 0.025,
+      "comboRate": 0.5
+    },
+    "elite": {
+      "label": "職業",
+      "rating": "DUPR 5.5",
+      "reaction": 0.14,
+      "maxSpeed": 4.9,
+      "skill": 1.05,
+      "timingSigma": 0.016,
+      "aggression": 0.9,
+      "dropRate": 0.88,
+      "lobRate": 0.09,
+      "outJudgement": 0.97,
+      "netRush": 1,
+      "serveSigma": 0.018,
+      "comboRate": 0.75
+    },
+    "legend": {
+      "label": "傳奇",
+      "rating": "DUPR 6.5",
+      "reaction": 0.11,
+      "maxSpeed": 5.1,
+      "skill": 0.92,
+      "timingSigma": 0.012,
+      "aggression": 0.95,
+      "dropRate": 0.93,
+      "lobRate": 0.1,
+      "outJudgement": 0.99,
+      "netRush": 1,
+      "serveSigma": 0.014,
+      "comboRate": 0.95
     }
   },
   "traitFormula": {

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "commit": "741c65715820e268733fb0f85ed062a2cee24bae",
+    "commit": "0999fef08c9ac91e34654643b41319cdd9fd7400",
     "opts": {
       "seed": 102,
       "difficulty": [
@@ -15,7 +15,7 @@
     0
   ],
   "winner": 0,
-  "seconds": 119.658,
+  "seconds": 125.283,
   "points": [
     {
       "winner": 0,
@@ -59,35 +59,11 @@
     },
     {
       "winner": 0,
-      "reason": "winner",
-      "faultTeam": null,
+      "reason": "bodyHit",
+      "faultTeam": 1,
       "rallyHits": 7,
-      "kinds": "serve,drive,drive,drive,block,dink,smash",
+      "kinds": "serve,drive,drive,drive,block,dink,speedup",
       "call": "6 - 0"
-    },
-    {
-      "winner": 0,
-      "reason": "ace",
-      "faultTeam": null,
-      "rallyHits": 1,
-      "kinds": "serve",
-      "call": "7 - 0"
-    },
-    {
-      "winner": 0,
-      "reason": "winner",
-      "faultTeam": null,
-      "rallyHits": 5,
-      "kinds": "serve,drive,drive,drive,drive",
-      "call": "8 - 0"
-    },
-    {
-      "winner": 0,
-      "reason": "winner",
-      "faultTeam": null,
-      "rallyHits": 5,
-      "kinds": "serve,drive,drive,lob,drive",
-      "call": "9 - 0"
     },
     {
       "winner": 0,
@@ -95,7 +71,15 @@
       "faultTeam": 1,
       "rallyHits": 2,
       "kinds": "serve,drive",
-      "call": "10 - 0"
+      "call": "7 - 0"
+    },
+    {
+      "winner": 0,
+      "reason": "winner",
+      "faultTeam": null,
+      "rallyHits": 5,
+      "kinds": "serve,drive,drive,block,drive",
+      "call": "8 - 0"
     },
     {
       "winner": 0,
@@ -103,6 +87,22 @@
       "faultTeam": null,
       "rallyHits": 3,
       "kinds": "serve,drive,drive",
+      "call": "9 - 0"
+    },
+    {
+      "winner": 0,
+      "reason": "winner",
+      "faultTeam": null,
+      "rallyHits": 9,
+      "kinds": "serve,drive,drive,dink,drive,dink,dink,lob,smash",
+      "call": "10 - 0"
+    },
+    {
+      "winner": 0,
+      "reason": "out",
+      "faultTeam": 1,
+      "rallyHits": 2,
+      "kinds": "serve,drive",
       "call": "11 - 0"
     }
   ]

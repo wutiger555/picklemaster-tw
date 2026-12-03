@@ -325,7 +325,7 @@ export type ArcadeBoard = 'points' | 'pro' | 'dink' | 'survival';
 
 export interface ArcadeResult {
   mode: 'match' | 'dink' | 'daily' | 'survival';
-  difficulty: 'rookie' | 'club' | 'pro';
+  difficulty: 'rookie' | 'club' | 'pro' | 'elite' | 'legend';
   venue: string;
   doubles: boolean;
   specials: boolean;
@@ -344,6 +344,8 @@ export interface ArcadeStats {
   wins: number;
   plays: number;
   proWins: number;
+  /** 贏過的最高難度：1 新手…5 傳奇（0＝還沒贏過） */
+  bestBeaten: number;
   points: number;
   dinkBest: number;
   survivalBest: number;
@@ -380,7 +382,7 @@ export interface ArcadePlayerCard extends ArcadeStats {
   nickname: string;
   avatarSeed: number;
   joinedAt: number;
-  byDifficulty: Partial<Record<'rookie' | 'club' | 'pro', { wins: number; plays: number }>>;
+  byDifficulty: Partial<Record<ArcadeResult['difficulty'], { wins: number; plays: number }>>;
   favVenue: { value: string; count: number } | null;
   favCharacter: { value: string; count: number } | null;
   favPaddle: { value: string; count: number } | null;

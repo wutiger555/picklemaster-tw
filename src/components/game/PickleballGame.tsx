@@ -3,7 +3,8 @@ import { Canvas } from '@react-three/fiber';
 import { PerformanceMonitor } from '@react-three/drei';
 import { AnimatePresence, motion } from 'framer-motion';
 import { GameEngine, type GameEvent, type HudState, SKILL_EFFECT } from './engine/game';
-import { createAI } from './engine/ai';
+import { createAI, DIFFICULTIES, type Difficulty, UNLOCK_BY } from './engine/ai';
+import { comboById } from './engine/combos';
 import { PADDLES, SPECIALS } from './engine/paddles';
 import { SKILLS } from './engine/skills';
 import type { CutInInfo } from './CutIn';
@@ -70,12 +71,13 @@ const WELCOME_STORY_PURE: StoryPanel[] = [
   { who: null, scene: 'court', text: '想上場？先花 1 分鐘，學會擊球、殺球和撲救！', sfx: '碰！' },
 ];
 
-const emptyRecords = (): Records => ({
-  wins: { rookie: 0, club: 0, pro: 0 },
-  plays: { rookie: 0, club: 0, pro: 0 },
-  dinkBest: { rookie: 0, club: 0, pro: 0 },
-  comboBest: { rookie: 0, club: 0, pro: 0 },
-});
+const zeros = (): Record<Difficulty, number> => ({ rookie: 0, club: 0, pro: 0, elite: 0, legend: 0 });
+const emptyRecords = (): Records => ({ wins: zeros(), plays: zeros(), dinkBest: zeros(), comboBest: zeros() });
+/** 舊存檔沒有職業、傳奇（或缺欄位）：補成 0 */
+const loadRecords = (): Records => {
+  const r = load<Partial<Records>>(RECORDS_KEY, {}) as Partial<Record<keyof Records, Record<Difficulty, number>>>;
+  return { wins: { ...zeros(), ...r.wins }, plays: { ...zeros(), ...r.plays }, dinkBest: { ...zeros(), ...r.dinkBest }, comboBest: { ...zeros(), ...r.comboBest } };
+};
 
 /** 讀寫 localStorage 都包 try/catch：無痕模式或封鎖儲存時遊戲照樣能玩 */
 const load = <T,>(key: string, fallback: T): T => {
@@ -170,7 +172,7 @@ const PickleballGame = () => {
     // 沒自己選過場地：輪流用最新的場地（大家才會看到新球場），點過就照自己選的
     return s.venuePicked ? s : { ...s, venue: NEWEST_VENUES[Math.floor(Math.random() * NEWEST_VENUES.length)] };
   });
-  const [records, setRecords] = useState<Records>(() => load<Records>(RECORDS_KEY, emptyRecords()));
+  const [records, setRecords] = useState<Records>(loadRecords);
   const [initialDemo] = useState(newDemo);
   const [engine, setEngine] = useState<GameEngine>(initialDemo.engine);
   /** 依 athletes 的順序：[玩家, 對手]，雙打再加 [隊友, 對手 2] */
@@ -186,6 +188,8 @@ const PickleballGame = () => {
   const [card, setCard] = useState<PointCard | null>(null);
   const [cutIn, setCutIn] = useState<CutInInfo | null>(null);
   const [newRecord, setNewRecord] = useState(false);
+  /** 這場贏球剛解鎖的難度（結算畫面慶祝用） */
+  const [freshUnlock, setFreshUnlock] = useState<Difficulty | null>(null);
   // 自動輪換的活動模式：每日挑戰、本週規則賽、連勝生存賽
   const live = useRef<LiveStart | null>(null);
   const [liveResult, setLiveResult] = useState<LiveResult | null>(null);
@@ -272,7 +276,7 @@ const PickleballGame = () => {
   }, []);
   /** 雲端存檔合併回本機之後，重新讀進畫面 */
   const reloadSaved = useCallback(() => {
-    setRecords(load<Records>(RECORDS_KEY, emptyRecords()));
+    setRecords(loadRecords());
     setTour(load<TourProgress>(TOUR_KEY, emptyTour()));
     setDoneBefore(tutorialDone());
     setAccountName(cloud.signedIn() ? (getCachedMe()?.nickname ?? null) : null);
@@ -288,6 +292,17 @@ const PickleballGame = () => {
   const tipsSeen = useRef<string[]>(load<{ seen: string[] }>(TIPS_KEY, { seen: [] }).seen);
 
   const playing = screen === 'play';
+  /** 已解鎖的難度：職業要先贏過高手、傳奇要先贏過職業 */
+  const unlocked = DIFFICULTIES.filter((d) => {
+    const by = UNLOCK_BY[d];
+    return !by || records.wins[by] > 0;
+  });
+  // 一般比賽贏了：結算畫面直接給「挑戰下一級」（剛解鎖的會特別慶祝）
+  const upTier = DIFFICULTIES[DIFFICULTIES.indexOf(engine.difficulty) + 1];
+  const nextTier =
+    screen === 'over' && engine.mode === 'match' && engine.match.winner === 0 && !live.current && !levelId && upTier && unlocked.includes(upTier)
+      ? { d: upTier, fresh: freshUnlock === upTier }
+      : null;
   // 對戰準備時，背景的示範對打換成你選的選手（場地本來就跟著設定走）
   useEffect(() => {
     if (screen !== 'setup') return;
@@ -547,7 +562,12 @@ const PickleballGame = () => {
         }
       } else {
         next.plays[d] += 1;
-        if (eng.match.winner === 0) next.wins[d] += 1;
+        if (eng.match.winner === 0) {
+          // 第一次贏這個難度：解鎖上一級（職業、傳奇）
+          const up = DIFFICULTIES.find((x) => UNLOCK_BY[x] === d);
+          setFreshUnlock(up && next.wins[d] === 0 ? up : null);
+          next.wins[d] += 1;
+        }
         const prev = next.comboBest?.[d] ?? 0;
         record = eng.longestRally > prev && eng.longestRally >= 5;
         next.comboBest = { ...emptyRecords().comboBest, ...next.comboBest, [d]: Math.max(prev, eng.longestRally) };
@@ -729,7 +749,7 @@ const PickleballGame = () => {
             }
             const kmh = `${Math.round(e.speed * 3.6)} km/h`;
             if (e.team === 0) {
-              const tone: Toast['tone'] = e.special || e.skill
+              const tone: Toast['tone'] = e.special || e.skill || e.combo
                 ? 'special'
                 : e.quality === null
                   ? 'plain'
@@ -738,7 +758,7 @@ const PickleballGame = () => {
                     : e.quality >= 0.65
                       ? 'good'
                       : 'off';
-              const t: Toast = { id: ++ids.current, text: e.label, sub: kmh, tone, streak: perfect ? e.streak : 0, kind: attack ? e.kind : undefined, dive: e.dive };
+              const t: Toast = { id: ++ids.current, text: e.label, sub: e.combo ? '組合技！' : kmh, tone, streak: perfect ? e.streak : 0, kind: attack ? e.kind : undefined, dive: e.dive };
               setToasts([t]);
               later(() => setToasts((ts) => ts.filter((x) => x.id !== t.id)), 900);
             } else {
@@ -767,6 +787,22 @@ const PickleballGame = () => {
             const c = { id: ++ids.current, spec: engine.athletes[e.team].paddle, skill: e.id, mine: e.team === 0, portrait: who.portrait, name: who.name };
             setCutIn(c);
             later(() => setCutIn((x) => (x?.id === c.id ? null : x)), 900);
+            break;
+          }
+          case 'combo': {
+            // 組合技：自己打出來的字卡跟著擊球字卡（hit 事件）一起出；第一次打出來時說明這招在真實比賽裡為什麼有效
+            const def = comboById(e.id);
+            audio.highlight();
+            if (e.teamUp) audio.cheer(true);
+            if (e.team === 0) {
+              buzz([25, 30, 55]);
+              audio.say('nice', { priority: true, cooldown: 4 });
+              latest.current.coach(`combo-${e.id}`, `${def.name}：${def.desc}`, `${def.name}：${def.desc}`);
+            } else {
+              const t: Toast = { id: ++ids.current, text: `對手 ${def.name}！`, sub: '下一拍小心', tone: 'off' };
+              setAiToast(t);
+              later(() => setAiToast((x) => (x?.id === t.id ? null : x)), 1300);
+            }
             break;
           }
           case 'technique': {
@@ -1039,6 +1075,7 @@ const PickleballGame = () => {
   /** 開打：一般比賽，或踢館之旅的某一關（關卡用自己的規則、對手和海邊場地） */
   const start = (s: Settings = settings, level: LevelId | null = null, liveStart: LiveStart | null = null) => {
     setRankInfo(null);
+    setFreshUnlock(null);
     matchStart.current = Date.now();
     live.current = liveStart;
     setLiveResult(null);
@@ -1562,6 +1599,7 @@ const PickleballGame = () => {
               start(s);
             }}
             onDetail={(k) => setScreen(k)}
+            unlocked={unlocked}
           />
         )}
         {screen === 'character' && !cover && (
@@ -1673,6 +1711,13 @@ const PickleballGame = () => {
             challenge={engine.mode === 'match' && challenge?.difficulty === settings.difficulty && !live.current ? challenge : null}
             live={liveResult}
             rank={rankInfo}
+            nextTier={nextTier}
+            onNextTier={() => {
+              if (!nextTier) return;
+              const s: Settings = { ...settings, difficulty: nextTier.d };
+              setSettings(s);
+              start(s);
+            }}
             onAgain={() => {
               const lv = live.current;
               if (lv?.kind === 'survival') {

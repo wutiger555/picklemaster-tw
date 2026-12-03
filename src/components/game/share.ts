@@ -46,7 +46,7 @@ export interface Challenge {
   paddle: string;
 }
 
-const DIFF_CODE: Record<Difficulty, string> = { rookie: 'r', club: 'c', pro: 'p' };
+const DIFF_CODE: Record<Difficulty, string> = { rookie: 'r', club: 'c', pro: 'p', elite: 'e', legend: 'l' };
 
 export const encodeChallenge = (c: Challenge) => [DIFF_CODE[c.difficulty], c.score[0], c.score[1], c.character, c.paddle].join('.');
 

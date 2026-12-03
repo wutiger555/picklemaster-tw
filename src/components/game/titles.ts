@@ -12,12 +12,14 @@ export interface Title {
 }
 
 const RULES: { t: Title; ok: (s: ArcadeStats) => boolean }[] = [
+  { t: { icon: '🐉', name: '傳奇終結者', how: '擊敗傳奇電腦（DUPR 6.5）' }, ok: (s) => (s.bestBeaten ?? 0) >= 5 },
   { t: { icon: '👑', name: '高手剋星', how: '擊敗高手電腦 20 場' }, ok: (s) => s.proWins >= 20 },
   { t: { icon: '🛡️', name: '生存傳奇', how: '連勝生存賽過 10 關' }, ok: (s) => s.survivalBest >= 10 },
   { t: { icon: '🥒', name: 'Dink 大師', how: 'Dink 挑戰連續 100 拍' }, ok: (s) => s.dinkBest >= 100 },
   { t: { icon: '🏅', name: '百戰老將', how: '贏 50 場比賽' }, ok: (s) => s.wins >= 50 },
   { t: { icon: '🔁', name: '來回機器', how: '一次來回打到 30 拍' }, ok: (s) => s.longestRally >= 30 },
   { t: { icon: '📅', name: '每日常客', how: '完成 30 次今日挑戰' }, ok: (s) => s.dailies >= 30 },
+  { t: { icon: '🎖️', name: '職業級', how: '擊敗職業電腦（DUPR 5.5）' }, ok: (s) => (s.bestBeaten ?? 0) >= 4 },
   { t: { icon: '🎯', name: '高手獵人', how: '擊敗高手電腦 5 場' }, ok: (s) => s.proWins >= 5 },
   { t: { icon: '🔥', name: '生存者', how: '連勝生存賽過 5 關' }, ok: (s) => s.survivalBest >= 5 },
   { t: { icon: '🪄', name: '網前魔術師', how: 'Dink 挑戰連續 50 拍' }, ok: (s) => s.dinkBest >= 50 },

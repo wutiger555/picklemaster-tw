@@ -4,6 +4,7 @@ import { type Difficulty, AI_PROFILES } from './engine/ai';
 import { type AttackKind, type ShotKind, SHOT_LABEL } from './engine/shots';
 import { SPECIALS } from './engine/paddles';
 import { SKILLS } from './engine/skills';
+import { type ComboId, comboById } from './engine/combos';
 import { CutIn, type CutInInfo } from './CutIn';
 import { ReviewOverlay } from './ReviewOverlay';
 import { ReplayOverlay } from './HighlightClip';
@@ -47,6 +48,23 @@ const ChanceCue = ({ kind, ready, touch }: { kind: AttackKind; ready: boolean; t
     </span>
   </motion.div>
 );
+
+/** 組合技鋪好了：提示這一招怎麼收尾（真實匹克球套路） */
+const ComboCue = ({ id, touch }: { id: ComboId; touch: boolean }) => {
+  const def = comboById(id);
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: -14 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -8 }}
+      transition={{ type: 'spring', stiffness: 480, damping: 24 }}
+      className="flex max-w-[16rem] items-center gap-1.5 rounded-2xl border border-fuchsia-300/50 bg-slate-950/80 px-2.5 py-1.5 shadow-lg shadow-fuchsia-900/40 backdrop-blur-md md:max-w-sm"
+    >
+      <span className="shrink-0 rounded-full bg-gradient-to-r from-fuchsia-400 to-rose-500 px-2 py-0.5 text-[11px] font-black text-white">🔗 {def.name}</span>
+      <span className="text-[11px] font-bold leading-tight text-white/90">{def.hint.replace('【抽】', touch ? '「抽」' : ' K ')}</span>
+    </motion.div>
+  );
+};
 
 /** 撲接提示：跑不到了，但撲得到 */
 const DiveCue = ({ touch }: { touch: boolean }) => (
@@ -647,8 +665,9 @@ export const GameHud = ({ hud, difficulty, best, toasts, aiToast, banner, card, 
       </AnimatePresence>
 
       {/* 機會球提示：獨立一塊，手機版靠左放在搖桿上方，避開右側的必殺／絕招鍵 */}
-      <div className={`absolute flex ${touch ? 'bottom-[17.5rem] left-3 landscape:bottom-[10.5rem]' : 'inset-x-0 bottom-[6.5rem] justify-center'}`}>
+      <div className={`absolute flex flex-col gap-1.5 ${touch ? 'bottom-[17.5rem] left-3 items-start landscape:bottom-[10.5rem]' : 'inset-x-0 bottom-[6.5rem] items-center'}`}>
         <AnimatePresence>
+          {hud.comboReady && hud.phase === 'rally' && !hud.replay && <ComboCue key={`combo-${hud.comboReady}`} id={hud.comboReady} touch={touch} />}
           {hud.chance && hud.phase === 'rally' && !hud.replay && (
             <ChanceCue key={hud.chance} kind={hud.chance} ready={hud.aimKind === hud.chance} touch={touch} />
           )}

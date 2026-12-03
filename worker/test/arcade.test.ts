@@ -45,7 +45,7 @@ describe('小遊戲：比賽結果', () => {
     expect((await post(win('pro', 14, 3))).json.error.code).toBe('implausible_result'); // 超過 11 只能剛好贏 2（15:3 是 15 分週的合法比分）
     expect((await post(win('pro', 11, 0, { durationMs: 10_000 }))).json.error.code).toBe('implausible_result');
     expect((await post({ mode: 'dink', difficulty: 'club', venue: 'arena', rallies: 500, durationMs: 60_000 })).json.error.code).toBe('implausible_result');
-    expect((await post(win('legend'))).json.error.code).toBe('invalid_difficulty');
+    expect((await post(win('godlike'))).json.error.code).toBe('invalid_difficulty');
     expect((await post(win('pro', 11, 5, { venue: 'moon' }))).json.error.code).toBe('invalid_venue');
     expect((await post(win('pro'), '')).status).toBe(401);
   });
@@ -166,5 +166,19 @@ describe('小遊戲：球友卡與排行榜細節', () => {
     expect(card.json.recent[0]).toMatchObject({ won: false, difficulty: 'club' });
     await api('/api/me', { method: 'DELETE', token: t });
     expect((await api(`/api/arcade/players/${me.id}`)).status).toBe(404);
+  });
+});
+
+describe('小遊戲：職業與傳奇難度', () => {
+  it('職業 6 分、傳奇 8 分，算進擊敗高手榜；球友卡記下贏過的最高難度', async () => {
+    const t = await newPlayer('傳奇挑戰者');
+    expect((await api('/api/arcade/results', { token: t, body: win('elite') })).json.points).toBe(6);
+    expect((await api('/api/arcade/results', { token: t, body: win('legend') })).json.points).toBe(8);
+    expect((await api('/api/arcade/results', { token: t, body: win('pro') })).json.points).toBe(4);
+    const pro = await api('/api/arcade/leaderboard/pro', { token: t });
+    expect(pro.json.me.value).toBe(3);
+    const card = await api(`/api/arcade/players/${pro.json.me.id}`);
+    expect(card.json).toMatchObject({ proWins: 3, bestBeaten: 5 });
+    expect(card.json.byDifficulty.legend).toEqual({ wins: 1, plays: 1 });
   });
 });

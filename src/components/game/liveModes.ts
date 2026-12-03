@@ -64,7 +64,7 @@ export interface DailyChallenge {
   check: (s: MatchSummary) => boolean;
 }
 
-const DIFF_LABEL: Record<Difficulty, string> = { rookie: '新手', club: '球友', pro: '高手' };
+const DIFF_LABEL: Record<Difficulty, string> = { rookie: '新手', club: '球友', pro: '高手', elite: '職業', legend: '傳奇' };
 const sumKinds = (k: MatchSummary['winnerKinds'], kinds: ShotKind[]) => kinds.reduce((n, x) => n + (k[x] ?? 0), 0);
 
 type Template = (r: () => number, difficulty: Difficulty, venue: MenuVenue) => Omit<DailyChallenge, 'day' | 'venue' | 'difficulty'> & { difficulty?: Difficulty };
@@ -171,10 +171,10 @@ export interface SurvivalRound {
   doubles: boolean;
 }
 
-/** 第 n 關（1 起算）的設定：難度爬升、球場輪換、第 5 關起每關一條規則、第 8 關起偶數關打雙打 */
+/** 第 n 關（1 起算）的設定：難度一路爬到職業、傳奇，球場輪換、第 5 關起每關一條規則、第 8 關起偶數關打雙打 */
 export const survivalRound = (round: number, specials: boolean): SurvivalRound => {
   const r = rng(round * 7919 + 17);
-  const difficulty: Difficulty = round <= 2 ? 'rookie' : round <= 4 ? 'club' : 'pro';
+  const difficulty: Difficulty = round <= 2 ? 'rookie' : round <= 4 ? 'club' : round <= 6 ? 'pro' : round <= 9 ? 'elite' : 'legend';
   const venue = VENUES[(round - 1) % VENUES.length].id;
   const pool = WEEKLY_RULES.filter((x) => specials || !x.specialsOnly);
   const rule = round >= 5 ? pick(r, pool).id : null;

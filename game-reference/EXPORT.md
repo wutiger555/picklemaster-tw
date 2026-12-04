@@ -1,7 +1,7 @@
 # 參考包匯出紀錄
 
-- 來源 commit：`0ea9135722e47870c1d0685dc1eff21e26062d3f`
-- 匯出日期：2026-12-03
+- 來源 commit：`342eb5eda37133aa5d9746aee193ba52d20e59a4`
+- 匯出日期：2026-12-04
 - 引擎原始碼：`src/components/game/engine/`（同一個 commit）
 - 重新產生：`npm run reference:export`（約 15 分鐘）；`npm run reference:check` 用同種子驗證引擎沒被改到
 

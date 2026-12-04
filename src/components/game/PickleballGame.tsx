@@ -852,7 +852,32 @@ const PickleballGame = () => {
           case 'energyFull':
             if (e.team === 0) {
               audio.energyFull();
-              if (!engine.practice) latest.current.coach('energy', '能量滿了！先點「必殺」蓄勢，下一拍就會放出必殺技', '能量滿了！先按空白鍵蓄勢，下一拍就會放出必殺技');
+              if (!engine.practice)
+                latest.current.coach(
+                  'energy',
+                  '能量滿了！先點「必殺」蓄勢，下一顆球飛來時畫面會變慢，推搖桿選必殺的落點',
+                  '能量滿了！先按空白鍵蓄勢，下一顆球飛來時畫面會變慢，用方向鍵選必殺的落點',
+                );
+            }
+            break;
+          case 'aimStart':
+            audio.whoosh();
+            buzz(20);
+            // 對手絕招的切入畫面還沒收掉時會擋住瞄準：直接收掉
+            setCutIn(null);
+            break;
+          case 'aimEnd':
+            // 說明放在出手之後：瞄準時教練框會擋住對手半場
+            if (!e.missed)
+              latest.current.coach(
+                'aim',
+                '必殺瞄準的金圈：對手腳邊、單打的反手、雙打兩人中間，是真實比賽最難回的三個落點，打進去對手下一拍很難回',
+                '必殺瞄準的金圈：對手腳邊、單打的反手、雙打兩人中間，是真實比賽最難回的三個落點，打進去對手下一拍很難回',
+              );
+            if (e.missed) {
+              const t: Toast = { id: ++ids.current, text: '來不及揮拍', sub: '必殺留到下一拍', tone: 'off' };
+              setAiToast(t);
+              later(() => setAiToast((x) => (x?.id === t.id ? null : x)), 1300);
             }
             break;
           case 'skillReady':

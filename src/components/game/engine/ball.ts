@@ -233,8 +233,9 @@ const specialBounce = (b: BallState) => {
     vel.x *= 1.05;
     vel.z *= 1.05;
   } else if (sp.id === 'thunder') {
-    // 雷擊後暴衝彈跳
-    vel.y = Math.max(vel.y * 1.15, 6.5);
+    // 雷擊後暴衝彈跳：上限 9.25 m/s（約 4.4 公尺高）。不設上限時會彈到 9 公尺、飛出底線，
+    // 沒人接得到，熱血版 Invikta 對其他球拍勝率九成（v1.17 修正）
+    vel.y = Math.min(Math.max(vel.y * 1.15, 6.5), 9.25);
     vel.x *= 1.25;
     vel.z *= 1.25;
   } else if (sp.id === 'cyclone') {

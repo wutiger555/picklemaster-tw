@@ -195,6 +195,8 @@ export interface ShotRequest {
   volley?: boolean;
   /** 進攻球路判定的寬容度（玩家用 ATTACK_SLACK，AI 為 0） */
   slack?: number;
+  /** 必殺瞄準選定的落點（世界座標）：取代 aimX／aimDepth 算出的目標，誤差照加 */
+  aimTarget?: { x: number; z: number };
 }
 
 /**
@@ -504,6 +506,18 @@ export const planSpecial = (id: SpecialId, req: ShotRequest, err: Perturb): Shot
     const d = clamp(3.4 + req.aimDepth * 1.1 + err.depth, 2.4, COURT.halfLength);
     target = v3(aimX(2.4), 0, toward * d);
     sol = solveClearing(req.contact, target, 15.5 * pm.pace, -260, 0.1);
+  }
+  if (req.aimTarget) {
+    // 必殺瞄準：落點換成玩家選的點（誤差照加），用同一套出球方式重新求解
+    const t = v3(req.aimTarget.x + err.lateral * s, 0, req.aimTarget.z + toward * err.depth);
+    const p0 = req.contact;
+    target = t;
+    if (id === 'thunder') sol = solveByApex(p0, t, Math.max(5.6, p0.y + 2), 0);
+    else if (id === 'phantom') sol = solveByApex(p0, t, netHeightAt(p0.x) + (depthFromNet > COURT.kitchen + 1.7 ? 0.75 : 0.3), -30);
+    else if (id === 'inferno') sol = solveClearing(p0, t, maxPace(req.incomingSpeed) * 1.38 * pm.pace, 170, 0.1);
+    else if (id === 'cyclone') sol = solveClearing(p0, t, 14 * pm.pace, -140, 0.12);
+    else if (id === 'quake') sol = solveClearing(p0, t, maxPace(req.incomingSpeed) * 1.22 * pm.pace, 60, 0.1);
+    else sol = solveClearing(p0, t, 15.5 * pm.pace, -260, 0.1);
   }
   return {
     kind,

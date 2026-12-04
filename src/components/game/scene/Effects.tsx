@@ -790,7 +790,9 @@ export const Effects = ({ engine, bus, lowSpec }: { engine: GameEngine; bus: FxB
       // 覺醒中：金色氣場＋往上竄的火星（蓄勢、放必殺時照樣用招式的顏色）
       const awake = a.awakenHits > 0;
       am.uniforms.color.value.set(awake && !a.armed && !firing ? AWAKEN_COLOR : SPECIALS[special].color);
-      const target = a.armed ? 0.8 : firing ? 0.7 : awake ? 0.4 : 0;
+      // 必殺瞄準時鏡頭貼在玩家肩後：自己的氣場會糊滿整個畫面，先收起來
+      const aiming = !!engine.aim && a === engine.human;
+      const target = aiming ? 0 : a.armed ? 0.8 : firing ? 0.7 : awake ? 0.4 : 0;
       if (awake && Math.random() < (lowSpec ? 0.35 : 0.8)) {
         tmp.set(a.pos.x + (Math.random() - 0.5) * 0.7, 0.2 + Math.random() * 1.4, a.pos.z + (Math.random() - 0.5) * 0.5);
         pool.emit({ pos: tmp, count: 1, speed: 0.3, up: 2.2, life: 0.7, size: 0.07, color: AWAKEN_A, color2: AWAKEN_B, gravity: 1.5 });

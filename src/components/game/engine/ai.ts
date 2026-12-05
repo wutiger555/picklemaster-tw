@@ -172,10 +172,11 @@ export const planContact = (
   const prof = profile ?? a.ai!.profile;
   const side = teamSide(a.team);
   const now = eng.time;
-  // 旋風球落地前看不出會往哪竄：AI 先當成普通彈跳預測，落地被捲走後才重新判斷（玩家導引不受影響）
+  // 旋風球落地前看不出會往哪竄：AI 先當成普通彈跳預測，落地被捲走後才重新判斷（玩家導引不受影響）。
+  // 飛行中的螺旋照算：v1.19 以前連螺旋都不算，預測落點一路飄，龍捲不掛網時對 AI 勝率八成以上
   const sp = eng.ball.special;
   const fooled = !profile && sp?.id === 'cyclone' && !sp.spent;
-  const path = fooled ? predictPath({ ...eng.ball, special: null }, 2.4, PHYSICS_DT, eng.ballSlow()) : eng.predict(2.4);
+  const path = fooled ? predictPath({ ...eng.ball, special: { ...sp, decoy: true } }, 2.4, PHYSICS_DT, eng.ballSlow()) : eng.predict(2.4);
   // Dink 挑戰只打落地球；教學練習可以截擊、空中殺球
   const requireBounce = eng.rally.hits <= 2 || (eng.mode === 'dink' && !eng.practice);
   // 預測開始前球可能已經在這邊落地過一次

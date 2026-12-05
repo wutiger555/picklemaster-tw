@@ -20,6 +20,8 @@ export interface BallSpecial {
   perp: { x: number; z: number };
   /** 已經落地過（效果轉換完畢） */
   spent: boolean;
+  /** AI 預測用：飛行中的效果照算，落地那一下的變化看不出來（龍捲旋風騙 AI 的就是這一下） */
+  decoy?: boolean;
 }
 
 /** 絕招「左右逢源大曲球」：側向位移 D·sin(ωt)，先往一邊、再往另一邊，落地時回到原本的落點 */
@@ -220,6 +222,7 @@ const specialBounce = (b: BallState) => {
   const sp = b.special;
   if (!sp || sp.spent) return;
   sp.spent = true;
+  if (sp.decoy) return;
   const { vel } = b;
   if (sp.id === 'frost') {
     // 凍結：彈得又低又慢、往前的速度被吸掉。v1.18 由 0.22 調到 0.67：原本落地後馬上二次落地、

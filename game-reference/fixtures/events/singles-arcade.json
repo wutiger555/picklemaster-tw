@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "commit": "342eb5eda37133aa5d9746aee193ba52d20e59a4",
+    "commit": "3e6f0a9593a964085f1af1563e18aeefcd4ad7b7",
     "opts": {
       "seed": 104,
       "difficulty": [
@@ -16,11 +16,11 @@
     "note": "只有同一份 TS 引擎同種子才會逐字相同；手機版不比這個，比 bands.json 與 rules/"
   },
   "score": [
-    9,
-    11
+    12,
+    10
   ],
-  "winner": 1,
-  "seconds": 438.375,
+  "winner": 0,
+  "seconds": 520.671,
   "points": [
     {
       "winner": 0,
@@ -179,7 +179,7 @@
       "reason": "net",
       "faultTeam": 1,
       "rallyHits": 14,
-      "kinds": "serve,smash,smash,block,dink,punch,dink,dink,dink,dink,drive,punch,dink,dink",
+      "kinds": "serve,smash,smash,block,dink,punch,dink,dink,dink,dink,drive,punch,block,dink",
       "call": "5 - 5"
     },
     {
@@ -224,67 +224,75 @@
     },
     {
       "winner": 1,
-      "reason": "winner",
-      "faultTeam": null,
-      "rallyHits": 5,
-      "kinds": "serve,drive,smash,drive,drive",
+      "reason": "net",
+      "faultTeam": 0,
+      "rallyHits": 4,
+      "kinds": "serve,drive,smash,drive",
       "call": "7 - 6"
     },
     {
-      "winner": 0,
-      "reason": "net",
-      "faultTeam": 1,
-      "rallyHits": 5,
-      "kinds": "serve,smash,drive,drive,drop",
-      "call": "6 - 7"
-    },
-    {
-      "winner": 0,
-      "reason": "net",
-      "faultTeam": 1,
-      "rallyHits": 8,
-      "kinds": "serve,drive,drive,block,drive,lob,smash,dink",
-      "call": "7 - 7"
-    },
-    {
       "winner": 1,
-      "reason": "net",
-      "faultTeam": 0,
-      "rallyHits": 11,
-      "kinds": "serve,smash,drop,dink,dink,dink,dink,dink,dink,dink,dink",
-      "call": "7 - 7"
-    },
-    {
-      "winner": 0,
-      "reason": "net",
-      "faultTeam": 1,
-      "rallyHits": 13,
-      "kinds": "serve,drive,dink,dink,dink,dink,dink,dink,dink,dink,punch,lob,dink",
-      "call": "7 - 7"
+      "reason": "winner",
+      "faultTeam": null,
+      "rallyHits": 3,
+      "kinds": "serve,drive,drive",
+      "call": "8 - 6"
     },
     {
       "winner": 0,
       "reason": "winner",
       "faultTeam": null,
-      "rallyHits": 7,
-      "kinds": "serve,drive,drive,block,dink,smash,smash",
-      "call": "8 - 7"
-    },
-    {
-      "winner": 0,
-      "reason": "out",
-      "faultTeam": 1,
-      "rallyHits": 2,
-      "kinds": "serve,drive",
-      "call": "9 - 7"
+      "rallyHits": 14,
+      "kinds": "serve,drive,drive,lob,drive,dink,drive,lob,dink,smash,lob,smash,lob,smash",
+      "call": "6 - 8"
     },
     {
       "winner": 1,
-      "reason": "net",
+      "reason": "out",
       "faultTeam": 0,
-      "rallyHits": 3,
-      "kinds": "serve,drive,drop",
-      "call": "7 - 9"
+      "rallyHits": 9,
+      "kinds": "serve,drive,drive,punch,block,dink,dink,smash,smash",
+      "call": "8 - 6"
+    },
+    {
+      "winner": 0,
+      "reason": "net",
+      "faultTeam": 1,
+      "rallyHits": 15,
+      "kinds": "serve,drive,drive,block,dink,dink,dink,lob,drop,dink,dink,dink,dink,dink,dink",
+      "call": "6 - 8"
+    },
+    {
+      "winner": 0,
+      "reason": "winner",
+      "faultTeam": null,
+      "rallyHits": 5,
+      "kinds": "serve,drive,drive,block,smash",
+      "call": "7 - 8"
+    },
+    {
+      "winner": 0,
+      "reason": "winner",
+      "faultTeam": null,
+      "rallyHits": 13,
+      "kinds": "serve,drive,drop,dink,dink,dink,dink,dink,dink,dink,dink,smash,smash",
+      "call": "8 - 8"
+    },
+    {
+      "winner": 0,
+      "reason": "net",
+      "faultTeam": 1,
+      "rallyHits": 6,
+      "kinds": "serve,drive,drop,dink,dink,dink",
+      "call": "9 - 8"
+    },
+    {
+      "winner": 1,
+      "reason": "winner",
+      "faultTeam": null,
+      "rallyHits": 8,
+      "kinds": "serve,drive,drive,block,drop,punch,dink,smash",
+      "call": "8 - 9"
     },
     {
       "winner": 1,
@@ -292,31 +300,63 @@
       "faultTeam": 0,
       "rallyHits": 4,
       "kinds": "serve,drive,drive,block",
-      "call": "8 - 9"
+      "call": "9 - 9"
+    },
+    {
+      "winner": 0,
+      "reason": "net",
+      "faultTeam": 1,
+      "rallyHits": 13,
+      "kinds": "serve,drive,lob,drive,drop,lob,dink,dink,dink,dink,dink,dink,dink",
+      "call": "9 - 9"
+    },
+    {
+      "winner": 0,
+      "reason": "winner",
+      "faultTeam": null,
+      "rallyHits": 7,
+      "kinds": "serve,drive,drop,dink,smash,dink,smash",
+      "call": "10 - 9"
     },
     {
       "winner": 1,
-      "reason": "net",
+      "reason": "bodyHit",
       "faultTeam": 0,
-      "rallyHits": 10,
-      "kinds": "serve,drive,drive,dink,dink,dink,dink,dink,dink,dink",
-      "call": "9 - 9"
+      "rallyHits": 12,
+      "kinds": "serve,smash,drop,dink,dink,dink,dink,dink,dink,dink,dink,punch",
+      "call": "9 - 10"
     },
     {
       "winner": 1,
       "reason": "net",
       "faultTeam": 0,
       "rallyHits": 4,
-      "kinds": "serve,drive,drop,dink",
-      "call": "10 - 9"
+      "kinds": "serve,drive,drive,block",
+      "call": "10 - 10"
     },
     {
-      "winner": 1,
+      "winner": 0,
       "reason": "winner",
       "faultTeam": null,
-      "rallyHits": 11,
-      "kinds": "serve,drive,drive,block,dink,dink,dink,dink,dink,dink,smash",
-      "call": "11 - 9"
+      "rallyHits": 4,
+      "kinds": "serve,drive,lob,smash",
+      "call": "10 - 10"
+    },
+    {
+      "winner": 0,
+      "reason": "winner",
+      "faultTeam": null,
+      "rallyHits": 3,
+      "kinds": "serve,drive,drive",
+      "call": "11 - 10"
+    },
+    {
+      "winner": 0,
+      "reason": "winner",
+      "faultTeam": null,
+      "rallyHits": 15,
+      "kinds": "serve,drive,drop,dink,dink,dink,dink,dink,dink,dink,dink,dink,smash,smash,smash",
+      "call": "12 - 10"
     }
   ]
 }

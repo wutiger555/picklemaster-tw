@@ -52,7 +52,7 @@ export const SPECIALS: Record<SpecialId, SpecialDef> = {
     id: 'frost',
     name: '絕對零度',
     title: 'ABSOLUTE ZERO',
-    desc: '極強下旋，落地瞬間凍結在地面，幾乎彈不起來。',
+    desc: '極強下旋，落地瞬間結凍、彈得又低又慢，站在後場的人很難救到。',
     counter: '落地前截擊就不會被凍住；落點會結冰，踩到會打滑。',
     color: '#4fd8ff',
     glow: '#e6fbff',

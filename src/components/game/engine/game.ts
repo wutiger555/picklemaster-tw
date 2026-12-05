@@ -620,6 +620,18 @@ const ICE = { r: 0.95, life: 3.2 };
 const PUDDLE = { r: 1.15, life: 4.5 };
 /** 震地重砲：落地震波範圍與站不穩的時間 */
 export const QUAKE = { r: 2.6, stagger: 0.6 };
+/**
+ * AI 接必殺球的時機誤差倍率（沒列的是 1.8）。v1.18 平衡：以「六支必殺拍循環賽、各拍平均勝率」為準，
+ * 業餘／高手／傳奇三個等級都調到約 40–60%（原本龍捲九成、絕對零度兩成）。
+ * 烈焰、震地原本太容易被 AI 抓到完美時機破解；天雷原本八成被破解，碰上難破解的烈焰（狐面對虎爺）會一面倒。
+ */
+const SPECIAL_AI_TIMING: Partial<Record<SpecialId, number>> = { inferno: 3.2, quake: 2.3, thunder: 2 };
+/** 幻影分身：AI 看不出哪顆是真的，反應慢多少秒（v1.18 由 0.42 調到 0.45） */
+const PHANTOM_AI_REACTION = 0.45;
+/** 絕對零度：AI 只在對手離網超過這個距離時放（v1.18） */
+const FROST_AI_MIN_DEPTH = 3.4;
+/** 烈焰爆裂抽擊的破解門檻比一般必殺高：火球太快，原本 AI 常常剛好碰到就破解（v1.18） */
+const INFERNO_COUNTER_QUALITY = 0.97;
 /** 天雷貫地：落雷正下方被劈到的範圍 */
 export const THUNDER_R = 0.8;
 /** auto 操作：擊球前多久開始揮拍（揮拍動作要有前揮的時間） */
@@ -2264,7 +2276,7 @@ export class GameEngine {
     let pressure = 1;
     let popUp = 0;
     if (incomingSpecial) {
-      if (quality >= COUNTER_QUALITY) countered = true;
+      if (quality >= (incomingSpecial === 'inferno' ? INFERNO_COUNTER_QUALITY : COUNTER_QUALITY)) countered = true;
       else {
         pressure = 2.2;
         popUp = 0.35 + (1 - quality) * 0.5;
@@ -2745,6 +2757,8 @@ export class GameEngine {
     if (this.rand() > chance) return false;
     if (id === 'inferno') return h > 0.55;
     if (id === 'phantom') return depth < COURT.kitchen + 2;
+    // 絕對零度：破解法是落地前截擊，對手已經站到網前就別放；對手在後場時才放
+    if (id === 'frost') return Math.abs(this.opponentOf(a).pos.z) > FROST_AI_MIN_DEPTH;
     // 震地重砲要砸得到人：對手站在場內才放
     if (id === 'quake') return Math.abs(this.opponentOf(a).pos.z) < COURT.halfLength;
     return true;
@@ -3275,14 +3289,14 @@ export class GameEngine {
     // 狐火球看不見：反應慢、時機也抓不準
     const fox = this.effectOn('foxfire', a.team) && this.rally.lastTeam !== a.team;
     const reaction =
-      ai.profile.reaction + (sp?.id === 'phantom' ? 0.42 : 0) + (dark ? SKILL_FX.lightsOut.aiReaction : 0) + (fox ? SKILL_FX.foxfire.aiReaction : 0);
+      ai.profile.reaction + (sp?.id === 'phantom' ? PHANTOM_AI_REACTION : 0) + (dark ? SKILL_FX.lightsOut.aiReaction : 0) + (fox ? SKILL_FX.foxfire.aiReaction : 0);
     const reacted = this.time >= this.rally.lastHitTime + reaction;
     const plan = ai.plan;
     // 旋風球落地竄開：AI 愣一下才重新判斷（落地前的規劃是被騙的）
     const fooled = !!plan && !plan.swung && plan.pathT0 < this.cycloneAt && this.time >= this.cycloneAt + ai.profile.reaction * 0.35;
     if (reacted && (!plan || fooled || (!plan.swung && this.time >= ai.replanAt && plan.contactT - this.time > 0.25))) {
       ai.plan = planContact(this, a, this.rand);
-      if (ai.plan && sp) ai.plan.timingError *= 1.8;
+      if (ai.plan && sp) ai.plan.timingError *= SPECIAL_AI_TIMING[sp.id] ?? 1.8;
       if (ai.plan && dark) ai.plan.timingError *= SKILL_FX.lightsOut.aiTiming;
       if (ai.plan && fox) ai.plan.timingError *= SKILL_FX.foxfire.aiTiming;
       // 絕招：每一顆來球只考慮一次，提早決定（蹲下、起跳的動作才來得及）

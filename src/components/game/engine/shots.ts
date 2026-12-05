@@ -461,6 +461,9 @@ export const sampleShotError = (kind: ShotKind, ctx: ErrorContext, rand: () => n
  * 必殺技的出球設計。這些球路超出真實球拍能打出的範圍（遊戲化），
  * 但落點仍由同一套物理求解，誤差也照樣存在，所以必殺球一樣可能出界或掛網。
  */
+/** 龍捲旋風的出球速度（m/s）：真正的威脅是落地後的側竄，不是球速 */
+const CYCLONE_PACE = 9;
+
 export const planSpecial = (id: SpecialId, req: ShotRequest, err: Perturb): ShotPlan => {
   const s = Math.sign(req.contact.z) || 1;
   const toward = -s;
@@ -475,7 +478,7 @@ export const planSpecial = (id: SpecialId, req: ShotRequest, err: Perturb): Shot
     kind = 'drive';
     const d = clamp(COURT.halfLength - 1 + req.aimDepth * 0.6 + err.depth, 2.4, COURT.halfLength + 0.6);
     target = v3(aimX(2.4), 0, toward * d);
-    sol = solveClearing(req.contact, target, maxPace(req.incomingSpeed) * 1.38 * pm.pace, 170, 0.1);
+    sol = solveClearing(req.contact, target, maxPace(req.incomingSpeed) * 1.6 * pm.pace, 170, 0.1); // v1.18 由 1.38 提高：原本太常被破解
   } else if (id === 'thunder') {
     kind = 'smash';
     const d = clamp(3.8 + req.aimDepth * 1.3 + err.depth, 2.5, COURT.halfLength + 0.4);
@@ -492,7 +495,8 @@ export const planSpecial = (id: SpecialId, req: ShotRequest, err: Perturb): Shot
     kind = 'drive';
     const d = clamp(3.5 + req.aimDepth * 0.9 + err.depth, 2.4, COURT.halfLength - 0.3);
     target = v3(aimX(1.6), 0, toward * d);
-    sol = solveClearing(req.contact, target, 14 * pm.pace, -140, 0.12);
+    // v1.18 球速 14 → 9 m/s：原本對其他必殺拍勝率九成
+    sol = solveClearing(req.contact, target, CYCLONE_PACE * pm.pace, -140, 0.12);
   } else if (id === 'quake') {
     // 重砲砸在對手腳邊：落地的震波才打得到人
     kind = 'drive';
@@ -515,7 +519,7 @@ export const planSpecial = (id: SpecialId, req: ShotRequest, err: Perturb): Shot
     if (id === 'thunder') sol = solveByApex(p0, t, Math.max(5.6, p0.y + 2), 0);
     else if (id === 'phantom') sol = solveByApex(p0, t, netHeightAt(p0.x) + (depthFromNet > COURT.kitchen + 1.7 ? 0.75 : 0.3), -30);
     else if (id === 'inferno') sol = solveClearing(p0, t, maxPace(req.incomingSpeed) * 1.38 * pm.pace, 170, 0.1);
-    else if (id === 'cyclone') sol = solveClearing(p0, t, 14 * pm.pace, -140, 0.12);
+    else if (id === 'cyclone') sol = solveClearing(p0, t, CYCLONE_PACE * pm.pace, -140, 0.12);
     else if (id === 'quake') sol = solveClearing(p0, t, maxPace(req.incomingSpeed) * 1.22 * pm.pace, 60, 0.1);
     else sol = solveClearing(p0, t, 15.5 * pm.pace, -260, 0.1);
   }

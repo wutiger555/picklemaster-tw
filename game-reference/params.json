@@ -1,7 +1,7 @@
 {
   "_meta": {
     "source": "picklemaster-tw src/components/game",
-    "commit": "3e6f0a9593a964085f1af1563e18aeefcd4ad7b7",
+    "commit": "d52566871be3c9be1a8f89a734b54747930df05a",
     "exportedAt": "2026-12-05",
     "units": "SI：公尺、秒、公斤；角度以座標系：x 橫跨球場、y 向上、z 沿長邊，球網在 z=0，玩家隊在 z>0"
   },

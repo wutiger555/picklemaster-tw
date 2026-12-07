@@ -722,7 +722,7 @@ const pageSEO = {
 // 程式化插入很容易插到嵌套物件中間。
 pageSEO.contact = {
     title: '聯絡我們 | 資料回報與合作洽詢 | 匹克球台灣',
-    description: '球場資訊有誤、想新增場地、或有合作提案？本站的球場與賽事資料全部人工查證，歡迎回報更正。可透過 GitHub Issues 提交問題與建議。',
+    description: '球場資訊有誤、想新增場地、或有合作提案？本站的球場與賽事資料全部人工查證，歡迎回報更正。可來信 support@picklemastertw.com 或透過 GitHub Issues 提交問題與建議。',
     keywords: '匹克球台灣 聯絡,匹克球場回報,匹克球資料更正,picklemaster taiwan contact',
 };
 pageSEO['privacy-policy'] = {
@@ -1600,7 +1600,9 @@ async function generateStaticPages() {
                 route: 'contact', h1: '聯絡我們', crumb: '聯絡我們',
                 intro: '本站的球場與賽事資料全部人工查證，但場館開關、價格與時段變動很快。發現資訊有誤、想新增場地、或有合作提案，都歡迎告訴我們。',
                 items: [
-                    { href: 'https://github.com/wutiger555/picklemaster-tw/issues', label: 'GitHub Issues', sub: '目前最直接的回報管道：資料錯誤、缺漏場地、功能建議都可以在這裡提交' },
+                    { href: 'mailto:support@picklemastertw.com', label: '電子郵件：support@picklemastertw.com', sub: '網站、球場資料、揪團約打與匹克球遊戲的問題都可以來信，通常三個工作天內回覆' },
+                    { href: 'https://github.com/wutiger555/picklemaster-tw/issues', label: 'GitHub Issues', sub: '資料錯誤、缺漏場地、功能建議也可以在這裡公開提交' },
+                    { href: '/pickle-gang/', label: '手機遊戲「匹克球硬邦幫」客服', sub: '常見問題與 App 的隱私權政策' },
                     { href: '/courts', label: '球場資料回報', sub: '每個球場頁都標示「資料最後查證」日期；發現與現場不符，歡迎回報更正' },
                 ],
                 foot: '<a href="/about" style="color:#0d9488;">關於本站</a>　·　<a href="/privacy-policy" style="color:#0d9488;">隱私權政策</a>',

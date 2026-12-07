@@ -17,26 +17,26 @@ const Contact = () => {
             聯絡我們 (Contact Us)
           </h1>
           <div className="prose prose-lg max-w-none text-neutral-700">
-            <p className="text-blue-600 bg-blue-50 p-4 rounded-lg border border-blue-200">
-              <strong>[重要提示]：</strong>
-              請在此處填寫您真實且有效的聯絡方式，例如電子郵件地址、聯絡表單或社群媒體連結。這能有效地建立使用者對您網站的信任感，也是 AdSense 審核的重點之一。
-            </p>
-
             <p>
               我們非常樂意聽取您的意見！不論是關於網站功能的建議、球場資訊的更新，或是任何合作機會，都歡迎您透過以下方式與我們聯繫：
             </p>
 
             <ul>
               <li>
-                <strong>電子郵件：</strong> [請填寫您的電子郵件地址]
+                <strong>電子郵件：</strong>{' '}
+                <a href="mailto:support@picklemastertw.com">support@picklemastertw.com</a>
+                （網站、球場資料、揪團約打與匹克球遊戲都可以，通常三個工作天內回覆）
               </li>
               <li>
-                <strong>GitHub Issues：</strong>
+                <strong>GitHub Issues：</strong>{' '}
                 <a href="https://github.com/wutiger555/picklemaster-tw/issues" target="_blank" rel="noopener noreferrer">
                   點此提交問題或建議
                 </a>
               </li>
-              {/* 您也可以新增其他聯絡方式，例如 Facebook, Instagram 等 */}
+              <li>
+                <strong>手機遊戲「匹克球硬邦幫」：</strong>{' '}
+                <a href="/pickle-gang/">客服與常見問題</a>
+              </li>
             </ul>
 
             <p>

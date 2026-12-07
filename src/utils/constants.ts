@@ -64,6 +64,7 @@ export const ROUTES = {
   CONTACT: '/contact',
   DATA_METHOD: '/data-method',
   PLAY: '/play',
+  PICKLE_GANG: '/pickle-gang',
 } as const;
 
 // 球場類型

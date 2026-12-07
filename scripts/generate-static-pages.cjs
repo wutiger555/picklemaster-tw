@@ -735,6 +735,14 @@ pageSEO['privacy-policy'] = {
 // title/description 的實際數字在預渲染時由 courts.json 算出來覆蓋（見 INDEX_PAGES）。
 // 揪團約打。React 端在 src/utils/seo.ts 的 pageSEO.play，兩邊要一致。
 // 動態內容（使用者開的團）都在 /play/?g=… 由前端載入並 noindex；這裡只預渲染本站查證的固定球敘。
+// 手機 App「匹克球硬邦幫」的客服與隱私權政策（App Store Connect 的支援網址與隱私權政策網址指到這裡）。
+// React 端是 src/pages/PickleGangApp.tsx，兩邊內容要一致。
+pageSEO['pickle-gang'] = {
+    title: '匹克球硬邦幫 App｜客服與隱私權政策',
+    description: '手機遊戲「匹克球硬邦幫」的客服聯絡方式、常見問題與隱私權政策。完全免費、沒有廣告與內購、不蒐集任何個人資料。',
+    keywords: '匹克球硬邦幫,匹克球遊戲,匹克球 app,pickleball game,匹克球硬邦幫 客服',
+};
+
 pageSEO['play'] = {
     title: '匹克球揪團約打｜臨打報名・固定球敘，不用註冊',
     description: '找匹克球臨打與球友：全台各地球場的固定球敘時段（本站逐筆查證）與線上揪團。挑一團、取個暱稱就能報名，額滿自動候補、有人取消自動遞補，不用註冊也不用下載 App。',
@@ -1596,6 +1604,17 @@ async function generateStaticPages() {
                     { href: '/courts', label: '球場資料回報', sub: '每個球場頁都標示「資料最後查證」日期；發現與現場不符，歡迎回報更正' },
                 ],
                 foot: '<a href="/about" style="color:#0d9488;">關於本站</a>　·　<a href="/privacy-policy" style="color:#0d9488;">隱私權政策</a>',
+            },
+            {
+                route: 'pickle-gang', h1: '匹克球硬邦幫', crumb: '匹克球硬邦幫 App',
+                intro: 'iPhone 遊戲「匹克球硬邦幫」的客服與隱私權政策。遇到問題、發現錯誤或有建議，請來信 support@picklemastertw.com。完全免費、沒有廣告與內購；1.0 版不連網、不蒐集任何個人資料，進度只存在你的手機上。',
+                items: [
+                    { href: 'mailto:support@picklemastertw.com', label: '聯絡客服：support@picklemastertw.com', sub: '來信時附上手機型號、iOS 版本、App 版本與發生的情況，通常三個工作天內回覆' },
+                    { href: '/pickle-gang/#faq', label: '換手機或重新安裝，進度會不見嗎？', sub: '1.0 版的進度只存在手機上，沒有雲端存檔；刪除 App 或換手機會重新開始。雲端存檔會在之後的版本加入' },
+                    { href: '/pickle-gang/#privacy', label: '隱私權政策', sub: '不蒐集任何資料：不需註冊、不連網、沒有廣告、內購或追蹤工具。暱稱、進度與設定只存在你的手機，可在「設定」裡刪除我的資料，或直接刪除 App' },
+                    { href: '/pickle-gang/#faq', label: '遊戲裡的角色是真人嗎？', sub: '不是。角色是虛構的惡搞角色，不代表任何真實人物；遊戲也沒有任何球員或廠商的授權或贊助' },
+                ],
+                foot: '<a href="/privacy-policy" style="color:#0d9488;">網站隱私權政策</a>　·　<a href="/contact" style="color:#0d9488;">聯絡我們</a>',
             },
             {
                 route: 'privacy-policy', h1: '隱私權政策', crumb: '隱私權政策',

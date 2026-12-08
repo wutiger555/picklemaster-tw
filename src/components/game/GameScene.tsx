@@ -23,6 +23,7 @@ import { Effects } from './scene/Effects';
 import { ReplayMarks } from './scene/ReplayMarks';
 import { SkillFx } from './scene/SkillFx';
 import { Guide } from './scene/Guide';
+import { AimFx } from './scene/AimFx';
 import { ReviewFx } from './scene/ReviewFx';
 import { type FxBus, createFxBus } from './scene/fxBus';
 import type { ClipRecorder } from './clip';
@@ -280,6 +281,18 @@ const Rig = ({
       base.current.copy(v.a);
       look.current.copy(v.b);
       cam.lookAt(v.b);
+    } else if (engine.aim) {
+      // 必殺瞄準：鏡頭貼到選手右肩後方（接近第一人稱），看向準心；子彈時間裡用真實時間移動
+      const h = engine.human;
+      const s = teamSide(h.team);
+      const p = engine.aimPoint()!;
+      const kk = 1 - Math.exp(-delta * 9);
+      base.current.lerp(v.a.set(h.pos.x + 0.55 * s, portrait ? 2.9 : 2.6, h.pos.z + (portrait ? 2.1 : 1.75) * s), kk);
+      look.current.lerp(v.b.set(p.x * 0.85 + h.pos.x * 0.15, 0, p.z * 0.9), kk);
+      cam.position.copy(base.current);
+      cam.lookAt(look.current);
+      // 收窄視角：對手半場拉近，好落點看得清楚
+      fov = portrait ? 40 : 28;
     } else if (cin && cinAge < 0.85) {
       // 必殺特寫：從發招選手前方低角度仰拍，慢慢繞一點
       const a = engine.athletes.find((x) => x.team === cin.team)!;
@@ -343,7 +356,8 @@ const Rig = ({
     }
     // 直向時畫面往上推一點：下面三分之一被搖桿和擊球鍵蓋住，自己的選手要站在按鈕上方；
     // 橫拿手機（畫面矮）時選手會貼著下緣，也稍微往上推
-    const oy = Math.round(size.height * (portrait ? 0.18 : size.height < 500 ? 0.1 : 0));
+    // 必殺瞄準時不往上推：對手半場要落在上方提示框與下方按鈕之間
+    const oy = engine.aim ? 0 : Math.round(size.height * (portrait ? 0.18 : size.height < 500 ? 0.1 : 0));
     const view = cam.view;
     if (oy ? !view?.enabled || view.offsetY !== oy || view.fullWidth !== size.width || view.fullHeight !== size.height : view?.enabled) {
       if (oy) cam.setViewOffset(size.width, size.height, 0, oy, size.width, size.height);
@@ -519,6 +533,7 @@ export const GameScene = (props: SceneProps) => {
       ))}
       <LevelProps engine={engine} lowSpec={lowSpec} />
       <Guide engine={engine} />
+      <AimFx engine={engine} />
       <ReviewFx engine={engine} />
       <BallModel engine={engine} />
       <Effects engine={engine} bus={bus} lowSpec={lowSpec} />

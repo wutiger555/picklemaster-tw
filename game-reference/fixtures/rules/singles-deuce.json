@@ -1,0 +1,584 @@
+{
+  "_meta": {
+    "commit": "d52566871be3c9be1a8f89a734b54747930df05a",
+    "doubles": false,
+    "target": 11,
+    "winBy": 2,
+    "start": "單打：發球方分數偶數從右區發"
+  },
+  "rallyWinners": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+  ],
+  "expected": [
+    {
+      "score": [
+        0,
+        0
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "0 - 0"
+    },
+    {
+      "score": [
+        0,
+        1
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "1 - 0"
+    },
+    {
+      "score": [
+        0,
+        2
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "2 - 0"
+    },
+    {
+      "score": [
+        0,
+        2
+      ],
+      "serving": 0,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "0 - 2"
+    },
+    {
+      "score": [
+        0,
+        2
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "2 - 0"
+    },
+    {
+      "score": [
+        0,
+        3
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "3 - 0"
+    },
+    {
+      "score": [
+        0,
+        3
+      ],
+      "serving": 0,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "0 - 3"
+    },
+    {
+      "score": [
+        0,
+        3
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "3 - 0"
+    },
+    {
+      "score": [
+        0,
+        3
+      ],
+      "serving": 0,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "0 - 3"
+    },
+    {
+      "score": [
+        0,
+        3
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "3 - 0"
+    },
+    {
+      "score": [
+        0,
+        4
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "4 - 0"
+    },
+    {
+      "score": [
+        0,
+        4
+      ],
+      "serving": 0,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "0 - 4"
+    },
+    {
+      "score": [
+        1,
+        4
+      ],
+      "serving": 0,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "1 - 4"
+    },
+    {
+      "score": [
+        1,
+        4
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "4 - 1"
+    },
+    {
+      "score": [
+        1,
+        5
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "5 - 1"
+    },
+    {
+      "score": [
+        1,
+        6
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "6 - 1"
+    },
+    {
+      "score": [
+        1,
+        7
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "7 - 1"
+    },
+    {
+      "score": [
+        1,
+        8
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "8 - 1"
+    },
+    {
+      "score": [
+        1,
+        8
+      ],
+      "serving": 0,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "1 - 8"
+    },
+    {
+      "score": [
+        1,
+        8
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "8 - 1"
+    },
+    {
+      "score": [
+        1,
+        9
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "9 - 1"
+    },
+    {
+      "score": [
+        1,
+        9
+      ],
+      "serving": 0,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "1 - 9"
+    },
+    {
+      "score": [
+        2,
+        9
+      ],
+      "serving": 0,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "2 - 9"
+    },
+    {
+      "score": [
+        2,
+        9
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "9 - 2"
+    },
+    {
+      "score": [
+        2,
+        9
+      ],
+      "serving": 0,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "2 - 9"
+    },
+    {
+      "score": [
+        2,
+        9
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "9 - 2"
+    },
+    {
+      "score": [
+        2,
+        9
+      ],
+      "serving": 0,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "2 - 9"
+    },
+    {
+      "score": [
+        3,
+        9
+      ],
+      "serving": 0,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "3 - 9"
+    },
+    {
+      "score": [
+        3,
+        9
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "9 - 3"
+    },
+    {
+      "score": [
+        3,
+        9
+      ],
+      "serving": 0,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "3 - 9"
+    },
+    {
+      "score": [
+        3,
+        9
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "9 - 3"
+    },
+    {
+      "score": [
+        3,
+        9
+      ],
+      "serving": 0,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "3 - 9"
+    },
+    {
+      "score": [
+        4,
+        9
+      ],
+      "serving": 0,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "4 - 9"
+    },
+    {
+      "score": [
+        5,
+        9
+      ],
+      "serving": 0,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "5 - 9"
+    },
+    {
+      "score": [
+        6,
+        9
+      ],
+      "serving": 0,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "6 - 9"
+    },
+    {
+      "score": [
+        6,
+        9
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "9 - 6"
+    },
+    {
+      "score": [
+        6,
+        10
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "10 - 6"
+    },
+    {
+      "score": [
+        6,
+        11
+      ],
+      "serving": 1,
+      "serverNumber": 1,
+      "rightPlayer": [
+        0,
+        1
+      ],
+      "serverIdx": 0,
+      "call": "11 - 6"
+    }
+  ],
+  "finalWinner": 1
+}

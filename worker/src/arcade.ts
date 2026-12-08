@@ -17,10 +17,12 @@ export const weekOf = (t: number) => WEEK0 + Math.floor((t - WEEK0) / WEEK) * WE
 const MAX_PROFILE = 16_000;
 /** match 一般比賽、dink 挑戰、daily 每日挑戰（達成才送）、survival 連勝生存賽（rallies＝過了幾關） */
 const MODES = ['match', 'dink', 'daily', 'survival'] as const;
-const DIFFS = ['rookie', 'club', 'pro'] as const;
+const DIFFS = ['rookie', 'club', 'pro', 'elite', 'legend'] as const;
 const VENUES = ['arena', 'rosegarden', 'xinyi', 'riverside', 'beach'] as const;
 /** 贏一場的積分：新手 1、球友 2、高手 4 */
-const WIN_POINTS: Record<(typeof DIFFS)[number], number> = { rookie: 1, club: 2, pro: 4 };
+const WIN_POINTS: Record<(typeof DIFFS)[number], number> = { rookie: 1, club: 2, pro: 4, elite: 6, legend: 8 };
+/** 「擊敗高手」榜與稱號：高手以上（職業、傳奇）都算 */
+const PRO_UP = `('pro','elite','legend')`;
 
 export const BOARDS = ['points', 'pro', 'dink', 'survival'] as const;
 /** 每日挑戰達成的積分；生存賽每過一關 1 分，最多算 10 關 */
@@ -117,7 +119,7 @@ export async function postResult(env: Env, playerId: string, body: Record<string
 /** 每個榜的「這位球友的歷史累計值」 */
 const VALUE: Record<Board, string> = {
   points: `SUM(r.points)`,
-  pro: `SUM(r.won AND r.difficulty = 'pro')`,
+  pro: `SUM(r.won AND r.difficulty IN ${PRO_UP})`,
   dink: `MAX(CASE WHEN r.mode = 'dink' THEN r.rallies ELSE 0 END)`,
   survival: `MAX(CASE WHEN r.mode = 'survival' THEN r.rallies ELSE 0 END)`,
 };
@@ -165,7 +167,8 @@ export async function leaderboard(env: Env, board: string, playerId: string | nu
 const AGG = `
   SUM(r.mode IN ('match','daily') AND r.won) AS wins,
   SUM(r.mode IN ('match','daily')) AS plays,
-  SUM(r.won AND r.difficulty = 'pro' AND r.mode IN ('match','daily')) AS pro_wins,
+  SUM(r.won AND r.difficulty IN ${PRO_UP} AND r.mode IN ('match','daily')) AS pro_wins,
+  MAX(CASE WHEN r.won AND r.mode IN ('match','daily') THEN CASE r.difficulty WHEN 'rookie' THEN 1 WHEN 'club' THEN 2 WHEN 'pro' THEN 3 WHEN 'elite' THEN 4 WHEN 'legend' THEN 5 END ELSE 0 END) AS best_beaten,
   SUM(r.points) AS points,
   MAX(CASE WHEN r.mode = 'dink' THEN r.rallies ELSE 0 END) AS dink_best,
   MAX(CASE WHEN r.mode = 'survival' THEN r.rallies ELSE 0 END) AS survival_best,
@@ -176,6 +179,7 @@ interface AggRow {
   wins: number | null;
   plays: number | null;
   pro_wins: number | null;
+  best_beaten: number | null;
   points: number | null;
   dink_best: number | null;
   survival_best: number | null;
@@ -187,6 +191,8 @@ const aggOut = (r: AggRow) => ({
   wins: r.wins ?? 0,
   plays: r.plays ?? 0,
   proWins: r.pro_wins ?? 0,
+  /** 贏過的最高難度：1 新手…5 傳奇 */
+  bestBeaten: r.best_beaten ?? 0,
   points: r.points ?? 0,
   dinkBest: r.dink_best ?? 0,
   survivalBest: r.survival_best ?? 0,

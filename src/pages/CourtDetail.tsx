@@ -25,40 +25,6 @@ const PRICE_TIERS = [
 const OWN_LABEL: Record<string, string> = { public: '公營', private: '民營', school: '學校', community: '社區' };
 const is24h = (h?: string) => /24\s*小時/.test(h || '');
 
-// 球場專屬 FAQ（同步呈現於頁面與 JSON-LD，對齊使用者搜尋情境與 AI Overview）
-function buildCourtFaqs(court: Court): { q: string; a: string }[] {
-  const city = court.location.city || '';
-  const district = court.location.district || '';
-  const typeLabel = TYPE_LABEL(court.type);
-  const faqs: { q: string; a: string }[] = [
-    {
-      q: `${court.name}在哪裡？怎麼前往？`,
-      a: `${court.name}位於${court.location.address}（${city}${district}）。可用 Google 地圖開車導航，或查詢公車／捷運等大眾運輸即時路線前往。`,
-    },
-    {
-      q: `${court.name}要收費嗎？`,
-      a: court.fee === 'free'
-        ? `${court.name}為免費開放的匹克球場，通常先到先打，熱門時段可能需要排隊輪場。`
-        : `${court.name}為收費球場，費用為${court.price || '依現場公告'}。建議事先確認時段與預約方式。`,
-    },
-    {
-      q: `${court.name}的開放時間是？`,
-      a: `${court.name}的開放時間為${court.opening_hours || '依現場公告'}。${is24h(court.opening_hours) ? '為 24 小時開放場地，深夜也能打球。' : ''}`.trim(),
-    },
-    {
-      q: `${court.name}有幾面球場？是室內還是戶外？`,
-      a: `${court.name}${formatCourtsPhrase(court.courts_count)}，屬於${typeLabel}場地${court.surface ? `，場地材質為${court.surface}` : ''}。`,
-    },
-  ];
-  if (court.facilities && court.facilities.length) {
-    faqs.push({
-      q: `${court.name}有哪些設施？`,
-      a: `${court.name}提供的設施包含：${court.facilities.join('、')}。`,
-    });
-  }
-  return faqs;
-}
-
 const CourtDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const [court, setCourt] = useState<Court | null | 'not-found'>(null);
@@ -92,10 +58,9 @@ const CourtDetail = () => {
       .slice(0, 6);
   }, [court, allCourts]);
 
-  const faqs = useMemo(() => (court && court !== 'not-found' ? buildCourtFaqs(court) : []), [court]);
   const cityInfo = court && court !== 'not-found' ? getCityByName(court.location.city) : undefined;
 
-  // Structured data: @graph（SportsActivityLocation + BreadcrumbList + FAQPage）
+  // Structured data: @graph（SportsActivityLocation + BreadcrumbList）
   useEffect(() => {
     if (!court || court === 'not-found') return;
     const base = 'https://picklemastertw.com';
@@ -135,7 +100,6 @@ const CourtDetail = () => {
           ...(court.facilities && court.facilities.length ? { amenityFeature: court.facilities.map(f => ({ '@type': 'LocationFeatureSpecification', name: f, value: true })) } : {}),
         },
         { '@type': 'BreadcrumbList', itemListElement: crumbs },
-        { '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
       ],
     };
     const old = document.querySelector('script[data-structured="court-detail"]');
@@ -146,7 +110,7 @@ const CourtDetail = () => {
     script.textContent = JSON.stringify(data);
     document.head.appendChild(script);
     return () => { script.remove(); };
-  }, [court, faqs, cityInfo]);
+  }, [court, cityInfo]);
 
   if (court === 'not-found') return <Navigate to="/courts" replace />;
   if (!court) {
@@ -544,23 +508,6 @@ const CourtDetail = () => {
                 </section>
               )}
 
-              {/* FAQ — 對齊搜尋情境與 AI Overview */}
-              {faqs.length > 0 && (
-                <section className="bg-white rounded-2xl border border-neutral-100 p-6">
-                  <h2 className="text-xl font-bold text-neutral-900 mb-4">關於{court.name}的常見問題</h2>
-                  <div className="space-y-3">
-                    {faqs.map(f => (
-                      <details key={f.q} className="group border border-neutral-100 rounded-xl open:border-emerald-200 open:bg-emerald-50/30 transition-colors">
-                        <summary className="flex items-center justify-between gap-3 p-4 cursor-pointer list-none font-semibold text-neutral-800 text-sm [&::-webkit-details-marker]:hidden">
-                          {f.q}
-                          <svg className="w-4 h-4 text-neutral-400 group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
-                        </summary>
-                        <p className="px-4 pb-4 text-sm text-neutral-600 leading-relaxed">{f.a}</p>
-                      </details>
-                    ))}
-                  </div>
-                </section>
-              )}
             </div>
 
             {/* Sidebar */}

@@ -2430,13 +2430,13 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "NT$400-900/時（依時段）",
+      "price": "場地租借 NT$880／小時起（離峰）；尖峰 18:00 後與假日 NT$1,190／小時；Open Play 交流賽 NT$490／人",
       "courts_count": 4,
       "surface": "synthetic",
       "net_type": "permanent",
       "ownership": "private",
-      "opening_hours": "10:00-23:30",
-      "contact": "LINE @dopepb／線上預約",
+      "opening_hours": "每日 06:00 - 隔日 02:00",
+      "contact": "LINE @dopepb／官網線上預約",
       "facilities": [
         "冷氣",
         "精品 Lounge",
@@ -2447,20 +2447,26 @@
         "精品會館級裝潢",
         "4 面室內場",
         "適合商務社交",
-        "都會區熱門選項"
+        "都會區熱門選項",
+        "全室恆溫",
+        "Open Play 依程度分級（4.0+／3.0–4.0／2.0–3.0／新手友善）",
+        "場地租借單場上限 8 人",
+        "可租借高階球拍 NT$200／次"
       ],
       "is_new": false,
       "added_date": "2025-11",
-      "last_updated": "2026-11-05",
+      "last_updated": "2026-12-09",
       "reviews": "新莊高端匹克球會館，裝潢精緻",
       "contact_details": {
         "line": "@dopepb",
-        "instagram": "https://www.threads.com/@dope_pickleballclub"
+        "instagram": "https://www.threads.com/@dope_pickleballclub",
+        "website": "https://dopepb.com/"
       },
-      "booking_url": "https://ec.bookfastpos.com/G9AnG2r5eg",
+      "booking_url": "https://dopepb.com/booking",
       "price_details": {
         "weekday": "NT$400-900/小時（依時段）"
-      }
+      },
+      "website": "https://dopepb.com/"
     },
     {
       "id": 55,

@@ -69,7 +69,7 @@ export const Guide = ({ engine }: { engine: GameEngine }) => {
     const g = engine.guide;
     const h = engine.human;
     // 被阿灰關燈：站位圈、計時圈、落點提示全部看不到
-    const live = engine.phase === 'rally' && !h.ai && !engine.replay && !engine.effectOn('lightsOut', h.team);
+    const live = engine.phase === 'rally' && !h.ai && !engine.replay && !engine.aim && !engine.effectOn('lightsOut', h.team);
 
     // 站位圈：輔助模式時是「自動跑過去的目標」，手動模式是「建議站這裡」
     if (stand.current) {

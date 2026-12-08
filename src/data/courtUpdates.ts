@@ -29,6 +29,13 @@ export const COURT_UPDATE_KIND_LABEL: Record<CourtUpdateKind, string> = {
 // 新的在前
 export const COURT_UPDATES: CourtUpdate[] = [
   {
+    date: '2026-12-09',
+    kind: 'corrected',
+    title: 'DOPE 水獺綠洲換了訂場系統，營業時間與價格一併更新',
+    detail: '巡檢抓到原本的 bookfastpos 訂場連結回 HTTP 401（序列重驗兩輪都一樣，而同系統的蘆沐仍正常），查證後發現場館已改用自家官網 dopepb.com 訂場。順道比對官網：營業時間是「每日 06:00 - 隔日 02:00」而非我們記的 10:00-23:30，場租也從 NT$400-900 改為離峰 NT$880 起、尖峰與假日 NT$1,190，另有 Open Play NT$490／人。本站先前這三欄都已過期。',
+    courtIds: [54],
+  },
+  {
     date: '2026-11-28',
     kind: 'added',
     title: '桃園再收 3 座公有場館：中壢、平鎮國民運動中心與龍潭體育園區',

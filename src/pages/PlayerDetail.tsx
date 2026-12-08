@@ -4,23 +4,6 @@ import { motion } from 'framer-motion';
 import { getPlayerBySlug, PLAYERS } from '../data/playersData';
 import SEOHead from '../components/common/SEOHead';
 
-const StatBar = ({ label, value, color }: { label: string; value: number; color: string }) => (
-  <div>
-    <div className="flex justify-between text-xs mb-1">
-      <span className="font-semibold text-neutral-600 uppercase tracking-wider">{label}</span>
-      <span className="font-black text-neutral-900">{value}</span>
-    </div>
-    <div className="h-2 bg-neutral-100 rounded-full overflow-hidden">
-      <motion.div
-        initial={{ width: 0 }}
-        animate={{ width: `${value}%` }}
-        transition={{ duration: 1, ease: 'easeOut' }}
-        className={`h-full rounded-full bg-gradient-to-r ${color}`}
-      />
-    </div>
-  </div>
-);
-
 const PlayerDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const player = slug ? getPlayerBySlug(slug) : undefined;
@@ -144,7 +127,7 @@ const PlayerDetail = () => {
 
       {/* Info Grid */}
       <div className="container mx-auto px-4 max-w-6xl py-12">
-        <div className="grid md:grid-cols-3 gap-5">
+        <div className="grid md:grid-cols-2 gap-5">
           {/* Left: Basic Info */}
           <div className="space-y-5">
             <div className="bg-white rounded-2xl border border-neutral-100 p-6">
@@ -178,27 +161,6 @@ const PlayerDetail = () => {
             <div className="bg-gradient-to-br from-neutral-900 to-neutral-800 text-white rounded-2xl p-6">
               <h2 className="text-sm font-bold opacity-70 uppercase tracking-wider mb-3">⭐ 招牌技巧</h2>
               <p className="text-lg font-bold">{player.signatureShot}</p>
-            </div>
-          </div>
-
-          {/* Middle: Stats */}
-          <div className="bg-white rounded-2xl border border-neutral-100 p-6">
-            <h2 className="text-sm font-bold text-neutral-500 uppercase tracking-wider mb-5">戰力評估</h2>
-            <div className="space-y-4">
-              <StatBar label="力量" value={player.stats.power} color="from-red-500 to-rose-500" />
-              <StatBar label="控球" value={player.stats.control} color="from-emerald-500 to-teal-500" />
-              <StatBar label="速度" value={player.stats.speed} color="from-blue-500 to-cyan-500" />
-              <StatBar label="戰術" value={player.stats.strategy} color="from-purple-500 to-indigo-500" />
-              <StatBar label="經驗" value={player.stats.experience} color="from-amber-500 to-orange-500" />
-            </div>
-
-            {/* Radar chart simplified */}
-            <div className="mt-6 pt-6 border-t border-neutral-100">
-              <div className="text-xs text-neutral-500 mb-2">綜合評分</div>
-              <div className="text-4xl font-black text-neutral-900">
-                {Math.round((player.stats.power + player.stats.control + player.stats.speed + player.stats.strategy + player.stats.experience) / 5)}
-                <span className="text-sm text-neutral-400 font-normal ml-1">/ 100</span>
-              </div>
             </div>
           </div>
 

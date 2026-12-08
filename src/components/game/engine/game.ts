@@ -44,6 +44,8 @@ import { REPLAY_STRIDE, ReplayTape } from './replay';
 import type { Level, LevelFx, LevelHud, Puddle } from './levels';
 import { type Backhand, type Grip, backhandReach, techniqueLabel, techniqueMods } from './technique';
 import type { WeeklyRule } from './liveRules';
+import { type ComboId, type ComboStep, detectCombo, readyCombo } from './combos';
+import { AIM, AIM_X, type AimZone, type AimZoneId, SPECIAL_BAND, aimSway, aimZones } from './aim';
 
 /** drill = 冒險模式的小遊戲（發球機餵球，計分交給關卡） */
 export type GameMode = 'match' | 'dink' | 'drill';
@@ -349,6 +351,10 @@ export interface RallyState {
   diveAt: [number, number];
   /** 這一分雙方有沒有在覺醒中擊球 */
   awakened: [boolean, boolean];
+  /** 這一分雙方各自打過的球路（組合技判定用） */
+  seq: [ComboStep[], ComboStep[]];
+  /** 被組合技騙到的那一隊：下一拍回球像被殺球壓著打（0＝沒有） */
+  lured: [number, number];
 }
 
 export interface TeamStats {
@@ -358,6 +364,8 @@ export interface TeamStats {
   kitchenFaults: number;
   perfect: number;
   shots: number;
+  /** 打出的組合技 */
+  combos: number;
 }
 
 export type PointReason = FaultReason | 'winner' | 'ace' | 'notInKitchen';
@@ -377,7 +385,14 @@ export type GameEvent =
       streak: number;
       /** 飛身撲接救回來的 */
       dive: boolean;
+      /** 這一拍打出的組合技 */
+      combo: ComboId | null;
     }
+  /** 組合技（球路連段）收尾成功；teamUp＝雙打隊友接力完成 */
+  | { type: 'combo'; team: Team; id: ComboId; teamUp: boolean }
+  /** 必殺瞄準：進入子彈時間／定案（zone：落在哪個好落點；missed：來不及揮拍，必殺留著） */
+  | { type: 'aimStart'; team: Team; id: SpecialId }
+  | { type: 'aimEnd'; team: Team; zone: AimZoneId | null; missed: boolean }
   | { type: 'special'; team: Team; id: SpecialId }
   | { type: 'skill'; team: Team; id: SkillId }
   /** 高階技巧打成功（給畫面、音效、教練提示）：Erne、第三拍放小球、Reset */
@@ -455,6 +470,10 @@ export interface HudState {
   rallyHits: number;
   /** 這一局最長連擊 */
   bestCombo: number;
+  /** 玩家這隊鋪好的組合技：下一拍怎麼收尾 */
+  comboReady: ComboId | null;
+  /** 必殺瞄準中：哪一招、剩下的時間比例（1→0）、準心落在哪個好落點 */
+  aim: { id: SpecialId; left: number; zone: AimZoneId | null } | null;
   dinkStreak: number;
   inKitchen: boolean;
   kitchenLocked: boolean;
@@ -601,6 +620,18 @@ const ICE = { r: 0.95, life: 3.2 };
 const PUDDLE = { r: 1.15, life: 4.5 };
 /** 震地重砲：落地震波範圍與站不穩的時間 */
 export const QUAKE = { r: 2.6, stagger: 0.6 };
+/**
+ * AI 接必殺球的時機誤差倍率（沒列的是 1.8）。v1.18 平衡：以「六支必殺拍循環賽、各拍平均勝率」為準，
+ * 業餘／高手／傳奇三個等級都調到約 40–60%（原本龍捲九成、絕對零度兩成）。
+ * 烈焰、震地原本太容易被 AI 抓到完美時機破解；天雷原本八成被破解，碰上難破解的烈焰（狐面對虎爺）會一面倒。
+ */
+const SPECIAL_AI_TIMING: Partial<Record<SpecialId, number>> = { inferno: 3.2, quake: 2.3, thunder: 2 };
+/** 幻影分身：AI 看不出哪顆是真的，反應慢多少秒（v1.18 由 0.42 調到 0.45） */
+const PHANTOM_AI_REACTION = 0.45;
+/** 絕對零度：AI 只在對手離網超過這個距離時放（v1.18） */
+const FROST_AI_MIN_DEPTH = 3.4;
+/** 烈焰爆裂抽擊的破解門檻比一般必殺高：火球太快，原本 AI 常常剛好碰到就破解（v1.18） */
+const INFERNO_COUNTER_QUALITY = 0.97;
 /** 天雷貫地：落雷正下方被劈到的範圍 */
 export const THUNDER_R = 0.8;
 /** auto 操作：擊球前多久開始揮拍（揮拍動作要有前揮的時間） */
@@ -611,8 +642,10 @@ const SERVE_LEAD = 0.14;
 const AUTO_CHARGE_MOVE = 0.88;
 /** 完美破解必殺球需要的時機品質 */
 const COUNTER_QUALITY = 0.86;
+/** 被組合技騙到的壓迫感（和被殺球壓著打同一套：1＝接殺球） */
+const LURE = 1.2;
 /** AI 累積能量的速度（依程度） */
-const AI_ENERGY_RATE: Record<Difficulty, number> = { rookie: 0.4, club: 0.55, pro: 0.75 };
+const AI_ENERGY_RATE: Record<Difficulty, number> = { rookie: 0.4, club: 0.55, pro: 0.75, elite: 0.85, legend: 0.95 };
 /** 擊球判定的寬容度（遊戲常見的「放大打擊區」）：手動 +10 cm、輔助 +22 cm */
 const REACH_BONUS = { manual: 0.1, assist: 0.22 };
 const ACTIVE_EARLY = 0.05;
@@ -644,7 +677,7 @@ export const DIVE = {
   miss: 0.14,
 } as const;
 /** AI 遇到跑不到的球願意撲的機率 */
-const AI_DIVE_RATE: Record<Difficulty, number> = { rookie: 0.2, club: 0.3, pro: 0.4 };
+const AI_DIVE_RATE: Record<Difficulty, number> = { rookie: 0.2, club: 0.3, pro: 0.4, elite: 0.5, legend: 0.6 };
 
 /** 用來算玩家導引的規劃參數：零反應、完全判斷得出出界球 */
 const GUIDE_PROFILE: AIProfile = {
@@ -658,6 +691,7 @@ const GUIDE_PROFILE: AIProfile = {
   dropRate: 0,
   lobRate: 0,
   outJudgement: 1,
+  comboRate: 0,
   netRush: 1,
   serveSigma: 0,
 };
@@ -756,6 +790,12 @@ export class GameEngine {
   skillShot: { team: Team; id: SkillId } | null = null;
   /** 玩家的擊球導引（球朝玩家飛來時才有） */
   guide: HumanGuide | null = null;
+  /** 必殺瞄準中（子彈時間）：準心世界座標（不含晃動）、這招的深度範圍、目前的好落點 */
+  aim: { start: number; x: number; z: number; band: [number, number]; id: SpecialId; zones: AimZone[] } | null = null;
+  /** 已經為哪一顆來球（對手擊球時間）進過瞄準 */
+  private aimRolled = -1;
+  /** 瞄準定案的落點：下一拍必殺用（at＝定案時那顆來球的對手擊球時間） */
+  private aimShot: { x: number; z: number; zone: AimZoneId | null; at: number } | null = null;
   /** 機會球提示：這一球按抽球鍵會打出殺球／推擋截擊／突擊 */
   chance: AttackKind | null = null;
   /** 已經為哪一顆來球（對手擊球時間）發過機會球事件 */
@@ -1010,12 +1050,14 @@ export class GameEngine {
       netTime: 0,
       specialAt: [-1, -1],
       diveAt: [-1, -1],
+      seq: [[], []],
+      lured: [0, 0],
       awakened: [false, false],
     };
   }
 
   private freshStats(): TeamStats {
-    return { winners: 0, errors: 0, aces: 0, kitchenFaults: 0, perfect: 0, shots: 0 };
+    return { winners: 0, errors: 0, aces: 0, kitchenFaults: 0, perfect: 0, shots: 0, combos: 0 };
   }
 
   emit(e: GameEvent) {
@@ -1216,6 +1258,7 @@ export class GameEngine {
       skill: null,
       streak: 0,
       dive: false,
+      combo: null,
     });
   }
 
@@ -1320,7 +1363,8 @@ export class GameEngine {
         a.swing = { ...idleSwing(), forehand: a.swing.forehand };
       }
     }
-    this.handleHumanInput();
+    this.maybeStartAim();
+    this.handleHumanInput(realDt);
     for (const a of this.athletes) if (a.ai) this.thinkAI(a, dt);
     this.refreshHumanPath();
 
@@ -1387,6 +1431,7 @@ export class GameEngine {
   private computeTimeScale() {
     if (this.real < this.freezeUntil) return 0.03;
     if (this.real < this.hitStopUntil) return 0.05;
+    if (this.aim) return AIM.scale;
     if (this.real < this.slowUntil) return 0.35;
     const b = this.ball;
     const h = this.human;
@@ -1401,6 +1446,86 @@ export class GameEngine {
       return 0.45;
     }
     return 1;
+  }
+
+  private aimHud() {
+    const a = this.aim;
+    const p = this.aimPoint();
+    if (!a || !p) return null;
+    const zone = a.zones.find((z) => Math.hypot(z.x - p.x, z.z - p.z) <= AIM.zoneR)?.id ?? null;
+    return { id: a.id, left: Math.max(0, 1 - (this.real - a.start) / AIM.window), zone };
+  }
+
+  /** 準心目前指的點（含晃動），世界座標 */
+  aimPoint() {
+    const a = this.aim;
+    if (!a) return null;
+    const w = aimSway(this.real, this.human.traits.error * this.human.paddle.mods.error);
+    return { x: Math.max(-AIM_X - 0.3, Math.min(AIM_X + 0.3, a.x + w.x)), z: a.z + w.z };
+  }
+
+  /**
+   * 必殺蓄勢中、球快到身前：進入子彈時間讓玩家選落點。
+   * 只給玩家；對手的必殺球飛來時不進（那時要專心抓破解時機），撲接中、球會出界時也不進。
+   */
+  private maybeStartAim() {
+    const h = this.human;
+    const g = this.guide;
+    if (this.aim || h.ai || !this.specials || !h.armed || this.phase !== 'rally' || h.dive || !g || g.leave || !g.reachable) return;
+    if (this.ball.special || this.rally.lastTeam === h.team || this.aimRolled === this.rally.lastHitTime || h.swing.state === 'swinging') return;
+    const left = g.hitT - this.time;
+    if (left > AIM.trigger || left < 0.1) return;
+    this.aimRolled = this.rally.lastHitTime;
+    const id = h.paddle.special;
+    const band = SPECIAL_BAND[id];
+    const s = teamSide(h.team);
+    this.aim = { start: this.real, x: 0, z: -s * ((band[0] + band[1]) / 2), band, id, zones: [] };
+    this.refreshAimZones();
+    this.emit({ type: 'aimStart', team: h.team, id });
+  }
+
+  private refreshAimZones() {
+    const a = this.aim!;
+    const h = this.human;
+    const opps = this.athletes.filter((o) => o.team !== h.team).map((o) => ({ x: o.pos.x, z: o.pos.z }));
+    a.zones = aimZones(teamSide(h.team), opps, a.band);
+  }
+
+  /** 瞄準中：搖桿推準心（真實時間），按擊球鍵或必殺鍵出手，時間到或球到了自動出手 */
+  private steerAim(realDt: number, pressed: boolean) {
+    const a = this.aim!;
+    const s = teamSide(this.human.team);
+    a.x = Math.max(-AIM_X, Math.min(AIM_X, a.x + this.input.moveX * s * AIM.speed * realDt));
+    const d = Math.max(a.band[0], Math.min(a.band[1], -s * a.z + this.input.moveY * AIM.speed * realDt));
+    a.z = -s * d;
+    this.refreshAimZones();
+    const g = this.guide;
+    const fire = !!this.input.special && !this.aimSpecialHeld;
+    this.aimSpecialHeld = !!this.input.special;
+    if (pressed || fire || this.real - a.start >= AIM.window || !g || g.hitT - this.time < 0.06) this.commitAim();
+  }
+  /** 進瞄準時必殺鍵可能還按著：放開再按才算出手 */
+  private aimSpecialHeld = true;
+
+  private commitAim() {
+    const a = this.aim!;
+    const h = this.human;
+    const p = this.aimPoint()!;
+    this.aim = null;
+    this.aimSpecialHeld = true;
+    const zone = a.zones.find((z) => Math.hypot(z.x - p.x, z.z - p.z) <= AIM.zoneR)?.id ?? null;
+    const best = this.bestContact(h, this.humanPath, this.humanPathT0, this.humanPathBounces0, this.time, this.time + 0.6, undefined, this.attacking(h));
+    if (!best) {
+      // 來不及了：必殺留著，這一拍照一般方式打
+      this.emit({ type: 'aimEnd', team: h.team, zone: null, missed: true });
+      return;
+    }
+    if (h.swing.state !== 'swinging') {
+      h.swing = { ...h.swing, button: h.swing.state === 'charging' ? h.swing.button : 'drive', charge: 1 };
+      this.startSwing(h, best.t, AIM.quality);
+    }
+    this.aimShot = { x: p.x, z: p.z, zone, at: this.rally.lastHitTime };
+    this.emit({ type: 'aimEnd', team: h.team, zone, missed: false });
   }
 
   /** 能量滿了按必殺鍵：進入蓄勢，下一拍放出必殺 */
@@ -1588,8 +1713,9 @@ export class GameEngine {
       h.vel.z *= Math.exp(-3 * dt);
       return;
     }
-    let wx = this.input.moveX;
-    let wz = -this.input.moveY * teamSide(h.team);
+    // 瞄準中搖桿拿去推準心：腳步自動跑到導引站位
+    let wx = this.aim ? 0 : this.input.moveX;
+    let wz = this.aim ? 0 : -this.input.moveY * teamSide(h.team);
     // 磁吸跑位：輔助模式自動跑到導引站位（推搖桿可以蓋過）；手動模式按住擊球鍵時輕推一把
     const user = Math.hypot(wx, wz);
     const target = this.autoTarget(h);
@@ -1601,7 +1727,7 @@ export class GameEngine {
         const want = Math.min(1, d / 0.55);
         const ax = (dx / d) * want;
         const az = (dz / d) * want;
-        if (this.assist) {
+        if (this.assist || this.aim) {
           const k = user < 0.15 ? 1 : 0.35;
           wx = wx * (1 - k) + ax * k;
           wz = wz * (1 - k) + az * k;
@@ -1677,13 +1803,19 @@ export class GameEngine {
 
   // ───────────────────────────── 玩家輸入 ─────────────────────────────
 
-  private handleHumanInput() {
+  private handleHumanInput(realDt: number) {
     const h = this.human;
     if (h.ai) return;
     const held = this.input.held;
     const pressed = held && held !== this.prevHeld;
     const released = this.prevHeld && held !== this.prevHeld;
     const sw = h.swing;
+
+    if (this.aim) {
+      this.steerAim(realDt, !!pressed);
+      this.prevHeld = held;
+      return;
+    }
 
     if (this.phase === 'serve' && this.serverAthlete() === h && this.mode === 'match') {
       if (pressed && sw.state === 'idle') {
@@ -2123,13 +2255,19 @@ export class GameEngine {
     const kind0 = classifyShot(req);
     // 接殺球／突擊：球又快又往下壓，防守方很難回得穩
     const incomingKind = this.rally.lastKindByTeam[other(a.team)];
-    const underAttack = incomingKind === 'smash' ? 1 : incomingKind === 'speedup' ? 0.6 : 0;
+    // 被組合技騙到（重心被拉走、節奏被打亂）：回球也會很勉強
+    const underAttack = Math.max(incomingKind === 'smash' ? 1 : incomingKind === 'speedup' ? 0.6 : 0, this.rally.lured[a.team]);
+    this.rally.lured[a.team] = 0;
 
     // AI 決定要不要放必殺（能量滿、時機合適）
     if (a.ai && this.specials && !diving && !a.armed && a.energy >= ENERGY.max && this.aiWantsSpecial(a)) a.armed = true;
     const fire: SpecialId | null = a.armed && this.specials && !diving ? a.paddle.special : null;
     // 角色絕招（和必殺不同時放；AI 在規劃擊球時已經決定）
     const skill: SkillId | null = !fire && !diving && a.skillArmed && this.specials ? a.skill : null;
+    // 必殺瞄準定案的落點（同一顆來球才算）
+    const aimed = fire && !a.ai && this.aimShot && this.aimShot.at === this.rally.lastHitTime ? this.aimShot : null;
+    this.aimShot = null;
+    if (aimed) req.aimTarget = { x: aimed.x, z: aimed.z };
     this.skillShot = null;
 
     // 接必殺球：時機完美就破解，否則被震退、只能撈出高球
@@ -2138,7 +2276,7 @@ export class GameEngine {
     let pressure = 1;
     let popUp = 0;
     if (incomingSpecial) {
-      if (quality >= COUNTER_QUALITY) countered = true;
+      if (quality >= (incomingSpecial === 'inferno' ? INFERNO_COUNTER_QUALITY : COUNTER_QUALITY)) countered = true;
       else {
         pressure = 2.2;
         popUp = 0.35 + (1 - quality) * 0.5;
@@ -2160,6 +2298,13 @@ export class GameEngine {
     this.lastStroke.set(a.id, { forehand: l >= 0, t: this.time });
     const basePaddle = req.paddle ?? { pace: 1, spin: 1 };
     req.paddle = { pace: basePaddle.pace * tech.pace, spin: basePaddle.spin * tech.spin };
+    // 組合技：這隊這一分的球路順序對了，收尾這一拍更快、更穩（寫實模式效果減半）
+    const combo =
+      this.mode === 'match' && !this.level && !fire && !skill && !diving && !incomingSpecial
+        ? detectCombo(this.rally.seq[a.team], kind0, Math.abs(b.pos.z), volley, this.athletes.indexOf(a))
+        : null;
+    const comboFx = combo ? (this.specials ? 1 : 0.5) : 0;
+    if (combo) req.paddle.pace *= 1 + (combo.def.pace - 1) * comboFx;
     // 旋轉強的拍子打抽球、高吊、殺球時更容易把球壓進場內（上旋的作用）
     const spinControl = errKind === 'drive' || errKind === 'smash' || errKind === 'lob' ? 1 / (1 + (req.paddle.spin - 1) * 0.6) : 1;
     const err: Perturb = sampleShotError(
@@ -2183,7 +2328,8 @@ export class GameEngine {
           // 被城主嗆聲：手抖，失誤變多
           (this.effectOn('taunt', a.team) ? SKILL_FX.taunt.error : 1) *
           // 互 dink 太久，AI 開始沉不住氣：dink 越來越不穩、容易吊高給人突擊
-          (a.ai && kind0 === 'dink' ? 1 + Math.max(0, this.rally.dinkChain - 3) * 0.07 : 1),
+          (a.ai && kind0 === 'dink' ? 1 + Math.max(0, this.rally.dinkChain - 3) * 0.07 : 1) *
+          (combo ? 1 - (1 - combo.def.error) * comboFx : 1),
         zone: !!fire || !!skill,
         forehand: l >= 0 ? 1 : -1,
       },
@@ -2198,7 +2344,7 @@ export class GameEngine {
     const roared = !diving && !fire && !skill && !incomingSpecial && this.effectOn('roar', a.team);
     if (roared) this.skillEffects = this.skillEffects.filter((e) => !(e.id === 'roar' && e.team !== a.team));
     if (diving) plan = this.diveReturn(a, dist);
-    else if (roared || (!fire && !incomingSpecial && (kind0 === 'dink' || kind0 === 'drop' || kind0 === 'block' || kind0 === 'punch' || underAttack > 0))) {
+    else if (roared || (!fire && !combo && !incomingSpecial && (kind0 === 'dink' || kind0 === 'drop' || kind0 === 'block' || kind0 === 'punch' || underAttack > 0))) {
       const stretch = dist / this.reachOf(a);
       let p = Math.max(0, 0.6 - quality) * 0.9 + Math.max(0, stretch - 0.85) * 1.5 + underAttack * 0.25;
       if (kind0 !== 'block') p += Math.max(0, incoming - 13) * 0.03;
@@ -2258,10 +2404,14 @@ export class GameEngine {
     const r = this.rally;
     r.hits += 1;
     r.lastTeam = a.team;
-    r.lastHitter = this.athletes.indexOf(a);
+    // 帽哥的分身是臨時選手，不在 athletes 裡：記 null，後面照「該隊第一位」處理
+    const idx = this.athletes.indexOf(a);
+    r.lastHitter = idx >= 0 ? idx : null;
     r.lastHitTime = this.time;
     r.bouncesSinceHit = 0;
     r.lastKindByTeam[a.team] = plan.kind;
+    // 組合技收尾後重新累積；對手打出被打飛的球也不影響自己這邊的順序
+    r.seq[a.team] = combo ? [] : [...r.seq[a.team].slice(-3), { kind: plan.kind, hitter: this.athletes.indexOf(a), hit: r.hits, clean: !popped && !diving }];
     r.atp = false;
     r.dinkChain = plan.kind === 'dink' && !popped ? r.dinkChain + 1 : 0;
     // 第三拍放小球：發球方第三拍輕放進廚房，趁機上網（匹克球最經典的戰術）；
@@ -2292,6 +2442,19 @@ export class GameEngine {
 
     const st = this.stats[a.team];
     st.shots += 1;
+    if (aimed?.zone) {
+      // 打進好落點：對手下一拍像在接殺球
+      r.lured[other(a.team)] = Math.max(r.lured[other(a.team)], LURE);
+      this.emit({ type: 'highlight', text: `必殺打進${aimed.zone === 'feet' ? '腳邊' : aimed.zone === 'backhand' ? '反手' : '中路'}！` });
+    }
+    if (combo) {
+      st.combos += 1;
+      r.lured[other(a.team)] = LURE * comboFx;
+      this.gainEnergy(a, ENERGY.good * (combo.teamUp ? 3 : 2));
+      this.hitStopUntil = Math.max(this.hitStopUntil, this.real + 0.1);
+      this.slowUntil = Math.max(this.slowUntil, this.real + 0.5);
+      this.emit({ type: 'combo', team: a.team, id: combo.def.id, teamUp: combo.teamUp });
+    }
     if (quality >= 0.9) st.perfect += 1;
     this.level?.hit?.(this, a, { kind: plan.kind, special: fire, skill, quality });
 
@@ -2365,6 +2528,7 @@ export class GameEngine {
           quality >= 0.9 ? `完美 ${label}` : quality >= 0.65 ? `漂亮 ${label}` : offset < 0 ? `太早 ${label}` : `太晚 ${label}`;
       }
     }
+    if (combo) label = `${combo.teamUp ? '合體・' : ''}${combo.def.name}`;
     if (popped) {
       label = '被打飛';
       this.emit({ type: 'highlight', text: a.ai ? '機會球！跳起來殺' : '球被打飛了！小心對方殺球' });
@@ -2388,6 +2552,7 @@ export class GameEngine {
       skill,
       streak: a.ai ? 0 : this.perfectStreak,
       dive: diving,
+      combo: combo?.def.id ?? null,
     });
   }
 
@@ -2538,7 +2703,7 @@ export class GameEngine {
 
   /** AI 判斷這一拍適不適合放絕招 */
   private aiWantsSkill(a: Athlete, h: number) {
-    const chance = this.aiSkillChance ?? { rookie: 0.25, club: 0.35, pro: 0.45 }[this.difficulty];
+    const chance = this.aiSkillChance ?? ({ rookie: 0.25, club: 0.35, pro: 0.45, elite: 0.55, legend: 0.65 } as Record<Difficulty, number>)[this.difficulty];
     if (this.rand() > chance) return false;
     if (a.skill === 'squatSmash') return h < 1.2;
     if (a.skill === 'spinSmash') return h > 0.7;
@@ -2588,10 +2753,12 @@ export class GameEngine {
     const id = a.paddle.special;
     const h = this.ball.pos.y;
     const depth = Math.abs(this.ball.pos.z);
-    const chance = { rookie: 0.35, club: 0.55, pro: 0.75 }[this.difficulty];
+    const chance = ({ rookie: 0.35, club: 0.55, pro: 0.75, elite: 0.85, legend: 0.95 } as Record<Difficulty, number>)[this.difficulty];
     if (this.rand() > chance) return false;
     if (id === 'inferno') return h > 0.55;
     if (id === 'phantom') return depth < COURT.kitchen + 2;
+    // 絕對零度：破解法是落地前截擊，對手已經站到網前就別放；對手在後場時才放
+    if (id === 'frost') return Math.abs(this.opponentOf(a).pos.z) > FROST_AI_MIN_DEPTH;
     // 震地重砲要砸得到人：對手站在場內才放
     if (id === 'quake') return Math.abs(this.opponentOf(a).pos.z) < COURT.halfLength;
     return true;
@@ -2706,6 +2873,7 @@ export class GameEngine {
 
   /** 結束這一分：如果是被壓線判決決定的，先開放電視輔助判決，確定後才計分 */
   private endRally(winner: Team, reason: PointReason, faultTeam: Team | null) {
+    this.aim = null;
     if (this.phase !== 'rally') return;
     const c = this.lastCall;
     this.lastCall = null;
@@ -3121,14 +3289,14 @@ export class GameEngine {
     // 狐火球看不見：反應慢、時機也抓不準
     const fox = this.effectOn('foxfire', a.team) && this.rally.lastTeam !== a.team;
     const reaction =
-      ai.profile.reaction + (sp?.id === 'phantom' ? 0.42 : 0) + (dark ? SKILL_FX.lightsOut.aiReaction : 0) + (fox ? SKILL_FX.foxfire.aiReaction : 0);
+      ai.profile.reaction + (sp?.id === 'phantom' ? PHANTOM_AI_REACTION : 0) + (dark ? SKILL_FX.lightsOut.aiReaction : 0) + (fox ? SKILL_FX.foxfire.aiReaction : 0);
     const reacted = this.time >= this.rally.lastHitTime + reaction;
     const plan = ai.plan;
     // 旋風球落地竄開：AI 愣一下才重新判斷（落地前的規劃是被騙的）
     const fooled = !!plan && !plan.swung && plan.pathT0 < this.cycloneAt && this.time >= this.cycloneAt + ai.profile.reaction * 0.35;
     if (reacted && (!plan || fooled || (!plan.swung && this.time >= ai.replanAt && plan.contactT - this.time > 0.25))) {
       ai.plan = planContact(this, a, this.rand);
-      if (ai.plan && sp) ai.plan.timingError *= 1.8;
+      if (ai.plan && sp) ai.plan.timingError *= SPECIAL_AI_TIMING[sp.id] ?? 1.8;
       if (ai.plan && dark) ai.plan.timingError *= SKILL_FX.lightsOut.aiTiming;
       if (ai.plan && fox) ai.plan.timingError *= SKILL_FX.foxfire.aiTiming;
       // 絕招：每一顆來球只考慮一次，提早決定（蹲下、起跳的動作才來得及）
@@ -3189,6 +3357,8 @@ export class GameEngine {
           : null,
       rallyHits: this.rally.hits,
       bestCombo: this.longestRally,
+      comboReady: this.phase === 'rally' && this.mode === 'match' && !this.level ? readyCombo(this.rally.seq[this.human.team]) : null,
+      aim: this.aimHud(),
       dinkStreak: this.dinkStreak,
       inKitchen: feetInKitchen(h.pos),
       kitchenLocked: this.time < h.kitchenLockUntil,

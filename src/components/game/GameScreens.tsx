@@ -10,10 +10,11 @@ import { ComicTitle } from './ComicTitle';
 import { lessonsFor } from './tutorial';
 import type { DailyChallenge, LiveResult } from './liveModes';
 import type { WeeklyRuleDef } from './engine/liveRules';
-import { type Difficulty, AI_PROFILES } from './engine/ai';
+import { type Difficulty, AI_PROFILES, DIFFICULTIES, UNLOCK_BY } from './engine/ai';
 import type { Controls, GameMode, TeamStats } from './engine/game';
 import type { Challenge, MatchResult } from './share';
 import { ChallengeVerdict, ShareActions } from './ShareCard';
+import { ComboList } from './ComboList';
 
 
 export interface Records {
@@ -48,7 +49,7 @@ export interface Settings {
   partner?: string;
 }
 
-const DIFFS: Difficulty[] = ['rookie', 'club', 'pro'];
+const DIFFS: Difficulty[] = DIFFICULTIES;
 
 /** 主選單圖塊依序彈進來 */
 const TILE = { hide: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 380, damping: 28 } } } as const;
@@ -464,18 +465,21 @@ export const MenuScreen = ({ settings, records, touch, tourStars, onTour, onChan
                 const p = AI_PROFILES[d];
                 const sel = settings.difficulty === d;
                 const rec = settings.mode === 'dink' ? `最佳 ${records.dinkBest[d]}` : `勝 ${records.wins[d]} / ${records.plays[d]}`;
+                const by = UNLOCK_BY[d];
+                const open = !by || records.wins[by] > 0;
                 return (
                   <button
                     key={d}
                     type="button"
+                    disabled={!open}
                     onClick={() => onChange({ ...settings, difficulty: d })}
-                    className={`rounded-xl border px-3 py-2.5 text-center transition-all ${
-                      sel ? 'border-orange-300/70 bg-orange-400/15' : 'border-white/10 bg-white/5 hover:bg-white/10'
+                    className={`rounded-xl border px-3 py-2.5 text-center transition-all disabled:cursor-not-allowed ${
+                      sel ? 'border-orange-300/70 bg-orange-400/15' : open ? 'border-white/10 bg-white/5 hover:bg-white/10' : 'border-white/5 bg-white/[0.02]'
                     }`}
                   >
-                    <div className="font-bold text-white">{p.label}</div>
+                    <div className={`font-bold ${open ? 'text-white' : 'text-white/35'}`}>{open ? p.label : `🔒 ${p.label}`}</div>
                     <div className="text-[11px] text-white/50">{p.rating}</div>
-                    <div className="mt-1 text-[11px] tabular-nums text-white/70">{rec}</div>
+                    <div className="mt-1 text-[11px] tabular-nums text-white/70">{open ? rec : `贏過${AI_PROFILES[by!].label}解鎖`}</div>
                   </button>
                 );
               })}
@@ -700,7 +704,10 @@ export const PauseScreen = ({
           回主選單
         </button>
       </div>
-      <div className="mt-5 rounded-2xl border border-white/10 bg-white/5 p-4 text-left">
+      <div className="mt-5 rounded-2xl border border-fuchsia-300/25 bg-fuchsia-500/5 p-4 text-left">
+        <ComboList touch={touch} />
+      </div>
+      <div className="mt-3 rounded-2xl border border-white/10 bg-white/5 p-4 text-left">
         <ControlsHelp touch={touch} controls={controls} />
       </div>
     </div>
@@ -728,7 +735,35 @@ interface OverProps {
   live?: LiveResult | null;
   /** 這場送出後在歷史積分榜的名次，與上一次的名次（進榜、升名次時慶祝） */
   rank?: { now: number; prev: number | null } | null;
+  /** 贏了之後可以挑戰的下一級（fresh＝這場剛解鎖） */
+  nextTier?: { d: Difficulty; fresh: boolean } | null;
+  onNextTier?: () => void;
 }
+
+/** 解鎖新難度／挑戰下一級 */
+const NextTier = ({ tier, onGo }: { tier: NonNullable<OverProps['nextTier']>; onGo: () => void }) => {
+  const p = AI_PROFILES[tier.d];
+  return (
+    <motion.button
+      type="button"
+      onClick={onGo}
+      initial={tier.fresh ? { scale: 0.7, opacity: 0, rotate: -3 } : { opacity: 0 }}
+      animate={{ scale: 1, opacity: 1, rotate: 0 }}
+      transition={{ delay: 0.6, type: 'spring', stiffness: 280, damping: 16 }}
+      className="mt-4 flex w-full items-center gap-3 rounded-2xl bg-gradient-to-r from-fuchsia-500/30 via-rose-500/20 to-orange-400/20 px-4 py-3 text-left ring-1 ring-fuchsia-300/60"
+    >
+      <span className="text-3xl">{tier.fresh ? '🔓' : '⬆️'}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-xs font-bold tracking-wider text-fuchsia-200">{tier.fresh ? '解鎖新難度！' : '準備好了嗎？'}</span>
+        <span className="block text-lg font-black text-white">
+          挑戰{p.label}
+          <span className="ml-1.5 text-xs font-bold text-white/60">{p.rating}</span>
+        </span>
+      </span>
+      <span className="shrink-0 rounded-full bg-white px-3 py-1.5 text-sm font-black text-slate-950">開打 ▶</span>
+    </motion.button>
+  );
+};
 
 /** 結算畫面的名次：第一次進榜、名次上升時放大慶祝，沒變就一行小字 */
 const RankLine = ({ rank }: { rank: NonNullable<OverProps['rank']> }) => {
@@ -784,6 +819,7 @@ export const GameOverScreen = (p: OverProps) => {
     ['失誤', p.stats[0].errors, p.stats[1].errors],
     ['發球得分', p.stats[0].aces, p.stats[1].aces],
     ['廚房違例', p.stats[0].kitchenFaults, p.stats[1].kitchenFaults],
+    ['組合技', p.stats[0].combos, p.stats[1].combos],
   ];
   const accuracy = p.stats[0].shots ? Math.round((p.stats[0].perfect / p.stats[0].shots) * 100) : 0;
   return (
@@ -829,6 +865,7 @@ export const GameOverScreen = (p: OverProps) => {
             {p.challenge && <ChallengeVerdict challenge={p.challenge} score={p.score} />}
             {p.live && <LiveBanner live={p.live} />}
             {p.rank && <RankLine rank={p.rank} />}
+            {p.nextTier && p.onNextTier && <NextTier tier={p.nextTier} onGo={p.onNextTier} />}
             {p.result && <ShareActions result={p.result} />}
           </>
         )}

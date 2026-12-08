@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { AI_PROFILES, type Difficulty } from './engine/ai';
+import { AI_PROFILES, DIFFICULTIES, type Difficulty, UNLOCK_BY } from './engine/ai';
 import { PADDLES, SPECIALS } from './engine/paddles';
 import { SKILLS } from './engine/skills';
 import { BACKHAND_LABEL, GRIP_LABEL } from './engine/technique';
@@ -11,7 +11,6 @@ import { VENUES, venueById } from './venues';
 
 type Tab = 'player' | 'partner' | 'paddle' | 'venue';
 
-const DIFFS: Difficulty[] = ['rookie', 'club', 'pro'];
 
 /** 小頭像：有去背半身像就用，沒有就用球衣色塊＋號碼 */
 const Face = ({ c }: { c: CharacterDef }) =>
@@ -31,13 +30,16 @@ interface Props {
   onStart: (s: Settings) => void;
   /** 打開完整的選角／選拍畫面（3D 預覽與詳細數值） */
   onDetail: (kind: 'character' | 'partner' | 'paddle') => void;
+  /** 已解鎖的難度（職業要先贏高手、傳奇要先贏職業） */
+  unlocked: Difficulty[];
 }
 
 /**
  * 對戰準備：選手、（雙打的隊友）、球拍、場地都在這一頁切分頁挑，背景的 3D 示範會跟著換成你選的選手與場地。
  * 想看詳細數值再點「詳細」進原本的選角／選拍畫面。
  */
-export const MatchSetup = ({ settings, onChange, onBack, onStart, onDetail }: Props) => {
+export const MatchSetup = ({ settings, onChange, onBack, onStart, onDetail, unlocked }: Props) => {
+  const [lockTip, setLockTip] = useState<Difficulty | null>(null);
   const doubles = settings.mode === 'match' && !!settings.doubles;
   const [tab, setTab] = useState<Tab>('player');
   const me = characterById(settings.character);
@@ -217,20 +219,34 @@ export const MatchSetup = ({ settings, onChange, onBack, onStart, onDetail }: Pr
           </AnimatePresence>
         </div>
 
-        {/* 對手程度＋開打 */}
-        <div className="mt-2.5 flex items-center gap-2">
-          <div className="flex shrink-0 rounded-full bg-slate-950/70 p-1 ring-1 ring-white/10 backdrop-blur-md">
-            {DIFFS.map((d) => (
+        {/* 對手程度（五級，越往右越強；未解鎖的點了會說怎麼解鎖）＋開打 */}
+        <div className="mt-2.5 grid grid-cols-5 gap-1 rounded-2xl bg-slate-950/70 p-1 ring-1 ring-white/10 backdrop-blur-md">
+          {DIFFICULTIES.map((d) => {
+            const open = unlocked.includes(d);
+            const sel = settings.difficulty === d;
+            const top = d === 'elite' || d === 'legend';
+            return (
               <button
                 key={d}
                 type="button"
-                onClick={() => onChange({ ...settings, difficulty: d })}
-                className={`rounded-full px-2.5 py-1.5 text-xs font-black transition-colors ${settings.difficulty === d ? 'bg-orange-400 text-slate-950' : 'text-white/65 hover:text-white'}`}
+                aria-disabled={!open}
+                onClick={() => (open ? (onChange({ ...settings, difficulty: d }), setLockTip(null)) : setLockTip(d))}
+                className={`rounded-xl px-1 py-1 text-center transition-colors ${
+                  sel ? (top ? 'bg-gradient-to-b from-fuchsia-400 to-rose-500 text-white' : 'bg-orange-400 text-slate-950') : open ? 'text-white/75 hover:text-white' : 'text-white/30'
+                }`}
               >
-                {AI_PROFILES[d].label}
+                <span className="block text-xs font-black">{open ? AI_PROFILES[d].label : `🔒${AI_PROFILES[d].label}`}</span>
+                <span className={`block text-[9px] font-semibold ${sel ? 'opacity-80' : 'opacity-60'}`}>{AI_PROFILES[d].rating.replace('DUPR ', '')}</span>
               </button>
-            ))}
-          </div>
+            );
+          })}
+        </div>
+        {lockTip && (
+          <p className="mt-1 text-center text-[11px] font-semibold text-fuchsia-200">
+            先在「{AI_PROFILES[UNLOCK_BY[lockTip]!].label}」贏一場，就能挑戰{AI_PROFILES[lockTip].label}（{AI_PROFILES[lockTip].rating}）
+          </p>
+        )}
+        <div className="mt-2 flex">
           <motion.button
             type="button"
             whileTap={{ scale: 0.97 }}

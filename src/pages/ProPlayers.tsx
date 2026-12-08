@@ -53,20 +53,6 @@ const PlayerCard = ({ player, index }: { player: Player; index: number }) => {
 
           <div>
             <p className="text-sm mb-3 line-clamp-2 opacity-90">{player.bio}</p>
-            <div className="grid grid-cols-3 gap-2 mb-3">
-              <div className="text-center bg-black/20 rounded-lg py-1.5 backdrop-blur-sm">
-                <div className="text-lg font-black">{player.stats.power}</div>
-                <div className="text-[10px] opacity-70 uppercase">力量</div>
-              </div>
-              <div className="text-center bg-black/20 rounded-lg py-1.5 backdrop-blur-sm">
-                <div className="text-lg font-black">{player.stats.control}</div>
-                <div className="text-[10px] opacity-70 uppercase">控球</div>
-              </div>
-              <div className="text-center bg-black/20 rounded-lg py-1.5 backdrop-blur-sm">
-                <div className="text-lg font-black">{player.stats.speed}</div>
-                <div className="text-[10px] opacity-70 uppercase">速度</div>
-              </div>
-            </div>
             <div className="text-xs opacity-80 truncate">🎒 {player.paddle}</div>
           </div>
 

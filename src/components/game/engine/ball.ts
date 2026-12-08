@@ -20,6 +20,8 @@ export interface BallSpecial {
   perp: { x: number; z: number };
   /** 已經落地過（效果轉換完畢） */
   spent: boolean;
+  /** AI 預測用：飛行中的效果照算，落地那一下的變化看不出來（龍捲旋風騙 AI 的就是這一下） */
+  decoy?: boolean;
 }
 
 /** 絕招「左右逢源大曲球」：側向位移 D·sin(ωt)，先往一邊、再往另一邊，落地時回到原本的落點 */
@@ -220,10 +222,12 @@ const specialBounce = (b: BallState) => {
   const sp = b.special;
   if (!sp || sp.spent) return;
   sp.spent = true;
+  if (sp.decoy) return;
   const { vel } = b;
   if (sp.id === 'frost') {
-    // 凍結：幾乎彈不起來、速度被吸掉
-    vel.y *= 0.22;
+    // 凍結：彈得又低又慢、往前的速度被吸掉。v1.18 由 0.22 調到 0.67：原本落地後馬上二次落地、
+    // 對手站後場時誰都接不到（AI 改成只在對手站後場時放）。這個值很敏感：0.6 傳奇級勝率七成、0.7 只剩三成
+    vel.y *= 0.67;
     vel.x *= 0.4;
     vel.z *= 0.4;
     b.spin = v3();
@@ -233,8 +237,9 @@ const specialBounce = (b: BallState) => {
     vel.x *= 1.05;
     vel.z *= 1.05;
   } else if (sp.id === 'thunder') {
-    // 雷擊後暴衝彈跳
-    vel.y = Math.max(vel.y * 1.15, 6.5);
+    // 雷擊後暴衝彈跳：上限 9.25 m/s（約 4.4 公尺高）。不設上限時會彈到 9 公尺、飛出底線，
+    // 沒人接得到，熱血版 Invikta 對其他球拍勝率九成（v1.17 修正）
+    vel.y = Math.min(Math.max(vel.y * 1.15, 6.5), 9.25);
     vel.x *= 1.25;
     vel.z *= 1.25;
   } else if (sp.id === 'cyclone') {

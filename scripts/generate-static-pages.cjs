@@ -1224,7 +1224,7 @@ async function generateStaticPages() {
             fs.mkdirSync(dirPath, { recursive: true });
             const title = `${p.name} 完整資料 | 球拍、戰績、打法 | 匹克球選手資料庫`;
             const plFull = (loadTsModule('src/data/playersData.ts').PLAYERS || []).find(x => x.slug === p.slug) || {};
-            const desc = clipDesc(`${p.name}${plFull.nameZh ? `（${plFull.nameZh}）` : ''}，${p.country} 匹克球職業選手。${plFull.bio || p.bio}${plFull.paddle ? `目前使用 ${plFull.paddle}。` : ''}生涯成就、打法與能力側寫一次看。`);
+            const desc = clipDesc(`${p.name}${plFull.nameZh ? `（${plFull.nameZh}）` : ''}，${p.country} 匹克球職業選手。${plFull.bio || p.bio}${plFull.paddle ? `目前使用 ${plFull.paddle}。` : ''}生涯成就、打法與用拍一次看。`);
             const canonical = `${BASE_URL}/players/${p.slug}/`;
             let content = template;
             content = content.replace(/<title>.*<\/title>/, `<title>${title}</title>`);
@@ -1244,7 +1244,6 @@ async function generateStaticPages() {
                 const full_ = (loadTsModule('src/data/playersData.ts').PLAYERS || []).find(x => x.slug === p.slug) || {};
                 const related = (full_.relatedPlayers || []).map(s => PLAYER_SLUGS.find(x => x.slug === s)).filter(Boolean);
                 const others = (related.length ? related : PLAYER_SLUGS.filter(x => x.slug !== p.slug)).slice(0, 8);
-                const st = full_.stats || {};
                 const profile = [
                     full_.birthYear && `出生年：${full_.birthYear}`,
                     full_.hand && `慣用手：${full_.hand}`,
@@ -1268,10 +1267,6 @@ async function generateStaticPages() {
         <section style="margin-bottom:24px;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">生涯重要成就</h2>
           <ul style="margin:0;padding-left:20px;font-size:15px;">${full_.achievements.map(a => `<li>${esc(a.year)}：${esc(a.event)}</li>`).join('')}</ul>
-        </section>` : ''}${st.power != null ? `
-        <section style="margin-bottom:24px;">
-          <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">能力側寫</h2>
-          <p style="font-size:15px;margin:0;">力量 ${st.power}・控球 ${st.control}・速度 ${st.speed}・戰術 ${st.strategy}・經驗 ${st.experience}（滿分 100）。為本站依比賽表現綜合判讀的相對分數，非官方數據。</p>
         </section>` : ''}${full_.quote ? `
         <blockquote style="font-size:15px;color:#4b5563;border-left:3px solid #0d9488;margin:0 0 24px;padding:4px 12px;">${esc(full_.quote)}</blockquote>` : ''}
         <section style="margin-bottom:24px;">
@@ -1914,6 +1909,16 @@ async function generateStaticPages() {
                 {
                     route: 'newcomer-guide', h1: '匹克球新手入門指南', crumb: '新手懶人包',
                     intro: '第一次打匹克球需要知道的事：要花多少錢、第一支球拍怎麼挑、去哪裡找人一起打、球敘現場的規矩、以及從羽球或網球轉過來需要調整什麼。',
+                    // 與頁面上「為什麼選擇匹克球」常見問題同源（src/data/sportComparisonFaq.ts）
+                    sections: [
+                        { heading: '誰適合打匹克球', terms: [
+                            { t: '羽球、網球轉過來的球友', d: '原本就會拿拍子的人上手很快，殺球、截擊觀念大多通用；要重新適應的是廚房區規則與下手發球。' },
+                            { t: '想認識新朋友的人', d: '雙打是主流，一場球就是四個人，球敘現場也習慣輪流換搭檔。' },
+                            { t: '想運動又怕受傷的人', d: '球場只有網球場約四分之一大（13.4 × 6.1 公尺，與羽球場相同），衝刺距離短、體力負擔適中。' },
+                            { t: '全家一起運動', d: '從小孩到長輩都能同場對打，是少數真正跨年齡的球拍運動。' },
+                        ] },
+                        { heading: '從其他球拍運動轉過來：常見問題', terms: loadTsModule('src/data/sportComparisonFaq.ts').SPORT_COMPARISON_FAQS.map(f => ({ t: f.question, d: f.answer.replace(/\*\*/g, '').replace(/\s*\n+\s*/g, ' ') })) },
+                    ],
                     itemsHeading: '新手該看的幾頁',
                     items: [
                         { href: '/rules', label: '先把規則看懂', sub: '3D 互動教學，雙彈跳與廚房區是新手最常搞錯的兩條' },
@@ -2013,11 +2018,27 @@ async function generateStaticPages() {
                 {
                     route: 'about', h1: '關於 Picklemaster', crumb: '關於我們',
                     intro: '本站是台灣的匹克球資訊平台。球場資料逐座人工查證並標示查證日期，場館開關與費用變動快，發現與現場不符歡迎回報更正。內容涵蓋球場地圖、規則教學、賽事追蹤、裝備選購與術語字典。',
+                    // 內容與 src/pages/About.tsx 頁面上的文字一致
+                    sections: [
+                        { heading: '我們的使命', terms: [
+                            { t: '推廣匹克球運動', d: 'Picklemaster Taiwan 致力於在台灣推廣匹克球運動，打造一個完整的學習與社群生態系統。我們相信這項老少咸宜、充滿樂趣的運動，能為台灣帶來更健康、更有活力的運動文化。' },
+                        ] },
+                        { heading: '我們的願景', terms: [
+                            { t: '降低入門門檻', d: '讓更多人認識並嘗試這項運動：規則用 3D 互動教學講清楚，新手指南整理第一次打球需要知道的事。' },
+                            { t: '提供完整資源', d: '幫助球友持續進步：技巧百科、訓練菜單、學習路徑與深度專欄。' },
+                            { t: '建立社群網絡', d: '促進球友交流與球場建設：全台球場地圖、固定球敘時段與揪團約打。' },
+                            { t: '推廣運動文化', d: '讓匹克球成為台灣主流運動之一：追蹤國內賽事與 AEPL 職業聯賽。' },
+                        ] },
+                        { heading: '誰在經營這個網站', terms: [
+                            { t: 'Max Wu（@wutiger555）', d: '本平台由 Max Wu 開發與維護，結合技術專業與對匹克球運動的熱情，為台灣匹克球社群打造數位平台。網站原始碼公開在 GitHub（github.com/wutiger555/picklemaster-tw）。球場資料的來源與查證流程詳見「資料方法」頁。' },
+                        ] },
+                    ],
                     itemsHeading: '站內主要單元',
                     items: [
                         { href: '/courts', label: '全台球場地圖', sub: '逐座查證的場地資訊與 GPS 導航' },
                         { href: '/rules', label: '3D 互動規則教學', sub: '點擊球場看規則解說' },
                         { href: '/tournaments', label: '賽事總覽', sub: 'CTPF 認證賽事與 AEPL 職業聯賽' },
+                        { href: '/data-method', label: '資料方法', sub: '球場資料的來源、查證流程與錯誤回報方式' },
                         { href: '/contact', label: '聯絡我們', sub: '資料回報、新增場地、合作提案' },
                         { href: '/privacy-policy', label: '隱私權政策', sub: '本站如何處理你的資料' },
                     ],
@@ -2217,38 +2238,6 @@ async function generateStaticPages() {
       </main>`;
             };
 
-            const buildCourtFaqs = (court) => {
-                const city = court.location.city || '';
-                const district = court.location.district || '';
-                const typeLabel = typeLabelOf(court.type);
-                const faqs = [];
-                faqs.push({
-                    q: `${court.name}在哪裡？怎麼前往？`,
-                    a: `${court.name}位於${court.location.address}（${city}${district}）。可用 Google 地圖開車導航，或查詢公車／捷運等大眾運輸即時路線前往。`,
-                });
-                faqs.push({
-                    q: `${court.name}要收費嗎？`,
-                    a: court.fee === 'free'
-                        ? `${court.name}為免費開放的匹克球場，通常先到先打，熱門時段可能需要排隊輪場。`
-                        : `${court.name}為收費球場，費用為${court.price || '依現場公告'}。建議事先確認時段與預約方式。`,
-                });
-                faqs.push({
-                    q: `${court.name}的開放時間是？`,
-                    a: `${court.name}的開放時間為${court.opening_hours || '依現場公告'}。${courtIs24h(court.opening_hours) ? '為 24 小時開放場地，深夜也能打球。' : ''}`.trim(),
-                });
-                faqs.push({
-                    q: `${court.name}有幾面球場？是室內還是戶外？`,
-                    a: `${court.name}共有 ${court.courts_count} 面球場，屬於${typeLabel}場地${court.surface ? `，場地材質為${court.surface}` : ''}。`,
-                });
-                if (court.facilities && court.facilities.length) {
-                    faqs.push({
-                        q: `${court.name}有哪些設施？`,
-                        a: `${court.name}提供的設施包含：${court.facilities.join('、')}。`,
-                    });
-                }
-                return faqs;
-            };
-
             const courtPrerender = (court, siblings) => {
                 const city = court.location.city || '';
                 const district = court.location.district || '';
@@ -2256,7 +2245,6 @@ async function generateStaticPages() {
                 const typeLabel = typeLabelOf(court.type);
                 const ownLabel = ownLabelOf(court.ownership);
                 const feeText = court.fee === 'free' ? '免費' : (court.price || '付費');
-                const faqs = buildCourtFaqs(court);
                 const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${court.location.lat},${court.location.lng}`;
                 return `
       <main style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;color:#1f2937;line-height:1.7;">
@@ -2313,10 +2301,6 @@ async function generateStaticPages() {
           ${court.iplay && court.iplay.tel ? `<p style="font-size:15px;margin:0 0 8px;"><strong>場館電話：</strong>${esc(court.iplay.tel)}</p>` : ''}
           <p style="font-size:15px;margin:0;"><a href="${navUrl}" style="color:#0d9488;">開啟 Google 地圖導航前往 ${esc(court.name)}</a></p>
         </section>
-        <section style="margin-bottom:24px;">
-          <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">常見問題</h2>
-          ${faqs.map(f => `<div style="margin-bottom:12px;"><h3 style="font-size:16px;font-weight:600;margin:0 0 4px;">${esc(f.q)}</h3><p style="font-size:15px;margin:0;color:#4b5563;">${esc(f.a)}</p></div>`).join('')}
-        </section>
         ${siblings && siblings.length ? `
         <section style="margin-bottom:24px;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">${esc(city)}其他匹克球場</h2>
@@ -2332,7 +2316,6 @@ async function generateStaticPages() {
                 const citySlug = citySlugOf(city);
                 const canonical = `${BASE_URL}/courts/court-${court.id}/`;
                 const typeLabel = typeLabelOf(court.type);
-                const faqs = buildCourtFaqs(court);
                 const crumbs = [
                     { "@type": "ListItem", "position": 1, "name": "首頁", "item": BASE_URL + "/" },
                     { "@type": "ListItem", "position": 2, "name": "球場地圖", "item": BASE_URL + "/courts/" },
@@ -2364,7 +2347,6 @@ async function generateStaticPages() {
                             ...(court.iplay && court.iplay.photos && court.iplay.photos.length ? { "image": court.iplay.photos.map(ph => BASE_URL + ph.src) } : {}),
                         },
                         { "@type": "BreadcrumbList", "itemListElement": crumbs },
-                        { "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
                     ],
                 };
             };

@@ -156,7 +156,7 @@ const About = () => {
                     {
                       icon: '🗺️',
                       title: '全台球場地圖',
-                      description: '超過55個球場資訊，精準定位離你最近的匹克球場',
+                      description: '全台 200+ 座球場逐座查證，精準定位離你最近的匹克球場',
                       variant: 'secondary' as const
                     },
                     {

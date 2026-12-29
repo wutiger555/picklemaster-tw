@@ -739,7 +739,7 @@ pageSEO['privacy-policy'] = {
 // React 端是 src/pages/PickleGangApp.tsx，兩邊內容要一致。
 pageSEO['pickle-gang'] = {
     title: '匹克球硬邦幫 App｜客服與隱私權政策',
-    description: '手機遊戲「匹克球硬邦幫」的客服聯絡方式、常見問題與隱私權政策。完全免費、沒有廣告與內購、不蒐集任何個人資料。',
+    description: '手機遊戲「匹克球硬邦幫」的客服聯絡方式、常見問題與隱私權政策。完全免費、沒有廣告與內購。',
     keywords: '匹克球硬邦幫,匹克球遊戲,匹克球 app,pickleball game,匹克球硬邦幫 客服',
 };
 
@@ -1604,11 +1604,11 @@ async function generateStaticPages() {
             },
             {
                 route: 'pickle-gang', h1: '匹克球硬邦幫', crumb: '匹克球硬邦幫 App',
-                intro: 'iPhone 遊戲「匹克球硬邦幫」的客服與隱私權政策。遇到問題、發現錯誤或有建議，請來信 support@picklemastertw.com。完全免費、沒有廣告與內購；1.0 版不連網、不蒐集任何個人資料，進度只存在你的手機上。',
+                intro: 'iPhone 遊戲「匹克球硬邦幫」的客服與隱私權政策。遇到問題、發現錯誤或有建議，請來信 support@picklemastertw.com。完全免費、沒有廣告與內購。單機玩法不用網路，存檔會備份到你自己的 iCloud；公園排拍需要連線，人數不足時由電腦球員補位。',
                 items: [
                     { href: 'mailto:support@picklemastertw.com', label: '聯絡客服：support@picklemastertw.com', sub: '來信時附上手機型號、iOS 版本、App 版本與發生的情況，通常三個工作天內回覆' },
-                    { href: '/pickle-gang/#faq', label: '換手機或重新安裝，進度會不見嗎？', sub: '1.0 版的進度只存在手機上，沒有雲端存檔；刪除 App 或換手機會重新開始。雲端存檔會在之後的版本加入' },
-                    { href: '/pickle-gang/#privacy', label: '隱私權政策', sub: '不蒐集任何資料：不需註冊、不連網、沒有廣告、內購或追蹤工具。暱稱、進度與設定只存在你的手機，可在「設定」裡刪除我的資料，或直接刪除 App' },
+                    { href: '/pickle-gang/#faq', label: '換手機或重新安裝，進度會不見嗎？', sub: '手機登入 iCloud 時會自動備份，換手機或重裝後用同一個 Apple 帳號就能接著玩；沒有登入的話，進度只存在這支手機上' },
+                    { href: '/pickle-gang/#privacy', label: '隱私權政策', sub: '不需註冊，沒有廣告、內購或追蹤工具。只有進入公園排拍時，才會把角色外觀和比賽操作傳到伺服器。在「設定 → 關於與授權」可以刪除我的資料' },
                     { href: '/pickle-gang/#faq', label: '遊戲裡的角色是真人嗎？', sub: '不是。角色是虛構的惡搞角色，不代表任何真實人物；遊戲也沒有任何球員或廠商的授權或贊助' },
                 ],
                 foot: '<a href="/privacy-policy" style="color:#0d9488;">網站隱私權政策</a>　·　<a href="/contact" style="color:#0d9488;">聯絡我們</a>',

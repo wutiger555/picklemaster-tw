@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { usePageTitle } from '../hooks/usePageTitle';
 import SEOHead from '../components/common/SEOHead';
 
@@ -30,6 +31,11 @@ const FAQ = [
 
 const PickleGangApp = () => {
   usePageTitle('匹克球硬邦幫 App 客服');
+
+  // 頁面是延遲載入的，瀏覽器處理 #privacy 時區塊還沒出現，載入後要自己捲過去
+  useEffect(() => {
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, []);
 
   return (
     <div className="min-h-screen bg-neutral-50">

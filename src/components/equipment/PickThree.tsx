@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PADDLE_DATABASE, type Paddle } from '../../data/paddleDatabase';
+import { PADDLE_DATABASE, type Paddle, priceText } from '../../data/paddleDatabase';
 import PaddleVisual from './PaddleVisual';
 
 const QUESTIONS = [
@@ -35,7 +35,7 @@ const why = (p: Paddle, a: Answers) => {
 /** 四題一次攤開，改哪一題，下面三支就跟著換 */
 const PickThree = () => {
   const [a, setA] = useState<Answers>({ level: 0, style: 2, budget: 1, arm: 0 });
-  const top = useMemo(() => PADDLE_DATABASE.filter((p) => p.priceTWD >= RANGE[a.budget][0] && p.priceTWD <= RANGE[a.budget][1]).sort((x, y) => score(y, a) - score(x, a)).slice(0, 3), [a]);
+  const top = useMemo(() => PADDLE_DATABASE.filter((p) => !!p.priceTWD && p.priceTWD >= RANGE[a.budget][0] && p.priceTWD <= RANGE[a.budget][1]).sort((x, y) => score(y, a) - score(x, a)).slice(0, 3), [a]);
 
   return (
     <div className="grid items-end gap-x-12 gap-y-10 lg:grid-cols-[330px_1fr]">
@@ -65,7 +65,7 @@ const PickThree = () => {
               <span className="block break-words font-round text-lg leading-tight group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4 md:text-[26px]">{p.model}</span>
               <span className="mt-1 block text-[15px]">{p.brand}</span>
               <span className="block text-[15px]">{why(p, a)}</span>
-              <span className="block font-bold tabular-nums">{p.priceTWD.toLocaleString()} 元</span>
+              <span className="block font-bold tabular-nums">{priceText(p)}</span>
             </Link>
           </li>
         ))}

@@ -56,7 +56,7 @@ export const COURT_ATTRIBUTES: CourtAttribute[] = [
     label: '戶外・風雨',
     h1: '全台戶外與風雨匹克球場',
     intro: '戶外球場與有頂棚的風雨球場。風雨球場下小雨仍可打，是戶外場與室內場之間的折衷選擇。',
-    match: (c) => c.type !== 'indoor',
+    match: (c) => c.type === 'outdoor' || c.type === 'covered',
   },
   {
     slug: '24h',

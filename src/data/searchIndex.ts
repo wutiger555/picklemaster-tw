@@ -5,8 +5,9 @@ import { TECHNIQUES } from './techniquesData';
 import { ARTICLES } from './articlesData';
 import { GLOSSARY } from './glossaryData';
 import { ROUTES } from '../utils/constants';
-import type { CourtsData, Court } from '../types';
+import type { CourtsData } from '../types';
 import type { SearchEntry } from './searchFilter';
+import { countText, feeText, typeText } from '../utils/courtText';
 
 export type { SearchEntry } from './searchFilter';
 
@@ -30,7 +31,6 @@ const STATIC_PAGES: SearchEntry[] = [
 ];
 
 const clean = (arr: (string | undefined)[]): string[] => arr.filter((s): s is string => !!s);
-const typeLabel = (t: Court['type']) => (t === 'indoor' ? '室內' : t === 'covered' ? '風雨' : '戶外');
 
 let cached: SearchEntry[] | null = null;
 
@@ -89,7 +89,7 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
     for (const c of data.courts) {
       entries.push({
         title: c.name,
-        description: `${c.location.city}${c.location.district || ''} · ${typeLabel(c.type)} · ${c.fee === 'free' ? '免費' : '付費'} · ${c.courts_count} 面`,
+        description: `${c.location.city}${c.location.district || ''} · ${typeText(c, true)} · ${feeText(c)} · ${countText(c)}`,
         path: `/courts/court-${c.id}`,
         category: '球場',
         keywords: clean([c.name, c.location.city, c.location.district, c.location.address, ...(c.features || [])]),

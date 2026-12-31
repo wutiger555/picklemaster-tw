@@ -173,6 +173,32 @@ export const NEWS_DATA: NewsItem[] = [
     tags: ['Taiwan', '共融', '身心障礙', '淡水']
   },
   {
+    id: 'gear-202612-new-paddles',
+    title: '年底新拍整理：Franklin Whip、Luzz Inferno2 M3、RPM Diesel、Ronbus Refoam 2',
+    summary: '12 月有四支發泡芯新拍上市，定價 220 到 280 美元。Pickleball Effect 的 2026 年度球拍則是 110 美元的 Spartus Spitfire。',
+    content: `
+      <p>12 月有四支發泡芯新拍上市，定價 220 到 280 美元。Pickleball Effect 的 2026 年度球拍則是 110 美元的 Spartus Spitfire。</p>
+
+      <ul>
+        <li><a href="/paddles/luzz-inferno2-m3" class="text-primary-600 hover:underline">Luzz Inferno2 M3</a>：12 月 7 日開賣，239 美元</li>
+        <li><a href="/paddles/franklin-whip-elongated-16mm" class="text-primary-600 hover:underline">Franklin Whip</a>：12 月 9 日上市，259.99 美元</li>
+        <li><a href="/paddles/ronbus-refoam-2-r3-16" class="text-primary-600 hover:underline">Ronbus Refoam 2 R3.16</a>：12 月 17 日上市，219.99 美元</li>
+        <li><a href="/paddles/rpm-diesel-1-16mm" class="text-primary-600 hover:underline">RPM Diesel 1</a>：12 月 20 日上市，279.99 美元，近方形拍面</li>
+        <li><a href="/paddles/spartus-spitfire-elongated" class="text-primary-600 hover:underline">Spartus Spitfire</a>：109.99 美元，還沒查到台灣通路</li>
+      </ul>
+
+      <p>本站球拍資料庫這次新增 14 支，也更正了幾支舊款的拍型、厚度與定價。</p>
+
+      <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://www.thedinkpickleball.com/franklin-whip-paddle-anna-leigh-waters/" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">The Dink</a>、<a href="https://luzzpickleball.com/products/luzz-inferno2-m3" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">Luzz</a>、<a href="https://ronbus.com/products/refoam-2-r3-16" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">Ronbus</a>、<a href="https://rpmpb.com/products/rpm-diesel-1-16mm-pickleball-paddle" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">RPM</a>、<a href="https://pickleballeffect.com/equipment-reviews/2026-pickleball-paddle-awards/" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">Pickleball Effect</a></p>
+    `,
+    date: '2026-12-20',
+    category: 'Equipment',
+    image: 'https://images.unsplash.com/photo-1515523110800-9415d13b84a8?q=80&w=2070&auto=format&fit=crop',
+    source: 'Picklemaster Taiwan',
+    link: '/paddles',
+    tags: ['Equipment', '球拍', '新品', '2026']
+  },
+  {
     id: 'tw-202612-aepl-final',
     title: '台南旭日雷霆 3:0 封王！拿下 AEPL 第一個年度總冠軍',
     summary: 'AEPL 創始賽季 12 月 20 日在宜蘭落幕，台南旭日雷霆以 21:10、21:20、21:13 擊敗新北蘆沐，拿下隊史首冠，也是聯盟第一個年度總冠軍。桃園永豐雲豹第三。',
@@ -593,7 +619,7 @@ export const NEWS_DATA: NewsItem[] = [
 
       <p>館內除了 50 公尺泳池與健身中心，還有羽球、籃球、<strong>匹克球</strong>、桌球場地（報導未寫匹克球場面數）。11 月 9 日至 15 日免費試營運，每天分 6 梯、每梯 90 分鐘。</p>
 
-      <p>匹克球場的面數、收費與預約方式確認後，本站會收進 <a href="/courts/chiayi" class="text-primary-600 hover:underline">嘉義市球場頁</a>。</p>
+      <p>本站已收進<a href="/courts/chiayi" class="text-primary-600 hover:underline">嘉義市球場頁</a>，面數官方還沒公告。</p>
 
       <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://udn.com/news/story/7005/9873342" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">聯合新聞網</a>、<a href="https://www.cna.com.tw/postwrite/chi/450014" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">中央社訊息平台</a></p>
     `,
@@ -655,7 +681,7 @@ export const NEWS_DATA: NewsItem[] = [
 
       <p>另外，<strong>竹南全民運動館</strong>於 10 月 16 日結束自營，改由民間團隊接手，3 樓將設匹克球場地，整備完成後至少免費試營運 7 天（日期未公布）。</p>
 
-      <p>苗栗目前本站尚未收錄常態開放的匹克球場，這兩處開放後會優先補上。</p>
+      <p>竹南鎮全民運動館已在 12 月 29 日正式開幕，苗栗的球場可以看<a href="/courts/miaoli" class="text-primary-600 hover:underline">苗栗球場頁</a>。</p>
 
       <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://n.yam.com/Article/20261028810497" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">台灣捷報（蕃新聞轉載）</a>、<a href="https://www.chinatimes.com/realtimenews/20261020002834-260421" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">中時新聞網</a></p>
     `,

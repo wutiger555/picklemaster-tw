@@ -8,7 +8,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { getPurchaseChannels, type Paddle } from '../../data/paddleDatabase';
+import { getPurchaseChannels, type Paddle, priceText, byPrice } from '../../data/paddleDatabase';
 import PaddleVisual from './PaddleVisual';
 import PaddleRadar from './PaddleRadar';
 
@@ -51,9 +51,11 @@ const PaddleCompareSheet = ({ paddles, onClose, onRemove }: Props) => {
   const insights = useMemo(() => {
     if (paddles.length < 2) return null;
     const byAvg = [...paddles].sort((a, b) => avgRating(b) - avgRating(a))[0];
-    const byValue = [...paddles].sort((a, b) => avgRating(b) / b.priceTWD - avgRating(a) / a.priceTWD)[0];
-    const byPrice = [...paddles].sort((a, b) => a.priceTWD - b.priceTWD)[0];
-    return { byAvg, byValue, byPrice };
+    // 有一支沒有台灣定價就不比價錢，台幣和美元不能混著比
+    const priced = paddles.every((p) => p.priceTWD);
+    const byValue = priced ? [...paddles].sort((a, b) => avgRating(b) / (b.priceTWD ?? 1) - avgRating(a) / (a.priceTWD ?? 1))[0] : null;
+    const cheapest = priced ? [...paddles].sort(byPrice(1))[0] : null;
+    return { byAvg, byValue, cheapest };
   }, [paddles]);
 
   /** 一列規格；diffOnly 時所有值相同的列自動隱藏 */
@@ -191,7 +193,7 @@ const PaddleCompareSheet = ({ paddles, onClose, onRemove }: Props) => {
                         <div className="text-sm font-normal truncate">{p.brand}</div>
                         <div className="text-base font-bold leading-tight line-clamp-2">{p.model}</div>
                         <div className="flex items-center gap-1.5 mt-0.5">
-                          <span className="text-[15px] font-bold whitespace-nowrap">{p.priceTWD.toLocaleString()} 元</span>
+                          <span className="text-[15px] font-bold whitespace-nowrap">{priceText(p)}</span>
                           <button
                             onClick={() => onRemove(p.slug)}
                             className="text-[15px] text-deck underline underline-offset-2 font-bold py-1"
@@ -212,12 +214,12 @@ const PaddleCompareSheet = ({ paddles, onClose, onRemove }: Props) => {
                       <span className="text-[15px] font-bold bg-ball px-4 py-1.5 rounded-full">
                         總分最高：{insights.byAvg.model}（{Math.round(avgRating(insights.byAvg))} 分）
                       </span>
-                      <span className="text-[15px] font-bold bg-neutral-100 px-4 py-1.5 rounded-full">
+                      {insights.byValue && <span className="text-[15px] font-bold bg-neutral-100 px-4 py-1.5 rounded-full">
                         最划算：{insights.byValue.model}
-                      </span>
-                      <span className="text-[15px] font-bold bg-neutral-100 px-4 py-1.5 rounded-full">
-                        最便宜：{insights.byPrice.model}（{insights.byPrice.priceTWD.toLocaleString()} 元）
-                      </span>
+                      </span>}
+                      {insights.cheapest && <span className="text-[15px] font-bold bg-neutral-100 px-4 py-1.5 rounded-full">
+                        最便宜：{insights.cheapest.model}（{priceText(insights.cheapest)}）
+                      </span>}
                     </div>
                   </td>
                 </tr>

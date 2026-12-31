@@ -9,8 +9,8 @@ export interface Court {
     city: string; // 城市
     district?: string; // 行政區
   };
-  type: 'indoor' | 'outdoor' | 'covered'; // covered = 風雨球場
-  fee: 'free' | 'paid';
+  type: 'indoor' | 'outdoor' | 'covered' | 'unknown'; // covered = 風雨球場；unknown = 還沒確認室內外
+  fee: 'free' | 'paid' | null; // null = 官方沒公告收不收費
   price: string;
   price_details?: {
     weekday?: string; // 平日價格
@@ -20,7 +20,7 @@ export interface Court {
     rental?: string; // 球具租借
     membership?: string; // 會員費用
   };
-  courts_count: number;
+  courts_count: number | null; // null = 官方沒公告幾面，不要自己猜
   surface?: 'concrete' | 'wood' | 'synthetic' | 'acrylic' | 'grass'; // 場地材質
   net_type?: 'permanent' | 'portable' | 'self' | 'provided'; // 球網類型
   ownership: 'public' | 'private' | 'school' | 'community'; // 經營類型
@@ -31,7 +31,7 @@ export interface Court {
     holiday?: string;
     special_notes?: string;
   };
-  contact: string;
+  contact?: string;
   contact_details?: {
     phone?: string;
     email?: string;
@@ -39,7 +39,7 @@ export interface Court {
     instagram?: string;
     facebook?: string;
   };
-  facilities: string[];
+  facilities?: string[];
   features?: string[]; // 球場特色
   line_group?: string;
   booking_url?: string;

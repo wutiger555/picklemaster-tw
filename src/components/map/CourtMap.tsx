@@ -9,6 +9,7 @@ import { distanceKm, formatDistance } from '../../utils/geo';
 
 import icon from 'leaflet/dist/images/marker-icon.png';
 import iconShadow from 'leaflet/dist/images/marker-shadow.png';
+import { countText, feeText, sizeText } from '../../utils/courtText';
 
 const DefaultIcon = L.icon({
   iconUrl: icon,
@@ -99,8 +100,9 @@ const TYPE_COLORS: Record<string, { bg: string; ring: string; glow: string }> = 
   indoor: { bg: '#1F5FAE', ring: '#1F5FAE', glow: 'transparent' },
   outdoor: { bg: '#2C7A57', ring: '#2C7A57', glow: 'transparent' },
   covered: { bg: '#D9502F', ring: '#D9502F', glow: 'transparent' },
+  unknown: { bg: '#4B5B6B', ring: '#4B5B6B', glow: 'transparent' },
 };
-const TYPE_LABELS: Record<string, string> = { indoor: '室內', outdoor: '戶外', covered: '有遮雨棚' };
+const TYPE_LABELS: Record<string, string> = { indoor: '室內', outdoor: '戶外', covered: '有遮雨棚', unknown: '室內外未確認' };
 
 // 台灣本島 + 離島的活動範圍，避免使用者把地圖拖到太平洋深處
 const TAIWAN_BOUNDS = L.latLngBounds([20.0, 116.5], [27.0, 125.5]);
@@ -379,7 +381,7 @@ const CourtMap = ({
         : null;
 
       marker.bindTooltip(
-        `${court.name}，${court.courts_count} 面${distance !== null ? `，${formatDistance(distance)}` : ''}`,
+        `${court.name}，${countText(court)}${distance !== null ? `，${formatDistance(distance)}` : ''}`,
         { direction: 'top', offset: [0, -10], opacity: 0.95 }
       );
 
@@ -389,7 +391,7 @@ const CourtMap = ({
         const popupContent = `
           <div style="min-width:240px;color:#10263D;font-family:inherit">
             <h3 style="font-size:18px;font-weight:700;line-height:1.35;margin:0 20px 6px 0">${court.name}</h3>
-            <p style="font-size:15px;font-weight:700;margin:0;color:${typeColor}">${TYPE_LABELS[court.type] || '戶外'} ${court.courts_count} 面，${court.fee === 'free' ? '免費' : court.price || '付費'}</p>
+            <p style="font-size:15px;font-weight:700;margin:0;color:${typeColor}">${sizeText(court)}，${court.fee === 'free' ? '免費' : court.price || feeText(court)}</p>
             ${distance !== null ? `<p style="font-size:15px;margin:2px 0 0">離你 ${formatDistance(distance)}</p>` : ''}
             <p style="font-size:14px;line-height:1.5;margin:4px 0 0">${court.location.address}</p>
             <p style="font-size:14px;line-height:1.5;margin:2px 0 0">${court.opening_hours}</p>

@@ -13,7 +13,7 @@ type Filter = 'all' | 'indoor' | 'outdoor' | 'free';
 const FILTERS: { id: Filter; label: string; match: (c: Court) => boolean }[] = [
   { id: 'all', label: '全部', match: () => true },
   { id: 'indoor', label: '室內', match: (c) => c.type === 'indoor' },
-  { id: 'outdoor', label: '戶外、風雨', match: (c) => c.type !== 'indoor' },
+  { id: 'outdoor', label: '戶外、風雨', match: (c) => c.type === 'outdoor' || c.type === 'covered' },
   { id: 'free', label: '免費', match: (c) => c.fee === 'free' },
 ];
 

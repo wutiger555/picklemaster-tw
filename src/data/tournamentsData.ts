@@ -201,7 +201,7 @@ const RAW_TOURNAMENTS: Tournament[] = [
     level: '區域',
     status: 'completed',
     organizer: 'TMLP 台灣匹克球積分巡迴賽',
-    summary: 'TMLP 積分巡迴賽第 3 站，於苗栗竹南運動公園舉行。苗栗縣目前沒有匹克球專用場館，這站是當地少見的全國級賽事。',
+    summary: 'TMLP 積分巡迴賽第 3 站，於苗栗竹南運動公園舉行。這站是當地少見的全國級賽事。',
     categories: ['男子雙打', '女子雙打', '混合雙打'],
     officialUrl: 'https://www.tmlp.com.tw/events',
   },
@@ -807,7 +807,7 @@ export const getTournamentsByLevel = (level: TournamentLevel): Tournament[] => {
 export const TAIWAN_PICKLEBALL_STATS_2026 = {
   estimatedPlayers: 1_200_000,    // 預估 2026 年球友人數（遠見：2024=14萬, 2025=50萬, 2026=120萬）
   certifiedCoaches: 1400,          // CTPF 已認證 C 級教練
-  knownCourts: 231,                // 全台已知球場（本站收錄 231 座，持續新增）
+  knownCourts: 308,                // 本站收錄座數
   tournamentsYear: TOURNAMENTS.length,
   governingBody: '中華民國匹克球協會 (CTPF)',
   chairman: '陳朝鍵',

@@ -69,7 +69,7 @@ function injectPrerender(content, shellHtml) {
 const pageSEO = {
     courts: {
         title: '全台匹克球場地圖 2026 » GPS 一鍵找球場 200+ 免費/室內/24H 場地',
-        description: '2026 全台最新匹克球場地圖！收錄 200+ 球場，17 縣市全覆蓋（含花博 MAJI、內湖 PicklePickle、板橋國運、台中 YIYI、雲林 PK Park、花蓮 PKing 等）。GPS 定位找最近球場，篩選室內冷氣、戶外免費、24 小時、風雨球場，桃園/新竹/彰化/嘉義新場全更新。',
+        description: '2027 全台最新匹克球場地圖！收錄 308 座球場、19 縣市（含花博 MAJI、內湖 PicklePickle、板橋國運、台中 YIYI、雲林 PK Park、花蓮 PKing 等）。GPS 定位找最近球場，篩選室內冷氣、戶外免費、24 小時、風雨球場，桃園/新竹/彰化/嘉義新場全更新。',
         keywords: '匹克球場,匹克球場地,皮克球場地,台灣匹克球場,匹克球場地圖,匹克球場推薦,匹克球場預約,戶外匹克球場,免費匹克球場,室內匹克球場,附近匹克球場,最近匹克球場,24小時匹克球場,台北匹克球場,新北匹克球場,桃園匹克球場地,新竹匹克球場,台中匹克球場,彰化匹克球場,嘉義匹克球場,台南匹克球場,高雄匹克球場,屏東匹克球場,宜蘭匹克球場,花蓮匹克球場,南投匹克球場,天母公園匹克球場,大村匹克球,竹北星空匹克球場,北投匹克球場,信義匹克球場,士林匹克球場,內湖匹克球場,大安匹克球場,松山匹克球場,中和匹克球場,新莊匹克球場,板橋匹克球場,淡水匹克球場,龜山匹克球場,中壢匹克球場,平鎮匹克球場,西屯匹克球場,南屯匹克球場,東區匹克球場,鳳山匹克球場,左營匹克球場,前金匹克球場,埔里匹克球場,大村匹克球場,秀水匹克球場,公園匹克球場,河濱匹克球場,學校匹克球場,運動中心匹克球,網球中心匹克球場,PICKZONE,Pickle Day,Downstairs Pickleball,Social N Pickle,P.dang,Seattle Pickleball,pickleball court taiwan,pickleball court taipei,pickleball court kaohsiung,pickleball court taichung,pickleball court taoyuan,pickleball court hsinchu,pickleball near me',
         structuredData: {
             "@context": "https://schema.org",
@@ -595,14 +595,14 @@ const pageSEO = {
         }
     },
     paddles: {
-        title: '匹克球拍完整資料庫 | 27 大品牌 55 款規格對照、並排比較',
-        description: 'JOOLA、Selkirk、Paddletek、Vatic Pro、Ronbus、Niupipo、Facolos、ProKennex 等 27 大品牌 55 款球拍。小紅書熱門、高 CP 值新手拍完整收錄，附拍型定位與六軸專業篩選，支援 2-4 支規格並排比較。',
+        title: '匹克球拍完整資料庫 | 28 個品牌 69 款規格對照、並排比較',
+        description: 'JOOLA、Selkirk、Paddletek、Vatic Pro、Ronbus、Niupipo、Facolos、ProKennex 等 28 個品牌 69 款球拍。小紅書熱門、高 CP 值新手拍完整收錄，附拍型定位與六軸專業篩選，支援 2-4 支規格並排比較。',
         keywords: '匹克球拍資料庫,球拍規格,匹克球拍比較,匹克球拍推薦,新手匹克球拍,JOOLA Perseus,Vatic Pro,Ronbus,Niupipo,高CP值球拍,pickleball paddle database,paddle comparison',
         structuredData: {
             "@context": "https://schema.org",
             "@type": "ItemList",
             "name": "匹克球拍完整資料庫",
-            "description": "27 大品牌 55 款熱門匹克球拍完整規格對照",
+            "description": "28 個品牌 69 款熱門匹克球拍完整規格對照",
             "numberOfItems": 45,
             "url": "https://picklemastertw.com/paddles/"
         }
@@ -1041,6 +1041,7 @@ const CITY_SLUG_MAP = [
     { slug: 'taoyuan', city: '桃園市' },
     { slug: 'hsinchu', city: '新竹縣' },
     { slug: 'hsinchu-city', city: '新竹市' },
+    { slug: 'miaoli', city: '苗栗縣' },
     { slug: 'taichung', city: '台中市' },
     { slug: 'changhua', city: '彰化縣' },
     { slug: 'nantou', city: '南投縣' },
@@ -1052,6 +1053,7 @@ const CITY_SLUG_MAP = [
     { slug: 'pingtung', city: '屏東縣' },
     { slug: 'yilan', city: '宜蘭縣' },
     { slug: 'hualien', city: '花蓮縣' },
+    { slug: 'lienchiang', city: '連江縣' },
 ];
 
 // Techniques (per-slug static pages) — mirror of src/data/techniquesData.ts (minimal subset for SEO)
@@ -1360,7 +1362,7 @@ async function generateStaticPages() {
             <li>重量：${esc(pd.weight)}</li>${full_.gripLength ? `
             <li>握把長度／周長：${esc(full_.gripLength)}／${esc(full_.gripSize || '')}</li>` : ''}
             <li>USAP 認證：${full_.usapApproved ? '通過' : '未列入 USAP 核准清單'}</li>
-            <li>台灣行情參考價：NT$ ${Number(full_.priceTWD || 0).toLocaleString('en-US')}${full_.priceUSD ? `（約 US$${esc(full_.priceUSD)}）` : ''}</li>
+            <li>${full_.priceTWD ? `台灣行情參考價：NT$ ${Number(full_.priceTWD).toLocaleString('en-US')}${full_.priceUSD ? `（美國定價 US$${esc(full_.priceUSD)}）` : ''}` : `美國定價：US$${esc(full_.priceUSD)}（還沒查到台灣通路）`}</li>
           </ul>
         </section>${r.power != null ? `
         <section style="margin-bottom:24px;">
@@ -2170,7 +2172,8 @@ async function generateStaticPages() {
             const courtsData = JSON.parse(fs.readFileSync(path.join(BUILD_DIR, 'data', 'courts.json'), 'utf-8'));
 
             // --- SEO helpers（球場頁：預渲染內容 + 結構化資料，讓不執行 JS 的爬蟲/AI 引擎也讀得到）---
-            const typeLabelOf = (t) => t === 'indoor' ? '室內' : t === 'covered' ? '風雨' : '戶外';
+            const { typeText, countText, feeText: feeTextOf, courtSentence, titleTail, byCount } = loadTsModule('src/utils/courtText.ts');
+            const typeLabelOf = (t) => typeText({ type: t }, true);
             const ownLabelOf = (o) => ({ public: '公營', private: '民營', school: '學校', community: '社區' }[o] || o || '');
             // 與 src/utils/courtAttributes.ts 共用同一條規則，城市頁的「24 小時場 N 座」
             // 才不會跟 /courts/24h 列出的數量對不起來。
@@ -2193,7 +2196,7 @@ async function generateStaticPages() {
             const buildCityFaqs = (city, cityCourts) => {
                 const shortName = shortNameOf(city);
                 const indoor = cityCourts.filter(c => c.type === 'indoor').length;
-                const outdoor = cityCourts.filter(c => c.type !== 'indoor').length;
+                const outdoor = cityCourts.filter(c => c.type === 'outdoor' || c.type === 'covered').length;
                 const freeCourts = cityCourts.filter(c => c.fee === 'free');
                 const indoorCourts = cityCourts.filter(c => c.type === 'indoor' || c.type === 'covered');
                 const faqs = [{
@@ -2216,7 +2219,7 @@ async function generateStaticPages() {
                 const shortName = shortNameOf(city);
                 const free = cityCourts.filter(c => c.fee === 'free').length;
                 const indoor = cityCourts.filter(c => c.type === 'indoor').length;
-                const outdoor = cityCourts.filter(c => c.type !== 'indoor').length;
+                const outdoor = cityCourts.filter(c => c.type === 'outdoor' || c.type === 'covered').length;
                 const open24 = cityCourts.filter(c => courtIs24h(c.opening_hours)).length;
                 return `
       <main style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;color:#1f2937;line-height:1.7;">
@@ -2230,7 +2233,7 @@ async function generateStaticPages() {
         <p style="color:#6b7280;font-size:14px;margin:0 0 20px;">室內 ${indoor} 座・戶外/風雨 ${outdoor} 座・免費 ${free} 座${open24 ? `・24 小時 ${open24} 座` : ''}</p>
         <section style="margin-bottom:24px;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">${esc(city)}匹克球場完整名單</h2>
-          <ul style="margin:0;padding-left:20px;font-size:15px;">${cityCourts.map(c => `<li style="margin-bottom:6px;"><a href="/courts/court-${c.id}" style="color:#0d9488;font-weight:600;">${esc(c.name)}</a>（${typeLabelOf(c.type)}・${c.courts_count} 面・${c.fee === 'free' ? '免費' : '收費'}）— ${esc(c.location.address)}</li>`).join('')}</ul>
+          <ul style="margin:0;padding-left:20px;font-size:15px;">${cityCourts.map(c => `<li style="margin-bottom:6px;"><a href="/courts/court-${c.id}" style="color:#0d9488;font-weight:600;">${esc(c.name)}</a>（${typeLabelOf(c.type)}・${countText(c)}・${feeTextOf(c)}）— ${esc(c.location.address)}</li>`).join('')}</ul>
         </section>
         ${(() => {
                     // 屬性分組：直接回答「台中免費匹克球場地」這類查詢（GSC 上該查詢 73 曝光、排名 9.7）。
@@ -2265,7 +2268,7 @@ async function generateStaticPages() {
                 const citySlug = citySlugOf(city);
                 const typeLabel = typeLabelOf(court.type);
                 const ownLabel = ownLabelOf(court.ownership);
-                const feeText = court.fee === 'free' ? '免費' : (court.price || '付費');
+                const feeText = court.fee === 'free' ? '免費' : (court.price || feeTextOf(court));
                 const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${court.location.lat},${court.location.lng}`;
                 return `
       <main style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;color:#1f2937;line-height:1.7;">
@@ -2278,14 +2281,14 @@ async function generateStaticPages() {
         <h1 style="font-size:30px;font-weight:800;margin:0 0 8px;">${esc(court.name)}</h1>
         ${court.status ? `<p style="margin:0 0 10px;padding:10px 14px;border:2px solid #fecdd3;background:#fff1f2;border-radius:10px;color:#881337;font-size:15px;"><strong>⚠️ 此場地目前${court.status === 'permanently_closed' ? '已歇業' : '暫時關閉'}</strong>${court.status_note ? `　${esc(court.status_note)}` : ''}${court.status_verified ? `（查證日期 ${esc(court.status_verified)}）` : ''}</p>` : ''}
         <p style="color:#4b5563;margin:0 0 4px;">📍 ${esc(court.location.address)}</p>
-        <p style="color:#6b7280;font-size:14px;margin:0 0 20px;">${esc(city)}${esc(district)}・${typeLabel}球場・${court.courts_count} 面・${esc(feeText)}${courtIs24h(court.opening_hours) ? '・24 小時開放' : ''}</p>
+        <p style="color:#6b7280;font-size:14px;margin:0 0 20px;">${esc(city)}${esc(district)}・${typeLabel}・${countText(court)}・${esc(feeText)}${courtIs24h(court.opening_hours) ? '・24 小時開放' : ''}</p>
         <section style="margin-bottom:24px;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">基本資訊</h2>
           <ul style="list-style:none;padding:0;margin:0;font-size:15px;">
             <li><strong>地址：</strong>${esc(court.location.address)}</li>
             <li><strong>開放時間：</strong>${esc(court.opening_hours || '依現場公告')}</li>
             <li><strong>費用：</strong>${esc(feeText)}</li>
-            <li><strong>球場數：</strong>${court.courts_count} 面</li>
+            <li><strong>球場數：</strong>${countText(court)}</li>
             <li><strong>類型：</strong>${typeLabel}${court.surface ? `（${esc(court.surface)}）` : ''}</li>
             ${ownLabel ? `<li><strong>經營類型：</strong>${esc(ownLabel)}</li>` : ''}
             ${court.contact ? `<li><strong>聯絡電話：</strong>${esc(court.contact)}</li>` : ''}
@@ -2325,7 +2328,7 @@ async function generateStaticPages() {
         ${siblings && siblings.length ? `
         <section style="margin-bottom:24px;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">${esc(city)}其他匹克球場</h2>
-          <ul style="margin:0;padding-left:20px;font-size:15px;">${siblings.map(s => `<li><a href="/courts/court-${s.id}" style="color:#0d9488;">${esc(s.name)}</a>（${typeLabelOf(s.type)}・${s.courts_count} 面・${s.fee === 'free' ? '免費' : '收費'}）</li>`).join('')}</ul>
+          <ul style="margin:0;padding-left:20px;font-size:15px;">${siblings.map(s => `<li><a href="/courts/court-${s.id}" style="color:#0d9488;">${esc(s.name)}</a>（${typeLabelOf(s.type)}・${countText(s)}・${feeTextOf(s)}）</li>`).join('')}</ul>
           ${citySlug ? `<p style="margin:12px 0 0;font-size:15px;"><a href="/courts/${citySlug}" style="color:#0d9488;font-weight:600;">查看${esc(city)}全部匹克球場 →</a></p>` : ''}
         </section>` : ''}
         <p style="font-size:14px;"><a href="/courts" style="color:#0d9488;">← 返回全台匹克球場地圖</a></p>
@@ -2351,12 +2354,11 @@ async function generateStaticPages() {
                             "@id": `${canonical}#place`,
                             "name": court.name,
                             "sport": "Pickleball",
-                            "description": `${court.name}是位於${city}${court.location.district || ''}的${typeLabel}匹克球場，共 ${court.courts_count} 面球場，${court.fee === 'free' ? '免費開放' : '收費'}。`,
+                            "description": `${court.name}是位於${city}${court.location.district || ''}的${courtSentence(court)}。`,
                             "address": { "@type": "PostalAddress", "streetAddress": court.location.address, "addressLocality": court.location.district, "addressRegion": city, "addressCountry": "TW" },
                             "geo": { "@type": "GeoCoordinates", "latitude": court.location.lat, "longitude": court.location.lng },
                             ...(court.status ? {} : { "openingHours": court.opening_hours }),
-                            "isAccessibleForFree": court.fee === 'free',
-                            "priceRange": court.fee === 'free' ? '免費' : (court.price || '付費'),
+                            ...(court.fee ? { "isAccessibleForFree": court.fee === 'free', "priceRange": court.fee === 'free' ? '免費' : (court.price || '付費') } : {}),
                             "url": canonical,
                             "hasMap": `https://www.google.com/maps/search/?api=1&query=${court.location.lat},${court.location.lng}`,
                             ...(court.contact ? { "telephone": court.contact } : {}),
@@ -2379,13 +2381,12 @@ async function generateStaticPages() {
                 const city = court.location.city || '';
                 const district = court.location.district || '';
                 const typeLabel = typeLabelOf(court.type);
-                const feeLabel = court.fee === 'free' ? '免費' : '收費';
                 const siblings = courtsData.courts.filter(c => c.location.city === city && c.id !== court.id).slice(0, 6);
                 const statusTag = court.status === 'permanently_closed' ? '【已歇業】' : court.status === 'temporarily_closed' ? '【暫時關閉】' : '';
                 // 場館名本身已含「匹克球」時不再補「匹克球場」，避免標題重複同一個詞被行動版截掉
-                const title = `${statusTag}${court.name}｜${city}${district}${court.name.includes('匹克球') ? '' : '匹克球場'}・${typeLabel}${court.courts_count}面${feeLabel}`;
+                const title = `${statusTag}${court.name}｜${city}${district}${court.name.includes('匹克球') ? '' : '匹克球場'}・${titleTail(court)}`;
                 const statusDesc = court.status ? `${court.status === 'permanently_closed' ? '【本站查證：已歇業】' : '【本站查證：暫時關閉】'}${court.status_verified ? `（${court.status_verified}）` : ''}` : '';
-                const desc = `${statusDesc}${court.name}位於${court.location.address}，為${typeLabel}${feeLabel}匹克球場，共 ${court.courts_count} 面。開放時間：${court.opening_hours || '依現場公告'}。${court.fee !== 'free' && court.price ? `費用：${court.price}。` : ''}${court.facilities && court.facilities.length ? `設施：${court.facilities.slice(0, 4).join('、')}。` : ''}`;
+                const desc = `${statusDesc}${court.name}位於${court.location.address}，為${courtSentence(court)}。開放時間：${court.opening_hours || '依現場公告'}。${court.fee !== 'free' && court.price ? `費用：${court.price}。` : ''}${court.facilities && court.facilities.length ? `設施：${court.facilities.slice(0, 4).join('、')}。` : ''}`;
                 const canonical = `${BASE_URL}/courts/${slug}/`;
                 let content = template;
                 content = content.replace(/<title>.*<\/title>/, `<title>${esc(title)}</title>`);
@@ -2398,7 +2399,7 @@ async function generateStaticPages() {
                 content = content.replace('<div id="root"></div>', `<div id="root">${courtPrerender(court, siblings)}</div>`);
                 content = applyOg(content, `og/court-${court.id}.png`, {
                     title: court.name, type: 'court', badge: '球場',
-                    subtitle: `${city}${district} · ${typeLabel} · ${court.fee === 'free' ? '免費' : '付費'} · ${court.courts_count} 面`,
+                    subtitle: `${city}${district} · ${typeLabel} · ${feeTextOf(court)} · ${countText(court)}`,
                 });
                 fs.writeFileSync(path.join(dirPath, 'index.html'), content);
             }
@@ -2417,7 +2418,7 @@ async function generateStaticPages() {
                     .sort((a, b) => {
                         if (!!a.is_new !== !!b.is_new) return a.is_new ? -1 : 1;
                         if ((a.fee === 'free') !== (b.fee === 'free')) return a.fee === 'free' ? -1 : 1;
-                        return b.courts_count - a.courts_count;
+                        return byCount(a, b);
                     });
                 if (cityCourts.length === 0) continue;
                 const dirPath = path.join(BUILD_DIR, 'courts', slug);
@@ -2450,7 +2451,7 @@ async function generateStaticPages() {
                             "itemListElement": cityCourts.map((c, i) => ({
                                 "@type": "SportsActivityLocation", "position": i + 1, "name": c.name, "sport": "Pickleball",
                                 "address": { "@type": "PostalAddress", "streetAddress": c.location.address, "addressLocality": c.location.district, "addressRegion": c.location.city, "addressCountry": "TW" },
-                                "isAccessibleForFree": c.fee === 'free',
+                                ...(c.fee ? { "isAccessibleForFree": c.fee === 'free' } : {}),
                                 "url": `${BASE_URL}/courts/court-${c.id}/`
                             }))
                         },
@@ -2490,7 +2491,7 @@ async function generateStaticPages() {
                             slug, city,
                             list: courtsData.courts
                                 .filter(c => c.location.city === city)
-                                .sort((a, b) => b.courts_count - a.courts_count),
+                                .sort(byCount),
                         }))
                         .filter(c => c.list.length > 0);
                     const total = courtsData.courts.length;
@@ -2513,7 +2514,7 @@ async function generateStaticPages() {
         ${cities.map(c => `
         <section style="margin-bottom:20px;">
           <h2 style="font-size:18px;font-weight:700;margin:0 0 8px;"><a href="/courts/${c.slug}" style="color:#1f2937;text-decoration:none;">${esc(c.city)}匹克球場（${c.list.length} 座）</a></h2>
-          <ul style="margin:0;padding-left:20px;font-size:15px;">${c.list.map(x => `<li style="margin-bottom:4px;"><a href="/courts/court-${x.id}" style="color:#0d9488;">${esc(x.name)}</a>（${typeLabelOf(x.type)}・${x.courts_count} 面・${x.fee === 'free' ? '免費' : '收費'}）</li>`).join('')}</ul>
+          <ul style="margin:0;padding-left:20px;font-size:15px;">${c.list.map(x => `<li style="margin-bottom:4px;"><a href="/courts/court-${x.id}" style="color:#0d9488;">${esc(x.name)}</a>（${typeLabelOf(x.type)}・${countText(x)}・${feeTextOf(x)}）</li>`).join('')}</ul>
         </section>`).join('')}
         <p style="font-size:15px;"><a href="/rules" style="color:#0d9488;">匹克球規則教學</a>　·　<a href="/newcomer-guide" style="color:#0d9488;">新手入門指南</a>　·　<a href="/equipment" style="color:#0d9488;">裝備選購</a></p>`;
                     const content = injectPrerender(fs.readFileSync(indexPath, 'utf-8'), prerenderShell({
@@ -2537,7 +2538,7 @@ async function generateStaticPages() {
                     const byCity = CITY_SLUG_MAP
                         .map(({ slug, city }) => ({
                             slug, city,
-                            list: matched.filter(c => c.location.city === city).sort((a, b) => b.courts_count - a.courts_count),
+                            list: matched.filter(c => c.location.city === city).sort(byCount),
                         }))
                         .filter(g => g.list.length > 0)
                         .sort((a, b) => b.list.length - a.list.length);
@@ -2565,7 +2566,7 @@ async function generateStaticPages() {
         ${byCity.map(g => `
         <section style="margin-bottom:20px;">
           <h2 style="font-size:18px;font-weight:700;margin:0 0 8px;"><a href="/courts/${g.slug}" style="color:#1f2937;text-decoration:none;">${esc(g.city)}</a>（${g.list.length} 座）</h2>
-          <ul style="margin:0;padding-left:20px;font-size:15px;">${g.list.map(c => `<li style="margin-bottom:6px;"><a href="/courts/court-${c.id}" style="color:#0d9488;font-weight:600;">${esc(c.name)}</a>（${typeLabelOf(c.type)}・${c.courts_count} 面・${c.fee === 'free' ? '免費' : '收費'}・${esc(c.opening_hours || '依現場公告')}）— ${esc(c.location.address)}</li>`).join('')}</ul>
+          <ul style="margin:0;padding-left:20px;font-size:15px;">${g.list.map(c => `<li style="margin-bottom:6px;"><a href="/courts/court-${c.id}" style="color:#0d9488;font-weight:600;">${esc(c.name)}</a>（${typeLabelOf(c.type)}・${countText(c)}・${feeTextOf(c)}・${esc(c.opening_hours || '依現場公告')}）— ${esc(c.location.address)}</li>`).join('')}</ul>
         </section>`).join('')}
         <section style="margin-bottom:24px;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">常見問題</h2>
@@ -2579,7 +2580,7 @@ async function generateStaticPages() {
                                 "itemListElement": matched.map((c, i) => ({
                                     "@type": "SportsActivityLocation", "position": i + 1, "name": c.name, "sport": "Pickleball",
                                     "address": { "@type": "PostalAddress", "streetAddress": c.location.address, "addressLocality": c.location.district, "addressRegion": c.location.city, "addressCountry": "TW" },
-                                    "isAccessibleForFree": c.fee === 'free',
+                                    ...(c.fee ? { "isAccessibleForFree": c.fee === 'free' } : {}),
                                     "url": `${BASE_URL}/courts/court-${c.id}/`,
                                 })),
                             },

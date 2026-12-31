@@ -7,13 +7,12 @@ import { getCityByName } from '../utils/cityData';
 import WeatherWidget from '../components/common/WeatherWidget';
 import SEOHead from '../components/common/SEOHead';
 import CourtCard from '../components/court/CourtCard';
-import { TYPE_NAME } from '../components/court/courtTypes';
+import { byCount, courtSentence, feeText, sizeText, titleTail } from '../utils/courtText';
 import CourtStatusNotice from '../components/court/CourtStatusNotice';
 import { reportUrl } from '../config/community';
 import CourtReviews from '../components/court/CourtReviews';
 import { setJsonLd } from '../utils/initialPage';
 
-const TYPE_LABEL = (t: Court['type']) => (t === 'indoor' ? '室內' : t === 'covered' ? '風雨' : '戶外');
 const PRICE_TIERS = [
   { key: 'weekday', label: '平日' },
   { key: 'weekend', label: '假日' },
@@ -42,11 +41,11 @@ const Field = ({ court }: { court: Court }) => {
   const cols = n <= 3 ? n : n <= 8 ? Math.ceil(n / 2) : Math.min(8, Math.ceil(n / 3));
   const rows = Math.ceil(n / cols);
   return (
-    <svg viewBox={`0 0 ${cols * 78 + 8} ${rows * 144 + 8}`} className="block max-h-[230px] w-full md:max-h-[360px]" role="img" aria-label={`${court.courts_count} 面球場`}>
+    <svg viewBox={`0 0 ${cols * 78 + 8} ${rows * 144 + 8}`} className="block max-h-[230px] w-full md:max-h-[360px]" role="img" aria-label={sizeText(court)}>
       {Array.from({ length: n }, (_, i) => (
         <g key={i} transform={`translate(${(i % cols) * 78 + 8} ${Math.floor(i / cols) * 144 + 8})`}>
-          <rect width={62} height={128} fill={court.type === 'outdoor' ? '#2C7A57' : court.type === 'covered' ? '#D9502F' : '#10263D'} stroke="#fff" strokeWidth={3} />
-          <rect y={42} width={62} height={44} fill="#7CC0E6" stroke="#fff" strokeWidth={3} />
+          <rect width={62} height={128} fill={!court.courts_count ? 'none' : court.type === 'outdoor' ? '#2C7A57' : court.type === 'covered' ? '#D9502F' : '#10263D'} stroke="#fff" strokeWidth={3} strokeDasharray={court.courts_count ? undefined : '10 7'} />
+          <rect y={42} width={62} height={44} fill={court.courts_count ? '#7CC0E6' : 'none'} stroke="#fff" strokeWidth={3} strokeDasharray={court.courts_count ? undefined : '10 7'} />
           <path d="M31 0V42M31 86V128" stroke="#fff" strokeWidth={3} />
           <path d="M-4 64H66" stroke="#E4F03F" strokeWidth={5} />
         </g>
@@ -83,7 +82,7 @@ const CourtDetail = () => {
       .filter(c => c.location.city === court.location.city && c.id !== court.id)
       .sort((a, b) => {
         if (!!a.is_new !== !!b.is_new) return a.is_new ? -1 : 1;
-        return b.courts_count - a.courts_count;
+        return byCount(a, b);
       })
       .slice(0, 6);
   }, [court, allCourts]);
@@ -96,7 +95,6 @@ const CourtDetail = () => {
     const base = 'https://picklemastertw.com';
     const canonical = `${base}/courts/${courtSlug(court.id)}/`;
     const citySlug = cityInfo?.slug;
-    const typeLabel = TYPE_LABEL(court.type);
     const crumbs: Array<Record<string, unknown>> = [
       { '@type': 'ListItem', position: 1, name: '首頁', item: base + '/' },
       { '@type': 'ListItem', position: 2, name: '球場地圖', item: base + '/courts/' },
@@ -112,7 +110,7 @@ const CourtDetail = () => {
           '@id': `${canonical}#place`,
           name: court.name,
           sport: 'Pickleball',
-          description: `${court.name}是位於${court.location.city}${court.location.district || ''}的${typeLabel}匹克球場，共 ${court.courts_count} 面球場，${court.fee === 'free' ? '免費開放' : '收費'}。`,
+          description: `${court.name}是位於${court.location.city}${court.location.district || ''}的${courtSentence(court)}。`,
           address: {
             '@type': 'PostalAddress',
             streetAddress: court.location.address,
@@ -122,8 +120,7 @@ const CourtDetail = () => {
           },
           geo: { '@type': 'GeoCoordinates', latitude: court.location.lat, longitude: court.location.lng },
           openingHours: court.opening_hours,
-          isAccessibleForFree: court.fee === 'free',
-          priceRange: court.fee === 'free' ? '免費' : (court.price || '付費'),
+          ...(court.fee ? { isAccessibleForFree: court.fee === 'free', priceRange: court.fee === 'free' ? '免費' : (court.price || '付費') } : {}),
           url: canonical,
           hasMap: `https://www.google.com/maps/search/?api=1&query=${court.location.lat},${court.location.lng}`,
           ...(court.contact ? { telephone: court.contact } : {}),
@@ -139,8 +136,7 @@ const CourtDetail = () => {
   if (!court) return <div className="min-h-[80vh] bg-deck" aria-busy="true" />;
 
   const isOutdoor = court.type === 'outdoor' || court.type === 'covered';
-  const typeLabel = TYPE_LABEL(court.type);
-  const feeLabel = court.fee === 'free' ? '免費' : '收費';
+  const feeLabel = feeText(court);
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${court.location.lat},${court.location.lng}`;
   // 實景：連往外部平台檢視（不重製他人照片，避免著作權問題）
   const reportLink = reportUrl(court.name);
@@ -156,7 +152,7 @@ const CourtDetail = () => {
   const facts: [string, ReactNode][] = [
     ['開放時間', court.opening_hours],
     ['費用', court.price || feeLabel],
-    ['場地', [`${TYPE_NAME[court.type] ?? '戶外'} ${court.courts_count} 面`, court.surface && (SURFACE[court.surface] ?? court.surface), court.ownership && (OWN_LABEL[court.ownership] || court.ownership)].filter(Boolean).join('，')],
+    ['場地', [sizeText(court), court.surface && (SURFACE[court.surface] ?? court.surface), court.ownership && (OWN_LABEL[court.ownership] || court.ownership)].filter(Boolean).join('，')],
     ['電話', court.contact || (ip?.tel && <a href={`tel:${ip.tel.replace(/[^0-9+#]/g, '')}`} className={LINK}>{ip.tel}</a>)],
     ['大眾運輸', ip?.transit],
     ['停車', ip?.park],
@@ -178,8 +174,8 @@ const CourtDetail = () => {
   return (
     <div className="bg-white">
       <SEOHead
-        customTitle={`${court.name}｜${court.location.city}${court.location.district || ''}${court.name.includes('匹克球') ? '' : '匹克球場'}・${typeLabel}${court.courts_count}面${feeLabel}`}
-        customDescription={`${court.name}位於${court.location.address}，為${typeLabel}${feeLabel}匹克球場，共 ${court.courts_count} 面。開放時間：${court.opening_hours || '依現場公告'}。${court.fee !== 'free' && court.price ? `費用：${court.price}。` : ''}`}
+        customTitle={`${court.name}｜${court.location.city}${court.location.district || ''}${court.name.includes('匹克球') ? '' : '匹克球場'}・${titleTail(court)}`}
+        customDescription={`${court.name}位於${court.location.address}，為${courtSentence(court)}。開放時間：${court.opening_hours || '依現場公告'}。${court.fee !== 'free' && court.price ? `費用：${court.price}。` : ''}`}
       />
       <section className="bg-deck text-white">
         <div className="container mx-auto grid max-w-6xl items-center gap-x-14 gap-y-8 px-4 py-9 md:grid-cols-[1.3fr_1fr] md:py-14">
@@ -194,7 +190,7 @@ const CourtDetail = () => {
             </p>
             <h1 className="mt-3 text-balance font-round text-[clamp(36px,9.5vw,68px)] leading-[1.1] tracking-[-0.02em]">{court.name}</h1>
             <p className="mt-4 text-xl font-bold">
-              {TYPE_NAME[court.type] ?? '戶外'} {court.courts_count} 面，{feeLabel}
+              {sizeText(court)}，{feeLabel}
               {is24h(court.opening_hours) && open.status === 'unknown' && '，24 小時'}
             </p>
             <p className="mt-1 text-[17px]">{court.location.address}</p>

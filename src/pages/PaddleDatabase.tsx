@@ -1,11 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
-import {
-  PADDLE_DATABASE, PADDLE_BRANDS, PADDLE_LEVELS, PADDLE_TAGS, MAX_COMPARE, getPaddleBySlug,
+import { PADDLE_DATABASE, PADDLE_BRANDS, PADDLE_LEVELS, PADDLE_TAGS, MAX_COMPARE, getPaddleBySlug,
   getPurchaseChannels, hasAffiliate, getArchetype, ARCHETYPE_INFO, PADDLE_ARCHETYPES, PADDLE_ORIGINS, thicknessMm, weightOz,
-  type Paddle,
-} from '../data/paddleDatabase';
+  type Paddle, priceText, byPrice } from '../data/paddleDatabase';
 import BuyLinks from '../components/equipment/BuyLinks';
 import PaddleMap from '../components/equipment/PaddleMap';
 import PaddleVisual from '../components/equipment/PaddleVisual';
@@ -28,7 +26,7 @@ const FEATURED: { slug: string; title: string; reason: string }[] = [
 
 const SCENARIOS: { id: string; label: string; desc: string; filter: (p: Paddle) => boolean; sort: (a: Paddle, b: Paddle) => number }[] = [
   { id: 'newbie', label: '我是新手', desc: '先看容錯：打歪了，球還是過得去。', filter: (p) => p.level === '新手', sort: (a, b) => b.rating.forgiveness - a.rating.forgiveness },
-  { id: 'budget', label: '三千元以內', desc: '從最便宜的排起。', filter: (p) => p.priceTWD <= 3000, sort: (a, b) => a.priceTWD - b.priceTWD },
+  { id: 'budget', label: '三千元以內', desc: '從最便宜的排起。', filter: (p) => !!p.priceTWD && p.priceTWD <= 3000, sort: byPrice(1) },
   { id: 'comfort', label: '手肘不舒服', desc: '震動小、甜蜜點大。', filter: (p) => p.rating.forgiveness >= 90 || (p.tags?.includes('護肘友善') ?? false), sort: (a, b) => b.rating.forgiveness - a.rating.forgiveness },
   { id: 'attack', label: '愛進攻', desc: '力量 93 分以上。', filter: (p) => p.rating.power >= 93, sort: (a, b) => b.rating.power - a.rating.power },
   { id: 'control', label: '愛打網前', desc: '控球 93 分以上。', filter: (p) => p.rating.control >= 93, sort: (a, b) => b.rating.control - a.rating.control },
@@ -86,7 +84,7 @@ const PaddleDatabasePage = () => {
   const [shown, setShown] = useState(PAGE);
   const [compare, setCompare] = useState<string[]>([]);
   const [showCompare, setShowCompare] = useState(false);
-  const minPrice = Math.min(...PADDLE_DATABASE.map((p) => p.priceTWD));
+  const minPrice = Math.min(...PADDLE_DATABASE.map((p) => p.priceTWD ?? Infinity));
   const scenario = SCENARIOS.find((s) => s.id === scene);
 
   const list = useMemo(() => {
@@ -94,7 +92,7 @@ const PaddleDatabasePage = () => {
     const tests = FILTERS.map((f) => f.options.find((o) => o.v === picks[f.id])?.test).filter(Boolean) as ((p: Paddle) => boolean)[];
     if (scenario) tests.push(scenario.filter);
     if (q) tests.push((p) => `${p.brand} ${p.model}`.toLowerCase().includes(q));
-    const sorts = { rating: (a: Paddle, b: Paddle) => avg(b) - avg(a), low: (a: Paddle, b: Paddle) => a.priceTWD - b.priceTWD, high: (a: Paddle, b: Paddle) => b.priceTWD - a.priceTWD };
+    const sorts = { rating: (a: Paddle, b: Paddle) => avg(b) - avg(a), low: byPrice(1), high: byPrice(-1) };
     return PADDLE_DATABASE.filter((p) => tests.every((t) => t(p))).sort(sortBy === 'rating' && scenario ? scenario.sort : sorts[sortBy]);
   }, [scenario, picks, search, sortBy]);
   const shownSet = useMemo(() => new Set(list.map((p) => p.slug)), [list]);
@@ -146,7 +144,7 @@ const PaddleDatabasePage = () => {
                   </span>
                   <span className="mt-3 block font-bold leading-snug group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{p.model}</span>
                   <span className="mt-1 block text-[15px] leading-snug">{f.reason}</span>
-                  <span className="mt-1 block font-bold tabular-nums">{p.priceTWD.toLocaleString()} 元</span>
+                  <span className="mt-1 block font-bold tabular-nums">{priceText(p)}</span>
                 </Link>
               </li>
             );
@@ -203,7 +201,7 @@ const PaddleDatabasePage = () => {
               <div className="min-w-0">
                 <p className="font-bold">{cur.brand}</p>
                 <h3 className="font-round text-[28px] leading-[1.12]">{cur.model}</h3>
-                <p className="mt-2 text-xl font-bold tabular-nums">{cur.priceTWD.toLocaleString()} 元</p>
+                <p className="mt-2 text-xl font-bold tabular-nums">{priceText(cur)}</p>
                 <p className="text-[15px]">
                   {getArchetype(cur)}，{cur.weight}，{cur.thickness}
                 </p>
@@ -251,7 +249,7 @@ const PaddleDatabasePage = () => {
                 </span>
                 <span className="block text-lg font-bold leading-snug group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{p.model}</span>
                 {p.discontinued && <span className="block text-[15px] text-rally-dark">已有新一代</span>}
-                <span className="mt-0.5 block font-bold tabular-nums">{p.priceTWD.toLocaleString()} 元</span>
+                <span className="mt-0.5 block font-bold tabular-nums">{priceText(p)}</span>
               </Link>
               <div className="mt-auto pt-2.5">
                 <CompareButton slug={p.slug} />

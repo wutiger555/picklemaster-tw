@@ -1,10 +1,8 @@
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import {
-  PADDLE_DATABASE, getPaddleBySlug, getArchetype, ARCHETYPE_INFO, getThicknessClass, getWeightClass,
+import { PADDLE_DATABASE, getPaddleBySlug, getArchetype, ARCHETYPE_INFO, getThicknessClass, getWeightClass,
   getFaceNote, getCoreNote, getSwingWeightBand, thicknessMm,
-  type Paddle,
-} from '../data/paddleDatabase';
+  type Paddle, priceText } from '../data/paddleDatabase';
 import PaddleVisual from '../components/equipment/PaddleVisual';
 import BuyLinks from '../components/equipment/BuyLinks';
 import RatingBars from '../components/equipment/RatingBars';
@@ -81,8 +79,8 @@ const PaddleDetailPage = () => {
             </p>
             <h1 className="mt-1 font-round text-[clamp(40px,6.4vw,84px)] leading-[1.02] tracking-[-0.02em]">{paddle.model}</h1>
             {paddle.endorser && <p className="mt-3 text-lg">{paddle.endorser} 用的拍</p>}
-            <p className="mt-5 font-round text-[34px] leading-none tabular-nums">{paddle.priceTWD.toLocaleString()} 元</p>
-            <p className="mt-1">台灣行情參考價{paddle.priceUSD ? `，美國賣 ${paddle.priceUSD} 美元` : ''}</p>
+            <p className="mt-5 font-round text-[34px] leading-none tabular-nums">{priceText(paddle)}</p>
+            <p className="mt-1">{paddle.priceTWD ? `台灣行情參考價${paddle.priceUSD ? `，美國定價 ${paddle.priceUSD} 美元` : ''}` : '美國定價，還沒查到台灣通路'}</p>
             {paddle.discontinued && <p className="mt-4 max-w-[34em] font-bold leading-relaxed">已有新一代或停產。{paddle.discontinuedNote ?? '新品可能不好買，常有清倉價。'}</p>}
           </div>
           <div className="relative flex h-[340px] items-end justify-center md:h-[480px]">
@@ -162,7 +160,7 @@ const PaddleDetailPage = () => {
         />
         <SpecRow label="握把長度" value={paddle.gripLength} note={parseFloat(paddle.gripLength) >= 5.5 ? '5.5" 以上適合雙手反拍' : '標準長度，單手反拍為主的球員足夠'} />
         <SpecRow label="握把粗細" value={paddle.gripSize} note={parseFloat(paddle.gripSize) <= 4.125 ? '偏細，適合手掌較小者；也可自行加纏帶加粗' : '標準粗細'} />
-        <SpecRow label="USAP 認證" value={paddle.usapApproved ? '通過' : '未認證'} note={paddle.usapApproved ? '可用於 USAP 認證賽事。PBCoR 上限自 2025-11-01 起為 .43；2026-10-01 起新送測球拍另須通過轉速測試' : undefined} />
+        <SpecRow label="USAP 認證" value={paddle.usapApproved ? '通過' : '未認證'} note={paddle.usapApproved ? '可用於 USAP 認證賽事。PBCoR 上限自 2025-11-01 起為 .43；2026-10-01 起新送測球拍另須通過轉速測試' : '打 USAP 認證賽事不能用。有些賽事也收 UPA-A 認證的球拍，報名前先看規程'} />
         </dl>
         <p className="mt-6 max-w-[46em] text-[15px] leading-relaxed text-neutral-600">
           四項分數（綜合 {Math.round(avgRating(paddle))} 分）是本站依公開規格、原廠資料和國外評測綜合判讀的相對值，只適合互相比較，不是實驗室量測。每個人手感不同，能試打就先試打。
@@ -181,7 +179,7 @@ const PaddleDetailPage = () => {
                   </span>
                   <span className="mt-3 block text-[15px]">{p.brand}</span>
                   <span className="block break-words text-lg font-bold leading-snug group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{p.model}</span>
-                  <span className="block font-bold tabular-nums">{p.priceTWD.toLocaleString()} 元</span>
+                  <span className="block font-bold tabular-nums">{priceText(p)}</span>
                 </Link>
               </li>
             ))}

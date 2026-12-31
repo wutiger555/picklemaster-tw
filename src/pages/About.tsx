@@ -1,381 +1,93 @@
-import { motion } from 'framer-motion';
-import { usePageTitle } from '../hooks/usePageTitle';
 import { Link } from 'react-router-dom';
-import { ROUTES } from '../utils/constants';
-import GlassCard from '../components/common/GlassCard';
-import { staggerContainer, staggerItem } from '../utils/animations';
+import CourtNav from '../components/layout/CourtNav';
 import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
+import { usePageTitle } from '../hooks/usePageTitle';
+import { ROUTES } from '../utils/constants';
+
+const LINK = 'font-bold text-deck underline decoration-2 underline-offset-4';
+
+const NOTES = [
+  {
+    h: '資料怎麼來的',
+    body: (
+      <>
+        球場一座一座查過，賽事和戰報都附上出處。查不到的就寫還沒公布，不亂猜。做法寫在
+        <Link to={ROUTES.DATA_METHOD} className={`${LINK} mx-1`}>
+          資料怎麼查證
+        </Link>
+        。
+      </>
+    ),
+  },
+  {
+    h: '發現哪裡寫錯',
+    body: (
+      <>
+        球場搬了、時間改了、比分不對，都請
+        <Link to={ROUTES.CONTACT} className={`${LINK} mx-1`}>
+          告訴我們
+        </Link>
+        ，查證後會改。
+      </>
+    ),
+  },
+  {
+    h: '拿去用',
+    body: (
+      <>
+        遊戲裡的 3D 球場開放下載，標上出處就能用。先去
+        <Link to={ROUTES.COURT_TOUR} className={`${LINK} mx-1`}>
+          3D 球場
+        </Link>
+        逛一圈。
+      </>
+    ),
+  },
+];
 
 const About = () => {
   usePageTitle('關於我們');
-
   return (
     <div className="bg-white">
       <SEOHead page="about" />
-      <PageHero
-        title="關於匹克大師"
-        lead="台灣的匹克球網站：學打球、找球場、揪團、玩遊戲都在這裡。"
-      />
-      <div className="container mx-auto px-4 py-12 relative z-10">
-        <div className="max-w-6xl mx-auto space-y-12">
-          {/* 我們的使命 */}
-          <motion.section
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative"
-          >
-            <GlassCard variant="light" size="xl">
-              {/* 裝飾性網格 */}
-              <div className="absolute top-0 right-0 w-64 h-64 opacity-5 pointer-events-none">
-                <svg viewBox="0 0 100 100" className="w-full h-full">
-                  <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
-                    <path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" strokeWidth="0.5"/>
-                  </pattern>
-                  <rect width="100" height="100" fill="url(#grid)" />
-                </svg>
-              </div>
+      <PageHero title="關於匹克大師" lead="想讓台灣每個人都打得到匹克球。學規則、找球場、挑球拍、看比賽，都整理在這裡。" />
 
-              <motion.h2
-                className="font-display text-display-xl font-black text-neutral-900 mb-6 text-center"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-              >
-                🎯 我們的使命
-              </motion.h2>
-
-              <div className="prose prose-lg max-w-none">
-                <p className="text-body-lg text-neutral-700 leading-relaxed text-center mb-8">
-                  <strong className="text-secondary-600 font-bold">Picklemaster Taiwan</strong> 致力於在台灣推廣匹克球運動，
-                  打造一個完整的學習與社群生態系統。我們相信，這項老少咸宜、充滿樂趣的運動，
-                  能夠為台灣帶來更健康、更有活力的運動文化。
-                </p>
-
-                {/* 特色功能展示 */}
-                <motion.div
-                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8"
-                  variants={staggerContainer}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                >
-                  {[
-                    {
-                      icon: '🗺️',
-                      title: '全台球場地圖',
-                      description: '全台 200+ 座球場逐座查證，精準定位離你最近的匹克球場',
-                      variant: 'secondary' as const
-                    },
-                    {
-                      icon: '📚',
-                      title: '互動式規則教學',
-                      description: '3D視覺化教學，輕鬆掌握雙彈跳、廚房區等核心規則',
-                      variant: 'primary' as const
-                    },
-                    {
-                      icon: '🎮',
-                      title: '匹克球遊戲',
-                      description: '真實模擬匹克球比賽，在遊戲中學習實戰技巧',
-                      variant: 'accent' as const
-                    },
-                    {
-                      icon: '🏸',
-                      title: '裝備選購指南',
-                      description: '專業球拍推薦、職業選手裝備分析，幫你找到最適合的裝備',
-                      variant: 'secondary' as const
-                    },
-                    {
-                      icon: '📈',
-                      title: '完整學習路徑',
-                      description: '從新手到進階，系統化的學習課程與技術指導',
-                      variant: 'primary' as const
-                    },
-                    {
-                      icon: '🎯',
-                      title: '豐富學習資源',
-                      description: '影片教學、社群連結、賽事資訊，應有盡有',
-                      variant: 'accent' as const
-                    }
-                  ].map((feature) => (
-                    <motion.div key={feature.title} variants={staggerItem}>
-                      <GlassCard
-                        variant={feature.variant}
-                        size="md"
-                        hoverable
-                        magnetic
-                        className="h-full"
-                      >
-                        <div className="text-5xl mb-4">{feature.icon}</div>
-                        <h3 className="font-display text-heading-lg font-black mb-3 text-neutral-900">
-                          {feature.title}
-                        </h3>
-                        <p className="text-body-md text-neutral-700 leading-relaxed">
-                          {feature.description}
-                        </p>
-                      </GlassCard>
-                    </motion.div>
-                  ))}
-                </motion.div>
-              </div>
-            </GlassCard>
-          </motion.section>
-
-          {/* 核心理念與精神 */}
-          <motion.section
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative"
-          >
-            <GlassCard variant="medium" size="xl">
-              {/* 裝飾性球拍 */}
-              <motion.div
-                className="absolute -right-10 -top-10 w-48 h-48 opacity-10 pointer-events-none"
-                animate={{ rotate: [0, 10, -10, 0] }}
-                transition={{ duration: 8, repeat: Infinity }}
-              >
-                <div className="w-32 h-48 bg-gradient-to-b from-secondary-600 to-secondary-800 rounded-full" />
-              </motion.div>
-
-              <h2 className="font-display text-display-xl font-black text-neutral-900 mb-8 text-center">
-                💫 核心理念
-              </h2>
-
-              <motion.div
-                className="grid grid-cols-1 md:grid-cols-3 gap-8"
-                variants={staggerContainer}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-              >
-                {[
-                  {
-                    title: '易學易懂',
-                    subtitle: 'Easy to Learn',
-                    description: '用最直觀的方式呈現複雜的規則，讓每個人都能快速上手',
-                    icon: '🎓',
-                    variant: 'secondary' as const
-                  },
-                  {
-                    title: '互動體驗',
-                    subtitle: 'Interactive Experience',
-                    description: '3D視覺化、互動遊戲，讓學習變得有趣而深刻',
-                    icon: '✨',
-                    variant: 'primary' as const
-                  },
-                  {
-                    title: '社群連結',
-                    subtitle: 'Community Connection',
-                    description: '串連全台球友，建立充滿活力的匹克球社群',
-                    icon: '🤝',
-                    variant: 'accent' as const
-                  }
-                ].map((principle) => (
-                  <motion.div key={principle.title} variants={staggerItem}>
-                    <GlassCard
-                      variant={principle.variant}
-                      size="md"
-                      hoverable
-                      magnetic
-                      className="h-full"
-                    >
-                      <div className="text-6xl mb-4 text-center">{principle.icon}</div>
-                      <h3 className="font-display text-heading-xl font-black mb-2 text-center text-neutral-900">
-                        {principle.title}
-                      </h3>
-                      <p className="text-caption-lg text-neutral-600 text-center mb-4 font-semibold">
-                        {principle.subtitle}
-                      </p>
-                      <p className="text-body-md text-neutral-700 text-center leading-relaxed">
-                        {principle.description}
-                      </p>
-                    </GlassCard>
-                  </motion.div>
-                ))}
-              </motion.div>
-
-              {/* 精神標語 */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="mt-12"
-              >
-                <GlassCard variant="light" size="lg">
-                  <motion.p
-                    className="font-display text-heading-2xl font-black text-neutral-900 mb-4"
-                    animate={{
-                      backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
-                    }}
-                    transition={{ duration: 5, repeat: Infinity }}
-                    style={{
-                      backgroundImage: 'linear-gradient(90deg, #10b981, #3b82f6, #f97316, #10b981)',
-                      backgroundSize: '200% 100%',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                    }}
-                  >
-                    "讓每個人都能享受匹克球的樂趣"
-                  </motion.p>
-                  <p className="text-body-lg text-neutral-600 italic">
-                    Making Pickleball Accessible to Everyone in Taiwan
-                  </p>
-                </GlassCard>
-              </motion.div>
-            </GlassCard>
-          </motion.section>
-
-          {/* 推廣台灣匹克球運動 */}
-          <motion.section
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <GlassCard variant="light" size="xl">
-              {/* 台灣圖案裝飾 */}
-              <div className="absolute -bottom-10 -left-10 text-9xl opacity-5 pointer-events-none">🇹🇼</div>
-
-              <h2 className="font-display text-display-xl font-black text-neutral-900 mb-8 text-center">
-                🥒 推廣台灣匹克球運動
-              </h2>
-
-              <div className="max-w-4xl mx-auto">
-                <p className="text-body-lg text-neutral-700 leading-relaxed text-center mb-8">
-                  匹克球在全球快速成長，在美國已有超過 <strong className="text-secondary-600 font-black font-mono">890萬</strong> 名玩家。
-                  在台灣，這項運動也正在蓬勃發展！從都會公園到運動中心，越來越多人愛上這項運動。
-                </p>
-
-                {/* 統計數據 */}
-                <motion.div
-                  className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12"
-                  variants={staggerContainer}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                >
-                  {[
-                    { number: '200+', label: '台灣球場數', icon: '🏟️', variant: 'secondary' as const },
-                    { number: '158%', label: '三年成長率', icon: '📈', variant: 'primary' as const },
-                    { number: '70+', label: '普及國家數', icon: '🌏', variant: 'accent' as const },
-                    { number: '2026', label: '持續成長中', icon: '🚀', variant: 'primary' as const }
-                  ].map((stat) => (
-                    <motion.div key={stat.label} variants={staggerItem}>
-                      <GlassCard
-                        variant={stat.variant}
-                        size="sm"
-                        hoverable
-                        magnetic
-                      >
-                        <div className="text-4xl mb-2">{stat.icon}</div>
-                        <div className="font-display font-mono text-heading-2xl font-black text-neutral-900 mb-2">
-                          {stat.number}
-                        </div>
-                        <div className="text-caption-md text-neutral-700 font-semibold">{stat.label}</div>
-                      </GlassCard>
-                    </motion.div>
-                  ))}
-                </motion.div>
-
-                <GlassCard variant="medium" size="lg">
-                  <h3 className="font-display text-heading-xl font-black text-neutral-900 mb-4 text-center">
-                    我們的願景
-                  </h3>
-                  <p className="text-body-lg text-neutral-700 leading-relaxed mb-6">
-                    <strong className="text-secondary-600 font-bold">Picklemaster Taiwan</strong> 不只是一個資訊平台，
-                    更是推動台灣匹克球運動發展的重要推手。我們希望透過：
-                  </p>
-                  <motion.ul
-                    className="space-y-4"
-                    variants={staggerContainer}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                  >
-                    {[
-                      '降低入門門檻，讓更多人認識並嘗試這項運動',
-                      '提供完整資源，幫助球友持續進步',
-                      '建立社群網絡，促進球友交流與球場建設',
-                      '推廣運動文化，讓匹克球成為台灣主流運動之一'
-                    ].map((item, index) => (
-                      <motion.li
-                        key={index}
-                        variants={staggerItem}
-                        className="flex items-start text-neutral-700"
-                      >
-                        <span className="text-primary-500 font-black mr-3 text-xl">✓</span>
-                        <span className="text-body-lg">{item}</span>
-                      </motion.li>
-                    ))}
-                  </motion.ul>
-                </GlassCard>
-              </div>
-            </GlassCard>
-          </motion.section>
-
-          <section className="bg-turf-dark px-6 py-10 text-white md:px-10">
-            <h2 className="font-round text-[32px] leading-tight">現在就去打一場</h2>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link to={ROUTES.COURTS} className="inline-flex h-12 items-center rounded-full bg-ball px-6 text-[17px] font-bold text-ink hover:bg-white">
-                找附近的球場
-              </Link>
-              <Link to={ROUTES.NEWCOMER_GUIDE} className="inline-flex h-12 items-center rounded-full border-2 border-white px-6 text-[17px] font-bold hover:bg-white hover:text-ink">
-                我是新手
-              </Link>
-              <Link to={ROUTES.GAME} className="inline-flex h-12 items-center rounded-full border-2 border-white px-6 text-[17px] font-bold hover:bg-white hover:text-ink">
-                先玩遊戲
-              </Link>
+      <section className="container mx-auto max-w-6xl px-4 py-14 md:py-20" aria-labelledby="who">
+        <div className="grid gap-x-16 gap-y-12 md:grid-cols-[1fr_1.2fr]">
+          <div>
+            <h2 id="who" className="font-round text-[36px] leading-[1.1] md:text-[56px]">
+              誰在做
+            </h2>
+            <p className="mt-5 text-[19px] leading-[1.8]">Max Wu，一個寫程式的球友。網站、地圖、遊戲和 3D 球場都是自己做的，原始碼放在 GitHub 上。</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="https://github.com/wutiger555/picklemaster-tw" target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-full bg-ink px-6 text-[17px] font-bold text-white hover:bg-deck">
+                看原始碼
+              </a>
+              <a href="https://github.com/wutiger555" target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-full bg-neutral-100 px-6 text-[17px] font-bold hover:bg-ball">
+                Max 的 GitHub
+              </a>
             </div>
-          </section>
-
-          {/* 開發者資訊 */}
-          <motion.section
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="mt-12"
-          >
-            <GlassCard variant="light" size="lg">
-              <h3 className="font-display text-heading-xl font-black text-neutral-900 mb-6 text-center">
-                關於開發團隊
-              </h3>
-              <div className="max-w-3xl mx-auto text-center">
-                <p className="text-body-lg text-neutral-700 leading-relaxed mb-6">
-                  本平台由 <strong className="text-secondary-600 font-bold">Max Wu (@wutiger555)</strong> 開發與維護，
-                  結合技術專業與對匹克球運動的熱情，致力於為台灣匹克球社群打造最佳的數位平台。
-                </p>
-                <div className="flex justify-center space-x-4">
-                  <motion.a
-                    href="https://github.com/wutiger555/picklemaster-tw"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-6 py-3 bg-neutral-900 text-white rounded-xl hover:bg-neutral-800 transition-all font-display font-bold shadow-elevated-md hover:shadow-elevated-lg"
-                    whileHover={{ scale: 1.05, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    GitHub
-                  </motion.a>
-                  <motion.a
-                    href="https://github.com/wutiger555"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-6 py-3 bg-secondary-500 text-white rounded-xl hover:bg-secondary-600 transition-all font-display font-bold shadow-elevated-md hover:shadow-elevated-lg"
-                    whileHover={{ scale: 1.05, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    開發者主頁
-                  </motion.a>
-                </div>
+          </div>
+          <dl className="self-start border-t-[3px] border-ink">
+            {NOTES.map((n) => (
+              <div key={n.h} className="border-b border-neutral-300 py-5">
+                <dt className="font-round text-[26px] leading-tight">{n.h}</dt>
+                <dd className="mt-2 text-[17px] leading-[1.8]">{n.body}</dd>
               </div>
-            </GlassCard>
-          </motion.section>
+            ))}
+          </dl>
         </div>
-      </div>
+      </section>
+
+      <section className="bg-turf-dark text-white" aria-labelledby="what">
+        <div className="container mx-auto max-w-6xl px-4 py-14 md:py-20">
+          <h2 id="what" className="mb-8 font-round text-[36px] leading-[1.1] md:text-[56px]">
+            這裡有什麼
+          </h2>
+          <CourtNav />
+        </div>
+      </section>
     </div>
   );
 };

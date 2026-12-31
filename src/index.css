@@ -156,3 +156,11 @@
 .ball-range::-moz-range-thumb { width: 26px; height: 26px; border-radius: 99px; background: #e4f03f; border: 4px solid #10263d; }
 @keyframes paddle-in { from { transform: rotate(9deg) translateY(12px); } }
 @media (prefers-reduced-motion: no-preference) { .paddle-in { animation: paddle-in 0.35s cubic-bezier(0.2, 0.8, 0.3, 1.2); } }
+/* 圖解：路線畫出來、分數跳一下 */
+.arc-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+@keyframes arc-draw { from { stroke-dashoffset: 1; } }
+@keyframes score-pop { from { transform: translateY(-14px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .arc-draw { animation: arc-draw 0.8s ease-out; }
+  .score-pop { animation: score-pop 0.22s cubic-bezier(0.3, 1.6, 0.6, 1); }
+}

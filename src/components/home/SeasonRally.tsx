@@ -21,7 +21,8 @@ const colorOf = (s: (typeof STOPS)[number]) => {
   return c ? COLOR[CHAMPS.indexOf(c) % COLOR.length] : 'none';
 };
 
-const SeasonRally = () => {
+/** full：AEPL 專頁用，選一站就接著讀那一站的戰報 */
+const SeasonRally = ({ full = false }: { full?: boolean }) => {
   const lastDone = STOPS.reduce((a, s, i) => (s.status === 'done' ? i : a), 0);
   const [i, setI] = useState(lastDone);
   const s = STOPS[i];
@@ -32,7 +33,7 @@ const SeasonRally = () => {
     <section className="bg-ink text-white" aria-labelledby="season">
       <div className="container mx-auto max-w-6xl px-4 py-14 md:py-20">
         <h2 id="season" className="font-round text-[40px] leading-[1.08] tracking-[-0.02em] md:text-6xl">
-          AEPL 這一季打到哪
+          {full ? '選一站，看怎麼贏的' : 'AEPL 這一季打到哪'}
         </h2>
         <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-1.5 text-[17px]">
           {CHAMPS.map((c, k) => (
@@ -84,6 +85,7 @@ const SeasonRally = () => {
               </p>
             )}
           </div>
+          {!full && (
           <div className="flex flex-wrap gap-3">
             <Link to={ROUTES.AEPL} className="inline-flex h-12 items-center rounded-full bg-ball px-6 text-[17px] font-bold text-ink hover:bg-white">
               看完整戰報
@@ -92,7 +94,28 @@ const SeasonRally = () => {
               其他賽事
             </Link>
           </div>
+          )}
         </div>
+        {full && r && (
+          <div className="mt-8 grid gap-x-14 gap-y-8 md:grid-cols-[1.5fr_1fr]">
+            <div>
+              <p className="text-[17px] leading-[1.85]">{r.final}</p>
+              {r.quotes.map((q) => (
+                <blockquote key={q.who} className="mt-6">
+                  <p className="font-round text-[26px] leading-snug text-ball md:text-[32px]">「{q.text}」</p>
+                  <footer className="mt-1">{q.who}</footer>
+                </blockquote>
+              ))}
+            </div>
+            <ul className="self-start border-t-2 border-white/40">
+              {r.semis.map((m) => (
+                <li key={m} className="border-b-2 border-white/40 py-3 leading-relaxed">
+                  {m.replace(/——/g, '。')}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

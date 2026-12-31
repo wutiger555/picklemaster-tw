@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import PageHero from '../../components/layout/PageHero';
 import SEOHead from '../../components/common/SEOHead';
 
 type Format = 'single' | 'double' | 'round-robin';
@@ -86,21 +86,11 @@ const BracketGenerator = () => {
   return (
     <>
       <SEOHead page="tool-bracket" />
-      <div className="min-h-screen bg-gradient-to-b from-white via-neutral-50/30 to-white">
-        <section className="pt-16 pb-8 md:pt-24 print:hidden">
-          <div className="container mx-auto px-4 max-w-5xl">
-            <Link to="/tools" className="inline-flex items-center gap-1 text-sm text-neutral-500 hover:text-emerald-600 mb-6">← 返回工具</Link>
-            <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-emerald-600 bg-emerald-50 px-4 py-1.5 rounded-full mb-4">
-              Tool · Bracket Generator
-            </span>
-            <h1 className="text-4xl md:text-5xl font-black text-neutral-900 mb-3 tracking-tight">
-              比賽籤表產生器
-            </h1>
-            <p className="text-neutral-600 text-base md:text-lg max-w-2xl">
-              自動生成單淘汰、循環賽籤表，支援列印。辦球友聚會、社區小型賽事的必備工具。
-            </p>
-          </div>
-        </section>
+      <div className="min-h-screen bg-white">
+        <div className="print:hidden">
+<PageHero title="比賽籤表產生器" lead="輸入名單，單淘汰或循環賽籤表就排好，可以直接列印。" />
+<div className="h-8 md:h-10" />
+</div>
 
         <div className="container mx-auto px-4 max-w-5xl pb-20">
           <div className="bg-white rounded-2xl border border-neutral-100 p-6 mb-6 print:hidden">

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { usePageTitle } from '../hooks/usePageTitle';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 import { FAQ_DATA, FAQ_CATEGORIES, getFaqCountByCategory, generateFaqStructuredData, type FAQCategory } from '../data/faqData';
 
@@ -44,27 +45,11 @@ const FAQ = () => {
   }, [activeCategory, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white via-neutral-50/30 to-white">
+    <div className="min-h-screen bg-white">
       <SEOHead page="faq" />
 
-      {/* Hero */}
-      <section className="pt-20 pb-12 md:pt-28 md:pb-16">
-        <div className="container mx-auto px-4 max-w-5xl text-center">
-          <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-emerald-600 bg-emerald-50 px-4 py-1.5 rounded-full mb-6">
-            FAQ · {FAQ_DATA.length} 題完整解答
-          </span>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-black text-neutral-900 mb-4 tracking-tight leading-tight"
-          >
-            匹克球<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-blue-500">常見問題大全</span>
-          </motion.h1>
-          <p className="text-base md:text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-            從「什麼是匹克球」到「心臟病能打嗎」，{FAQ_DATA.length} 題深度問答涵蓋 {FAQ_CATEGORIES.length} 大類別。
-          </p>
-        </div>
-      </section>
+      <PageHero title="匹克球常見問題" lead={`從「什麼是匹克球」到「心臟病能打嗎」，${FAQ_DATA.length} 題直接給答案。`} />
+<div className="h-8 md:h-10" />
 
       <section className="container mx-auto px-4 max-w-5xl">
         {/* Search */}

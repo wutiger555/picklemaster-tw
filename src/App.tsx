@@ -1,8 +1,9 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { PageViewTracker } from './utils/analytics';
 import { Suspense, lazy } from 'react';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
+import ZoneBar from './components/layout/ZoneBar';
 import ScrollToTop from './components/ScrollToTop';
 import LoadingSpinner from './components/common/LoadingSpinner';
 import DomainNotice from './components/common/DomainNotice';
@@ -54,7 +55,17 @@ const Play = lazy(() => import('./pages/play/Play'));
 
 // Lenis Smooth Scroll
 import Lenis from '@studio-freight/lenis';
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
+
+/** 遊戲頁用遊戲自己的配色（src/styles/skin.css），離開就換回網站的 */
+const SkinSwitch = () => {
+  const inGame = useLocation().pathname.startsWith(ROUTES.GAME);
+  useLayoutEffect(() => {
+    if (inGame) document.documentElement.dataset.skin = 'game';
+    else delete document.documentElement.dataset.skin;
+  }, [inGame]);
+  return null;
+};
 
 function App() {
   useEffect(() => {
@@ -88,9 +99,11 @@ function App() {
     <Router>
       <ScrollToTop />
       <PageViewTracker />
+      <SkinSwitch />
       <div className="flex flex-col min-h-screen">
         <DomainNotice />
         <Header />
+        <ZoneBar />
         <main className="flex-grow">
           <Suspense fallback={<LoadingSpinner />}>
             <Routes>

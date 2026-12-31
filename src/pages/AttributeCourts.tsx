@@ -8,6 +8,8 @@ import { courtSlug } from '../utils/slugify';
 import { CITY_INFO } from '../utils/cityData';
 import { COURT_ATTRIBUTES, getAttributeBySlug } from '../utils/courtAttributes';
 import CourtCard from '../components/court/CourtCard';
+import HeroStats from '../components/layout/HeroStats';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 
 const PickleballIcon = ({ className = 'w-6 h-6' }: { className?: string }) => (
@@ -151,73 +153,22 @@ const AttributeCourts = () => {
         customDescription={`${attr.intro}本站收錄 ${matched.length} 座，分布 ${byCity.length} 個縣市，每座標示最後查證日期。`}
       />
 
-      <header className="relative overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute -top-20 -right-20 w-80 h-80 bg-gradient-to-br from-teal-200/30 to-cyan-200/20 rounded-full blur-3xl" />
-          <div className="absolute -bottom-10 -left-10 w-60 h-60 bg-gradient-to-br from-orange-200/30 to-yellow-200/20 rounded-full blur-3xl" />
-          <div className="absolute top-10 right-10 opacity-5">
-            <PickleballIcon className="w-32 h-32 text-teal-900" />
-          </div>
+      <PageHero title={matched.length > 0 ? `${attr.h1}，${matched.length} 座` : attr.h1} lead={attr.intro}>
+        <HeroStats
+          items={[
+            { n: byCity.length, label: '個縣市' },
+            { n: totalCourtSurfaces, label: '面場地' },
+          ]}
+        />
+        <div className="mt-5 flex flex-wrap gap-2">
+          {[...COURT_ATTRIBUTES.filter((a) => a.slug !== attr.slug).map((a) => ({ to: `/courts/${a.slug}`, label: `${a.label}球場` })), { to: '/courts', label: '全部球場' }].map((x) => (
+            <Link key={x.to} to={x.to} className="inline-flex h-10 items-center rounded-full border-2 border-white/70 px-4 font-bold hover:bg-white hover:text-ink">
+              {x.label}
+            </Link>
+          ))}
         </div>
-
-        <div className="container mx-auto px-4 py-10 md:py-14 relative z-10">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <nav className="flex items-center gap-2 text-sm text-neutral-500 mb-5" aria-label="breadcrumb">
-              <Link to="/" className="hover:text-teal-600 transition-colors">首頁</Link>
-              <span className="text-neutral-300">/</span>
-              <Link to="/courts" className="hover:text-teal-600 transition-colors">球場地圖</Link>
-              <span className="text-neutral-300">/</span>
-              <span className="text-neutral-800 font-medium">{attr.label}</span>
-            </nav>
-
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-3">
-              {attr.h1}
-              {matched.length > 0 && (
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-cyan-500">｜{matched.length} 座</span>
-              )}
-            </h1>
-            <p className="text-neutral-600 leading-relaxed max-w-2xl mb-6">{attr.intro}</p>
-
-            {matched.length > 0 && (
-              <div className="flex flex-wrap gap-2 mb-6">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 backdrop-blur-sm border border-teal-100 rounded-full text-sm text-neutral-700 shadow-sm">
-                  <span className="w-2 h-2 bg-emerald-500 rounded-full" />
-                  {byCity.length} 個縣市
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 backdrop-blur-sm border border-teal-100 rounded-full text-sm text-neutral-700 shadow-sm">
-                  <span className="w-2 h-2 bg-sky-500 rounded-full" />
-                  合計 {totalCourtSurfaces} 面
-                </span>
-              </div>
-            )}
-
-            {/* 其他分類交叉連結 */}
-            <div className="flex flex-wrap gap-2">
-              {COURT_ATTRIBUTES.filter(a => a.slug !== attr.slug).map(a => (
-                <Link
-                  key={a.slug}
-                  to={`/courts/${a.slug}`}
-                  className="px-3 py-1.5 bg-white border border-neutral-200 rounded-full text-sm text-neutral-600 hover:border-teal-300 hover:text-teal-700 transition-colors"
-                >
-                  {a.label}球場
-                </Link>
-              ))}
-              <Link
-                to="/courts"
-                className="px-3 py-1.5 bg-white border border-neutral-200 rounded-full text-sm text-neutral-600 hover:border-teal-300 hover:text-teal-700 transition-colors"
-              >
-                全部球場
-              </Link>
-              <Link
-                to="/courts/updates"
-                className="px-3 py-1.5 bg-white border border-neutral-200 rounded-full text-sm text-neutral-600 hover:border-teal-300 hover:text-teal-700 transition-colors"
-              >
-                球場動態
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </header>
+      </PageHero>
+      <div className="h-8 md:h-10" />
 
       <div className="container mx-auto px-4 pb-12">
         {courts === null ? (

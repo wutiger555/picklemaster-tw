@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { m, LazyMotion, domAnimation } from 'framer-motion';
 import { ARTICLES, ARTICLE_CATEGORIES, type ArticleCategory } from '../data/articlesData';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 
 const CATEGORY_COLORS: Record<ArticleCategory, string> = {
@@ -26,24 +27,9 @@ const Articles = () => {
   return (
     <LazyMotion features={domAnimation}>
       <SEOHead page="articles" />
-      <div className="min-h-screen bg-gradient-to-b from-white via-neutral-50/30 to-white">
-        <section className="pt-20 pb-12 md:pt-28 md:pb-16">
-          <div className="container mx-auto px-4 max-w-5xl text-center">
-            <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-emerald-600 bg-emerald-50 px-4 py-1.5 rounded-full mb-6">
-              Deep Articles · 深度長文
-            </span>
-            <m.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-4xl md:text-6xl font-black text-neutral-900 mb-4 tracking-tight leading-tight"
-            >
-              匹克球<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-blue-500">深度專欄</span>
-            </m.h1>
-            <p className="text-base md:text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-              每篇 2000-3000 字深度內容。器材評測、運動科學、戰術分析、族群指南一次到位。
-            </p>
-          </div>
-        </section>
+      <div className="min-h-screen bg-white">
+        <PageHero title="匹克球深度專欄" lead="器材評測、運動科學、戰術分析。想把一件事弄懂的時候讀。" />
+<div className="h-8 md:h-10" />
 
         <section className="container mx-auto px-4 max-w-6xl">
           <div className="flex flex-wrap gap-2 mb-6 bg-white rounded-2xl p-3 shadow-sm border border-neutral-100">

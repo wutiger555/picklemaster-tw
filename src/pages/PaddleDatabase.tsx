@@ -10,6 +10,7 @@ import {
 } from '../data/paddleDatabase';
 import PaddleVisual from '../components/equipment/PaddleVisual';
 import PaddleCompareSheet from '../components/equipment/PaddleCompareSheet';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 
 const LEVEL_COLORS: Record<PaddleLevel, string> = {
@@ -414,70 +415,19 @@ const PaddleDatabasePage = () => {
     <div className="min-h-screen bg-gradient-to-b from-white via-neutral-50/30 to-white">
       <SEOHead page="paddle-database" />
 
-      {/* ===== Hero ===== */}
-      <section className="relative pt-20 pb-10 md:pt-28 md:pb-14 overflow-hidden">
-        {/* 環境光暈 */}
-        <div className="absolute -top-24 -left-24 w-96 h-96 bg-emerald-100/50 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -top-12 right-0 w-80 h-80 bg-blue-100/40 rounded-full blur-3xl pointer-events-none" />
-        {/* 漂浮球拍裝飾（桌機） */}
-        <div className="hidden lg:block absolute inset-0 pointer-events-none" aria-hidden>
-          {[
-            { slug: 'six-zero-ruby', className: 'left-[6%] top-16 w-20 rotate-[-14deg]', delay: 0 },
-            { slug: 'elevensix24-jelly-bean', className: 'right-[7%] top-10 w-16 rotate-[12deg]', delay: 1.2 },
-            { slug: 'joola-perseus-pro-v-16mm', className: 'right-[16%] bottom-2 w-14 rotate-[24deg]', delay: 0.6 },
-          ].map(d => {
-            const p = getPaddleBySlug(d.slug);
-            if (!p) return null;
-            return (
-              <motion.div
-                key={d.slug}
-                className={`absolute opacity-[0.22] ${d.className}`}
-                animate={{ y: [0, -14, 0] }}
-                transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: d.delay }}
-              >
-                <PaddleVisual paddle={p} className="w-full" />
-              </motion.div>
-            );
-          })}
-        </div>
-
-        <div className="container mx-auto px-4 max-w-5xl text-center relative">
-          <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-emerald-600 bg-emerald-50 px-4 py-1.5 rounded-full mb-6">
-            Paddle Database 2026
-          </span>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-black text-neutral-900 mb-4 tracking-tight leading-tight"
-          >
-            匹克球拍<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-blue-500">完整資料庫</span>
-          </motion.h1>
-          <p className="text-base md:text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed mb-8">
-            從千元入門到職業旗艦，小紅書熱門與高 CP 新銳一次收錄。
-            選好 2-{MAX_COMPARE} 支，開啟並排比較找出你的下一支拍。
-          </p>
-
-          {/* 數據列 */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 }}
-            className="inline-flex flex-wrap justify-center divide-x divide-neutral-200 bg-white/80 backdrop-blur rounded-2xl border border-neutral-100 shadow-sm"
-          >
-            {[
-              { num: `${PADDLE_BRANDS.length}`, label: '品牌' },
-              { num: `${PADDLE_DATABASE.length}`, label: '款球拍' },
-              { num: `$${(minPrice / 1000).toFixed(1)}K 起`, label: '最低入手價' },
-              { num: `${MAX_COMPARE} 支`, label: '並排比較' },
-            ].map(s => (
-              <div key={s.label} className="px-5 md:px-7 py-3">
-                <div className="text-xl md:text-2xl font-black text-neutral-900">{s.num}</div>
-                <div className="text-[10px] md:text-xs text-neutral-400 font-semibold">{s.label}</div>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        title="匹克球拍資料庫"
+        lead={`${PADDLE_BRANDS.length} 個品牌、${PADDLE_DATABASE.length} 款球拍，最低 ${minPrice.toLocaleString()} 元起。勾選 2 到 ${MAX_COMPARE} 支可以並排比較。`}
+        aside={
+          <div className="flex items-end justify-center gap-4 md:justify-end" aria-hidden>
+            {['six-zero-ruby', 'joola-perseus-pro-v-16mm', 'elevensix24-jelly-bean'].map((slug, i) => {
+              const p = getPaddleBySlug(slug);
+              return p && <PaddleVisual key={slug} paddle={p} className={['w-16 -rotate-6 md:w-20', 'w-20 md:w-28', 'w-16 rotate-6 md:w-20'][i]} />;
+            })}
+          </div>
+        }
+      />
+      <div className="h-8 md:h-10" />
 
       {/* ===== 編輯精選（橫向捲動）===== */}
       <section className="mb-10">
@@ -584,7 +534,7 @@ const PaddleDatabasePage = () => {
         </div>
 
         {/* ===== 篩選列（sticky）===== */}
-        <div className="sticky top-[84px] md:top-[88px] z-30 -mx-4 px-4 mb-6">
+        <div className="sticky top-16 z-30 -mx-4 px-4 mb-6">
           <div className="bg-white/90 backdrop-blur-md rounded-2xl shadow-sm border border-neutral-100 p-3.5 space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <input

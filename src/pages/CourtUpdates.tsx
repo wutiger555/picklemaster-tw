@@ -3,10 +3,11 @@
 // 改名後這頁自動跟著變。
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import type { Court, CourtsData } from '../types';
 import { courtSlug } from '../utils/slugify';
 import { COURT_UPDATES, COURT_UPDATE_KIND_LABEL, type CourtUpdate, type CourtUpdateKind } from '../data/courtUpdates';
+import HeroStats from '../components/layout/HeroStats';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 
 const KIND_STYLE: Record<CourtUpdateKind, { dot: string; pill: string }> = {
@@ -134,49 +135,16 @@ const CourtUpdates = () => {
         customDescription={`台灣匹克球場地變動很快。這裡按月記錄本站新增的球場、修正的位置與地址、以及確認歇業或重複而移除的資料，最近更新 ${lastDate}。`}
       />
 
-      <header className="container mx-auto px-4 pt-10 md:pt-14 pb-8">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-          <nav className="flex items-center gap-2 text-sm text-neutral-500 mb-5" aria-label="breadcrumb">
-            <Link to="/" className="hover:text-teal-600 transition-colors">首頁</Link>
-            <span className="text-neutral-300">/</span>
-            <Link to="/courts" className="hover:text-teal-600 transition-colors">球場地圖</Link>
-            <span className="text-neutral-300">/</span>
-            <span className="text-neutral-800 font-medium">球場動態</span>
-          </nav>
-
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-3">球場動態</h1>
-          <p className="text-neutral-600 leading-relaxed max-w-2xl mb-6">
-            台灣的匹克球場一個月就能多出十幾座，舊資料也常有地址或位置對不上。這裡記錄本站每一次新增、修正與移除，每筆都經過查證才上線；資料寫「待查證」的地方，代表場館官方還沒公告。
-          </p>
-
-          <div className="flex flex-wrap gap-2">
-            {total !== null && total > 0 && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 border border-teal-100 rounded-full text-sm text-neutral-700 shadow-sm">
-                <span className="w-2 h-2 bg-teal-500 rounded-full" />
-                目前收錄 {total} 座
-              </span>
-            )}
-            {monthStats && monthStats.added > 0 && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 border border-emerald-100 rounded-full text-sm text-neutral-700 shadow-sm">
-                <span className="w-2 h-2 bg-emerald-500 rounded-full" />
-                {Number(monthStats.month.slice(5))} 月新增 {monthStats.added} 座
-              </span>
-            )}
-            {monthStats && monthStats.corrected > 0 && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 border border-sky-100 rounded-full text-sm text-neutral-700 shadow-sm">
-                <span className="w-2 h-2 bg-sky-500 rounded-full" />
-                {Number(monthStats.month.slice(5))} 月修正 {monthStats.corrected} 座
-              </span>
-            )}
-            <Link
-              to="/data-method"
-              className="inline-flex items-center px-3 py-1.5 bg-white border border-neutral-200 rounded-full text-sm text-neutral-600 hover:border-teal-300 hover:text-teal-700 transition-colors"
-            >
-              我們怎麼查證 →
-            </Link>
-          </div>
-        </motion.div>
-      </header>
+      <PageHero title="球場動態" lead="新開、搬家、歇業都記在這裡，每筆都查證過才上線；寫「待查證」的，去之前先打電話確認。">
+        <HeroStats
+          items={[
+            { n: total ?? 0, label: '座收錄中' },
+            { n: monthStats?.added ?? 0, label: `座在 ${Number(monthStats?.month.slice(5))} 月新增` },
+            { n: monthStats?.corrected ?? 0, label: `座在 ${Number(monthStats?.month.slice(5))} 月修正` },
+          ]}
+        />
+      </PageHero>
+      <div className="h-8 md:h-10" />
 
       <div className="container mx-auto px-4 pb-16">
         <div className="max-w-3xl">

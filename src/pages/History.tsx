@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 import { HISTORY_TIMELINE, RULE_EVOLUTION, type HistoryEvent } from '../data/historyData';
 import { Link } from 'react-router-dom';
@@ -22,26 +23,11 @@ const History = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white via-neutral-50/30 to-white">
+    <div className="min-h-screen bg-white">
       <SEOHead page="history" />
 
-      <section className="pt-20 pb-12 md:pt-28 md:pb-16">
-        <div className="container mx-auto px-4 max-w-5xl text-center">
-          <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-emerald-600 bg-emerald-50 px-4 py-1.5 rounded-full mb-6">
-            History · 1965 - 2026
-          </span>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-black text-neutral-900 mb-4 tracking-tight leading-tight"
-          >
-            匹克球 60 年<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-blue-500">編年史</span>
-          </motion.h1>
-          <p className="text-base md:text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-            從 1965 年華盛頓州一個後院發明的遊戲，到 2026 年全球千萬人的運動。{HISTORY_TIMELINE.length} 個關鍵事件 × {RULE_EVOLUTION.length} 次規則演變。
-          </p>
-        </div>
-      </section>
+      <PageHero title="匹克球編年史" lead={`從 1965 年華盛頓州的一個後院，到今天的職業聯賽。${HISTORY_TIMELINE.length} 個大事，${RULE_EVOLUTION.length} 次規則改變。`} />
+<div className="h-8 md:h-10" />
 
       <section className="container mx-auto px-4 max-w-5xl">
         {/* Tabs */}
@@ -94,8 +80,8 @@ const History = () => {
                   return (
                     <motion.div
                       key={i}
-                      initial={{ opacity: 0, x: isEven ? -30 : 30 }}
-                      whileInView={{ opacity: 1, x: 0 }}
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5 }}
                       className={`relative pl-20 md:pl-0 md:grid md:grid-cols-2 md:gap-10 ${isEven ? '' : 'md:flex-row-reverse'}`}

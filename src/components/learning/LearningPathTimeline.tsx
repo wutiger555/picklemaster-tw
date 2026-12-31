@@ -2,9 +2,19 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { learningPaths } from '../../data/learning-modules';
 
+const DONE_KEY = 'pm-learning-done';
+const loadDone = (): Set<string> => {
+  try {
+    const v: unknown = JSON.parse(localStorage.getItem(DONE_KEY) ?? '[]');
+    return new Set(Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+  } catch {
+    return new Set();
+  }
+};
+
 export default function LearningPathTimeline() {
   const [selectedPath, setSelectedPath] = useState<string | null>(null);
-  const [completedLessons, setCompletedLessons] = useState<Set<string>>(new Set());
+  const [completedLessons, setCompletedLessons] = useState<Set<string>>(loadDone);
   const [expandedLesson, setExpandedLesson] = useState<string | null>(null);
 
   const handleLessonComplete = (lessonId: string, e: React.MouseEvent) => {
@@ -16,6 +26,11 @@ export default function LearningPathTimeline() {
       newCompleted.add(lessonId);
     }
     setCompletedLessons(newCompleted);
+    try {
+      localStorage.setItem(DONE_KEY, JSON.stringify([...newCompleted]));
+    } catch {
+      // 無痕模式存不了就只留在這次瀏覽
+    }
   };
 
   const toggleLessonExpand = (lessonId: string) => {

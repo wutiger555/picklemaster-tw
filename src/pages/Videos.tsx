@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 import { VIDEO_TUTORIALS, VIDEO_CATEGORIES, VIDEO_LEVELS, type VideoCategory, type VideoLevel, type VideoTutorial } from '../data/videosData';
 
@@ -67,26 +68,11 @@ const Videos = () => {
   }, [categoryFilter, levelFilter]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white via-neutral-50/30 to-white">
+    <div className="min-h-screen bg-white">
       <SEOHead page="videos" />
 
-      <section className="pt-20 pb-12 md:pt-28 md:pb-16">
-        <div className="container mx-auto px-4 max-w-5xl text-center">
-          <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-red-600 bg-red-50 px-4 py-1.5 rounded-full mb-6">
-            Video Tutorials · {VIDEO_TUTORIALS.length} 支精選
-          </span>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-black text-neutral-900 mb-4 tracking-tight leading-tight"
-          >
-            匹克球<span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-pink-500">教學影片中心</span>
-          </motion.h1>
-          <p className="text-base md:text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-            精選 YouTube 國際名師教學影片：Briones、Pickleball University、Enhance Pickleball 等。每支附中文解說與推薦理由。
-          </p>
-        </div>
-      </section>
+      <PageHero title="匹克球教學影片" lead={`${VIDEO_TUTORIALS.length} 支國外名師的教學，每支都附中文重點和推薦理由。`} />
+<div className="h-8 md:h-10" />
 
       <section className="container mx-auto px-4 max-w-7xl">
         <div className="bg-white rounded-2xl shadow-sm border border-neutral-100 p-4 mb-6 space-y-3">

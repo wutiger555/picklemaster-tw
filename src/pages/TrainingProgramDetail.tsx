@@ -150,7 +150,7 @@ const TrainingProgramDetail = () => {
         </div>
 
         {/* Week selector */}
-        <div className="bg-white rounded-2xl border border-neutral-100 p-3 mb-6 sticky top-20 z-30 shadow-sm">
+        <div className="bg-white rounded-2xl border border-neutral-100 p-3 mb-6 sticky top-[72px] z-30 shadow-sm">
           <div className="flex gap-2 overflow-x-auto pb-1">
             {program.weeks.map((w, i) => (
               <button

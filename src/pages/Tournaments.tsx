@@ -1,6 +1,9 @@
+import { Link } from 'react-router-dom';
+import { ROUTES } from '../utils/constants';
 import { useMemo, useState } from 'react';
 import { m, LazyMotion, domAnimation } from 'framer-motion';
 import { TOURNAMENTS_2026, type Tournament, type TournamentLevel, TAIWAN_PICKLEBALL_STATS_2026 } from '../data/tournamentsData';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 
 const LEVEL_FILTERS: Array<{ key: 'all' | TournamentLevel; label: string }> = [
@@ -113,56 +116,13 @@ const Tournaments = () => {
   return (
     <LazyMotion features={domAnimation}>
       <SEOHead page="tournaments" />
-      <div className="min-h-screen bg-gradient-to-b from-white via-neutral-50/30 to-white">
-        {/* Hero */}
-        <section className="relative pt-20 pb-12 md:pt-28 md:pb-16 overflow-hidden">
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-emerald-400/10 rounded-full blur-[120px] -translate-y-1/3 translate-x-1/3" />
-            <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[100px]" />
-          </div>
-
-          <div className="container mx-auto px-4 relative z-10 max-w-6xl">
-            <m.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-center"
-            >
-              <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-emerald-600 bg-emerald-50 px-4 py-1.5 rounded-full mb-6">
-                Tournaments · 2026 Season
-              </span>
-              <h1 className="text-4xl md:text-6xl font-black text-neutral-900 mb-4 tracking-tight leading-tight">
-                2026 台灣匹克球<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-blue-500">賽事總覽</span>
-              </h1>
-              <p className="text-base md:text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-                涵蓋 CTPF 全年認證賽事、國際積分賽、區域邀請賽與公益賽。
-                完整掌握報名截止、場地、組別與獎金資訊。
-              </p>
-            </m.div>
-
-            {/* Stats */}
-            <m.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto"
-            >
-              {[
-                { label: '2026 年度賽事', value: TOURNAMENTS_2026.length, suffix: '場' },
-                { label: '即將開打', value: upcomingCount, suffix: '場' },
-                { label: '全台球友', value: '120', suffix: '萬人' },
-                { label: '認證教練', value: TAIWAN_PICKLEBALL_STATS_2026.certifiedCoaches, suffix: '人' },
-              ].map((s, i) => (
-                <div key={i} className="bg-white border border-neutral-100 rounded-2xl p-5 text-center shadow-sm">
-                  <div className="text-3xl md:text-4xl font-black text-neutral-900">
-                    {s.value}<span className="text-base font-bold text-neutral-500 ml-1">{s.suffix}</span>
-                  </div>
-                  <div className="text-xs text-neutral-500 font-semibold uppercase tracking-wider mt-1">{s.label}</div>
-                </div>
-              ))}
-            </m.div>
-          </div>
-        </section>
+      <div className="min-h-screen bg-white">
+        <PageHero title="台灣匹克球賽事" lead={upcomingCount ? `還有 ${upcomingCount} 場可以看、可以報名。協會認證賽、國際積分賽、區域邀請賽都在這裡。` : '2026 年的賽事都打完了。勾「顯示已結束賽事」可以回顧整年賽程。'}>
+          <Link to={ROUTES.AEPL} className="inline-flex h-12 items-center rounded-full bg-ball px-6 text-[17px] font-bold text-ink hover:bg-white">
+            看 AEPL 職業聯賽戰報
+          </Link>
+        </PageHero>
+        <div className="h-8 md:h-10" />
 
         {/* Filters */}
         <section className="container mx-auto px-4 max-w-6xl">

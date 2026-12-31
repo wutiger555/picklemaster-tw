@@ -9,6 +9,8 @@ import { useGeolocation } from '../hooks/useGeolocation';
 import { distanceKm, formatDistance } from '../utils/geo';
 import { courtSlug } from '../utils/slugify';
 import { getCityByName } from '../utils/cityData';
+import PageHero from '../components/layout/PageHero';
+import HeroStats from '../components/layout/HeroStats';
 import SEOHead from '../components/common/SEOHead';
 import WeatherBadge from '../components/court/WeatherBadge';
 import CourtQuickSheet from '../components/court/CourtQuickSheet';
@@ -408,90 +410,22 @@ const Courts = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50/50 via-white to-orange-50/30">
+    <div className="min-h-screen bg-white">
       <SEOHead page="courts" />
 
-      {/* Hero Header */}
-      <header className="relative overflow-hidden">
-        {/* Decorative Background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute -top-20 -right-20 w-80 h-80 bg-gradient-to-br from-teal-200/30 to-cyan-200/20 rounded-full blur-3xl" />
-          <div className="absolute -bottom-10 -left-10 w-60 h-60 bg-gradient-to-br from-orange-200/30 to-yellow-200/20 rounded-full blur-3xl" />
-          {/* Pickleball pattern */}
-          <div className="absolute top-10 right-10 opacity-5">
-            <PickleballIcon className="w-32 h-32 text-teal-900" />
-          </div>
-        </div>
-
-        <div className="container mx-auto px-4 py-10 md:py-14 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="flex items-center gap-3 mb-3">
-              <motion.div
-                whileHover={{ rotate: 180 }}
-                transition={{ duration: 0.5 }}
-                className="p-2 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-xl shadow-lg shadow-teal-500/25"
-              >
-                <PickleballIcon className="w-6 h-6 text-white" />
-              </motion.div>
-              <span className="text-teal-600 font-semibold text-sm tracking-wide uppercase">Court Finder</span>
-            </div>
-
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-3">
-              全台匹克球場地圖
-            </h1>
-            <p className="text-neutral-600 text-lg max-w-xl mb-6">
-              收錄 {stats.total} 座球場，快速找到適合你的場地開始揮拍
-            </p>
-
-            {/* Quick Stats Pills */}
-            <div className="flex flex-wrap gap-2">
-              <motion.span
-                whileHover={{ scale: 1.05 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 backdrop-blur-sm border border-teal-100 rounded-full text-sm text-neutral-700 shadow-sm"
-              >
-                <span className="w-2 h-2 bg-blue-500 rounded-full" />
-                {stats.indoor} 室內
-              </motion.span>
-              <motion.span
-                whileHover={{ scale: 1.05 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 backdrop-blur-sm border border-teal-100 rounded-full text-sm text-neutral-700 shadow-sm"
-              >
-                <span className="w-2 h-2 bg-emerald-500 rounded-full" />
-                {stats.outdoor} 戶外
-              </motion.span>
-              <motion.span
-                whileHover={{ scale: 1.05 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 backdrop-blur-sm border border-teal-100 rounded-full text-sm text-neutral-700 shadow-sm"
-              >
-                <span className="w-2 h-2 bg-green-400 rounded-full" />
-                {stats.free} 免費
-              </motion.span>
-              {stats.newCourts > 0 && (
-                <motion.span
-                  whileHover={{ scale: 1.05 }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-full text-sm text-orange-700 font-medium shadow-sm"
-                >
-                  <span className="w-2 h-2 bg-orange-500 rounded-full animate-pulse" />
-                  {stats.newCourts} 新場地
-                </motion.span>
-              )}
-              <Link
-                to="/courts/updates"
-                className="inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-neutral-200 rounded-full text-sm text-neutral-600 hover:border-teal-300 hover:text-teal-700 transition-colors"
-              >
-                球場動態 →
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </header>
+      <PageHero title="全台匹克球場地圖" lead={`${stats.total} 座球場，看得到現在有沒有開、會不會下雨。`}>
+        <HeroStats
+          items={[
+            { n: stats.indoor, label: '室內' },
+            { n: stats.outdoor, label: '戶外' },
+            { n: stats.free, label: '免費', to: '/courts/free' },
+            { n: stats.newCourts, label: '新場地', to: '/courts/updates' },
+          ]}
+        />
+      </PageHero>
 
       {/* Toolbar */}
-      <div className="sticky top-[88px] z-30 bg-white border-b border-neutral-200/80 shadow-sm">
+      <div className="sticky top-16 z-30 bg-white border-b border-neutral-200/80 shadow-sm">
         <div className="container mx-auto px-4 py-3">
           <div className="flex flex-col lg:flex-row lg:items-center gap-3">
             {/* Search */}
@@ -741,7 +675,7 @@ const Courts = () => {
               animate={{ opacity: 1, y: 0 }}
               className={mapExpanded
                 ? 'fixed inset-0 z-[60]'
-                : 'lg:col-span-3 xl:col-span-3 lg:sticky lg:top-[170px] lg:self-start isolate'}
+                : 'lg:col-span-3 xl:col-span-3 lg:sticky lg:top-[146px] lg:self-start isolate'}
             >
               <div className={mapExpanded
                 ? 'w-full h-full bg-white'

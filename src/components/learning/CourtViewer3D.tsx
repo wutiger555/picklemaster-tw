@@ -128,21 +128,21 @@ function PickleballCourt({ highlightZone }: { highlightZone: string | null }) {
       </mesh>
 
       {/* 發球區標記 */}
-      {/* 上半場右側（偶數區）*/}
+      {/* 上半場畫面右側（對面球員的左手邊，奇數區）*/}
       <mesh position={[courtWidth / 4, courtLength / 4 - kitchenLength / 2, 0.005]}>
         <planeGeometry args={[courtWidth / 2 - 0.05, courtLength / 2 - kitchenLength]} />
         <meshStandardMaterial
-          color="#60a5fa"
+          color="#34d399"
           opacity={highlightZone === 'service-top-right' ? 0.4 : 0.1}
           transparent
         />
       </mesh>
 
-      {/* 上半場左側（奇數區）*/}
+      {/* 上半場畫面左側（對面球員的右手邊，偶數區）*/}
       <mesh position={[-courtWidth / 4, courtLength / 4 - kitchenLength / 2, 0.005]}>
         <planeGeometry args={[courtWidth / 2 - 0.05, courtLength / 2 - kitchenLength]} />
         <meshStandardMaterial
-          color="#34d399"
+          color="#60a5fa"
           opacity={highlightZone === 'service-top-left' ? 0.4 : 0.1}
           transparent
         />
@@ -324,7 +324,7 @@ const CourtViewer3D = () => {
       positions: [
         { pos: [1.1, 0, -4.0] as [number, number, number], label: '發球方（偶數區）', color: '#3b82f6' },
         { pos: [-1.1, 0, -4.0] as [number, number, number], label: '發球方（奇數區）', color: '#3b82f6' },
-        { pos: [1.1, 0, 3.2] as [number, number, number], label: '接發球方目標區', color: '#22c55e' },
+        { pos: [-1.1, 0, 3.2] as [number, number, number], label: '接發球方目標區', color: '#22c55e' },
       ],
       description: '發球時的站位與規則（最多發球犯規的環節）',
       details: [
@@ -335,8 +335,8 @@ const CourtViewer3D = () => {
             '📊 比分為偶數（0,2,4...），在右側發球區發球',
             '📊 比分為奇數（1,3,5...），在左側發球區發球',
             '↗️ 必須對角線發球到對方對角發球區',
-            '⚠️ 雙打：只有一次發球機會（每方兩人各一次）',
-            '✅ 單打：兩次發球機會（換邊後再發一次）',
+            '⚠️ 雙打：同隊兩人各有一次發球權，都輸掉才換對方發（開局先發的隊伍只有一人）',
+            '✅ 單打：只有一次發球權，輸掉這一分就換對方發',
           ],
         },
         {

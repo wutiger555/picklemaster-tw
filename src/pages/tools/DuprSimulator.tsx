@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import PageHero from '../../components/layout/PageHero';
 import SEOHead from '../../components/common/SEOHead';
 
 // DUPR 簡化演算法（近似）
@@ -47,23 +47,9 @@ const DuprSimulator = () => {
   return (
     <>
       <SEOHead page="tool-dupr" />
-      <div className="min-h-screen bg-gradient-to-b from-white via-neutral-50/30 to-white">
-        <section className="pt-16 pb-8 md:pt-24">
-          <div className="container mx-auto px-4 max-w-4xl">
-            <Link to="/tools" className="inline-flex items-center gap-1 text-sm text-neutral-500 hover:text-emerald-600 mb-6">
-              ← 返回工具
-            </Link>
-            <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-emerald-600 bg-emerald-50 px-4 py-1.5 rounded-full mb-4">
-              Tool · DUPR Simulator
-            </span>
-            <h1 className="text-4xl md:text-5xl font-black text-neutral-900 mb-3 tracking-tight">
-              DUPR 評分模擬器
-            </h1>
-            <p className="text-neutral-600 text-base md:text-lg max-w-2xl">
-              輸入你和對手的 DUPR 評分與比賽結果，預估下一場對你評分的影響。幫助你規劃挑戰對手、評估風險。
-            </p>
-          </div>
-        </section>
+      <div className="min-h-screen bg-white">
+        <PageHero title="DUPR 評分模擬器" lead="輸入你和對手的分數與比賽結果，看這場會讓你的分數怎麼變。" />
+<div className="h-8 md:h-10" />
 
         <div className="container mx-auto px-4 max-w-4xl pb-20">
           <div className="grid md:grid-cols-2 gap-5">

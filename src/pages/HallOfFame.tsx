@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 import { FOUNDERS, PIONEERS, LEGENDS, TAIWAN, type HoFMember } from '../data/hallOfFameData';
 
@@ -41,26 +42,11 @@ const Section = ({ title, members, gradient }: { title: string; members: HoFMemb
 
 const HallOfFame = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white via-neutral-50/30 to-white">
+    <div className="min-h-screen bg-white">
       <SEOHead page="hall-of-fame" />
 
-      <section className="pt-20 pb-12 md:pt-28 md:pb-16">
-        <div className="container mx-auto px-4 max-w-5xl text-center">
-          <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-yellow-600 bg-yellow-50 px-4 py-1.5 rounded-full mb-6">
-            Hall of Fame · 名人堂
-          </span>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-black text-neutral-900 mb-4 tracking-tight leading-tight"
-          >
-            匹克球<span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 via-amber-500 to-orange-500">名人堂</span>
-          </motion.h1>
-          <p className="text-base md:text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-            從 1965 年三位後院父親到 2026 年世界冠軍，致敬讓匹克球走到今日的傳奇人物。
-          </p>
-        </div>
-      </section>
+      <PageHero title="匹克球名人堂" lead="從 1965 年在後院發明這項運動的三位父親，到今天的世界冠軍。" />
+<div className="h-8 md:h-10" />
 
       <div className="container mx-auto px-4 max-w-7xl pb-20">
         <Section title="🌱 創辦人 — 1965 年三位後院父親" members={FOUNDERS} gradient="from-emerald-500 to-teal-500" />

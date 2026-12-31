@@ -4,110 +4,21 @@ import { Link } from 'react-router-dom';
 import { ROUTES } from '../utils/constants';
 import GlassCard from '../components/common/GlassCard';
 import { staggerContainer, staggerItem } from '../utils/animations';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 
 const About = () => {
   usePageTitle('關於我們');
 
-  // 漂浮的匹克球動畫
-  const FloatingBall = ({ delay = 0, duration = 3 }) => (
-    <motion.div
-      className="absolute w-12 h-12 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-primary-300 to-primary-500 opacity-20"
-      style={{
-        boxShadow: 'inset -2px -2px 4px rgba(0,0,0,0.2)',
-      }}
-      animate={{
-        y: [0, -30, 0],
-        x: [0, 20, 0],
-        rotate: [0, 360],
-      }}
-      transition={{
-        duration,
-        repeat: Infinity,
-        delay,
-        ease: 'easeInOut',
-      }}
-    >
-      {/* 球上的孔洞效果 */}
-      <div className="absolute inset-0 grid grid-cols-3 gap-1 p-2">
-        {[...Array(9)].map((_, i) => (
-          <div key={i} className="bg-primary-600 rounded-full opacity-30" />
-        ))}
-      </div>
-    </motion.div>
-  );
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-neutral-50 via-primary-50 to-secondary-50 overflow-hidden">
+    <div className="bg-white">
       <SEOHead page="about" />
-      {/* 背景裝飾球 */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <FloatingBall delay={0} duration={4} />
-        <div className="absolute top-20 right-10">
-          <FloatingBall delay={1} duration={5} />
-        </div>
-        <div className="absolute bottom-20 left-20">
-          <FloatingBall delay={2} duration={6} />
-        </div>
-        <div className="absolute top-1/2 right-1/4">
-          <FloatingBall delay={1.5} duration={4.5} />
-        </div>
-      </div>
-
+      <PageHero
+        title="關於匹克大師"
+        lead="台灣的匹克球網站：學打球、找球場、揪團、玩遊戲都在這裡。"
+        aside={<img src="/logo.png" alt="" className="mx-auto h-52 w-52 object-contain" />}
+      />
       <div className="container mx-auto px-4 py-12 relative z-10">
-        {/* Hero Section - 大 Logo 與標題 */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <motion.div
-            className="mb-8"
-            animate={{
-              rotate: [0, 5, -5, 0],
-            }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          >
-            <img
-              src="/logo.png"
-              alt="Picklemaster Taiwan"
-              className="w-48 h-48 md:w-64 md:h-64 mx-auto drop-shadow-2xl"
-            />
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="font-display text-display-2xl font-black mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary-600 via-secondary-600 to-accent-600"
-          >
-            匹克大師台灣
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="font-display text-heading-xl font-bold text-neutral-700 mb-4"
-          >
-            Picklemaster Taiwan
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7 }}
-            className="text-body-xl text-neutral-600 max-w-3xl mx-auto"
-          >
-            台灣最完整的匹克球學習與社群平台
-          </motion.p>
-        </motion.div>
-
         <div className="max-w-6xl mx-auto space-y-12">
           {/* 我們的使命 */}
           <motion.section
@@ -407,80 +318,20 @@ const About = () => {
             </GlassCard>
           </motion.section>
 
-          {/* Call to Action */}
-          <motion.section
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <div className="relative bg-gradient-to-r from-secondary-500 via-primary-500 to-accent-500 rounded-3xl shadow-neon-primary p-12 overflow-hidden">
-              {/* 裝飾性波浪 */}
-              <div className="absolute inset-0 opacity-10">
-                <svg className="w-full h-full" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                  <motion.path
-                    d="M0,50 C150,80 350,0 600,50 C850,100 1050,20 1200,50 L1200,120 L0,120 Z"
-                    fill="white"
-                    animate={{
-                      d: [
-                        "M0,50 C150,80 350,0 600,50 C850,100 1050,20 1200,50 L1200,120 L0,120 Z",
-                        "M0,50 C150,20 350,100 600,50 C850,0 1050,80 1200,50 L1200,120 L0,120 Z",
-                        "M0,50 C150,80 350,0 600,50 C850,100 1050,20 1200,50 L1200,120 L0,120 Z"
-                      ]
-                    }}
-                    transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-                  />
-                </svg>
-              </div>
-
-              <motion.h2
-                className="font-display text-display-xl font-black text-white mb-6 relative z-10"
-                animate={{
-                  scale: [1, 1.05, 1],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-              >
-                立即開始你的匹克球之旅！
-              </motion.h2>
-              <p className="text-body-xl text-white/90 mb-8 max-w-2xl mx-auto relative z-10">
-                從規則學習到實戰練習，從找球場到交球友，一切都在 Picklemaster Taiwan
-              </p>
-              <div className="flex flex-wrap justify-center gap-4 relative z-10">
-                <Link to={ROUTES.COURTS}>
-                  <motion.button
-                    whileHover={{ scale: 1.1, boxShadow: '0 10px 40px rgba(255,255,255,0.3)' }}
-                    whileTap={{ scale: 0.95 }}
-                    className="px-8 py-4 bg-white text-secondary-600 rounded-full font-display font-black text-heading-md shadow-elevated-lg hover:shadow-elevated-xl transition-all duration-300"
-                  >
-                    🗺️ 尋找附近球場
-                  </motion.button>
-                </Link>
-                <Link to={ROUTES.LEARNING_PATHS}>
-                  <motion.button
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="px-8 py-4 bg-white/20 backdrop-blur-sm text-white border-2 border-white rounded-full font-display font-black text-heading-md hover:bg-white/30 transition-all duration-300"
-                  >
-                    📚 開始學習
-                  </motion.button>
-                </Link>
-                <Link to={ROUTES.GAME}>
-                  <motion.button
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="px-8 py-4 bg-white/20 backdrop-blur-sm text-white border-2 border-white rounded-full font-display font-black text-heading-md hover:bg-white/30 transition-all duration-300"
-                  >
-                    🎮 玩互動遊戲
-                  </motion.button>
-                </Link>
-              </div>
+          <section className="bg-turf-dark px-6 py-10 text-white md:px-10">
+            <h2 className="font-round text-[32px] leading-tight">現在就去打一場</h2>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link to={ROUTES.COURTS} className="inline-flex h-12 items-center rounded-full bg-ball px-6 text-[17px] font-bold text-ink hover:bg-white">
+                找附近的球場
+              </Link>
+              <Link to={ROUTES.NEWCOMER_GUIDE} className="inline-flex h-12 items-center rounded-full border-2 border-white px-6 text-[17px] font-bold hover:bg-white hover:text-ink">
+                我是新手
+              </Link>
+              <Link to={ROUTES.GAME} className="inline-flex h-12 items-center rounded-full border-2 border-white px-6 text-[17px] font-bold hover:bg-white hover:text-ink">
+                先玩遊戲
+              </Link>
             </div>
-          </motion.section>
+          </section>
 
           {/* 開發者資訊 */}
           <motion.section

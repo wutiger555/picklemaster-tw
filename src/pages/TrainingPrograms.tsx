@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { TRAINING_PROGRAMS, PROGRAM_LEVELS, PROGRAM_FOCUSES, type ProgramLevel, type ProgramFocus } from '../data/trainingProgramsData';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 
 const TrainingPrograms = () => {
@@ -15,26 +16,11 @@ const TrainingPrograms = () => {
   }, [levelFilter, focusFilter]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white via-neutral-50/30 to-white">
+    <div className="min-h-screen bg-white">
       <SEOHead page="training-programs" />
 
-      <section className="pt-20 pb-12 md:pt-28 md:pb-16">
-        <div className="container mx-auto px-4 max-w-5xl text-center">
-          <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-emerald-600 bg-emerald-50 px-4 py-1.5 rounded-full mb-6">
-            Training Programs · {TRAINING_PROGRAMS.length} 套系統菜單
-          </span>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-black text-neutral-900 mb-4 tracking-tight leading-tight"
-          >
-            匹克球<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-blue-500">系統訓練菜單</span>
-          </motion.h1>
-          <p className="text-base md:text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-            從新手 8 週入門到 Reset 大師 4 週，每套菜單都有逐週逐日的具體練習項目。跟著做就會進步。
-          </p>
-        </div>
-      </section>
+      <PageHero title="匹克球訓練菜單" lead={`${TRAINING_PROGRAMS.length} 套課表，每週每天練什麼都排好了。照著打勾就好。`} />
+<div className="h-8 md:h-10" />
 
       <section className="container mx-auto px-4 max-w-6xl">
         <div className="bg-white rounded-2xl shadow-sm border border-neutral-100 p-4 mb-6 space-y-3">

@@ -5,8 +5,8 @@
 // 頁面上所有數字都從 courts.json 即時計算，不寫死 —— 寫死的數字遲早會變成謊話。
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import type { Court, CourtsData } from '../types';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 
 const daysSince = (iso?: string) => {
@@ -76,22 +76,8 @@ const DataMethod = () => {
         }
       />
 
-      <header className="container mx-auto px-4 py-10 md:py-14">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-          <nav className="flex items-center gap-2 text-sm text-neutral-500 mb-5" aria-label="breadcrumb">
-            <Link to="/" className="hover:text-teal-600 transition-colors">首頁</Link>
-            <span className="text-neutral-300">/</span>
-            <span className="text-neutral-800 font-medium">資料方法</span>
-          </nav>
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-4">
-            球場資料怎麼來、怎麼查證
-          </h1>
-          <p className="text-neutral-600 leading-relaxed max-w-2xl">
-            場館會搬家、會漲價、會歇業，而過期的球場資訊比沒有資訊更糟 —— 你會白跑一趟。
-            所以本站每一座球場都人工查證過，並且把查證日期直接標在球場頁上。這頁說明整個流程。
-          </p>
-        </motion.div>
-      </header>
+      <PageHero title="球場資料怎麼來、怎麼查證" lead="場館會搬家、會漲價、會歇業，過期的資訊會讓你白跑一趟。所以每一座都人工查過，查證日期直接標在球場頁上。" />
+      <div className="h-8 md:h-10" />
 
       {stats && (
         <section className="container mx-auto px-4 pb-10">

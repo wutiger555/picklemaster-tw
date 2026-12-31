@@ -6,6 +6,9 @@ import { courtSlug } from '../utils/slugify';
 import { CITY_INFO, getCityBySlug } from '../utils/cityData';
 import { is24h } from '../utils/courtAttributes';
 import CourtCard from '../components/court/CourtCard';
+import TaiwanMini from '../components/court/TaiwanMini';
+import HeroStats from '../components/layout/HeroStats';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 
 const PickleballIcon = ({ className = 'w-6 h-6' }: { className?: string }) => (
@@ -156,78 +159,24 @@ const CityCourts = () => {
       />
 
       {/* Hero */}
-      <header className="relative overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute -top-20 -right-20 w-80 h-80 bg-gradient-to-br from-teal-200/30 to-cyan-200/20 rounded-full blur-3xl" />
-          <div className="absolute -bottom-10 -left-10 w-60 h-60 bg-gradient-to-br from-orange-200/30 to-yellow-200/20 rounded-full blur-3xl" />
-          <div className="absolute top-10 right-10 opacity-5">
-            <PickleballIcon className="w-32 h-32 text-teal-900" />
-          </div>
-        </div>
-
-        <div className="container mx-auto px-4 py-10 md:py-14 relative z-10">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <nav className="flex items-center gap-2 text-sm text-neutral-500 mb-5" aria-label="breadcrumb">
-              <Link to="/" className="hover:text-teal-600 transition-colors">首頁</Link>
-              <span className="text-neutral-300">/</span>
-              <Link to="/courts" className="hover:text-teal-600 transition-colors">球場地圖</Link>
-              <span className="text-neutral-300">/</span>
-              <span className="text-neutral-800 font-medium">{cityInfo.city}</span>
-            </nav>
-
-            <div className="flex items-center gap-3 mb-3">
-              <motion.div
-                whileHover={{ rotate: 180 }}
-                transition={{ duration: 0.5 }}
-                className="p-2 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-xl shadow-lg shadow-teal-500/25"
-              >
-                <PickleballIcon className="w-6 h-6 text-white" />
-              </motion.div>
-              <span className="text-teal-600 font-semibold text-sm tracking-wide uppercase">City Guide · {cityInfo.slug.replace('-', ' ')}</span>
-            </div>
-
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-3">
-              {cityInfo.city}匹克球場地圖
-              {cityCourts.length > 0 && (
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-cyan-500">｜{cityCourts.length} 座</span>
-              )}
-            </h1>
-            <p className="text-neutral-600 leading-relaxed max-w-2xl mb-6">{cityInfo.intro}</p>
-
-            {/* Stats Pills */}
-            {cityCourts.length > 0 && (
-              <div className="flex flex-wrap gap-2 mb-6">
-                <motion.span whileHover={{ scale: 1.05 }} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 backdrop-blur-sm border border-teal-100 rounded-full text-sm text-neutral-700 shadow-sm">
-                  <span className="w-2 h-2 bg-emerald-500 rounded-full" />
-                  {stats.indoor} 室內
-                </motion.span>
-                <motion.span whileHover={{ scale: 1.05 }} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 backdrop-blur-sm border border-teal-100 rounded-full text-sm text-neutral-700 shadow-sm">
-                  <span className="w-2 h-2 bg-sky-500 rounded-full" />
-                  {stats.outdoor} 戶外/風雨
-                </motion.span>
-                <motion.span whileHover={{ scale: 1.05 }} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 backdrop-blur-sm border border-teal-100 rounded-full text-sm text-neutral-700 shadow-sm">
-                  <span className="w-2 h-2 bg-green-400 rounded-full" />
-                  {stats.free} 免費
-                </motion.span>
-                {stats.open24h > 0 && (
-                  <motion.span whileHover={{ scale: 1.05 }} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-violet-50 to-purple-50 border border-violet-200 rounded-full text-sm text-violet-700 font-medium shadow-sm">
-                    <span className="w-2 h-2 bg-violet-500 rounded-full animate-pulse" />
-                    {stats.open24h} 座 24 小時
-                  </motion.span>
-                )}
-              </div>
-            )}
-
-            <Link
-              to="/courts"
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-xl text-sm font-bold shadow-lg shadow-teal-500/25 hover:shadow-teal-500/40 hover:-translate-y-0.5 transition-all"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4M9 7l6-3" /></svg>
-              互動地圖找{cityInfo.shortName}球場（含即時天氣）
-            </Link>
-          </motion.div>
-        </div>
-      </header>
+      <PageHero
+        title={`${cityInfo.city}匹克球場地圖`}
+        lead={cityInfo.intro}
+        aside={<TaiwanMini city={cityInfo.city} className="mx-auto hidden h-72 md:block" />}
+      >
+        <HeroStats
+          items={[
+            { n: stats.indoor, label: '室內' },
+            { n: stats.outdoor, label: '戶外、風雨' },
+            { n: stats.free, label: '免費' },
+            { n: stats.open24h, label: '24 小時' },
+          ]}
+        />
+        <Link to="/courts" className="mt-5 inline-flex h-12 items-center rounded-full bg-ball px-6 text-[17px] font-bold text-ink hover:bg-white">
+          在互動地圖上找，含即時天氣
+        </Link>
+      </PageHero>
+      <div className="h-8 md:h-10" />
 
       {/* Court list */}
       <div className="container mx-auto px-4 pb-12">

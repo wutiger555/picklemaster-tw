@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { usePageTitle } from '../hooks/usePageTitle';
 import GlassCard from '../components/common/GlassCard';
 import { staggerContainer, staggerItem } from '../utils/animations';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 
 const Resources = () => {
@@ -125,40 +126,8 @@ const Resources = () => {
     <div className="min-h-screen bg-gradient-to-br from-neutral-50 via-primary-50 to-secondary-50">
       <SEOHead page="resources" />
       {/* Header Section */}
-      <section className="relative bg-gradient-to-r from-primary-500 via-secondary-500 to-accent-500 text-white py-20 overflow-hidden">
-        {/* Decorative wave */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg className="w-full h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <motion.path
-              d="M0,50 C150,80 350,0 600,50 C850,100 1050,20 1200,50 L1200,120 L0,120 Z"
-              fill="white"
-              animate={{
-                d: [
-                  "M0,50 C150,80 350,0 600,50 C850,100 1050,20 1200,50 L1200,120 L0,120 Z",
-                  "M0,50 C150,20 350,100 600,50 C850,0 1050,80 1200,50 L1200,120 L0,120 Z",
-                  "M0,50 C150,80 350,0 600,50 C850,100 1050,20 1200,50 L1200,120 L0,120 Z"
-                ]
-              }}
-              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </svg>
-        </div>
-
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="space-y-4"
-          >
-            <h1 className="font-display text-display-2xl font-black mb-4">
-              學習資源
-            </h1>
-            <p className="text-body-xl text-white/90 max-w-2xl mx-auto">
-              精選優質資源，助你快速成長
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero title="匹克球協會與社群資源" lead="官方組織、規則文件、社群和延伸閱讀，都整理在這裡。" />
+<div className="h-8 md:h-10" />
 
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-6xl mx-auto space-y-16">

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { PLAYERS, PLAYER_CATEGORIES, type PlayerCategory, type Player } from '../data/playersData';
@@ -81,23 +82,8 @@ const ProPlayers = () => {
         customDescription={`認識 ${PLAYERS.length}+ 位世界頂級匹克球選手。Ben Johns、Anna Leigh Waters、Federico Staksrud 等 PPA、MLP 頂尖選手的裝備、戰績、打法完整解析。`}
       />
 
-      <section className="pt-20 pb-12 md:pt-28 md:pb-16">
-        <div className="container mx-auto px-4 max-w-5xl text-center">
-          <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-emerald-600 bg-emerald-50 px-4 py-1.5 rounded-full mb-6">
-            Pro Players · {PLAYERS.length}+ 位頂級選手
-          </span>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-black text-neutral-900 mb-4 tracking-tight leading-tight"
-          >
-            世界頂尖<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-blue-500">匹克球選手</span>
-          </motion.h1>
-          <p className="text-base md:text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-            PPA Tour、MLP 職業聯賽頂尖選手，加上亞洲區（日本、越南、中國、台灣）代表人物。裝備、戰績、打法、招牌技巧一次掌握。
-          </p>
-        </div>
-      </section>
+      <PageHero title="世界頂尖匹克球選手" lead="PPA、MLP 的明星，加上日本、越南、中國和台灣的代表人物。看打法、戰績和他們用的拍。" />
+<div className="h-8 md:h-10" />
 
       <section className="container mx-auto px-4 max-w-6xl">
         <div className="flex flex-wrap gap-2 mb-6 bg-white rounded-2xl p-3 shadow-sm border border-neutral-100 justify-center">

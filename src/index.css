@@ -1,10 +1,19 @@
+@import './styles/skin.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   body {
-    @apply bg-white text-gray-900;
+    @apply bg-white text-ink;
+  }
+
+  /* 全站鍵盤焦點：球黃外圈＋墨色內圈，在綠、藍、白底上都看得見 */
+  html:not([data-skin='game']) :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 3px solid #10263D;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #E4F03F;
   }
 }
 
@@ -61,3 +70,50 @@
   background: #fff; border: 3px solid #171717;
 }
 .play-range:focus-visible::-webkit-slider-thumb { outline: 3px solid #14b8a6; outline-offset: 2px; }
+
+/* 尊重「減少動態效果」：循環動畫全部停下，轉場縮到看不出來 */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-skin='game']) :is(*, *::before, *::after) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* 滑桿的把手是一顆球 */
+.ball-range {
+  appearance: none;
+  height: 34px;
+  background: transparent;
+  cursor: pointer;
+}
+.ball-range::-webkit-slider-runnable-track {
+  height: 10px;
+  border: 2px solid #10263d;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #2c7a57 var(--fill, 0%), #fff var(--fill, 0%));
+}
+.ball-range::-moz-range-track {
+  height: 8px;
+  border: 2px solid #10263d;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #2c7a57 var(--fill, 0%), #fff var(--fill, 0%));
+}
+.ball-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  margin-top: -13px;
+  border: 3px solid #10263d;
+  border-radius: 50%;
+  background: #e4f03f;
+}
+.ball-range::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border: 3px solid #10263d;
+  border-radius: 50%;
+  background: #e4f03f;
+}

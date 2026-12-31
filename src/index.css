@@ -148,3 +148,11 @@
     mask-image: linear-gradient(90deg, transparent, #000 46%);
   }
 }
+/* 滑桿：場線上的一顆球 */
+.ball-range { -webkit-appearance: none; appearance: none; height: 44px; background: transparent; cursor: grab; }
+.ball-range::-webkit-slider-runnable-track { height: 5px; background: #10263d; }
+.ball-range::-moz-range-track { height: 5px; background: #10263d; }
+.ball-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 34px; height: 34px; margin-top: -14.5px; border-radius: 99px; background: #e4f03f; border: 4px solid #10263d; }
+.ball-range::-moz-range-thumb { width: 26px; height: 26px; border-radius: 99px; background: #e4f03f; border: 4px solid #10263d; }
+@keyframes paddle-in { from { transform: rotate(9deg) translateY(12px); } }
+@media (prefers-reduced-motion: no-preference) { .paddle-in { animation: paddle-in 0.35s cubic-bezier(0.2, 0.8, 0.3, 1.2); } }

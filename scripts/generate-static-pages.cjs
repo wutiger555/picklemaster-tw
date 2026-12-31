@@ -751,8 +751,8 @@ pageSEO['play'] = {
 
 pageSEO['court-tour'] = {
     title: '走進球場｜用 3D 逛台灣的匹克球場',
-    description: '把青年公園、臺中車站、鹿江光電球場、新生公園搬進瀏覽器，走進去逛、看球員對打，找找藏在場邊的製作紀錄。',
-    keywords: '匹克球場 3D,青年公園匹克球,臺中車站匹克球,鹿江光電球場,新生公園匹克球',
+    description: '把青年公園、臺中車站、鹿江光電球場、新生公園搬進瀏覽器，走進去逛、看球員對打，找找藏在場邊的製作紀錄。3D 模型可以免費下載。',
+    keywords: '匹克球場 3D,匹克球 3D 模型下載,青年公園匹克球,臺中車站匹克球,鹿江光電球場,新生公園匹克球',
 };
 
 pageSEO['data-method'] = {
@@ -2008,7 +2008,7 @@ async function generateStaticPages() {
                     ...(() => {
                         const { TOUR } = loadTsModule('src/components/court-tour/courts.ts');
                         return {
-                            intro: `${TOUR.length} 座台灣的匹克球場，用 3D 走進去逛：可以從場邊、高處看球員對打，也可以走進場裡。每座球場的場邊藏了 3 顆小黃球，點開是當初的製作紀錄。`,
+                            intro: `${TOUR.length} 座台灣的匹克球場，用 3D 走進去逛：可以從場邊、高處看球員對打，也可以走進場裡。每座球場的場邊藏了 3 顆小黃球，點開是當初的製作紀錄。球場和兩位球員的 3D 模型可以免費下載，用 CC BY 4.0 授權，註明出處就能使用、修改，商業用途也可以。`,
                             termsHeading: '可以逛的球場',
                             terms: TOUR.map(c => ({ t: c.name, meta: c.place, d: c.about })),
                         };

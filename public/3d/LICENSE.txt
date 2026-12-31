@@ -1,29 +1,57 @@
-3D files on picklemastertw.com
-==============================
+匹克球硬邦幫 Pickle Gang 3D 模型：授權說明
+https://picklemastertw.com/court-tour/
+============================================================
 
-man.glb, woman.glb   players from our app Pickle Gang (匹克球硬邦幫). The bodies are based on Meta MHR; notice and licence below.
-venue/*.glb          courts from the same app, modelled by us from public photos and aerial images.
-                     Surface textures come from Poly Haven and ambientCG, both CC0 1.0.
+© 2026 Picklemaster TW
 
-The licence below covers the MHR-based player bodies only. Everything else is (c) PickleMaster TW; no licence to
-reuse those parts has been granted yet. Exported with scripts/3d-assets in the site repository.
+這些模型用「創用 CC 姓名標示 4.0 國際」(CC BY 4.0) 授權。
+任何人都可以下載、使用、修改、再散布，商業用途也可以，但要註明出處，有改過要說明。
+授權全文：https://creativecommons.org/licenses/by/4.0/legalcode.zh-hant
 
-------------------------------------------------------------------------------------------------------------
+請這樣標示：
+  「匹克球硬邦幫 Pickle Gang」3D 模型，Picklemaster TW（picklemastertw.com），CC BY 4.0
 
-Player bodies in this folder (man.glb, woman.glb) are based on MHR (Momentum Human Rig)
+適用範圍
+  球員  man、woman（身體本身除外，見下）
+  球場  youth_park、taichung_station、lukang_lujiang、rosegarden
+
+不在 CC BY 4.0 範圍內的部分
+  1. 球員的身體改自 Meta MHR (Momentum Human Rig)，照原本的 Apache License 2.0 授權，全文在最後。
+  2. 地面、樹皮等材質加工自 Poly Haven 和 ambientCG，原素材是 CC0，沒有使用限制。
+  3. 網站上看到的新生公園裡有路人，改自 Quaternius 的人體模型 (CC0)。下載版沒有放。
+  4. 「匹克球硬邦幫」「Pickle Gang」「HARDBONE」的名稱和標誌，以及模型裡出現的場館名稱，
+     不包含商標授權。請不要讓人以為我們或這些場館替你的作品背書。
+
+招牌上的字使用 Noto Sans TC (SIL Open Font License 1.1)。
+球場照公開照片和空拍圖重建，部分尺寸是估計的，不能當施工或測量依據。
+
+------------------------------------------------------------
+English summary
+
+(c) 2026 Picklemaster TW. Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+Credit: "Pickle Gang 3D models by Picklemaster TW (picklemastertw.com), CC BY 4.0". Say if you changed them.
+
+Not covered by CC BY 4.0: the player bodies, which are based on Meta MHR under the Apache License 2.0
+(notice and full text below); surface textures made from Poly Haven and ambientCG materials (CC0);
+bystanders in the web version of rosegarden, based on Quaternius (CC0); names, logos and trademarks.
+
+------------------------------------------------------------
+MHR notice
+
+Player bodies (man, woman) are based on MHR (Momentum Human Rig)
 Copyright (c) Meta Platforms, Inc. and affiliates.
 https://github.com/facebookresearch/MHR
 Licensed under the Apache License, Version 2.0. The full licence text follows below.
 
-Changes made for this game: body proportions and face shape; the skeleton was reduced from 127 to 79 joints
-(83 with the ponytail) and the skin weights were recomputed; pose-dependent corrections were compressed to
-24 shapes; eyes, eyelids, eyelashes, mouth interior and facial expressions were rebuilt; the skin hidden
-under the clothes was removed.
+Changes made: body proportions and face shape; the skeleton was reduced from 127 to 79 joints (83 with the
+ponytail) and the skin weights were recomputed; pose-dependent corrections were compressed to 24 shapes, of
+which 10 are kept here; eyes, eyelids, eyelashes, mouth interior and facial expressions were rebuilt; the
+skin hidden under the clothes was removed; converted to glTF.
 
-Hair, clothes, shoes, wristbands, paddles, all textures and all motions are
-original work made for this game. No motion capture data was used.
+Hair, clothes, shoes, wristbands, paddles, textures and motions are original work. No motion capture data was used.
 
-------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------
 
                                  Apache License
                            Version 2.0, January 2004

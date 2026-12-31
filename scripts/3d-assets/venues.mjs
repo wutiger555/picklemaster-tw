@@ -1,6 +1,6 @@
 /**
  * 把 APP（匹克球硬邦幫）的球場模型整理成網站用的檔案：藏三顆寫著製作紀錄的小球、寫進出處，再壓縮。
- * 用法：node scripts/3d-assets/venues.mjs <APP 專案的 assets/venue> <輸出資料夾>
+ * 用法：node scripts/3d-assets/venues.mjs <APP 專案的 assets/venue> <網站版輸出資料夾> <下載版輸出資料夾> <garden_sign.py 畫的立牌.png>
  * 需要 @gltf-transform/core、extensions、functions、meshoptimizer、sharp（在別的資料夾裝好，用 NODE_PATH 或把這支檔案複製過去跑）
  */
 import { NodeIO } from '@gltf-transform/core';
@@ -8,6 +8,8 @@ import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extension
 import { textureCompress, quantize, reorder, prune, dedup } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
 import sharp from 'sharp';
+import { readFileSync } from 'node:fs';
+import { credit, plain } from './share.mjs';
 
 /** at：[x, z, 從多高往下找落點]，小球會放在那裡最高的表面上 */
 const NOTES = {
@@ -33,7 +35,7 @@ const NOTES = {
   ],
 };
 
-const [, , src, out] = process.argv;
+const [, , src, out, dl, sign] = process.argv;
 await MeshoptEncoder.ready;
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
 
@@ -84,26 +86,86 @@ const ball = (doc, mat) => {
   return doc.createMesh('note_ball').addPrimitive(doc.createPrimitive().setAttribute('POSITION', pos).setAttribute('NORMAL', nrm).setIndices(idx).setMaterial(mat));
 };
 
-await Promise.all(Object.entries(NOTES).map(async ([id, notes]) => {
+/** 下載版附上場線和球網（網站是自己畫的）。顏色跟 src/components/court-tour/courts.ts 一致 */
+const LOOK = {
+  youth_park: { court: '#49775f', kitchen: '#49775f', line: '#ecebe0', kitchenLine: '#f2c230' },
+  taichung_station: { court: '#39477e', kitchen: '#4a5a99', line: '#f2f2ef' },
+  lukang_lujiang: { court: '#334b8d', kitchen: '#516438', line: '#f3f3e8' },
+  rosegarden: { apron: ['#3f6f58', 4.548, 22.5], court: '#3f6f58', kitchen: '#3f6f58', line: '#f2c230' },
+};
+const addCourt = async (doc, scene, look) => {
+  const buf = doc.getRoot().listBuffers()[0];
+  const mats = {};
+  const linear = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  const paint = (h) => (mats[h] ??= doc.createMaterial(`court_${h.slice(1)}`).setBaseColorFactor([...linear(h), 1]).setRoughnessFactor(0.9).setMetallicFactor(0));
+  const group = doc.createNode('pickleball_court');
+  scene.addChild(group);
+  const quad = (name, p, n, mat, uv) => {
+    const acc = (type, arr) => doc.createAccessor().setType(type).setArray(arr).setBuffer(buf);
+    const prim = doc.createPrimitive().setMaterial(mat).setIndices(acc('SCALAR', new Uint16Array([0, 1, 2, 0, 2, 3])))
+      .setAttribute('POSITION', acc('VEC3', new Float32Array(p.flat()))).setAttribute('NORMAL', acc('VEC3', new Float32Array([n, n, n, n].flat())));
+    if (uv) prim.setAttribute('TEXCOORD_0', acc('VEC2', new Float32Array(uv)));
+    group.addChild(doc.createNode(name).setMesh(doc.createMesh(name).addPrimitive(prim)));
+  };
+  const flat = (name, w, l, x, z, y, h) => quad(name, [[x - w / 2, y, z + l / 2], [x + w / 2, y, z + l / 2], [x + w / 2, y, z - l / 2], [x - w / 2, y, z - l / 2]], [0, 1, 0], paint(h));
+  const W = 6.096, L = 13.4112, K = 2.1336, T = 0.0508;
+  if (look.apron) flat('apron', look.apron[1] * 2, look.apron[2] * 2, 0, 0, 0.012, look.apron[0]);
+  flat('court', W, L, 0, 0, 0.018, look.court);
+  flat('kitchen', W, K * 2, 0, 0, 0.023, look.kitchen);
+  for (const s of [-1, 1]) {
+    const n = s < 0 ? 'a' : 'b';
+    flat(`sideline_${n}`, T, L, s * (W - T) / 2, 0, 0.029, look.line);
+    flat(`baseline_${n}`, W, T, 0, s * (L - T) / 2, 0.029, look.line);
+    flat(`kitchen_line_${n}`, W, T, 0, s * (K - T / 2), 0.03, look.kitchenLine ?? look.line);
+    flat(`centerline_${n}`, T, L / 2 - K, 0, s * (L / 2 + K) / 2, 0.029, look.line);
+  }
+  const box = (name, x0, x1, y0, y1, d, h) => {
+    const f = [[x0, x1, d], [x1, x0, -d]];
+    f.forEach(([a, b, z], i) => quad(`${name}_${i}`, [[a, y0, z], [b, y0, z], [b, y1, z], [a, y1, z]], [0, 0, Math.sign(z)], paint(h)));
+    [[x1, 1], [x0, -1]].forEach(([x, s], i) => quad(`${name}_${i + 2}`, [[x, y0, s * d], [x, y0, -s * d], [x, y1, -s * d], [x, y1, s * d]], [s, 0, 0], paint(h)));
+    quad(`${name}_4`, [[x0, y1, d], [x1, y1, d], [x1, y1, -d], [x0, y1, -d]], [0, 1, 0], paint(h));
+  };
+  box('net_post_a', -3.38, -3.32, 0, 0.92, 0.03, '#1b2733');
+  box('net_post_b', 3.32, 3.38, 0, 0.92, 0.03, '#1b2733');
+  box('net_tape', -3.35, 3.35, 0.8425, 0.8975, 0.01, '#ffffff');
+  const png = await sharp({ create: { width: 28, height: 28, channels: 4, background: { r: 12, g: 22, b: 32, alpha: 0 } } })
+    .extend({ top: 2, bottom: 2, left: 2, right: 2, background: { r: 12, g: 22, b: 32, alpha: 1 } }).png().toBuffer();
+  const net = doc.createMaterial('net_mesh').setBaseColorTexture(doc.createTexture('net_mesh').setImage(png).setMimeType('image/png')).setAlphaMode('BLEND').setDoubleSided(true).setRoughnessFactor(1).setMetallicFactor(0);
+  quad('net_mesh', [[-3.35, 0.04, 0], [3.35, 0.04, 0], [3.35, 0.86, 0], [-3.35, 0.86, 0]], [0, 0, 1], net, [0, 20, 150, 20, 150, 0, 0, 0]);
+};
+
+const prepare = async (id, notes, download) => {
   const doc = await io.read(`${src}/${id}.glb`);
   const root = doc.getRoot();
-  Object.assign(root.getAsset(), {
-    copyright: '匹克球硬邦幫 Pickle Gang。模型自製；地面與植物貼圖來自 Poly Haven、ambientCG（CC0）',
-    extras: { made_by: '匹克球硬邦幫 Pickle Gang', site: 'https://picklemastertw.com', hint: '場邊藏了三顆小黃球（note_1～note_3），每一顆的 extras 裡都有一段製作紀錄' },
-  });
+  const people = root.listMaterials().some((m) => m.getName().startsWith('Ppl')) && !download;
+  Object.assign(root.getAsset(), credit(`模型自製；地面與植物貼圖加工自 Poly Haven、ambientCG（CC0）${people ? '；路人改自 Quaternius 的人體模型（CC0）' : ''}`,
+    { hint: '場邊藏了三顆小黃球（note_1～note_3），每一顆的 extras 裡都有一段製作紀錄' }));
+  // 立牌換成用 Noto Sans TC（OFL）畫的版本，原本那張用的是系統字型
+  root.listTextures().filter((t) => t.getName() === 'garden_sign').forEach((t) => t.setImage(readFileSync(sign)).setMimeType('image/png'));
+  // 下載版不放路人：人體是別人的作品，不屬於我們能授權的範圍
+  if (download) root.listMeshes().forEach((m) => m.listPrimitives().forEach((p) => p.getMaterial()?.getName().startsWith('Ppl') && p.dispose()));
   const scene = root.listScenes()[0];
+  if (download) await addCourt(doc, scene, LOOK[id]);
   const mat = doc.createMaterial('note_ball').setBaseColorFactor([0.78, 0.86, 0.05, 1]).setRoughnessFactor(0.5).setMetallicFactor(0);
   const mesh = ball(doc, mat);
   notes.forEach((n, i) => {
     const [x, z, from] = n.at;
     const y = surface(doc, x, z, from);
     if (!Number.isFinite(y)) throw new Error(`${id} note_${i + 1} 找不到落點`);
-    console.log(id, i + 1, x, y.toFixed(2), z);
     scene.addChild(doc.createNode(`note_${i + 1}`).setMesh(mesh).setTranslation([x, y + R, z]).setExtras({ title: n.title, text: n.text }));
   });
-  await doc.transform(dedup(), textureCompress({ encoder: sharp, targetFormat: 'webp', quality: 80 }), prune({ keepExtras: true }), 
+  return doc;
+};
+
+await Promise.all(Object.entries(NOTES).map(async ([id, notes]) => {
+  const web = await prepare(id, notes, false);
+  await web.transform(dedup(), textureCompress({ encoder: sharp, targetFormat: 'webp', quality: 80 }), prune({ keepExtras: true }),
     // 場景有一公里寬，座標一量化就差好幾公分、地面會破圖，所以位置保留原精度，只壓其他的
     quantize({ pattern: /^(NORMAL|TANGENT|TEXCOORD|COLOR)/ }), reorder({ encoder: MeshoptEncoder }));
-  doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
-  await io.write(`${out}/${id}.glb`, doc);
+  web.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
+  await io.write(`${out}/${id}.glb`, web);
+
+  const doc = await prepare(id, notes, true);
+  await doc.transform(dedup(), prune({ keepExtras: true }), plain);
+  await io.write(`${dl}/${id}.glb`, doc);
 }));

@@ -9,7 +9,15 @@ srgb=lambda c:np.where(c<=.0031308,c*12.92,1.055*np.clip(c,1e-9,None)**(1/2.4)-.
 ss=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
 mix=lambda a,b,t:a+(b-a)*t
 def hexl(h):return lin([int(h[i:i+2],16)/255 for i in(1,3,5)])
-def T(n):return np.asarray(Image.open(D+n['tex']+'.png').convert('RGBA'),float)/255
+def T(n):
+    a=np.asarray(Image.open(D+n['tex']+'.png').convert('RGBA'),float)/255
+    return plain_shoe(a,n['tex']) if n['tex'].startswith('m_gear_0_') else a
+def plain_shoe(a,n):
+    # 男鞋側邊原本有兩條斜條，容易跟別家品牌的條紋搞混，公開的版本抹掉（鞋面、鞋跟、透氣孔不動）
+    k=np.asarray(Image.open(D+'m_gear_0_mask.png').convert('RGB'))[...,0]>12;h=np.zeros_like(k)
+    for x0,x1 in((240,602),(932,1296)):h[:238,x0:x1]=k[:238,x0:x1]
+    h=np.asarray(Image.fromarray((h*255).astype('u1')).filter(ImageFilter.MaxFilter(9)))>0
+    a=a.copy();a[h,:3]=[0,0,0] if n.endswith('mask') else a[20,200,:3];return a
 def A(v):
     t={'Vector3Array':('f4',3),'Vector2Array':('f4',2),'ColorArray':('f4',4),'Int32Array':('i4',0),'Float32Array':('f4',0),'Vector4Array':('f4',4)}[v['t'][6:]]
     a=np.fromfile(D+v['f']+'.bin',t[0]);return a.reshape(-1,t[1]) if t[1] else a

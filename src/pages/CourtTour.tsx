@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Vector3 } from 'three';
+import Downloads from '../components/court-tour/Downloads';
 import SEOHead from '../components/common/SEOHead';
 import { useInView } from '../hooks/useInView';
 import { hasWebGL, prefersReduced } from '../components/scene3d/ballPath';
@@ -85,7 +86,7 @@ const CourtTour = () => {
 
   return (
     <>
-      <SEOHead title="走進球場" description="把青年公園、臺中車站、鹿江光電球場、新生公園搬進瀏覽器，走進去逛、看球員對打，找找藏在場邊的製作紀錄。" />
+      <SEOHead title="走進球場" description="把青年公園、臺中車站、鹿江光電球場、新生公園搬進瀏覽器，走進去逛、看球員對打，找找藏在場邊的製作紀錄。3D 模型可以免費下載。" />
       <section className="bg-ink text-white">
         <div
           ref={ref}
@@ -206,16 +207,24 @@ const CourtTour = () => {
           {[
             { to: ROUTES.COURTS, label: '找現實中的球場', color: 'bg-turf text-white hover:bg-turf-dark' },
             { to: ROUTES.TECHNIQUES, label: '看這兩位球員示範每一招', color: 'bg-kitchen hover:bg-kitchen-dark' },
+            { to: '#download', label: '下載這些 3D 模型', color: 'bg-ball hover:bg-ball-dark' },
             { to: ROUTES.PICKLE_GANG, label: '認識這款 APP', color: 'bg-neutral-100 hover:bg-ball' },
           ].map((x) => (
             <li key={x.to}>
-              <Link to={x.to} className={`block rounded-2xl px-6 py-5 font-round text-xl transition-colors ${x.color}`}>
-                {x.label}
-              </Link>
+              {x.to.startsWith('#') ? (
+                <a href={x.to} className={`block rounded-2xl px-6 py-5 font-round text-xl transition-colors ${x.color}`}>
+                  {x.label}
+                </a>
+              ) : (
+                <Link to={x.to} className={`block rounded-2xl px-6 py-5 font-round text-xl transition-colors ${x.color}`}>
+                  {x.label}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
       </section>
+      <Downloads />
     </>
   );
 };

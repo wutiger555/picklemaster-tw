@@ -162,9 +162,13 @@ const InteractiveCourt = () => {
       </div>
 
       <div aria-live="polite">
-        <h2 className="font-round text-[28px] leading-tight">{a.title}</h2>
-        <p className="mt-1 text-neutral-600">{a.size}</p>
-        <RuleList rules={a.rules} className="mt-5" />
+        {AREAS.map((x) => (
+          <div key={x.id} hidden={x.id !== id}>
+            <h2 className="font-round text-[28px] leading-tight">{x.title}</h2>
+            <p className="mt-1 text-neutral-600">{x.size}</p>
+            <RuleList rules={x.rules} className="mt-5" />
+          </div>
+        ))}
         <p className="mt-6 text-[15px]">資料來源：USA Pickleball Official Rulebook。球網中央高 34 吋（86 公分），兩側 36 吋（91 公分）。</p>
       </div>
     </div>

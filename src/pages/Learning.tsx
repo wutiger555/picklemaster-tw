@@ -22,7 +22,7 @@ const Learning = () => {
   return (
     <div className="bg-white">
       <SEOHead page="learning" />
-      <PageHero title="學球地圖" lead="站在球場的哪裡，就會用到哪一招。點一個位置，看球怎麼走。">
+      <PageHero title="匹克球教學地圖" lead="站在球場的哪裡，就會用到哪一招。點一個位置，看球怎麼走。">
         <div role="tablist" aria-label="學習內容" className="flex flex-wrap gap-2">
           {TABS.map((t) => (
             <button
@@ -31,7 +31,7 @@ const Learning = () => {
               role="tab"
               id={`tab-${t.id}`}
               aria-selected={tab === t.id}
-              aria-controls="learn-panel"
+              aria-controls={`panel-${t.id}`}
               onClick={() => setTab(t.id)}
               className={`h-11 rounded-full border-2 px-5 font-bold transition-colors ${tab === t.id ? 'border-ball bg-ball text-ink' : 'border-white/70 hover:bg-white/15'}`}
             >
@@ -41,10 +41,12 @@ const Learning = () => {
         </div>
       </PageHero>
 
-      <div id="learn-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="container mx-auto max-w-6xl px-4 py-8 md:py-12">
-        {tab === 'map' && <TechniqueMap />}
-        {tab === 'quiz' && <QuizCard />}
-        {tab === 'course' && <LearningPathTimeline />}
+      <div className="container mx-auto max-w-6xl px-4 py-8 md:py-12">
+        {TABS.map((t) => (
+          <div key={t.id} id={`panel-${t.id}`} role="tabpanel" aria-labelledby={`tab-${t.id}`} hidden={tab !== t.id}>
+            {t.id === 'map' ? <TechniqueMap /> : t.id === 'quiz' ? <QuizCard /> : <LearningPathTimeline />}
+          </div>
+        ))}
       </div>
 
       <section className="bg-kitchen-light">

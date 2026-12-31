@@ -10,6 +10,7 @@ import HeroStats from '../components/layout/HeroStats';
 import PageHero from '../components/layout/PageHero';
 import QaList from '../components/common/QaList';
 import SEOHead from '../components/common/SEOHead';
+import { setJsonLd } from '../utils/initialPage';
 
 const CityCourts = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -118,14 +119,7 @@ const CityCourts = () => {
         },
       ],
     };
-    const old = document.querySelector('script[data-structured="city-courts"]');
-    if (old) old.remove();
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.setAttribute('data-structured', 'city-courts');
-    script.textContent = JSON.stringify(data);
-    document.head.appendChild(script);
-    return () => { script.remove(); };
+    return setJsonLd('city-courts', data).remove;
   }, [cityInfo, cityCourts, faqs]);
 
   if (!cityInfo) {

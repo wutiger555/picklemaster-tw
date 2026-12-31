@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import SEOHead from '../components/common/SEOHead';
 import PageHero from '../components/layout/PageHero';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { SHOW_PLAY_ENTRY } from '../config/zones';
 import { ROUTES } from '../utils/constants';
 
 const yt = (q: string) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
@@ -77,8 +78,8 @@ const Resources = () => {
         <div className="container mx-auto max-w-6xl px-4 py-14 md:py-20">
           <h2 className="font-round text-[36px] leading-[1.1] md:text-[56px] mb-6">找到一起打的人</h2>
           <Rows items={PEOPLE} />
-          <Link to={ROUTES.PLAY} className="mt-8 inline-flex h-12 items-center rounded-full bg-ink px-6 text-[17px] font-bold text-white hover:bg-deck">
-            看這週哪裡有人打
+          <Link to={SHOW_PLAY_ENTRY ? ROUTES.PLAY : ROUTES.COURTS} className="mt-8 inline-flex h-12 items-center rounded-full bg-ink px-6 text-[17px] font-bold text-white hover:bg-deck">
+            {SHOW_PLAY_ENTRY ? '看這週哪裡有人打' : '找離你最近的球場'}
           </Link>
         </div>
       </section>

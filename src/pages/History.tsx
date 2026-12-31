@@ -48,16 +48,20 @@ const History = () => {
       >
         <div className="container mx-auto max-w-6xl px-4 pt-8 md:pt-10">
           <Chips label="大事分類" value={cat} onChange={(c) => (setCat(c), setI(0))} options={CATS.map((c) => ({ value: c, label: c }))} />
-          <div className="grid min-h-[350px] content-center gap-x-10 gap-y-3 py-8 md:min-h-[320px] md:grid-cols-[auto_1fr] md:items-center" aria-live="polite">
-            <p className="font-round text-[88px] leading-none tracking-[-0.04em] tabular-nums text-white md:text-[176px]">{e.year.slice(0, 4)}</p>
-            <div className="max-w-[34em]">
-              <h2 className="font-round text-[28px] leading-tight md:text-4xl">{e.title}</h2>
-              <p className="mt-3 text-[17px] font-medium leading-relaxed md:text-lg">{e.description}</p>
-              <p className="mt-2 font-bold">
-                {e.year.length > 4 && `${+e.year.slice(5)} 月，`}
-                {e.category}
-              </p>
-            </div>
+          <div aria-live="polite">
+            {HISTORY_TIMELINE.map((x) => (
+              <div key={`${x.year}${x.title}`} hidden={x !== e} className={x === e ? 'grid min-h-[350px] content-center gap-x-10 gap-y-3 py-8 md:min-h-[320px] md:grid-cols-[auto_1fr] md:items-center' : ''}>
+                <p className="font-round text-[88px] leading-none tracking-[-0.04em] tabular-nums text-white md:text-[176px]">{x.year.slice(0, 4)}</p>
+                <div className="max-w-[34em]">
+                  <h2 className="font-round text-[28px] leading-tight md:text-4xl">{x.title}</h2>
+                  <p className="mt-3 text-[17px] font-medium leading-relaxed md:text-lg">{x.description}</p>
+                  <p className="mt-2 font-bold">
+                    {x.year.length > 4 && `${+x.year.slice(5)} 月，`}
+                    {x.category}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
         <div className="relative border-t-4 border-white bg-ink text-white">

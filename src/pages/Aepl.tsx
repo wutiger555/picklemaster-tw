@@ -7,6 +7,7 @@ import SeasonRally from '../components/home/SeasonRally';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { plainText } from '../utils/plainText';
 import { AEPL_LEAGUE, AEPL_TEAMS, AEPL_STATIONS, AEPL_PLAYERS_SPOTLIGHT, AEPL_PRESEASON_RESULTS, AEPL_INTEL, AEPL_SOURCES, AEPL_STATION_REPORTS } from '../data/aeplData';
+import { setJsonLd } from '../utils/initialPage';
 
 const H2 = 'font-round text-[36px] leading-[1.1] md:text-[56px]';
 
@@ -14,9 +15,11 @@ const FAQS = [
   { q: 'AEPL 是什麼？', a: 'AEPL（亞洲菁英匹克球聯盟）是台灣第一個匹克球職業聯賽，由亞洲菁英匹克球股份有限公司於 2026 年 5 月成立，定位為「台灣匹克球賽事的最高殿堂」。創始賽季 6 支企業隊、全台 8 站巡迴、總獎金新台幣 100 萬元，藝人林志穎擔任賽事大使。' },
   { q: 'AEPL 的比賽怎麼進行？', a: '採企業隊際制：每隊編制 6-10 名選手，每個分站登錄 4 人出賽，8 月起巡迴全台 8 站，賽季已延至 12 月，總決賽日期待聯盟公布。分站刻意選在人潮聚集的公共場域（如台中火車站空中廊道、高雄駁二特區），讓路過民眾就能看到職業比賽。' },
   { q: '有哪些球隊？', a: '創始賽季共 6 隊：桃園永豐雲豹（TPBL 雲豹體系，七站五冠）、新竹 YANKEY ACE（新竹、桃園站冠軍）、台南旭日雷霆（尚騰汽車×寶嘉聯合，兩亞兩季）、新北蘆沐、Ahhh（台北場館品牌）、富瑞特科技。' },
-  { q: '在哪裡可以看比賽？', a: '分站均在開放公共場域舉行，現場觀賽免費。已完賽七站：台中火車站空中廊道、高雄駁二特區、宜蘭運動公園、新竹孔廟前廣場、新北市政府市民廣場、台北 101 水舞廣場（因雨移至桃園補賽）、桃園藝文廣場；第 8 站 12 月 5、6 日在台南登場（場館待公布），總決賽日期公布後本站將即時更新。' },
+  {
+    q: '在哪裡可以看比賽？',
+    a: '分站均在開放公共場域舉行，現場觀賽免費。已完賽七站：台中火車站空中廊道、高雄駁二特區、宜蘭運動公園、新竹孔廟前廣場、新北市政府市民廣場、台北 101 水舞廣場（因雨移至桃園補賽）、桃園藝文廣場；第 8 站 12 月 5、6 日在台南登場（場館待公布），總決賽日期公布後本站將即時更新。',
+  },
 ];
-
 
 /** 戰報裡同一隊有好幾種寫法，用共同的字認 */
 const KEY: Record<string, string> = {
@@ -84,22 +87,14 @@ const Aepl = () => {
         },
         {
           '@type': 'FAQPage',
-          mainEntity: FAQS.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+          mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
         },
       ],
     };
-    const old = document.querySelector('script[data-structured="aepl"]');
-    if (old) old.remove();
-    const s = document.createElement('script');
-    s.type = 'application/ld+json';
-    s.setAttribute('data-structured', 'aepl');
-    s.textContent = JSON.stringify(data);
-    document.head.appendChild(s);
-    return () => { s.remove(); };
+    return setJsonLd('aepl', data).remove;
   }, []);
 
   const [id, setId] = useState(BOARD[0].team.id);
-  const t = AEPL_TEAMS.find((x) => x.id === id)!;
   const next = AEPL_STATIONS.find((s) => (s.status === 'live' || s.status === 'scheduled') && !isPast(s.dateLabel));
 
   return (
@@ -145,7 +140,12 @@ const Aepl = () => {
                 {BOARD.map(({ team, places }) => (
                   <tr key={team.id} className={`border-b border-neutral-300 ${team.id === id ? 'bg-kitchen-light' : ''}`}>
                     <th scope="row" className="sticky left-0 bg-inherit p-0">
-                      <button type="button" aria-pressed={team.id === id} onClick={() => setId(team.id)} className={`flex h-[60px] w-[150px] items-center px-3 text-left text-[17px] font-bold leading-tight hover:underline hover:decoration-2 hover:underline-offset-4 ${team.id === id ? '' : 'bg-white'}`}>
+                      <button
+                        type="button"
+                        aria-pressed={team.id === id}
+                        onClick={() => setId(team.id)}
+                        className={`flex h-[60px] w-[150px] items-center px-3 text-left text-[17px] font-bold leading-tight hover:underline hover:decoration-2 hover:underline-offset-4 ${team.id === id ? '' : 'bg-white'}`}
+                      >
                         {team.name}
                       </button>
                     </th>
@@ -161,31 +161,33 @@ const Aepl = () => {
           </div>
 
           <div aria-live="polite" className="border-t-[5px] border-ink pt-5">
-            <h3 className="font-round text-[32px] leading-tight">{t.name}</h3>
-            <p className="mt-1">
-              {[t.homeBase && `主場${t.homeBase}`, t.backer !== t.name && !t.backer.startsWith('待') && t.backer].filter(Boolean).join('，') || '背景還沒公布'}
-            </p>
-            <p className="mt-4 text-[17px] leading-[1.8]">{plainText(t.analysis)}</p>
-            {t.knownPlayers.length > 0 && (
-              <dl className="mt-5 border-t border-neutral-300">
-                {t.knownPlayers.map((p) => (
-                  <div key={p.name} className="grid grid-cols-[84px_1fr] gap-3 border-b border-neutral-300 py-3">
-                    <dt className="font-bold">{p.name}</dt>
-                    <dd className="leading-relaxed">{plainText(p.note)}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            <details className="mt-4">
-              <summary className="inline-flex min-h-[44px] cursor-pointer items-center font-bold text-deck underline decoration-2 underline-offset-4">這一季的紀錄</summary>
-              <ul className="mt-2 space-y-2 leading-relaxed">
-                {t.facts.map((f) => (
-                  <li key={f} className="border-b border-neutral-200 pb-2">
-                    {plainText(f)}
-                  </li>
-                ))}
-              </ul>
-            </details>
+            {AEPL_TEAMS.map((t) => (
+              <div key={t.id} hidden={t.id !== id}>
+                <h3 className="font-round text-[32px] leading-tight">{t.name}</h3>
+                <p className="mt-1">{[t.homeBase && `主場${t.homeBase}`, t.backer !== t.name && !t.backer.startsWith('待') && t.backer].filter(Boolean).join('，') || '背景還沒公布'}</p>
+                <p className="mt-4 text-[17px] leading-[1.8]">{plainText(t.analysis)}</p>
+                {t.knownPlayers.length > 0 && (
+                  <dl className="mt-5 border-t border-neutral-300">
+                    {t.knownPlayers.map((p) => (
+                      <div key={p.name} className="grid grid-cols-[84px_1fr] gap-3 border-b border-neutral-300 py-3">
+                        <dt className="font-bold">{p.name}</dt>
+                        <dd className="leading-relaxed">{plainText(p.note)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                <details className="mt-4">
+                  <summary className="inline-flex min-h-[44px] cursor-pointer items-center font-bold text-deck underline decoration-2 underline-offset-4">這一季的紀錄</summary>
+                  <ul className="mt-2 space-y-2 leading-relaxed">
+                    {t.facts.map((f) => (
+                      <li key={f} className="border-b border-neutral-200 pb-2">
+                        {plainText(f)}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </div>
+            ))}
           </div>
         </div>
       </section>

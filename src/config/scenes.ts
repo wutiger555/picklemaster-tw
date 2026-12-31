@@ -38,7 +38,7 @@ export const ZONE_SCENE: Record<ZoneId, string> = {
   gear: 'equipment',
 };
 
-const SCENES: Record<string, string> = {
+export const SCENES: Record<string, string> = {
   [ROUTES.LEARNING]: 'learning',
   [ROUTES.NEWCOMER_GUIDE]: 'newcomer',
   [ROUTES.RULES]: 'rules',

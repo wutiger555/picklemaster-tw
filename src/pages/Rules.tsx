@@ -18,7 +18,6 @@ const TABS = [
 const Rules = () => {
   usePageTitle('匹克球規則教學');
   const [tab, setTab] = useState<(typeof TABS)[number]['id']>('court');
-  const View = TABS.find((t) => t.id === tab)!.view;
 
   return (
     <div className="bg-white">
@@ -32,7 +31,7 @@ const Rules = () => {
               role="tab"
               id={`rule-tab-${t.id}`}
               aria-selected={tab === t.id}
-              aria-controls="rule-panel"
+              aria-controls={`rule-panel-${t.id}`}
               onClick={() => setTab(t.id)}
               className={`h-11 rounded-full border-2 px-5 font-bold transition-colors ${tab === t.id ? 'border-ball bg-ball text-ink' : 'border-white/70 hover:bg-white/15'}`}
             >
@@ -42,8 +41,13 @@ const Rules = () => {
         </div>
       </PageHero>
 
-      <div id="rule-panel" role="tabpanel" aria-labelledby={`rule-tab-${tab}`} className="container mx-auto max-w-6xl px-4 py-8 md:py-12">
-        <View />
+      <div className="container mx-auto max-w-6xl px-4 py-8 md:py-12">
+        {TABS.map((t) => (
+          <div key={t.id} id={`rule-panel-${t.id}`} role="tabpanel" aria-labelledby={`rule-tab-${t.id}`} hidden={tab !== t.id}>
+            {/* 3D 要等點開才載入，其他兩個的文字一直在頁面裡 */}
+            {(t.id !== '3d' || tab === '3d') && <t.view />}
+          </div>
+        ))}
       </div>
 
       {/* 規則看懂了，到遊戲裡實際打一場（遊戲照比賽規則判，犯規會說明是哪一條） */}

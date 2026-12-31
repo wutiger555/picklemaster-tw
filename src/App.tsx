@@ -9,6 +9,7 @@ import LoadingSpinner from './components/common/LoadingSpinner';
 import DomainNotice from './components/common/DomainNotice';
 import Home from './pages/Home';
 import { ROUTES } from './utils/constants';
+import TrailingSlash from './utils/TrailingSlash';
 
 // Lazy load pages
 const Rules = lazy(() => import('./pages/Rules'));
@@ -99,6 +100,7 @@ function App() {
 
   return (
     <Router>
+      <TrailingSlash>
       <ScrollToTop />
       <PageViewTracker />
       <SkinSwitch />
@@ -158,6 +160,7 @@ function App() {
         </main>
         <Footer />
       </div>
+      </TrailingSlash>
     </Router>
   );
 }

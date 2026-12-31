@@ -7,6 +7,7 @@ import LevelBalls from '../components/common/LevelBalls';
 import { TECHNIQUE_BOARDS } from '../data/boards';
 import TechniqueVisuals from '../components/techniques/TechniqueVisuals';
 import { useEffect } from 'react';
+import { setJsonLd } from '../utils/initialPage';
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section className="mb-12">
@@ -51,16 +52,7 @@ const TechniqueDetail = () => {
         { '@type': 'ListItem', position: 3, name: `${technique.name}（${technique.nameEn}）`, item: `${base}/techniques/${technique.slug}/` },
       ],
     };
-    const inject = (obj: object, key: string) => {
-      const old = document.querySelector(`script[data-structured="${key}"]`);
-      if (old) old.remove();
-      const script = document.createElement('script');
-      script.type = 'application/ld+json';
-      script.setAttribute('data-structured', key);
-      script.textContent = JSON.stringify(obj);
-      document.head.appendChild(script);
-      return script;
-    };
+    const inject = (obj: object, key: string) => setJsonLd(key, obj);
     const s1 = inject(howToSchema, 'technique-howto');
     const s2 = inject(breadcrumbSchema, 'technique-breadcrumb');
     return () => { s1.remove(); s2.remove(); };

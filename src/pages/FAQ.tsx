@@ -4,6 +4,7 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 import { FAQ_DATA, FAQ_CATEGORIES, getFaqCountByCategory, generateFaqStructuredData, type FAQCategory } from '../data/faqData';
+import { setJsonLd } from '../utils/initialPage';
 
 /** 左邊挑主題、右邊看問題；搜尋時跨主題一起找 */
 const FAQ = () => {
@@ -12,18 +13,11 @@ const FAQ = () => {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState<string | null>(FAQ_DATA[0].question);
 
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.setAttribute('data-faq', 'true');
-    script.textContent = JSON.stringify(generateFaqStructuredData());
-    document.head.appendChild(script);
-    return () => script.remove();
-  }, []);
+  useEffect(() => setJsonLd('faq', generateFaqStructuredData()).remove, []);
 
   const word = q.trim().toLowerCase();
   const items = useMemo(
-    () => FAQ_DATA.filter((f) => (word ? `${f.question}${f.answer}`.toLowerCase().includes(word) : f.category === cat)),
+    () => new Set(FAQ_DATA.filter((f) => (word ? `${f.question}${f.answer}`.toLowerCase().includes(word) : f.category === cat))),
     [cat, word],
   );
 
@@ -72,14 +66,15 @@ const FAQ = () => {
         <div aria-live="polite" className="min-w-0">
           {word && (
             <p className="mb-4 text-lg">
-              「{q.trim()}」找到 <strong>{items.length}</strong> 題
+              「{q.trim()}」找到 <strong>{items.size}</strong> 題
             </p>
           )}
           <ul className="border-t-[3px] border-ink">
-            {items.map((f, i) => {
+            {/* 每一題都留在頁面裡，沒選到的先藏起來，搜尋引擎才讀得到 */}
+            {FAQ_DATA.map((f, i) => {
               const on = open === f.question;
               return (
-                <li key={f.question} className="border-b border-neutral-300">
+                <li key={f.question} hidden={!items.has(f)} className="border-b border-neutral-300">
                   <h2>
                     <button
                       type="button"
@@ -95,8 +90,7 @@ const FAQ = () => {
                       </span>
                     </button>
                   </h2>
-                  {on && (
-                    <div id={`faq-${i}`} className="max-w-[42em] pb-6 pr-4">
+                  <div id={`faq-${i}`} hidden={!on} className="max-w-[42em] pb-6 pr-4">
                       <p className="whitespace-pre-line text-[17px] leading-[1.85]">{f.answer}</p>
                       {!!f.relatedLinks?.length && (
                         <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
@@ -113,13 +107,12 @@ const FAQ = () => {
                           )}
                         </p>
                       )}
-                    </div>
-                  )}
+                  </div>
                 </li>
               );
             })}
           </ul>
-          {!items.length && <p className="py-10 text-lg">沒有找到。換短一點的詞，或從主題裡挑。</p>}
+          {!items.size && <p className="py-10 text-lg">沒有找到。換短一點的詞，或從主題裡挑。</p>}
         </div>
       </div>
     </>

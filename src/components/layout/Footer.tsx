@@ -20,7 +20,7 @@ const Footer = () => (
       <div className="border-t border-white/20">
         {ZONES.map((z) => (
           <div key={z.id} className="grid gap-x-8 border-b border-white/20 py-3.5 md:grid-cols-[150px_1fr]">
-            <h2 className="font-round text-[22px] leading-[34px]">{z.name}</h2>
+            <p className="font-round text-[22px] leading-[34px]">{z.name}</p>
             <ul className="flex flex-wrap gap-x-5">
               {zoneLinks(z).map((l) => (
                 <li key={l.path}>

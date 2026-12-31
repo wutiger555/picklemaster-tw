@@ -86,7 +86,7 @@ const CourtTour = () => {
 
   return (
     <>
-      <SEOHead title="走進球場" description="把青年公園、臺中車站、鹿江光電球場、新生公園搬進瀏覽器，走進去逛、看球員對打，找找藏在場邊的製作紀錄。3D 模型可以免費下載。" />
+      <SEOHead title="走進球場｜用 3D 逛台灣的匹克球場" description="把青年公園、臺中車站、鹿江光電球場、新生公園搬進瀏覽器，走進去逛、看球員對打，找找藏在場邊的製作紀錄。3D 模型可以免費下載。" />
       <section className="bg-ink text-white">
         <div
           ref={ref}
@@ -141,7 +141,10 @@ const CourtTour = () => {
           )}
           <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-4 bg-gradient-to-b from-ink/75 to-transparent p-4 pb-16 sm:p-6 sm:pb-20">
             <div>
-              <h1 className="whitespace-nowrap font-round text-[28px] leading-tight sm:text-5xl">{court.name}</h1>
+              <h1>
+                <span className="block font-bold">走進台灣匹克球場</span>
+                <span className="block whitespace-nowrap font-round text-[28px] leading-tight sm:text-5xl">{court.name}</span>
+              </h1>
               <p className="mt-1 font-bold text-white/90">{court.place}</p>
             </div>
             <div className="shrink-0 text-right" aria-live="polite">

@@ -64,7 +64,7 @@ const Tournaments = () => {
   return (
     <div className="bg-white">
       <SEOHead page="tournaments" />
-      <PageHero title="台灣匹克球賽事" lead={OPEN.length ? `今年還有 ${OPEN.length} 場可以看、可以報名。` : `2026 年收錄 ${DATED.length} 場，都打完了。明年賽程公布後會更新在這裡。`}>
+      <PageHero title="2026 台灣匹克球賽事" lead={OPEN.length ? `今年還有 ${OPEN.length} 場可以看、可以報名。` : `2026 年收錄 ${DATED.length} 場，都打完了。明年賽程公布後會更新在這裡。`}>
         <Link to={ROUTES.AEPL} className="inline-flex h-12 items-center rounded-full bg-ball px-6 text-[17px] font-bold text-ink hover:bg-white">
           看 AEPL 職業聯賽
         </Link>

@@ -30,6 +30,7 @@ const bookingHref = (c: Court): string | null => {
 // 縣市由北到南
 const CITY_ORDER = ['台北市', '新北市', '基隆市', '桃園市', '新竹縣', '新竹市', '苗栗縣', '台中市', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣', '台南市', '高雄市', '屏東縣', '宜蘭縣', '花蓮縣', '台東縣'];
 const PAGE = 15;
+const cityPath = (city: string) => `/courts/${getCityByName(city)?.slug ?? ''}`;
 
 const isBookable = (c: Court): boolean => !!bookingHref(c);
 
@@ -257,6 +258,9 @@ const Courts = () => {
   const cityCounts = CITY_ORDER.concat(cities.filter((c) => !CITY_ORDER.includes(c)))
     .map((city) => ({ city, n: filteredCourts.filter((c: Court) => c.location.city === city).length }))
     .filter((x) => x.n);
+  const directory = CITY_ORDER.concat(cities.filter((c) => !CITY_ORDER.includes(c)))
+    .map((city) => ({ city, courts: (courtsData?.courts ?? []).filter((c: Court) => c.location.city === city) }))
+    .filter((x) => x.courts.length);
   /** 還沒選縣市、也沒搜尋時，先讓人挑縣市 */
   const picking = filterCity === 'all' && !searchQuery && !boundsFilter && !(sortBy === 'distance' && userLocation);
   const cityGuide = filterCity !== 'all' ? getCityByName(filterCity) : undefined;
@@ -414,7 +418,16 @@ const Courts = () => {
               <ul className="mt-3 border-t-[3px] border-ink">
                 {cityCounts.map(({ city, n }) => (
                   <li key={city} className="border-b border-neutral-300">
-                    <button type="button" onClick={() => setFilterCity(city)} className="group flex w-full items-center gap-4 px-1 py-2.5 text-left hover:bg-ball">
+                    {/* 直接點是在這頁篩選；連結本身指向那個縣市的攻略頁，開新分頁、爬蟲都走得到 */}
+                    <Link
+                      to={cityPath(city)}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+                        e.preventDefault();
+                        setFilterCity(city);
+                      }}
+                      className="group flex w-full items-center gap-4 px-1 py-2.5 text-left hover:bg-ball"
+                    >
                       <span className="w-[4.2em] shrink-0 text-lg font-bold">{city}</span>
                       {/* 一座球場一顆球 */}
                       <span aria-hidden className="flex min-w-0 flex-1 flex-wrap gap-[3px]">
@@ -423,7 +436,7 @@ const Courts = () => {
                         ))}
                       </span>
                       <span className="shrink-0 font-round text-2xl tabular-nums">{n}</span>
-                    </button>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -476,6 +489,38 @@ const Courts = () => {
           </p>
         </section>
       </div>
+
+      {/* 完整目錄：上面的清單要先選縣市才看得到，這裡一次列完 */}
+      {!!courtsData && (
+        <details className="group container mx-auto mb-16 mt-12 max-w-6xl px-4">
+          <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 border-y-[3px] border-ink py-3 hover:bg-kitchen-light [&::-webkit-details-marker]:hidden">
+            <h2 className="font-round text-[24px] leading-tight md:text-[32px]">全部 {courtsData.courts.length} 座球場</h2>
+            <span aria-hidden className="relative h-6 w-11 shrink-0 rounded-full bg-neutral-200 transition-colors group-open:bg-turf">
+              <span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full border-2 border-ink bg-ball transition-transform duration-200 group-open:translate-x-5" />
+            </span>
+          </summary>
+          <div className="gap-x-10 pt-6 sm:columns-2 lg:columns-3">
+            {directory.map(({ city, courts }) => (
+              <section key={city} className="mb-8">
+                <h3 className="break-after-avoid border-b border-neutral-300 pb-1.5 font-round text-xl">
+                  <Link to={cityPath(city)} className="underline-offset-4 hover:underline">
+                    {city}匹克球場
+                  </Link>
+                </h3>
+                <ul>
+                  {courts.map((c) => (
+                    <li key={c.id}>
+                      <Link to={`/courts/${courtSlug(c.id)}`} className="flex min-h-[44px] items-center py-1.5 leading-snug underline-offset-4 hover:underline">
+                        {c.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </details>
+      )}
 
       {/* 社群補漏入口：場地由本站人工盤查，靠球友回報缺漏 */}
       {(NEW_COURT_FORM_URL || REPORT_FORM_URL) && (

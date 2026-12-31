@@ -27,7 +27,7 @@ export interface Zone {
  * 揪團約打（/play）要不要出現在選單與首頁。
  * PR #42 當時刻意不放入口，等 Turnstile 在真手機上測過；要先收起來就改成 false。
  */
-export const SHOW_PLAY_ENTRY = true;
+export const SHOW_PLAY_ENTRY = false;
 
 const playLink: ZoneLink[] = SHOW_PLAY_ENTRY
   ? [{ path: ROUTES.PLAY, label: '揪團約打', desc: '取個暱稱就能報名，額滿自動候補', key: true }]
@@ -70,8 +70,8 @@ export const ZONES: Zone[] = [
   },
   {
     id: 'courts',
-    name: '找場約打',
-    blurb: '全台球場地圖，今天哪裡有球敘',
+    name: SHOW_PLAY_ENTRY ? '找場約打' : '找球場',
+    blurb: SHOW_PLAY_ENTRY ? '全台球場地圖，今天哪裡有球敘' : '全台球場地圖，還能走進 3D 球場',
     hub: ROUTES.COURTS,
     groups: [
       {

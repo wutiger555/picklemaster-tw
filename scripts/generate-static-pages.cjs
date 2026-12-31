@@ -60,7 +60,9 @@ function prerenderShell({ crumbs, h1, bodyHtml }) {
       </main>`;
 }
 function injectPrerender(content, shellHtml) {
-    return content.replace('<div id="root"></div>', `<div id="root">${shellHtml}</div>`);
+    // 站內連結補上結尾斜線，跟 canonical 一致，不用再被 GitHub Pages 轉址一次
+    const linked = shellHtml.replace(/href="(\/[^"?#.]*[^"?#./])(?=["?#])/g, 'href="$1/');
+    return content.replace('<div id="root"></div>', () => `<div id="root">${linked}</div>`);
 }
 
 // SEO Data (Copied from src/utils/seo.ts)
@@ -2738,6 +2740,23 @@ async function generateStaticPages() {
                 n++;
             }
             console.log(`  Added share images to ${n} section pages`);
+        }
+
+        // ===== 頁首大圖預先載入（LCP）=====
+        // 頁首的圖要等程式跑起來才會出現，先告訴瀏覽器去抓
+        {
+            const { SCENES, sceneUrl } = loadTsModule('src/config/scenes.ts');
+            const preload = (href, media) => `<link rel="preload" as="image" type="image/webp" href="${href}"${media ? ` media="${media}"` : ''} fetchpriority="high" />`;
+            const tags = { '/': preload('/scene/rally-wide.webp', '(min-width: 1024px)') + '\n' + preload('/scene/rally-tall.webp', '(max-width: 1023.98px)') };
+            for (const [route, id] of Object.entries(SCENES)) tags[route] = preload(sceneUrl(id));
+            let n = 0;
+            for (const [route, tag] of Object.entries(tags)) {
+                const filePath = path.join(BUILD_DIR, route, 'index.html');
+                if (!fs.existsSync(filePath)) continue;
+                fs.writeFileSync(filePath, fs.readFileSync(filePath, 'utf-8').replace('</head>', `${tag}\n</head>`));
+                n++;
+            }
+            console.log(`  Added hero preload to ${n} pages`);
         }
 
         // Generate Sitemap.xml (2026 enhanced)

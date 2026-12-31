@@ -7,6 +7,7 @@ import SEOHead from '../components/common/SEOHead';
 import { coverOf } from '../config/covers';
 import { ROUTES } from '../utils/constants';
 import { plainText } from '../utils/plainText';
+import { setJsonLd } from '../utils/initialPage';
 
 const ArticleDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -42,16 +43,7 @@ const ArticleDetail = () => {
         acceptedAnswer: { '@type': 'Answer', text: f.answer }
       }))
     };
-    const inject = (obj: object, key: string) => {
-      const old = document.querySelector(`script[data-structured="${key}"]`);
-      if (old) old.remove();
-      const s = document.createElement('script');
-      s.type = 'application/ld+json';
-      s.setAttribute('data-structured', key);
-      s.textContent = JSON.stringify(obj);
-      document.head.appendChild(s);
-      return s;
-    };
+    const inject = (obj: object, key: string) => setJsonLd(key, obj);
     const base = 'https://picklemastertw.com';
     const breadcrumbSchema = {
       '@context': 'https://schema.org',

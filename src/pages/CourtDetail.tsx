@@ -11,6 +11,7 @@ import { TYPE_NAME } from '../components/court/courtTypes';
 import CourtStatusNotice from '../components/court/CourtStatusNotice';
 import { reportUrl } from '../config/community';
 import CourtReviews from '../components/court/CourtReviews';
+import { setJsonLd } from '../utils/initialPage';
 
 const TYPE_LABEL = (t: Court['type']) => (t === 'indoor' ? '室內' : t === 'covered' ? '風雨' : '戶外');
 const PRICE_TIERS = [
@@ -131,14 +132,7 @@ const CourtDetail = () => {
         { '@type': 'BreadcrumbList', itemListElement: crumbs },
       ],
     };
-    const old = document.querySelector('script[data-structured="court-detail"]');
-    if (old) old.remove();
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.setAttribute('data-structured', 'court-detail');
-    script.textContent = JSON.stringify(data);
-    document.head.appendChild(script);
-    return () => { script.remove(); };
+    return setJsonLd('court-detail', data).remove;
   }, [court, cityInfo]);
 
   if (court === 'not-found') return <Navigate to="/courts" replace />;

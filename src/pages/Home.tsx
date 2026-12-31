@@ -9,6 +9,7 @@ import GameTrailerHero from '../components/hero/GameTrailerHero';
 const ShotLab = lazy(() => import('../components/home/ShotLab'));
 const TaiwanCourtMap = lazy(() => import('../components/home/TaiwanCourtMap'));
 const SeasonRally = lazy(() => import('../components/home/SeasonRally'));
+const HomeFaq = lazy(() => import('../components/home/HomeFaq'));
 const NewsList = lazy(() => import('../components/home/NewsList'));
 
 /** 捲到附近才載入；佔位高度接近實際高度，避免版面跳動 */
@@ -55,6 +56,9 @@ const Home = () => {
       </Later>
       <Later className="h-[900px] bg-white">
         <NewsList />
+      </Later>
+      <Later className="h-[640px] bg-kitchen-light">
+        <HomeFaq />
       </Later>
     </>
   );

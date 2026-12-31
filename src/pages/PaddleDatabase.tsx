@@ -272,6 +272,30 @@ const PaddleDatabasePage = () => {
             再看 {Math.min(PAGE, list.length - shown)} 支
           </button>
         )}
+        <details className="group mt-12">
+          <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 border-y-[3px] border-ink py-3 hover:bg-kitchen-light [&::-webkit-details-marker]:hidden">
+            <h2 className="font-round text-[24px] leading-tight md:text-[32px]">依品牌看全部 {PADDLE_DATABASE.length} 支</h2>
+            <span aria-hidden className="relative h-6 w-11 shrink-0 rounded-full bg-neutral-200 transition-colors group-open:bg-turf">
+              <span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full border-2 border-ink bg-ball transition-transform duration-200 group-open:translate-x-5" />
+            </span>
+          </summary>
+          <div className="gap-x-10 pt-6 sm:columns-2 lg:columns-3">
+            {PADDLE_BRANDS.map((b) => (
+              <section key={b} className="mb-7 break-inside-avoid">
+                <h3 className="border-b border-neutral-300 pb-1.5 font-round text-xl">{b}</h3>
+                <ul>
+                  {PADDLE_DATABASE.filter((p) => p.brand === b).map((p) => (
+                    <li key={p.slug}>
+                      <Link to={`/paddles/${p.slug}`} className="flex min-h-[44px] items-center py-1.5 leading-snug underline-offset-4 hover:underline">
+                        {p.model}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </details>
         <p className="mt-12 max-w-[46em] text-[15px] leading-relaxed text-neutral-600">四項分數是本站依公開規格、原廠資料和國外評測綜合判讀的相對值，只適合拿來互相比較，不是實驗室量測。價格是台灣行情參考價，實際以店家為準。</p>
       </section>
 

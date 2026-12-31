@@ -3,9 +3,11 @@ import PaddleLab from '../components/equipment/PaddleLab';
 import PaddleVisual from '../components/equipment/PaddleVisual';
 import PickThree from '../components/equipment/PickThree';
 import PageHero from '../components/layout/PageHero';
+import QaList from '../components/common/QaList';
 import SEOHead from '../components/common/SEOHead';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { PADDLE_DATABASE } from '../data/paddleDatabase';
+import { FAQ_DATA } from '../data/faqData';
 import { ROUTES } from '../utils/constants';
 
 const H2 = 'font-round text-[36px] leading-[1.1] md:text-[56px]';
@@ -13,6 +15,8 @@ const H2 = 'font-round text-[36px] leading-[1.1] md:text-[56px]';
 const PRO = PADDLE_DATABASE.filter((p) => p.endorser && p.image)
   .filter((p, i, all) => all.findIndex((x) => x.endorser === p.endorser) === i)
   .slice(0, 5);
+
+const QA = FAQ_DATA.filter((f) => f.category === '裝備器材').map((f) => ({ q: f.question, a: f.answer }));
 
 const Equipment = () => {
   usePageTitle('匹克球裝備指南');
@@ -93,6 +97,10 @@ const Equipment = () => {
           </Link>
         </div>
       </section>
+
+      <div className="container mx-auto max-w-4xl px-4 py-14 md:py-20">
+        <QaList title="買之前常問的" items={QA} />
+      </div>
     </div>
   );
 };

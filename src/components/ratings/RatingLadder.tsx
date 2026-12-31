@@ -14,7 +14,6 @@ const RatingLadder = () => {
   const [v, setV] = useState(3);
   const i = tierOf(v);
   const t = RATING_TIERS[i];
-  const next = RATING_TIERS[i + 1];
 
   return (
     <div>
@@ -36,17 +35,7 @@ const RatingLadder = () => {
       <div className="relative border-t-4 border-ink pt-4">
         <label className="block">
           <span className="sr-only">DUPR 分數</span>
-          <input
-            type="range"
-            min={MIN}
-            max={MAX}
-            step={0.1}
-            value={v}
-            onChange={(e) => setV(+e.target.value)}
-            aria-valuetext={`${v.toFixed(1)}，${t.level}`}
-            className="ball-range w-full"
-            style={{ '--fill': `${pos(v)}%` } as React.CSSProperties}
-          />
+          <input type="range" min={MIN} max={MAX} step={0.1} value={v} onChange={(e) => setV(+e.target.value)} aria-valuetext={`${v.toFixed(1)}，${t.level}`} className="ball-range w-full" style={{ '--fill': `${pos(v)}%` } as React.CSSProperties} />
         </label>
         <div className="mt-1 flex justify-between text-sm tabular-nums text-neutral-600" aria-hidden>
           {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
@@ -57,41 +46,48 @@ const RatingLadder = () => {
         </div>
       </div>
 
-      <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,240px)_1fr_1fr] md:gap-10">
-        <div>
-          <p className="font-round text-7xl tabular-nums leading-none">{v.toFixed(1)}</p>
-          <p className="mt-2 font-round text-[28px]">{t.level}</p>
-        </div>
-        <div>
-          <p className="text-lg leading-relaxed">{t.description}</p>
-          <p className="mt-3 text-neutral-600">像這樣的人：{t.typicalPlayer}</p>
-          <ul className="mt-4 space-y-2">
-            {t.skills.map((s) => (
-              <li key={s} className="flex items-start gap-3 font-bold">
-                <span aria-hidden className="mt-1.5 h-4 w-4 shrink-0 rounded-full border-2 border-ink bg-ball" />
-                {s}
-              </li>
-            ))}
-          </ul>
-        </div>
-        {next ? (
-          <div className="bg-kitchen-light p-5">
-            <h3 className="font-round text-xl">想到{next.level}（{next.range}）</h3>
-            <ul className="mt-3 space-y-2">
-              {next.skills.map((s) => (
-                <li key={s} className="flex items-start gap-3">
-                  <span aria-hidden className="mt-1.5 h-4 w-4 shrink-0 rounded-full border-2 border-ink" />
-                  {s}
-                </li>
-              ))}
-            </ul>
+      {RATING_TIERS.map((t, k) => {
+        const next = RATING_TIERS[k + 1];
+        return (
+          <div key={t.range} hidden={k !== i} className={k === i ? 'mt-8 grid gap-8 md:grid-cols-[minmax(0,240px)_1fr_1fr] md:gap-10' : ''}>
+            <div>
+              <p className="font-round text-7xl tabular-nums leading-none">{k === i ? v.toFixed(1) : t.range}</p>
+              <p className="mt-2 font-round text-[28px]">{t.level}</p>
+            </div>
+            <div>
+              <p className="text-lg leading-relaxed">{t.description}</p>
+              <p className="mt-3 text-neutral-600">像這樣的人：{t.typicalPlayer}</p>
+              <ul className="mt-4 space-y-2">
+                {t.skills.map((s) => (
+                  <li key={s} className="flex items-start gap-3 font-bold">
+                    <span aria-hidden className="mt-1.5 h-4 w-4 shrink-0 rounded-full border-2 border-ink bg-ball" />
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {next ? (
+              <div className="bg-kitchen-light p-5">
+                <h3 className="font-round text-xl">
+                  想到{next.level}（{next.range}）
+                </h3>
+                <ul className="mt-3 space-y-2">
+                  {next.skills.map((s) => (
+                    <li key={s} className="flex items-start gap-3">
+                      <span aria-hidden className="mt-1.5 h-4 w-4 shrink-0 rounded-full border-2 border-ink" />
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <div className="bg-kitchen-light p-5">
+                <h3 className="font-round text-xl">已經是最上面一級</h3>
+              </div>
+            )}
           </div>
-        ) : (
-          <div className="bg-kitchen-light p-5">
-            <h3 className="font-round text-xl">已經是最上面一級</h3>
-          </div>
-        )}
-      </div>
+        );
+      })}
     </div>
   );
 };

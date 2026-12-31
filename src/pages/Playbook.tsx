@@ -91,7 +91,7 @@ const Playbook = () => {
   return (
     <div className="bg-white">
       <SEOHead page="playbook" />
-      <PageHero title="戰術板" lead="對方這樣打，我該怎麼辦？選一個情境，看站位和球路怎麼走。">
+      <PageHero title="匹克球戰術板" lead="對方這樣打，我該怎麼辦？選一個情境，看站位和球路怎麼走。">
         <input
           type="search"
           aria-label="搜尋情境"

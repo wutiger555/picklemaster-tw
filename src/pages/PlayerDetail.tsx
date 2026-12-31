@@ -7,6 +7,7 @@ import { PADDLE_DATABASE } from '../data/paddleDatabase';
 import { getPlayerBySlug, PLAYERS } from '../data/playersData';
 import { ROUTES } from '../utils/constants';
 import { plainText } from '../utils/plainText';
+import { setJsonLd } from '../utils/initialPage';
 
 const H2 = 'font-round text-[32px] leading-tight md:text-[44px]';
 /** 球拍名稱對得上資料庫才給連結；對不上就只寫名字 */
@@ -54,16 +55,7 @@ const PlayerDetail = () => {
         { '@type': 'ListItem', position: 3, name: player.name, item: `${base}/players/${player.slug}/` },
       ],
     };
-    const inject = (obj: object, key: string) => {
-      const old = document.querySelector(`script[data-structured="${key}"]`);
-      if (old) old.remove();
-      const s = document.createElement('script');
-      s.type = 'application/ld+json';
-      s.setAttribute('data-structured', key);
-      s.textContent = JSON.stringify(obj);
-      document.head.appendChild(s);
-      return s;
-    };
+    const inject = (obj: object, key: string) => setJsonLd(key, obj);
     const s1 = inject(schema, 'player');
     const s2 = inject(breadcrumbSchema, 'player-breadcrumb');
     return () => { s1.remove(); s2.remove(); };

@@ -33,7 +33,7 @@ export interface ShotTrace {
   apex: number;
 }
 
-const trace = (fromY: number, vel: { x: number; y: number; z: number }, spin: { x: number; y: number; z: number }): ShotTrace => {
+export const trace = (fromY: number, vel: { x: number; y: number; z: number }, spin: { x: number; y: number; z: number }): ShotTrace => {
   const b = createBall();
   b.pos = v3(0, fromY, HITTER_Z);
   b.vel = { ...vel };

@@ -30,3 +30,6 @@ dist-ssr
 # Cloudflare Worker（worker/）本機狀態與密鑰
 worker/.wrangler
 worker/.dev.vars
+
+# 3D 主視覺的算圖輸出
+scripts/scenes/out/

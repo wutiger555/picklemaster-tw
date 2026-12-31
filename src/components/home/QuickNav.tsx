@@ -98,7 +98,7 @@ const QuickNav = () => {
             搜尋球場、規則、裝備或任何匹克球相關內容
           </p>
           <div className="flex justify-center">
-            <SearchBar variant="hero" />
+            <SearchBar />
           </div>
         </motion.div>
 

@@ -1,114 +1,105 @@
-import { motion } from 'framer-motion';
-import PaddleGuide from '../components/equipment/PaddleGuide';
-import ProPlayerPaddles from '../components/equipment/ProPlayerPaddles';
-import PaddleRecommender from '../components/equipment/PaddleRecommender';
-import PaddleComparison from '../components/equipment/PaddleComparison';
-import { usePageTitle } from '../hooks/usePageTitle';
+import { Link } from 'react-router-dom';
+import PaddleLab from '../components/equipment/PaddleLab';
+import PaddleVisual from '../components/equipment/PaddleVisual';
+import PickThree from '../components/equipment/PickThree';
+import PageHero from '../components/layout/PageHero';
+import QaList from '../components/common/QaList';
 import SEOHead from '../components/common/SEOHead';
+import { usePageTitle } from '../hooks/usePageTitle';
+import { PADDLE_DATABASE } from '../data/paddleDatabase';
+import { FAQ_DATA } from '../data/faqData';
+import { ROUTES } from '../utils/constants';
+
+const H2 = 'font-round text-[36px] leading-[1.1] md:text-[56px]';
+/** 資料庫裡有代言選手的球拍，每位選手只放一支 */
+const PRO = PADDLE_DATABASE.filter((p) => p.endorser && p.image)
+  .filter((p, i, all) => all.findIndex((x) => x.endorser === p.endorser) === i)
+  .slice(0, 5);
+
+const QA = FAQ_DATA.filter((f) => f.category === '裝備器材').map((f) => ({ q: f.question, a: f.answer }));
 
 const Equipment = () => {
   usePageTitle('匹克球裝備指南');
-
   return (
-    <div className="min-h-screen bg-neutral-50">
+    <div className="bg-white">
       <SEOHead page="equipment" />
+      <PageHero title="匹克球挑拍指南" lead="回答四題，馬上看到三支。想弄懂規格，再往下自己調一支。">
+        <Link to={ROUTES.PADDLE_DATABASE} className="inline-flex h-12 items-center rounded-full bg-ink px-6 text-[17px] font-bold text-ball hover:bg-deck-dark hover:text-white">
+          直接看球拍資料庫
+        </Link>
+      </PageHero>
 
-      {/* Hero Section - Commercial Style */}
-      <section className="relative h-[80vh] bg-neutral-950 flex items-center overflow-hidden">
-        {/* Background Media Placeholder */}
-        <div className="absolute inset-0 bg-neutral-900">
-          <div className="absolute inset-0 bg-gradient-to-r from-neutral-950 via-neutral-900/80 to-transparent z-10"></div>
-          {/* Mocking a high-quality product shot background */}
-          <div className="absolute right-0 top-0 w-2/3 h-full bg-neutral-800 opacity-20 bg-[url('https://images.unsplash.com/photo-1599474924187-334a405be655?q=80&w=2670&auto=format&fit=crop')] bg-cover bg-center mix-blend-overlay grayscale"></div>
-        </div>
+      <section id="recommender" className="container mx-auto max-w-6xl scroll-mt-24 px-4 py-14 md:py-20" aria-labelledby="pick">
+        <h2 id="pick" className={`${H2} mb-9`}>
+          哪一支適合你
+        </h2>
+        <PickThree />
+      </section>
 
-        <div className="container mx-auto px-4 relative z-20">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1 }}
-            className="max-w-2xl"
-          >
-            <span className="text-emerald-500 font-bold tracking-widest uppercase mb-4 block text-sm">PickleMaster Gear</span>
-            <h1 className="text-7xl md:text-9xl font-black text-white mb-6 tracking-tighter leading-[0.9]">
-              FIND YOUR <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-400">EDGE.</span>
-            </h1>
-            <p className="text-xl text-neutral-400 max-w-lg font-medium leading-relaxed mb-10">
-              裝備不只是工具，它是你戰術的延伸。
-              <br />從新手入門到職業競技，找到屬於你的勝利方程式。
-            </p>
-            <a href="#recommender" className="inline-block px-10 py-5 bg-white text-black font-bold text-lg hover:bg-emerald-500 hover:text-white transition-colors duration-300">
-              開始智能挑選
-            </a>
-          </motion.div>
+      <section id="guide" className="scroll-mt-24 bg-kitchen" aria-labelledby="lab">
+        <div className="container mx-auto max-w-6xl px-4 py-14 md:py-20">
+          <h2 id="lab" className={H2}>
+            自己調一支拍
+          </h2>
+          <p className="mb-9 mt-3 max-w-[34em] text-[17px] leading-relaxed">厚一點、重一點，球會怎麼變？拉拉看，右邊的分數會跟著動。</p>
+          <PaddleLab />
         </div>
       </section>
 
-      <div className="container mx-auto px-4 py-24 space-y-40">
-
-        {/* 1. Feature: Recommender - Sleek Dark Mode */}
-        <section id="recommender" className="scroll-mt-24">
-          <div className="w-full max-w-7xl mx-auto">
-            <div className="flex flex-col md:flex-row items-center gap-12 bg-neutral-100 rounded-none md:rounded-[3rem] overflow-hidden p-0 md:p-12">
-              <div className="w-full md:w-1/3 p-10">
-                <h2 className="text-4xl font-black text-neutral-950 mb-6">TOO MANY <br />CHOICES?</h2>
-                <p className="text-neutral-600 mb-8 font-medium">
-                  市面上有數百種球拍，但只有一種適合你。
-                  讓我們的 AI 算法幫你過濾掉行銷話術，直接找到真愛。
-                </p>
-                <div className="h-1 w-20 bg-neutral-950"></div>
-              </div>
-              <div className="w-full md:w-2/3">
-                <PaddleRecommender />
-              </div>
-            </div>
+      <section className="container mx-auto max-w-6xl px-4 py-14 md:py-20" aria-labelledby="limit">
+        <div className="grid items-center gap-x-14 gap-y-8 md:grid-cols-2">
+          <div>
+            <h2 id="limit" className={H2}>
+              比賽能用的大小
+            </h2>
+            <p className="mt-4 max-w-[30em] text-[17px] leading-relaxed">
+              拍長不能超過 43 公分（17 吋），長加寬不能超過 61 公分（24 吋）。厚度和重量沒有規定。要打有認證的比賽，買之前先確認球拍有 USAP 認證。
+            </p>
           </div>
-        </section>
+          <svg viewBox="0 0 420 330" className="block w-full max-w-[460px] justify-self-center" role="img" aria-label="球拍長最多 43 公分，長加寬最多 61 公分">
+            <rect x={120} y={20} width={150} height={190} rx={46} fill="#E4F03F" stroke="#10263D" strokeWidth={7} />
+            <path d="M181 205h28l-3 34h-22z" fill="#E4F03F" stroke="#10263D" strokeWidth={6} strokeLinejoin="round" />
+            <rect x={182} y={232} width={26} height={78} rx={6} fill="#10263D" />
+            <path d="M310 20V310M298 20h24M298 310h24" stroke="#D9502F" strokeWidth={5} />
+            <text x={328} y={172} fontSize={22} fontWeight={700} fill="#10263D">
+              長 43
+            </text>
+            <path d="M120 115H270" stroke="#D9502F" strokeWidth={5} strokeDasharray="2 10" strokeLinecap="round" />
+            <text x={195} y={103} textAnchor="middle" fontSize={20} fontWeight={700} fill="#10263D">
+              長＋寬 61
+            </text>
+          </svg>
+        </div>
+      </section>
 
-        {/* 2. Visual Grid: Specs & Guide */}
-        <section>
-          <div className="flex flex-col md:flex-row justify-between items-end mb-12">
-            <h2 className="text-5xl font-black text-neutral-950 tracking-tighter">DEEP DIVE</h2>
-            <p className="text-neutral-500 font-bold uppercase tracking-widest text-sm">Technical Specifications</p>
-          </div>
+      <section id="pro-paddles" className="scroll-mt-24 bg-ink text-white" aria-labelledby="pro">
+        <div className="container mx-auto max-w-6xl px-4 py-14 md:py-20">
+          <h2 id="pro" className={H2}>
+            職業選手拿什麼拍
+          </h2>
+          <ul className="no-scrollbar -mx-4 mt-9 flex gap-4 overflow-x-auto px-4 md:mx-0 md:grid md:grid-cols-5 md:gap-x-6 md:gap-y-12 md:px-0">
+            {PRO.map((p) => (
+              <li key={p.slug} className="w-[46vw] shrink-0 md:w-auto">
+                <Link to={`/paddles/${p.slug}`} className="group block">
+                  <span className="flex h-[230px] items-center justify-center bg-white transition-colors group-hover:bg-ball">
+                    <PaddleVisual paddle={p} className="h-[200px] w-[120px] object-contain mix-blend-multiply transition-transform duration-300 group-hover:-rotate-6" />
+                  </span>
+                  <span className="mt-3 block font-round text-[22px] leading-tight">{p.endorser}</span>
+                  <span className="mt-1 block text-white/85">
+                    {p.brand} {p.model}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link to={ROUTES.PRO_PLAYERS} className="mt-10 inline-flex h-12 items-center rounded-full bg-ball px-6 text-[17px] font-bold text-ink hover:bg-white">
+            看選手資料
+          </Link>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Card 1: Material */}
-            <div className="bg-neutral-950 text-white p-12 min-h-[500px] flex flex-col justify-between group relative overflow-hidden">
-              <div className="absolute inset-0 bg-neutral-900 transition-transform duration-700 group-hover:scale-105"></div>
-              <div className="relative z-10">
-                <span className="text-emerald-500 font-mono text-xs mb-2 block">01 / MATERIALS</span>
-                <h3 className="text-3xl font-bold mb-4">Core & Surface</h3>
-                <p className="text-neutral-400 max-w-sm">蜂巢核 vs 複合材料。了解材質如何影響擊球的甜蜜點與聲音。</p>
-              </div>
-              <div className="relative z-10 mt-10">
-                <PaddleGuide />
-              </div>
-            </div>
-
-            {/* Card 2: Stats */}
-            <div className="bg-neutral-100 p-12 min-h-[500px] flex flex-col justify-between relative overflow-hidden">
-              <div className="relative z-10">
-                <span className="text-neutral-500 font-mono text-xs mb-2 block">02 / SPECS</span>
-                <h3 className="text-3xl font-bold text-neutral-950 mb-4">Compare Stats</h3>
-                <p className="text-neutral-600 max-w-sm">數據不會說謊。直接比較各款球拍的重量、握把長度與核心厚度。</p>
-              </div>
-              <div className="relative z-10 mt-10 overflow-x-auto">
-                <PaddleComparison />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 3. Pro Section (Carousel Style) */}
-        <section id="pro-paddles" className="border-t border-neutral-200 pt-24">
-          <div className="text-center mb-20">
-            <span className="text-emerald-600 font-bold uppercase tracking-widest text-sm block mb-4">The Professionals</span>
-            <h2 className="text-5xl md:text-7xl font-black text-neutral-950 tracking-tighter uppercase">Champions'<br />Choice</h2>
-          </div>
-          <ProPlayerPaddles />
-        </section>
+      <div className="container mx-auto max-w-4xl px-4 py-14 md:py-20">
+        <QaList title="買之前常問的" items={QA} />
       </div>
     </div>
   );

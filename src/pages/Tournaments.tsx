@@ -1,228 +1,153 @@
 import { useMemo, useState } from 'react';
-import { m, LazyMotion, domAnimation } from 'framer-motion';
-import { TOURNAMENTS_2026, type Tournament, type TournamentLevel, TAIWAN_PICKLEBALL_STATS_2026 } from '../data/tournamentsData';
+import { Link } from 'react-router-dom';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
+import { TAIWAN_PICKLEBALL_STATS_2026, TOURNAMENTS_2026, type Tournament, type TournamentLevel } from '../data/tournamentsData';
+import { ROUTES } from '../utils/constants';
+import { plainText } from '../utils/plainText';
 
-const LEVEL_FILTERS: Array<{ key: 'all' | TournamentLevel; label: string }> = [
-  { key: 'all', label: '全部' },
-  { key: '國際', label: '國際賽' },
-  { key: '全國', label: '全國賽' },
-  { key: '區域', label: '區域賽' },
-  { key: '分齡', label: '分齡賽' },
-  { key: '公益', label: '公益賽' },
-];
+const LEVELS: { id: TournamentLevel; label: string; color: string }[] = [
+  { id: '國際', label: '國際賽', color: '#F26444' },
+  { id: '全國', label: '全國賽', color: '#E4F03F' },
+  { id: '區域', label: '區域賽', color: '#7CC0E6' },
+  { id: '分齡', label: '分齡賽', color: '#FFFFFF' },
+  { id: '公益', label: '公益賽', color: '#3F9A70' },
+].filter((l) => TOURNAMENTS_2026.some((t) => t.level === l.id)) as { id: TournamentLevel; label: string; color: string }[];
+const colorOf = (l: TournamentLevel) => LEVELS.find((x) => x.id === l)?.color ?? '#fff';
 
-const STATUS_STYLES = {
-  upcoming: { label: '即將開打', bg: 'bg-emerald-50', text: 'text-emerald-700', dot: 'bg-emerald-500' },
-  registration: { label: '報名中', bg: 'bg-amber-50', text: 'text-amber-700', dot: 'bg-amber-500' },
-  ongoing: { label: '進行中', bg: 'bg-blue-50', text: 'text-blue-700', dot: 'bg-blue-500 animate-pulse' },
-  completed: { label: '已結束', bg: 'bg-neutral-100', text: 'text-neutral-500', dot: 'bg-neutral-400' },
-} as const;
+const STATUS = { upcoming: '還沒開打', registration: '報名中', ongoing: '進行中', completed: '打完了' } as const;
 
-const LEVEL_STYLES: Record<TournamentLevel, string> = {
-  '國際': 'bg-gradient-to-r from-purple-500 to-indigo-500 text-white',
-  '全國': 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white',
-  '區域': 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white',
-  '公益': 'bg-gradient-to-r from-rose-500 to-pink-500 text-white',
-  '分齡': 'bg-gradient-to-r from-amber-500 to-orange-500 text-white',
-};
+/** 日期還沒公布的只是先佔年底的位置，不放進月曆 */
+const DATED = TOURNAMENTS_2026.filter((t) => !t.dateLabel.includes('尚未')).sort((a, b) => a.date.localeCompare(b.date));
+const UNDATED = TOURNAMENTS_2026.filter((t) => t.dateLabel.includes('尚未'));
+const OPEN = DATED.filter((t) => t.status !== 'completed');
+const monthOf = (t: Tournament) => Number(t.date.slice(5, 7));
+const START = monthOf(OPEN[0] ?? DATED[DATED.length - 1]);
 
-const TournamentCard = ({ t, index }: { t: Tournament; index: number }) => {
-  const status = STATUS_STYLES[t.status];
+const Row = ({ t }: { t: Tournament }) => {
+  const day = t.dateLabel.replace(/^2026 年\s*/, '');
   return (
-    <m.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: Math.min(index * 0.05, 0.3), duration: 0.5 }}
-      className="group bg-white rounded-2xl border border-neutral-100 p-6 md:p-8 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 relative overflow-hidden"
-    >
-      {/* accent */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-500 to-blue-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-
-      <div className="flex flex-wrap items-start gap-2 mb-4">
-        <span className={`text-xs font-bold px-3 py-1 rounded-full ${LEVEL_STYLES[t.level]}`}>{t.level}</span>
-        <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full ${status.bg} ${status.text}`}>
-          <span className={`w-1.5 h-1.5 rounded-full ${status.dot}`} />
-          {status.label}
-        </span>
-        {t.featured && (
-          <span className="text-xs font-bold px-3 py-1 rounded-full bg-yellow-100 text-yellow-800">⭐ 年度重點</span>
+    <li className="grid gap-x-10 gap-y-3 border-b border-neutral-300 py-7 md:grid-cols-[210px_1fr]">
+      <div>
+        <p className="font-round text-[26px] leading-tight">{day}</p>
+        <p className="mt-1.5 flex items-center gap-2 text-[17px]">
+          <span aria-hidden className="h-4 w-4 shrink-0 rounded-full border-2 border-ink" style={{ background: colorOf(t.level) }} />
+          {LEVELS.find((l) => l.id === t.level)?.label}，{STATUS[t.status]}
+        </p>
+      </div>
+      <div>
+        <h3 className="font-round text-[26px] leading-snug md:text-[30px]">{t.name}</h3>
+        <p className="mt-1 text-[17px]">
+          {t.city}，{t.venue}
+        </p>
+        <p className="mt-3 max-w-[42em] text-[17px] leading-[1.8]">{plainText(t.summary)}</p>
+        <p className="mt-2 leading-relaxed">組別：{t.categories.join('、')}</p>
+        <p className="mt-1 leading-relaxed">主辦：{plainText(t.organizer)}</p>
+        {t.registrationDeadline && t.status !== 'completed' && <p className="mt-1 font-bold">報名到 {t.registrationDeadline}</p>}
+        {t.officialUrl && (
+          <a href={t.officialUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-[44px] items-center font-bold text-deck underline decoration-2 underline-offset-4">
+            官方資訊
+          </a>
         )}
       </div>
-
-      <h3 className="text-xl md:text-2xl font-bold text-neutral-900 mb-1 leading-tight">{t.name}</h3>
-      {t.nameEn && <p className="text-sm text-neutral-400 font-medium mb-4">{t.nameEn}</p>}
-
-      <div className="space-y-2 text-sm text-neutral-600 mb-4">
-        <div className="flex items-center gap-2">
-          <span className="text-emerald-500">📅</span>
-          <span className="font-semibold">{t.dateLabel}</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="text-emerald-500">📍</span>
-          <span>{t.venue}・{t.city}</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="text-emerald-500">🏛️</span>
-          <span className="text-xs">{t.organizer}</span>
-        </div>
-      </div>
-
-      <p className="text-sm text-neutral-700 leading-relaxed mb-4">{t.summary}</p>
-
-      <div className="flex flex-wrap gap-1.5 mb-4">
-        {t.categories.map(c => (
-          <span key={c} className="text-xs bg-neutral-100 text-neutral-700 px-2 py-0.5 rounded-md">{c}</span>
-        ))}
-      </div>
-
-      {t.registrationDeadline && (
-        <div className="text-xs text-amber-700 bg-amber-50 rounded-lg px-3 py-2 mb-3">
-          📌 報名截止：{t.registrationDeadline}
-        </div>
-      )}
-
-      {t.officialUrl && (
-        <a
-          href={t.officialUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-600 hover:text-emerald-700 transition-colors"
-        >
-          官方資訊 <span aria-hidden>→</span>
-        </a>
-      )}
-    </m.div>
+    </li>
   );
 };
 
 const Tournaments = () => {
-  const [levelFilter, setLevelFilter] = useState<'all' | TournamentLevel>('all');
-  const [showCompleted, setShowCompleted] = useState(false);
-
-  const filtered = useMemo(() => {
-    return TOURNAMENTS_2026
-      .filter(t => levelFilter === 'all' || t.level === levelFilter)
-      .filter(t => showCompleted || t.status !== 'completed')
-      .sort((a, b) => a.date.localeCompare(b.date));
-  }, [levelFilter, showCompleted]);
-
-  const upcomingCount = TOURNAMENTS_2026.filter(t => t.status !== 'completed').length;
+  const [month, setMonth] = useState(START);
+  const [level, setLevel] = useState<TournamentLevel | null>(null);
+  const byMonth = useMemo(() => Array.from({ length: 12 }, (_, i) => DATED.filter((t) => monthOf(t) === i + 1)), []);
+  const rows = byMonth[month - 1].filter((t) => !level || t.level === level);
+  const tallest = Math.max(...byMonth.map((m) => m.length));
 
   return (
-    <LazyMotion features={domAnimation}>
+    <div className="bg-white">
       <SEOHead page="tournaments" />
-      <div className="min-h-screen bg-gradient-to-b from-white via-neutral-50/30 to-white">
-        {/* Hero */}
-        <section className="relative pt-20 pb-12 md:pt-28 md:pb-16 overflow-hidden">
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-emerald-400/10 rounded-full blur-[120px] -translate-y-1/3 translate-x-1/3" />
-            <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[100px]" />
-          </div>
+      <PageHero title="2026 台灣匹克球賽事" lead={OPEN.length ? `今年還有 ${OPEN.length} 場可以看、可以報名。` : `2026 年收錄 ${DATED.length} 場，都打完了。明年賽程公布後會更新在這裡。`}>
+        <Link to={ROUTES.AEPL} className="inline-flex h-12 items-center rounded-full bg-ball px-6 text-[17px] font-bold text-ink hover:bg-white">
+          看 AEPL 職業聯賽
+        </Link>
+      </PageHero>
 
-          <div className="container mx-auto px-4 relative z-10 max-w-6xl">
-            <m.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-center"
-            >
-              <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-emerald-600 bg-emerald-50 px-4 py-1.5 rounded-full mb-6">
-                Tournaments · 2026 Season
-              </span>
-              <h1 className="text-4xl md:text-6xl font-black text-neutral-900 mb-4 tracking-tight leading-tight">
-                2026 台灣匹克球<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-blue-500">賽事總覽</span>
-              </h1>
-              <p className="text-base md:text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-                涵蓋 CTPF 全年認證賽事、國際積分賽、區域邀請賽與公益賽。
-                完整掌握報名截止、場地、組別與獎金資訊。
-              </p>
-            </m.div>
-
-            {/* Stats */}
-            <m.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto"
-            >
-              {[
-                { label: '2026 年度賽事', value: TOURNAMENTS_2026.length, suffix: '場' },
-                { label: '即將開打', value: upcomingCount, suffix: '場' },
-                { label: '全台球友', value: '120', suffix: '萬人' },
-                { label: '認證教練', value: TAIWAN_PICKLEBALL_STATS_2026.certifiedCoaches, suffix: '人' },
-              ].map((s, i) => (
-                <div key={i} className="bg-white border border-neutral-100 rounded-2xl p-5 text-center shadow-sm">
-                  <div className="text-3xl md:text-4xl font-black text-neutral-900">
-                    {s.value}<span className="text-base font-bold text-neutral-500 ml-1">{s.suffix}</span>
-                  </div>
-                  <div className="text-xs text-neutral-500 font-semibold uppercase tracking-wider mt-1">{s.label}</div>
-                </div>
-              ))}
-            </m.div>
-          </div>
-        </section>
-
-        {/* Filters */}
-        <section className="container mx-auto px-4 max-w-6xl">
-          <div className="flex flex-wrap items-center gap-2 mb-6 bg-white rounded-2xl p-3 shadow-sm border border-neutral-100">
-            <span className="text-xs font-bold text-neutral-500 uppercase tracking-wider px-2">分類：</span>
-            {LEVEL_FILTERS.map(f => (
-              <button
-                key={f.key}
-                onClick={() => setLevelFilter(f.key)}
-                className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all ${
-                  levelFilter === f.key
-                    ? 'bg-neutral-900 text-white shadow-md'
-                    : 'text-neutral-600 hover:bg-neutral-100'
-                }`}
-              >
-                {f.label}
+      <section className="bg-deck text-white" aria-labelledby="year">
+        <div className="container mx-auto max-w-6xl px-4 pt-12 md:pt-16">
+          <h2 id="year" className="font-round text-[36px] leading-[1.1] md:text-[56px]">
+            一顆球是一場賽事
+          </h2>
+          <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="賽事類型">
+            {LEVELS.map((l) => (
+              <button key={l.id} type="button" aria-pressed={level === l.id} onClick={() => setLevel(level === l.id ? null : l.id)} className={`flex h-11 items-center gap-2 rounded-full border-2 border-white px-4 font-bold ${level === l.id ? 'bg-white text-ink' : 'hover:bg-deck-dark'}`}>
+                <span aria-hidden className="h-4 w-4 rounded-full border-2 border-ink" style={{ background: l.color }} />
+                {l.label}
               </button>
             ))}
-            <label className="ml-auto flex items-center gap-2 text-sm text-neutral-600 cursor-pointer px-2">
-              <input
-                type="checkbox"
-                checked={showCompleted}
-                onChange={e => setShowCompleted(e.target.checked)}
-                className="w-4 h-4 rounded text-emerald-500 focus:ring-emerald-400"
-              />
-              顯示已結束賽事
-            </label>
           </div>
-        </section>
+          <div className="mt-8">
+            <div className="grid grid-cols-12 border-b-[5px] border-white">
+              {byMonth.map((list, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-pressed={month === i + 1}
+                  aria-label={`${i + 1} 月，${list.length} 場`}
+                  onClick={() => setMonth(i + 1)}
+                  className={`flex flex-col justify-end border-l border-white/25 pt-4 md:border-l-2 first:border-l-0 ${month === i + 1 ? 'bg-ink' : 'hover:bg-deck-dark'}`}
+                  style={{ minHeight: tallest * 27 + 74 }}
+                >
+                  <span className="flex flex-col-reverse items-center gap-[3px] pb-3">
+                    {list.map((t) => (
+                      <span key={t.id} className="h-[22px] w-[22px] rounded-full border-[3px] md:h-6 md:w-6 border-ink transition-opacity" style={{ background: colorOf(t.level), opacity: level && level !== t.level ? 0.18 : 1, outline: month === i + 1 ? '2px solid #fff' : 'none', outlineOffset: -1 }} />
+                    ))}
+                  </span>
+                  <span className="pb-3 text-center font-round text-lg md:text-xl">
+                    {i + 1}
+                    <span className="hidden md:inline"> 月</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
-        {/* Cards */}
-        <section className="container mx-auto px-4 max-w-6xl pb-20">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {filtered.map((t, i) => (
-              <TournamentCard key={t.id} t={t} index={i} />
+      <section className="container mx-auto max-w-6xl px-4 py-12 md:py-16" aria-live="polite">
+        <h2 className="border-b-[3px] border-ink pb-4 font-round text-[32px] leading-tight md:text-5xl">
+          {month} 月{rows.length ? `，${rows.length} 場` : ''}
+        </h2>
+        {rows.length ? (
+          <ul>
+            {rows.map((t) => (
+              <Row key={t.id} t={t} />
+            ))}
+          </ul>
+        ) : (
+          <p className="py-8 text-[17px]">這個月沒有{level ? LEVELS.find((l) => l.id === level)?.label : '收錄到賽事'}，換一個月看看。</p>
+        )}
+        {UNDATED.length > 0 && (
+          <div className="mt-14">
+            <h2 className="border-b-[3px] border-ink pb-4 font-round text-[32px] leading-tight">日期還沒公布</h2>
+            {UNDATED.map((t) => (
+              <div key={t.id} className="border-b border-neutral-300 py-6">
+                <h3 className="font-round text-[26px] leading-snug">{t.name}</h3>
+                <p className="mt-2 max-w-[42em] text-[17px] leading-[1.8]">{plainText(t.summary)}</p>
+              </div>
             ))}
           </div>
-
-          {filtered.length === 0 && (
-            <div className="text-center py-16 text-neutral-500">
-              <p className="text-lg">目前沒有符合條件的賽事</p>
-            </div>
-          )}
-        </section>
-
-        {/* Authority footer */}
-        <section className="bg-neutral-900 text-white py-12">
-          <div className="container mx-auto px-4 max-w-4xl text-center">
-            <h2 className="text-2xl md:text-3xl font-bold mb-3">資料來源</h2>
-            <p className="text-neutral-400 text-sm md:text-base leading-relaxed max-w-2xl mx-auto">
-              本頁賽事資訊彙整自<a href="https://pickleball.org.tw/" target="_blank" rel="noopener" className="text-emerald-400 hover:underline mx-1">中華民國匹克球協會 (CTPF)</a>、
-              <a href="https://www.ctpf.org.tw/" target="_blank" rel="noopener" className="text-emerald-400 hover:underline mx-1">Chinese Taipei Pickleball Federation</a> 與
-              <a href="https://www.afpickleball.org/" target="_blank" rel="noopener" className="text-emerald-400 hover:underline mx-1">Asia Federation of Pickleball</a>。
-              實際賽程以官方最新公告為準。
-            </p>
-            <p className="text-neutral-500 text-xs mt-4">資料更新時間：{TAIWAN_PICKLEBALL_STATS_2026.lastUpdated}</p>
-          </div>
-        </section>
-      </div>
-    </LazyMotion>
+        )}
+        <p className="mt-8 max-w-[46em] text-[15px] leading-relaxed text-neutral-600">
+          資料整理自
+          <a href="https://pickleball.org.tw/" target="_blank" rel="noopener" className="mx-1 underline underline-offset-2">
+            中華民國匹克球協會
+          </a>
+          和
+          <a href="https://www.afpickleball.org/" target="_blank" rel="noopener" className="mx-1 underline underline-offset-2">
+            亞洲匹克球聯合會
+          </a>
+          ，{TAIWAN_PICKLEBALL_STATS_2026.lastUpdated} 更新。報名和賽程以主辦單位公告為準。
+        </p>
+      </section>
+    </div>
   );
 };
 

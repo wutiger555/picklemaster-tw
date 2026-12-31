@@ -15,17 +15,17 @@ interface Props {
   lng: number;
 }
 
-// Open-Meteo WMO weather code to icon/label
-const codeToLabel = (code: number): { label: string; icon: string } => {
-  if (code === 0) return { label: '晴朗', icon: '☀️' };
-  if ([1, 2].includes(code)) return { label: '大致晴朗', icon: '🌤️' };
-  if (code === 3) return { label: '多雲', icon: '☁️' };
-  if ([45, 48].includes(code)) return { label: '起霧', icon: '🌫️' };
-  if ([51, 53, 55, 56, 57].includes(code)) return { label: '毛毛雨', icon: '🌦️' };
-  if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { label: '降雨', icon: '🌧️' };
-  if ([71, 73, 75, 77, 85, 86].includes(code)) return { label: '降雪', icon: '❄️' };
-  if ([95, 96, 99].includes(code)) return { label: '雷暴', icon: '⛈️' };
-  return { label: '未知', icon: '🌡️' };
+// Open-Meteo WMO weather code to label
+const codeToLabel = (code: number): { label: string } => {
+  if (code === 0) return { label: '晴朗' };
+  if ([1, 2].includes(code)) return { label: '大致晴朗' };
+  if (code === 3) return { label: '多雲' };
+  if ([45, 48].includes(code)) return { label: '起霧' };
+  if ([51, 53, 55, 56, 57].includes(code)) return { label: '毛毛雨' };
+  if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { label: '降雨' };
+  if ([71, 73, 75, 77, 85, 86].includes(code)) return { label: '降雪' };
+  if ([95, 96, 99].includes(code)) return { label: '雷暴' };
+  return { label: '未知' };
 };
 
 const WeatherWidget = ({ lat, lng }: Props) => {
@@ -49,7 +49,7 @@ const WeatherWidget = ({ lat, lng }: Props) => {
           humidity: c.relative_humidity_2m,
           isDay: c.is_day === 1,
         });
-      } catch (e) {
+      } catch {
         setError('天氣資料暫時無法取得');
       } finally {
         setLoading(false);
@@ -58,59 +58,29 @@ const WeatherWidget = ({ lat, lng }: Props) => {
     fetchWeather();
   }, [lat, lng]);
 
-  if (loading) {
+  const box = 'min-h-[176px] bg-kitchen p-6';
+  if (loading) return <div className={box} aria-busy="true" />;
+  if (error || !weather)
     return (
-      <div className="bg-gradient-to-br from-sky-50 to-blue-50 rounded-2xl p-5 border border-sky-100">
-        <div className="animate-pulse">
-          <div className="h-4 bg-sky-200/50 rounded w-24 mb-3" />
-          <div className="h-8 bg-sky-200/50 rounded w-32" />
-        </div>
+      <div className="bg-kitchen-light p-6">
+        <p className="text-[17px]">現在讀不到天氣，出門前看一下窗外。</p>
       </div>
     );
-  }
 
-  if (error || !weather) {
-    return (
-      <div className="bg-neutral-50 rounded-2xl p-5 border border-neutral-100">
-        <p className="text-sm text-neutral-500">{error || '天氣資料不可用'}</p>
-      </div>
-    );
-  }
-
-  const { label, icon } = codeToLabel(weather.weatherCode);
-  const isRaining = weather.precipitation > 0 || isWetCode(weather.weatherCode);
-  const isPlayable = !isRaining && weather.windspeed < 30;
+  const { label } = codeToLabel(weather.weatherCode);
+  const wet = weather.precipitation > 0 || isWetCode(weather.weatherCode);
+  const windy = weather.windspeed >= 30;
 
   return (
-    <div className="bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50 rounded-2xl p-5 border border-sky-100">
-      <div className="flex items-center justify-between mb-3">
-        <span className="text-xs font-bold text-sky-700 uppercase tracking-wider">現在天氣</span>
-        <span className="text-xs text-neutral-400">Open-Meteo</span>
-      </div>
-      <div className="flex items-center gap-4 mb-4">
-        <div className="text-5xl">{icon}</div>
-        <div>
-          <div className="text-3xl font-black text-neutral-900">{weather.temperature}°C</div>
-          <div className="text-sm text-neutral-600 font-medium">{label}</div>
-        </div>
-      </div>
-      <div className="grid grid-cols-3 gap-2 text-center text-xs">
-        <div className="bg-white/60 rounded-lg p-2">
-          <div className="text-neutral-400">濕度</div>
-          <div className="font-bold text-neutral-900">{weather.humidity}%</div>
-        </div>
-        <div className="bg-white/60 rounded-lg p-2">
-          <div className="text-neutral-400">風速</div>
-          <div className="font-bold text-neutral-900">{weather.windspeed} km/h</div>
-        </div>
-        <div className="bg-white/60 rounded-lg p-2">
-          <div className="text-neutral-400">降雨</div>
-          <div className="font-bold text-neutral-900">{weather.precipitation.toFixed(1)} mm</div>
-        </div>
-      </div>
-      <div className={`mt-3 text-center text-sm font-semibold px-3 py-2 rounded-lg ${isPlayable ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
-        {isPlayable ? '✅ 適合打球' : '⚠️ 建議改期或改室內場'}
-      </div>
+    <div className={box}>
+      <h2 className="font-round text-[28px] leading-tight">{wet ? '現在在下雨，先別去' : windy ? '風很大，球會亂飄' : '現在可以打'}</h2>
+      <p className="mt-3 flex items-baseline gap-3">
+        <span className="font-round text-[64px] leading-none tabular-nums">{weather.temperature}°</span>
+        <span className="text-xl font-bold">{label}</span>
+      </p>
+      <p className="mt-3">
+        風速每小時 {weather.windspeed} 公里，濕度 {weather.humidity}%。資料來自 Open-Meteo。
+      </p>
     </div>
   );
 };

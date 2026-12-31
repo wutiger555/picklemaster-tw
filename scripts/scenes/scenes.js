@@ -1,0 +1,30 @@
+(()=>{const PI=Math.PI,learn={world:'#2C7A57',court:'#1F5FAE',kitchen:'#7CC0E6'},courts={world:'#1F5FAE',court:'#2C7A57',kitchen:'#7CC0E6',sa:.45},watch={world:'#10263D',court:'#F26444',kitchen:'#C9421F',sa:.6,ki:3,kc:'#ffffff',rc:'#8fc4ff',ri:3.4,hi:.35},gear={world:'#E4F03F',court:'#10263D',kitchen:'#2C7A57',sa:.3,shadow:'#2b3300',env:.8},tools={world:'#7CC0E6',court:'#1F5FAE',kitchen:'#E4F03F',sa:.34};
+const row=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+return [
+{id:'learning',...learn,cam:{p:[-3,16,12.5],l:[0,0,1.3],fov:27,off:[-.2,0]},men:[{who:'man',clip:'fh_drive',t:.63,x:1.2,z:5.6,ry:PI,ball:1},{who:'woman',clip:'ready_net',t:.3,x:-1.4,z:-2.6},{who:'woman',clip:'ready_net',t:.5,x:1.4,z:-2.5}],sun:[-9,7,-4]},
+{id:'newcomer',...learn,cam:{p:[-1.6,1.35,8.4],l:[0,.9,1.2],fov:18,off:[-.24,0]},men:[{who:'woman',clip:'idle',t:.5,x:-.5,z:1.2,ry:.15,sm:1},{who:'man',clip:'idle',t:1.1,x:.5,z:1,ry:-.25,sm:.9}],balls:[[-.05,.0375,2,1,.5,.2]],sun:[-6,5.5,3.5]},
+{id:'rules',...learn,cam:{p:[-5.6,1.35,-.9],l:[.3,.74,2.35],fov:20,off:[-.22,0]},men:[{who:'woman',clip:'fh_volley',t:.5,x:.3,z:2.36,ry:PI*1.08,ball:1}],sun:[-4,6.5,-5.5]},
+{id:'glossary',...learn,cam:{p:[-6.6,.7,-2.7],l:[-2.7,1.06,2.6],fov:23,off:[-.22,0]},men:[{who:'man',clip:'erne',t:.8,x:-2.9,z:2.4,ry:PI*1.02,ball:1,ef:.7}],sun:[-7,7,-3]},
+{id:'faq',...learn,cam:{p:[-2.6,1.4,6.4],l:[0,1.12,1.1],fov:17,off:[-.24,0]},men:[{who:'woman',clip:'ready_net',t:.4,x:0,z:1.1,ry:-.35,sm:.8}],sun:[-6,6,3]},
+{id:'techniques',...learn,cam:{p:[-3.4,1,2.2],l:[.35,.86,6.5],fov:24,off:[-.24,0]},men:[{who:'man',clip:'fh_drive',t:.633,x:.2,z:6.9,ry:PI*1.12,ball:1,ef:.6}],sun:[-5,6,-3]},
+{id:'training',...learn,cam:{p:[-5.1,.95,4.5],l:[-1.75,.05,2.3],fov:22,off:[-.2,.04]},balls:row(13,i=>[-2.9+i*.34,.0375,2.3,1,i*.7,i]),sr:3.4,sun:[-4,3,-2.5]},
+{id:'concepts',...learn,cam:{p:[-3.2,.85,.0],l:[.25,.72,2.4],fov:24,off:[-.24,0]},men:[{who:'woman',clip:'fh_dink',t:.766,x:0,z:2.6,ry:PI*1.1,ball:1}],sun:[-4,5,-4]},
+{id:'playbook',...learn,cam:{p:[-11,8.4,10.5],l:[0,.3,0],fov:22,off:[-.19,-.02]},men:[{who:'man',clip:'ready_net',t:.2,x:-1.4,z:2.7,ry:PI},{who:'woman',clip:'fh_volley',t:.5,x:1.3,z:2.5,ry:PI,ball:1},{who:'man',clip:'ready_net',t:.6,x:1.4,z:-2.7},{who:'woman',clip:'ready_net',t:.4,x:-1.3,z:-2.7}],sun:[-8,7,-5]},
+{id:'videos',...learn,cam:{p:[-3.6,1.1,3.2],l:[.2,.86,7.3],fov:22,off:[-.24,0]},men:[{who:'woman',clip:'serve_volley',t:.93,x:.1,z:7.3,ry:PI*1.1,ef:.2}],sun:[-6,6,-3]},
+{id:'articles',...learn,cam:{p:[-3.62,.17,2.98],l:[-2.99,.045,2.12],fov:22,off:[-.22,.04]},balls:[[-2.98,.0375,2.15,1,.6,.3]],sr:.8,sun:[-3,2.6,-1.5],sunAt:[-3,0,2],net:0},
+{id:'courts',...courts,courts:[0,1,2,3,4].flatMap(i=>[0,1].map(j=>({x:i*9.4-14,z:j*17-8.5}))),cam:{p:[-19,25,28],l:[-1,0,-2],fov:24,off:[-.12,0]},sr:30,sun:[-14,12,-6]},
+{id:'play',...courts,cam:{p:[-5.4,1.6,8.8],l:[0,.8,.3],fov:21,off:[-.2,0]},men:[{who:'man',clip:'idle',t:.4,x:-1.4,z:.9,ry:.1,sm:1},{who:'woman',clip:'idle',t:1.2,x:-.5,z:.7,ry:-.1,sm:1},{who:'man',clip:'win_fist',t:.8,x:.5,z:.8,ry:-.2,sm:1},{who:'woman',clip:'win_fist',t:.9,x:1.45,z:.9,ry:-.4,sm:1}],sun:[-7,6.5,4]},
+{id:'updates',...courts,cam:{p:[-5.6,2.4,10.2],l:[-2,.02,5.6],fov:20,off:[-.2,0]},balls:[[-2.86,.0375,6.5,1,.4,1],[-2.3,.0375,5.2,1,.4,2]],sr:4,sun:[-6,4,-4],cam:{p:[-4.3,1.1,8.6],l:[-2.75,.02,6.3],fov:20,off:[-.2,0]}},
+{id:'tournaments',...watch,cam:{p:[-5.6,.42,.75],l:[.25,1.14,2.9],fov:25,off:[-.24,0]},men:[{who:'woman',clip:'smash',t:.733,x:0,z:3,ry:PI*1.1,ball:1,ef:.8}],sun:[-6,6,-4]},
+{id:'aepl',...watch,cam:{p:[-8.6,1.1,.9],l:[0,.82,0],fov:22,off:[-.17,0]},men:[{who:'man',clip:'ready_net',t:.3,x:-.3,z:2.5,ry:PI},{who:'woman',clip:'ready_net',t:.3,x:-.3,z:-2.5}],balls:[[-.3,1.55,0]],sun:[-5,8,-5]},
+{id:'players',...watch,cam:{p:[-2.2,.55,6.1],l:[.05,1.06,1.5],fov:20,off:[-.24,0]},men:[{who:'man',clip:'ready_net',t:.3,x:-.5,z:1.6,ry:-.3},{who:'woman',clip:'ready_net',t:.6,x:.75,z:.9,ry:-.35}],sun:[-6,6,1.5]},
+{id:'fame',...watch,cam:{p:[-1.8,.45,5.4],l:[0,1.12,1.2],fov:20,off:[-.24,0]},men:[{who:'woman',clip:'win_fist',t:.8,x:0,z:1.2,ry:-.2,sm:1}],sun:[-6,6,1]},
+{id:'history',...watch,cam:{p:[-3.55,.13,2.8],l:[-2.99,.05,2.12],fov:24,off:[-.22,.06]},balls:[[-2.98,.0375,2.15,1,1.6,.3]],sr:.8,sun:[-3,2,-1.5],sunAt:[-3,0,2],net:0},
+{id:'equipment',...gear,cam:{p:[-1.0,1.15,1.35],l:[.02,.03,.16],fov:17,off:[-.22,0]},paddles:[{who:'man',p:[-.2,.03,.28],r:[-PI/2,0,.35]},{who:'woman',p:[.24,.03,.3],r:[-PI/2,0,-.3]}],balls:[[.02,.0375,.42],[.03,.0375,-.02,1,1,1]],sr:1.2,sun:[-3,3,-2],court:0},
+{id:'paddles',...gear,cam:{p:[-.2,1.9,1.0],l:[.0,0,.2],fov:18,off:[-.24,0]},paddles:row(4,i=>({who:i%2?'woman':'man',p:[-.24+i*.3,.03,.3],r:[-PI/2,0,(1-i)*.05]})),sr:1.4,sun:[-3,2.4,-1.5],court:0},
+{id:'tools',...tools,cam:{p:[-1.2,.35,3.6],l:[0,.1,2.1],fov:22,off:[-.2,0]},balls:[[.05,.0375,2.14,1,.4,.3]],sr:2.5,sun:[-4,4,-2]},
+{id:'ratings',...tools,cam:{p:[-3.6,1.1,6.7],l:[0,.86,1.6],fov:20,off:[-.22,0]},men:[{who:'woman',clip:'bh2_drive',t:.633,x:0,z:1.6,ry:.2,ball:1,ef:.4}],sun:[-6,6,2]},
+{id:'rotation',...tools,cam:{p:[-2,17,7],l:[0,0,0],fov:22,off:[-.2,0]},men:[{who:'man',clip:'idle',t:.4,x:-1.5,z:4,ry:PI},{who:'woman',clip:'idle',t:1.2,x:1.5,z:4,ry:PI},{who:'man',clip:'idle',t:.8,x:1.5,z:-4},{who:'woman',clip:'idle',t:.9,x:-1.5,z:-4}],sun:[-9,6,-3]},
+{id:'lines',...tools,cam:{p:[-6.4,3.1,10.6],l:[-2.4,0,5.4],fov:24,off:[-.2,0]},sr:6,sun:[-6,5,-4],balls:[[-2.9,.0375,2.2]]},
+{id:'about',...learn,world:'#1D5A3F',cam:{p:[-3,1.2,7.6],l:[0,.86,1.2],fov:18,off:[-.24,0]},men:[{who:'man',clip:'win_fist',t:.8,x:-.5,z:1.2,ry:-.1,sm:1},{who:'woman',clip:'win_fist',t:.9,x:.55,z:1,ry:-.4,sm:1}],sun:[-6,5.5,3.5]}
+]})()

@@ -139,6 +139,8 @@ export const fontFamily = {
     'Roboto',
     '"Helvetica Neue"',
     'Arial',
+    '"PingFang TC"',
+    '"Microsoft JhengHei"',
     '"Noto Sans"',
     'sans-serif',
     '"Apple Color Emoji"',

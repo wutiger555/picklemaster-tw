@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import type { Court, CourtsData } from '../types';
 import { courtSlug } from '../utils/slugify';
 import { CITY_INFO, getCityBySlug } from '../utils/cityData';
@@ -9,19 +8,8 @@ import CourtCard from '../components/court/CourtCard';
 import TaiwanMini from '../components/court/TaiwanMini';
 import HeroStats from '../components/layout/HeroStats';
 import PageHero from '../components/layout/PageHero';
+import QaList from '../components/common/QaList';
 import SEOHead from '../components/common/SEOHead';
-
-const PickleballIcon = ({ className = 'w-6 h-6' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
-    <circle cx="8" cy="9" r="1.5" fill="currentColor" />
-    <circle cx="16" cy="9" r="1.5" fill="currentColor" />
-    <circle cx="12" cy="15" r="1.5" fill="currentColor" />
-    <circle cx="8" cy="15" r="1.5" fill="currentColor" />
-    <circle cx="16" cy="15" r="1.5" fill="currentColor" />
-  </svg>
-);
-
 
 const CityCourts = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -142,16 +130,15 @@ const CityCourts = () => {
 
   if (!cityInfo) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-4 px-4 bg-gradient-to-br from-teal-50/50 via-white to-orange-50/30">
-        <PickleballIcon className="w-16 h-16 text-neutral-300" />
-        <p className="text-neutral-500 text-lg">找不到這個城市的球場頁</p>
-        <Link to="/courts" className="text-emerald-600 font-medium hover:underline">← 回全台球場地圖</Link>
+      <div className="grid min-h-[60vh] place-content-center gap-4 px-4 text-center">
+        <p className="font-round text-3xl">找不到這個縣市</p>
+        <Link to="/courts" className="font-bold text-deck underline decoration-2 underline-offset-4">回全台球場地圖</Link>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50/50 via-white to-orange-50/30">
+    <div className="bg-white">
       <SEOHead
         page="courts"
         customTitle={`${cityInfo.city}匹克球場地圖 2026｜${cityCourts.length || ''} 座場地完整名單（免費/室內/收費）`}
@@ -176,110 +163,54 @@ const CityCourts = () => {
           在互動地圖上找，含即時天氣
         </Link>
       </PageHero>
-      <div className="h-8 md:h-10" />
-
-      {/* Court list */}
-      <div className="container mx-auto px-4 pb-12">
+      <div className="container mx-auto max-w-6xl px-4 py-10 md:py-16">
         {courts === null ? (
-          <div className="text-center py-16 text-neutral-400">
-            <PickleballIcon className="w-10 h-10 mx-auto mb-3 animate-spin text-teal-300" />
-            載入中…
-          </div>
+          <p className="py-16 text-lg font-bold">球場載入中</p>
         ) : cityCourts.length === 0 ? (
-          <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-12 text-center border border-neutral-200">
-            <PickleballIcon className="w-16 h-16 text-neutral-300 mx-auto mb-4" />
-            <p className="text-neutral-500">此城市目前尚無收錄球場</p>
-          </div>
+          <p className="py-16 text-lg">這個縣市還沒有收錄球場。</p>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {cityCourts.map((court, i) => (
-              <CourtCard key={court.id} court={court} index={i} />
+          <div className="grid gap-x-8 gap-y-4 md:grid-cols-2 lg:grid-cols-3">
+            {cityCourts.map((court) => (
+              <CourtCard key={court.id} court={court} />
             ))}
           </div>
         )}
-
-        {/* FAQ */}
         {faqs.length > 0 && (
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mt-14 max-w-3xl"
-          >
-            <div className="flex items-center gap-2 mb-5">
-              <span className="text-xl">💬</span>
-              <h2 className="text-xl md:text-2xl font-bold text-neutral-900">{cityInfo.shortName}匹克球常見問題</h2>
-            </div>
-            <div className="space-y-3">
-              {faqs.map(f => (
-                <details key={f.q} className="group bg-white/80 backdrop-blur-sm rounded-2xl border border-neutral-200 open:border-teal-200 open:shadow-lg open:shadow-teal-900/5 transition-all">
-                  <summary className="flex items-center justify-between gap-3 p-5 cursor-pointer list-none font-semibold text-neutral-800 [&::-webkit-details-marker]:hidden">
-                    <span className="flex items-center gap-3">
-                      <span className="shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-teal-500 to-cyan-500 text-white text-xs font-black flex items-center justify-center shadow-sm">Q</span>
-                      {f.q}
-                    </span>
-                    <svg className="w-5 h-5 text-neutral-400 group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
-                  </summary>
-                  <p className="px-5 pb-5 pl-[60px] text-sm text-neutral-600 leading-relaxed">{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </motion.section>
-        )}
-
-        {/* Other cities */}
-        <motion.section
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-14"
-        >
-          <div className="flex items-center gap-2 mb-5">
-            <span className="text-xl">🗺️</span>
-            <h2 className="text-xl md:text-2xl font-bold text-neutral-900">探索其他縣市球場</h2>
+          <div className="mt-16 max-w-4xl">
+            <QaList title={`${cityInfo.shortName}匹克球常見問題`} items={faqs} />
           </div>
-          <div className="flex flex-wrap gap-2">
-            {CITY_INFO.filter(c => c.slug !== cityInfo.slug && (cityCounts.get(c.city) || 0) > 0).map(c => (
-              <Link
-                key={c.slug}
-                to={`/courts/${c.slug}`}
-                className="group inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-neutral-200 text-sm font-medium text-neutral-700 shadow-sm hover:border-teal-300 hover:text-teal-700 hover:shadow-md hover:-translate-y-0.5 transition-all"
-              >
-                {c.shortName}
-                <span className="px-1.5 py-0.5 rounded-full bg-neutral-100 text-neutral-500 text-xs group-hover:bg-teal-50 group-hover:text-teal-600 transition-colors">
-                  {cityCounts.get(c.city)}
-                </span>
+        )}
+        <section className="mt-16">
+          <h2 className="font-round text-[32px] leading-tight md:text-5xl">其他縣市</h2>
+          <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-1">
+            {CITY_INFO.filter((c) => c.slug !== cityInfo.slug && (cityCounts.get(c.city) || 0) > 0).map((c) => (
+              <li key={c.slug}>
+                <Link to={`/courts/${c.slug}`} className="inline-flex items-baseline gap-1.5 py-1.5 text-xl font-bold decoration-2 underline-offset-4 hover:underline">
+                  {c.shortName}
+                  <span className="text-base font-normal tabular-nums text-neutral-600">{cityCounts.get(c.city)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+      <section className="bg-turf text-white">
+        <div className="container mx-auto max-w-6xl px-4 py-12 md:py-16">
+          <h2 className="font-round text-[32px] leading-tight md:text-5xl">第一次打匹克球？</h2>
+          <p className="mt-3 max-w-[34em] text-[17px] leading-relaxed">挑一個離家近的場地，這週末就能開打。去之前先看這三篇。</p>
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            {[
+              ['新手懶人包', '/newcomer-guide'],
+              ['第一次參加球敘', '/articles/first-open-play-guide'],
+              ['找課程和教練', '/articles/taiwan-pickleball-lessons-guide'],
+            ].map(([l, to], i) => (
+              <Link key={to} to={to} className={`inline-flex h-12 items-center rounded-full px-6 text-[17px] font-bold text-ink ${i ? 'bg-white hover:bg-ball' : 'bg-ball hover:bg-white'}`}>
+                {l}
               </Link>
             ))}
           </div>
-        </motion.section>
-
-        {/* CTA */}
-        <motion.section
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="relative mt-14 overflow-hidden bg-gradient-to-r from-teal-600 via-emerald-600 to-cyan-600 rounded-3xl p-7 md:p-10 text-white"
-        >
-          <div className="absolute -top-10 -right-10 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-          <div className="absolute bottom-0 left-1/3 w-32 h-32 bg-cyan-300/20 rounded-full blur-2xl pointer-events-none" />
-          <div className="relative z-10">
-            <h2 className="text-2xl font-bold mb-2">第一次打匹克球？🥒</h2>
-            <p className="text-teal-50/90 mb-6 max-w-xl">從規則、裝備到參加球敘，我們幫你把入門功課做完了。挑一個離家近的場地，這週末就開打。</p>
-            <div className="flex flex-wrap gap-3">
-              <Link to="/newcomer-guide" className="px-5 py-2.5 bg-white text-teal-700 rounded-xl text-sm font-bold shadow-lg hover:-translate-y-0.5 hover:shadow-xl transition-all">
-                新手懶人包
-              </Link>
-              <Link to="/articles/first-open-play-guide" className="px-5 py-2.5 bg-white/15 backdrop-blur-sm border border-white/30 rounded-xl text-sm font-bold hover:bg-white/25 transition-all">
-                球敘參加指南
-              </Link>
-              <Link to="/articles/taiwan-pickleball-lessons-guide" className="px-5 py-2.5 bg-white/15 backdrop-blur-sm border border-white/30 rounded-xl text-sm font-bold hover:bg-white/25 transition-all">
-                課程與教練指南
-              </Link>
-            </div>
-          </div>
-        </motion.section>
-      </div>
+        </div>
+      </section>
     </div>
   );
 };

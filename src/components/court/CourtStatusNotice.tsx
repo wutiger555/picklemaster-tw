@@ -9,7 +9,7 @@ const LABEL: Record<NonNullable<Court['status']>, string> = {
 export const CourtStatusChip = ({ status }: { status?: Court['status'] }) => {
   if (!status) return null;
   return (
-    <span className="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-bold">
+    <span className="text-[15px] font-bold text-rally-dark">
       {LABEL[status]}
     </span>
   );

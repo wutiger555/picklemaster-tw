@@ -96,11 +96,11 @@ interface CourtMapProps {
 }
 
 const TYPE_COLORS: Record<string, { bg: string; ring: string; glow: string }> = {
-  indoor: { bg: '#3B82F6', ring: '#60A5FA', glow: 'rgba(59, 130, 246, 0.3)' },
-  outdoor: { bg: '#10B981', ring: '#34D399', glow: 'rgba(16, 185, 129, 0.3)' },
-  covered: { bg: '#8B5CF6', ring: '#A78BFA', glow: 'rgba(139, 92, 246, 0.3)' },
+  indoor: { bg: '#1F5FAE', ring: '#1F5FAE', glow: 'transparent' },
+  outdoor: { bg: '#2C7A57', ring: '#2C7A57', glow: 'transparent' },
+  covered: { bg: '#D9502F', ring: '#D9502F', glow: 'transparent' },
 };
-const TYPE_LABELS: Record<string, string> = { indoor: '室內', outdoor: '戶外', covered: '風雨' };
+const TYPE_LABELS: Record<string, string> = { indoor: '室內', outdoor: '戶外', covered: '有遮雨棚' };
 
 // 台灣本島 + 離島的活動範圍，避免使用者把地圖拖到太平洋深處
 const TAIWAN_BOUNDS = L.latLngBounds([20.0, 116.5], [27.0, 125.5]);
@@ -313,10 +313,9 @@ const CourtMap = ({
               right: -6px;
               width: 10px;
               height: 10px;
-              background: linear-gradient(135deg, #F97316, #F59E0B);
+              background: #E4F03F;
               border-radius: 50%;
-              border: 1.5px solid white;
-              animation: pulse 2s infinite;
+              border: 1.5px solid #10263D;
             "></div>
           ` : ''}
         `,
@@ -328,7 +327,6 @@ const CourtMap = ({
     const makeClusterIcon = (cluster: Cluster) => {
       const n = cluster.items.length;
       const size = n >= 20 ? 48 : n >= 10 ? 42 : 36;
-      const hasNew = cluster.items.some(c => c.is_new);
       return L.divIcon({
         className: 'court-marker',
         html: `
@@ -338,29 +336,14 @@ const CourtMap = ({
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #14B8A6, #06B6D4);
-            border: 3px solid white;
+            background: #E4F03F;
+            border: 3px solid #10263D;
             border-radius: 50%;
-            box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.25), 0 6px 16px rgba(20, 184, 166, 0.35);
-            color: white;
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: ${n >= 100 ? 13 : 14}px;
+            color: #10263D;
+            font-size: ${n >= 100 ? 15 : 17}px;
             font-weight: 800;
             cursor: pointer;
           ">${n}</div>
-          ${hasNew ? `
-            <div style="
-              position: absolute;
-              top: -3px;
-              right: -3px;
-              width: 12px;
-              height: 12px;
-              background: linear-gradient(135deg, #F97316, #F59E0B);
-              border-radius: 50%;
-              border: 2px solid white;
-              animation: pulse 2s infinite;
-            "></div>
-          ` : ''}
         `,
         iconSize: [size, size],
         iconAnchor: [size / 2, size / 2],
@@ -372,7 +355,7 @@ const CourtMap = ({
       if (cluster.items.length > 1) {
         const marker = L.marker([cluster.lat, cluster.lng], { icon: makeClusterIcon(cluster) });
         const cities = [...new Set(cluster.items.map(c => c.location.city).filter(Boolean))];
-        const label = cities.length === 1 ? `${cities[0]} · ${cluster.items.length} 座球場` : `${cluster.items.length} 座球場`;
+        const label = cities.length === 1 ? `${cities[0]} ${cluster.items.length} 座球場` : `${cluster.items.length} 座球場`;
         marker.bindTooltip(`${label}（點擊放大）`, { direction: 'top', offset: [0, -12], opacity: 0.95 });
         marker.on('click', () => {
           const b = L.latLngBounds(cluster.items.map(c => [c.location.lat, c.location.lng] as [number, number]));
@@ -396,7 +379,7 @@ const CourtMap = ({
         : null;
 
       marker.bindTooltip(
-        `${court.name} · ${court.courts_count} 面${distance !== null ? ` · ${formatDistance(distance)}` : ''}`,
+        `${court.name}，${court.courts_count} 面${distance !== null ? `，${formatDistance(distance)}` : ''}`,
         { direction: 'top', offset: [0, -10], opacity: 0.95 }
       );
 
@@ -404,58 +387,15 @@ const CourtMap = ({
       if (isDesktop) {
         const typeColor = (TYPE_COLORS[court.type] || TYPE_COLORS.outdoor).bg;
         const popupContent = `
-          <div style="min-width: 230px; font-family: system-ui, -apple-system, sans-serif;">
-            <div style="display: flex; align-items: start; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
-              <h3 style="font-size: 15px; font-weight: 700; color: #111; margin: 0; line-height: 1.3;">
-                ${court.name}
-              </h3>
-              ${court.is_new ? `
-                <span style="flex-shrink: 0; padding: 2px 6px; background: linear-gradient(135deg, #FED7AA, #FBBF24); color: #B45309; font-size: 10px; font-weight: 700; border-radius: 4px;">
-                  NEW
-                </span>
-              ` : ''}
-            </div>
-            <p style="font-size: 12px; color: #6B7280; margin: 0 0 12px 0;">
-              ${court.location.address}
-            </p>
-            ${distance !== null ? `
-              <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 12px; padding: 8px 10px; background: linear-gradient(135deg, #F0FDFA, #ECFEFF); border-radius: 8px;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2">
-                  <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                  <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                </svg>
-                <span style="font-size: 13px; font-weight: 600; color: #0D9488;">距離 ${formatDistance(distance)}</span>
-              </div>
-            ` : ''}
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px;">
-              <div>
-                <span style="color: #9CA3AF; font-size: 11px;">類型</span>
-                <p style="margin: 2px 0 0 0; font-weight: 600; color: ${typeColor};">
-                  ${TYPE_LABELS[court.type] || '戶外'}
-                </p>
-              </div>
-              <div>
-                <span style="color: #9CA3AF; font-size: 11px;">球場數</span>
-                <p style="margin: 2px 0 0 0; font-weight: 600; color: #374151;">${court.courts_count} 面</p>
-              </div>
-              <div>
-                <span style="color: #9CA3AF; font-size: 11px;">收費</span>
-                <p style="margin: 2px 0 0 0; font-weight: 600; color: ${court.fee === 'free' ? '#10B981' : '#F59E0B'};">
-                  ${court.fee === 'free' ? '免費' : court.price}
-                </p>
-              </div>
-              <div>
-                <span style="color: #9CA3AF; font-size: 11px;">時間</span>
-                <p style="margin: 2px 0 0 0; font-weight: 500; color: #6B7280; font-size: 11px;">${court.opening_hours}</p>
-              </div>
-            </div>
-            <div style="display: flex; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #E5E7EB;">
-              <a href="/courts/court-${court.id}" style="flex: 1; text-align: center; padding: 7px 10px; background: linear-gradient(135deg, #14B8A6, #06B6D4); color: white; text-decoration: none; font-size: 12px; font-weight: 700; border-radius: 8px;">
-                詳細資訊
-              </a>
-              <a href="https://www.google.com/maps/dir/?api=1&destination=${court.location.lat},${court.location.lng}" target="_blank" rel="noopener noreferrer" style="flex: 1; text-align: center; padding: 7px 10px; background: #F3F4F6; color: #374151; text-decoration: none; font-size: 12px; font-weight: 600; border-radius: 8px;">
-                🧭 導航
-              </a>
+          <div style="min-width:240px;color:#10263D;font-family:inherit">
+            <h3 style="font-size:18px;font-weight:700;line-height:1.35;margin:0 20px 6px 0">${court.name}</h3>
+            <p style="font-size:15px;font-weight:700;margin:0;color:${typeColor}">${TYPE_LABELS[court.type] || '戶外'} ${court.courts_count} 面，${court.fee === 'free' ? '免費' : court.price || '付費'}</p>
+            ${distance !== null ? `<p style="font-size:15px;margin:2px 0 0">離你 ${formatDistance(distance)}</p>` : ''}
+            <p style="font-size:14px;line-height:1.5;margin:4px 0 0">${court.location.address}</p>
+            <p style="font-size:14px;line-height:1.5;margin:2px 0 0">${court.opening_hours}</p>
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <a href="/courts/court-${court.id}" style="padding:9px 16px;background:#10263D;color:#fff;text-decoration:none;font-size:15px;font-weight:700;border-radius:99px">詳細介紹</a>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=${court.location.lat},${court.location.lng}" target="_blank" rel="noopener noreferrer" style="padding:9px 16px;background:#E4F03F;color:#10263D;text-decoration:none;font-size:15px;font-weight:700;border-radius:99px">導航</a>
             </div>
           </div>
         `;
@@ -501,9 +441,9 @@ const CourtMap = ({
         <motion.button
           whileTap={{ scale: 0.96 }}
           onClick={() => onBoundsFilterChange(!boundsFilter)}
-          className={`flex items-center gap-1.5 pl-3 pr-3.5 py-2 rounded-full text-xs font-semibold shadow-lg shadow-black/10 border transition-colors whitespace-nowrap ${boundsFilter
-            ? 'bg-teal-600 text-white border-teal-500'
-            : 'bg-white/95 backdrop-blur-sm text-neutral-600 border-neutral-200 hover:text-teal-700'
+          className={`flex items-center gap-1.5 pl-3 pr-3.5 py-2 rounded-full text-[15px] font-bold border-2 border-ink transition-colors whitespace-nowrap ${boundsFilter
+            ? 'bg-ball text-ink'
+            : 'bg-white text-ink hover:bg-ball'
             }`}
           title="開啟後，右側列表只顯示目前地圖可視範圍內的球場"
         >
@@ -521,7 +461,7 @@ const CourtMap = ({
         <motion.button
           whileTap={{ scale: 0.95 }}
           onClick={onToggleExpand}
-          className="flex items-center justify-center w-10 h-10 bg-white rounded-xl shadow-lg shadow-black/10 text-neutral-700 hover:text-teal-600 transition-colors border border-neutral-100"
+          className="flex items-center justify-center w-11 h-11 bg-white rounded-full text-ink hover:bg-ball transition-colors border-2 border-ink"
           title={isExpanded ? '離開全螢幕' : '全螢幕地圖'}
           aria-label={isExpanded ? '離開全螢幕' : '全螢幕地圖'}
         >
@@ -536,10 +476,10 @@ const CourtMap = ({
           whileTap={{ scale: 0.95 }}
           onClick={onLocate}
           disabled={isLocating}
-          className="flex items-center gap-2 px-3 py-2.5 bg-white rounded-xl shadow-lg shadow-black/10 text-sm font-medium text-neutral-700 hover:text-teal-600 disabled:opacity-60 transition-colors border border-neutral-100"
+          className="flex items-center gap-2 h-11 px-3.5 bg-white rounded-full text-[15px] font-bold text-ink hover:bg-ball disabled:opacity-60 transition-colors border-2 border-ink"
         >
           {isLocating ? (
-            <span className="w-4 h-4 border-2 border-neutral-200 border-t-teal-500 rounded-full animate-spin"></span>
+            <span className="w-4 h-4 border-2 border-neutral-200 border-t-deck rounded-full animate-spin"></span>
           ) : (
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -557,7 +497,7 @@ const CourtMap = ({
               exit={{ opacity: 0, y: -10 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => onCourtSelect(nearestCourt)}
-              className="flex items-center gap-2 px-3 py-2.5 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-xl shadow-lg shadow-teal-500/25 text-sm font-medium text-white"
+              className="flex items-center gap-2 h-11 px-3.5 bg-ball rounded-full border-2 border-ink text-[15px] font-bold text-ink"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -579,34 +519,22 @@ const CourtMap = ({
         )}
       </div>
 
-      {/* 圖例 — 左下角，避開右下 attribution */}
-      <div className="absolute bottom-3 left-3 z-[20] bg-white/95 backdrop-blur-sm rounded-xl shadow-lg shadow-black/10 border border-neutral-100 px-3 py-2">
-        <div className="flex items-center gap-3.5 text-[11px] font-medium text-neutral-600">
-          <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 bg-blue-500 rounded-full ring-2 ring-blue-300"></span>
-            <span>室內</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full ring-2 ring-emerald-300"></span>
-            <span>戶外</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 bg-purple-500 rounded-full ring-2 ring-purple-300"></span>
-            <span>風雨</span>
-          </div>
-          <div className="flex items-center gap-1.5 pl-2.5 border-l border-neutral-200">
-            <span className="w-4 h-4 flex items-center justify-center rounded-full bg-gradient-to-br from-teal-500 to-cyan-500 text-white text-[8px] font-bold ring-1 ring-teal-200">9</span>
-            <span>聚合</span>
-          </div>
-        </div>
-      </div>
+      {/* 圖例：左下角，避開右下的地圖出處 */}
+      <ul className="absolute bottom-12 left-3 z-[20] flex gap-4 md:bottom-3 rounded-full border-2 border-ink bg-white px-4 py-1.5 text-[15px] font-bold text-ink">
+        {Object.entries(TYPE_COLORS).map(([k, c]) => (
+          <li key={k} className="flex items-center gap-1.5">
+            <span aria-hidden className="h-3 w-3 rounded-full" style={{ background: c.bg }} />
+            {TYPE_LABELS[k]}
+          </li>
+        ))}
+      </ul>
 
       <style>{`
         .modern-popup .leaflet-popup-content-wrapper {
-          border-radius: 16px;
+          border-radius: 4px;
           padding: 0;
-          box-shadow: 0 10px 40px rgba(0,0,0,0.12);
-          border: 1px solid rgba(0,0,0,0.05);
+          box-shadow: none;
+          border: 3px solid #10263D;
           overflow: hidden;
         }
         .modern-popup .leaflet-popup-content {
@@ -621,35 +549,33 @@ const CourtMap = ({
           width: 24px !important;
           height: 24px !important;
           font-size: 18px !important;
-          color: #9CA3AF !important;
-          background: #F3F4F6 !important;
-          border-radius: 6px !important;
+          color: #10263D !important;
+          background: #F0F2F5 !important;
+          border-radius: 99px !important;
           display: flex !important;
           align-items: center !important;
           justify-content: center !important;
         }
         .modern-popup .leaflet-popup-close-button:hover {
-          color: #374151 !important;
-          background: #E5E7EB !important;
+          color: #10263D !important;
+          background: #E4F03F !important;
         }
         .court-marker, .user-location-marker {
           background: transparent !important;
           border: none !important;
         }
         .leaflet-tooltip {
-          border-radius: 8px;
-          border: 1px solid rgba(0,0,0,0.06);
-          box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-          font-family: system-ui, -apple-system, sans-serif;
-          font-size: 12px;
-          font-weight: 600;
-          color: #374151;
+          border-radius: 99px;
+          border: 0;
+          box-shadow: none;
+          font-family: inherit;
+          font-size: 15px;
+          font-weight: 700;
+          background: #10263D;
+          color: #fff;
           padding: 5px 9px;
         }
-        @keyframes pulse {
-          0%, 100% { opacity: 1; transform: scale(1); }
-          50% { opacity: 0.7; transform: scale(1.1); }
-        }
+        .leaflet-tooltip-top::before { border-top-color: #10263D; }
         .leaflet-pane, .leaflet-tile-pane, .leaflet-overlay-pane,
         .leaflet-shadow-pane, .leaflet-marker-pane, .leaflet-tooltip-pane,
         .leaflet-popup-pane { z-index: 1 !important; }

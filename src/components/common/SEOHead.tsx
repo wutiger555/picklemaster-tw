@@ -155,7 +155,7 @@ const getBreadcrumbItems = (page: string): Array<{ name: string, url: string }> 
     'resources': '學習資源',
     'about': '關於我們',
     'faq': '常見問題',
-    'tournaments': '2026 賽事',
+    'tournaments': '賽事總覽',
     'glossary': '術語字典',
     'ratings': 'DUPR 評級',
     'newcomer-guide': '新手懶人包',

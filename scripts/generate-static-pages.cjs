@@ -448,7 +448,7 @@ const pageSEO = {
     },
     aepl: {
         title: 'AEPL 職業聯賽專區｜台灣匹克球職業聯盟 球隊・賽程・戰力分析',
-        description: '台灣第一個匹克球職業聯賽 AEPL 完整追蹤：七站戰罷桃園永豐雲豹五冠，新竹 YANKEY ACE 兩冠。6 隊戰力卡、各站戰報與比分、賽程（第 8 站 12/5-6 台南）、Dreambreaker 賽制解說、選手焦點。',
+        description: '台灣第一個匹克球職業聯賽 AEPL 完整追蹤：創始賽季由台南旭日雷霆奪下年度總冠軍，桃園永豐雲豹八個分站六冠。6 隊戰力卡、八站與總決賽戰報、比分、Dreambreaker 賽制解說、選手焦點。',
         keywords: 'AEPL,亞洲菁英匹克球聯盟,台灣匹克球職業聯賽,匹克球職業,桃園雲豹,台南旭日雷霆,Ahhh,蘆沐,富瑞特科技,鍾振煒,蔡萱,邱子恩,林志穎,匹克球隊,職業匹克球選手,台中火車站 匹克球,高雄駁二 匹克球',
         structuredData: {
             "@context": "https://schema.org",
@@ -483,22 +483,22 @@ const pageSEO = {
                     "@type": "WebPage",
                     "@id": "https://picklemastertw.com/tournaments#webpage",
                     "url": "https://picklemastertw.com/tournaments/",
-                    "name": "2026 台灣匹克球賽事總覽",
+                    "name": "2027 台灣匹克球賽事總覽",
                     "isPartOf": { "@id": "https://picklemastertw.com/#website" }
                 },
                 {
                     "@type": "BreadcrumbList",
                     "itemListElement": [
                         { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://picklemastertw.com/" },
-                        { "@type": "ListItem", "position": 2, "name": "2026 賽事", "item": "https://picklemastertw.com/tournaments/" }
+                        { "@type": "ListItem", "position": 2, "name": "賽事總覽", "item": "https://picklemastertw.com/tournaments/" }
                     ]
                 },
                 {
                     "@type": "ItemList",
-                    "name": "2026 台灣匹克球賽事",
+                    "name": "2026–2027 台灣匹克球賽事",
                     // 由 tournamentsData.ts 產生（與 src/utils/seo.ts 同形），避免手抄清單漏 location 被 Search Console 判重大錯誤。
                     // 用 getter 延後到序列化時才載入：此物件在 loadTsModule 的 tsModuleCache 宣告之前就會被求值。
-                    get numberOfItems() { return loadTsModule('src/data/tournamentsData.ts').TOURNAMENTS_2026.length; },
+                    get numberOfItems() { return loadTsModule('src/data/tournamentsData.ts').TOURNAMENTS.length; },
                     get itemListElement() { return tournamentEvents(); }
                 }
             ]
@@ -937,7 +937,7 @@ function gameStructuredData() {
 
 /** 賽事 SportsEvent：只放資料裡真的有的欄位（image、performer、offers 沒有就不寫，不捏造）。 */
 function tournamentEvents() {
-    return loadTsModule('src/data/tournamentsData.ts').TOURNAMENTS_2026.map((t, i) => ({
+    return loadTsModule('src/data/tournamentsData.ts').TOURNAMENTS.map((t, i) => ({
         "@type": "SportsEvent",
         "position": i + 1,
         "name": t.name,
@@ -1501,7 +1501,7 @@ async function generateStaticPages() {
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">其他最新消息</h2>
           <ul style="margin:0;padding-left:20px;font-size:15px;">${others.map(o => `<li style="margin-bottom:6px;"><a href="/news/${o.id}" style="color:#0d9488;">${esc(o.title)}</a>（${esc(o.date)}）</li>`).join('')}</ul>
         </section>
-        <p style="font-size:15px;"><a href="/" style="color:#0d9488;">回首頁看所有消息</a>　·　<a href="/tournaments" style="color:#0d9488;">2026 賽事總覽</a>　·　<a href="/aepl" style="color:#0d9488;">AEPL 職業聯賽專區</a></p>`;
+        <p style="font-size:15px;"><a href="/" style="color:#0d9488;">回首頁看所有消息</a>　·　<a href="/tournaments" style="color:#0d9488;">賽事總覽</a>　·　<a href="/aepl" style="color:#0d9488;">AEPL 職業聯賽專區</a></p>`;
                 content = injectPrerender(content, prerenderShell({
                     crumbs: [{ name: '首頁', href: '/' }, { name: '最新消息', href: '/' }, { name: nw.title }],
                     h1: nw.title, bodyHtml: body,
@@ -1588,16 +1588,16 @@ async function generateStaticPages() {
         const INDEX_PAGES = [
             {
                 route: 'aepl', h1: 'AEPL 職業聯賽專區', crumb: 'AEPL 職業聯賽',
-                intro: '台灣第一個匹克球職業聯賽：AEPL 亞洲菁英匹克球聯盟 2026 創始賽季（8-12 月），6 支企業隊、全台 8 站巡迴、總獎金新台幣 100 萬元。前三站台中（8/30）、高雄（9/20）、宜蘭（10/4）冠軍皆為桃園永豐雲豹，三場冠軍戰都以 3:2 在第 5 回合 Dreambreaker 分出勝負；第 4 站新竹（10/18）由 YANKEY ACE 主場奪冠，第 5 站新北（11/1）、第 6 站台北（因雨延至 11/20 在桃園補賽）雲豹再奪兩冠；第 7 站桃園（11/22）YANKEY ACE 以 Dreambreaker 22:20 擊敗雲豹拿下第 2 冠；第 8 站 12 月 5-6 日台南。藝人林志穎擔任賽事大使。',
+                intro: '台灣第一個匹克球職業聯賽：AEPL 亞洲菁英匹克球聯盟 2026 創始賽季（8-12 月），6 支企業隊、全台 8 站巡迴、總獎金新台幣 100 萬元。前三站台中（8/30）、高雄（9/20）、宜蘭（10/4）冠軍皆為桃園永豐雲豹，三場冠軍戰都以 3:2 在第 5 回合 Dreambreaker 分出勝負；第 4 站新竹（10/18）由 YANKEY ACE 主場奪冠，第 5 站新北（11/1）、第 6 站台北（因雨延至 11/20 在桃園補賽）雲豹再奪兩冠；第 7 站桃園（11/22）YANKEY ACE 以 Dreambreaker 22:20 擊敗雲豹拿下第 2 冠；第 8 站台南（12/6）雲豹 3:0 勝新北蘆沐，本季第 6 冠。年度總決賽 12 月 20 日在宜蘭運動公園舉行，台南旭日雷霆 3:0（21:10、21:20、21:13）擊敗新北蘆沐，拿下 AEPL 第一個年度總冠軍，季軍是桃園永豐雲豹。藝人林志穎擔任賽事大使。',
                 items: [
-                    { href: '/aepl', label: '桃園永豐雲豹', sub: '🏆 台中、高雄、宜蘭、新北、台北五冠，新竹、桃園站亞軍。TPBL 雲豹體系，隊長鍾振煒、決勝回合王牌林洸賢、15 歲小將邱子恩（宜蘭站拿下冠軍點）' },
-                    { href: '/aepl', label: '台南旭日雷霆', sub: '🥈🥉🥈🥉 台中亞軍、高雄季軍、宜蘭亞軍、新竹季軍。尚騰汽車集團×寶嘉聯合共同成立，隊長蔡萱' },
-                    { href: '/aepl', label: '新竹 YANKEY ACE', sub: '🏆 新竹、桃園兩站冠軍，兩度在冠軍戰擊敗雲豹' },
-                    { href: '/aepl', label: '新北蘆沐', sub: '🥈 台北站亞軍（隊史首度打進冠軍戰）；新北站季軍' },
+                    { href: '/aepl', label: '台南旭日雷霆', sub: '年度總冠軍。台中、宜蘭站亞軍，高雄、新竹、台南站季軍。尚騰汽車集團×寶嘉聯合共同成立，隊長蔡萱' },
+                    { href: '/aepl', label: '桃園永豐雲豹', sub: '台中、高雄、宜蘭、新北、台北、台南六站冠軍，新竹、桃園站亞軍，年度總決賽季軍。TPBL 雲豹體系，隊長鍾振煒、決勝回合王牌林洸賢、15 歲小將邱子恩（宜蘭站拿下冠軍點）' },
+                    { href: '/aepl', label: '新竹 YANKEY ACE', sub: '新竹、桃園兩站冠軍，兩度在冠軍戰擊敗雲豹' },
+                    { href: '/aepl', label: '新北蘆沐', sub: '年度總決賽、台北站、台南站亞軍；新北站季軍' },
                     { href: '/aepl', label: 'Ahhh', sub: '台北 Ahhh Social Pickleball Hub 場館品牌跨足職業球隊；桃園站季軍（本季首度站上頒獎台）' },
                     { href: '/aepl', label: '富瑞特科技', sub: '科技產業企業隊；新竹站 4 強' },
                 ],
-                foot: '<a href="/articles/taiwan-pro-pickleball-2026" style="color:#0d9488;">深度專欄：台灣匹克球職業元年全解析</a>　·　<a href="/tournaments" style="color:#0d9488;">2026 賽事總覽</a>',
+                foot: '<a href="/articles/taiwan-pro-pickleball-2026" style="color:#0d9488;">深度專欄：台灣匹克球職業元年全解析</a>　·　<a href="/tournaments" style="color:#0d9488;">賽事總覽</a>',
             },
             {
                 route: 'contact', h1: '聯絡我們', crumb: '聯絡我們',
@@ -1665,7 +1665,7 @@ async function generateStaticPages() {
         {
             const FAQ = loadTsModule('src/data/faqData.ts').FAQ_DATA;
             const VIDEOS = loadTsModule('src/data/videosData.ts').VIDEO_TUTORIALS;
-            const TOURN = loadTsModule('src/data/tournamentsData.ts').TOURNAMENTS_2026;
+            const TOURN = loadTsModule('src/data/tournamentsData.ts').TOURNAMENTS;
             const PLAYBOOK = loadTsModule('src/data/playbookData.ts').PLAYBOOK;
             const HISTORY = loadTsModule('src/data/historyData.ts').HISTORY_TIMELINE;
             const PATHS = loadTsModule('src/data/learning-modules.tsx').learningPaths;
@@ -1694,8 +1694,8 @@ async function generateStaticPages() {
                     foot: foot('rules', 'newcomer', 'glossary'),
                 },
                 {
-                    route: 'tournaments', h1: '2026 台灣匹克球賽事總覽', crumb: '賽事總覽',
-                    intro: `2026 年全台 ${TOURN.length} 場匹克球賽事：日期、場地、主辦單位、分組與報名截止一次看，含 CTPF 認證賽事與 AEPL 職業聯賽。`,
+                    route: 'tournaments', h1: '台灣匹克球賽事總覽', crumb: '賽事總覽',
+                    intro: `2026 到 2027 年全台 ${TOURN.length} 場匹克球賽事：日期、場地、主辦單位、分組與報名截止一次看，含 CTPF 認證賽事與 AEPL 職業聯賽。`,
                     termsHeading: `賽事列表（${TOURN.length}）`,
                     terms: TOURN.map(t => ({
                         t: t.name,
@@ -1837,7 +1837,7 @@ async function generateStaticPages() {
                     intro: '辦球友聚會或社區小型比賽用的籤表工具：輸入參賽者或隊伍名單，自動產生單淘汰或循環賽籤表，可直接列印。',
                     itemsHeading: '延伸閱讀',
                     items: [
-                        { href: '/tournaments', label: '2026 賽事總覽', sub: '全台正式賽事的日期與報名資訊' },
+                        { href: '/tournaments', label: '賽事總覽', sub: '全台正式賽事的日期與報名資訊' },
                         { href: '/tools/rotation', label: '輪場排點器', sub: '一般球敘輪場用這個' },
                     ],
                     sections: [
@@ -1970,7 +1970,7 @@ async function generateStaticPages() {
                         { href: '/videos', label: '教學影片精選', sub: '國內外教學頻道逐支評註' },
                         { href: '/glossary', label: '中英術語字典', sub: '看英文教學前先補術語' },
                         { href: '/ratings', label: 'DUPR 評級說明', sub: '國際通用的技術分級' },
-                        { href: '/tournaments', label: '2026 賽事總覽', sub: '全台賽事日期與報名' },
+                        { href: '/tournaments', label: '賽事總覽', sub: '全台賽事日期與報名' },
                     ],
                     foot: foot('courts', 'faq'),
                 },
@@ -2695,7 +2695,7 @@ async function generateStaticPages() {
                         { href: '/rules', label: '匹克球規則教學', sub: '3D 互動式教學，秒懂雙彈跳、廚房區與發球順序' },
                         { href: '/newcomer-guide', label: '新手入門指南', sub: '第一次打匹克球需要準備什麼、怎麼找人一起打' },
                         { href: '/equipment', label: '裝備選購指南', sub: '球拍、球鞋、球的選購重點與台灣購買管道' },
-                        { href: '/tournaments', label: '2026 賽事總覽', sub: 'CTPF 認證賽事、AEPL 職業聯賽賽程與戰報' },
+                        { href: '/tournaments', label: '賽事總覽', sub: 'CTPF 認證賽事、AEPL 職業聯賽賽程與戰報' },
                         { href: '/glossary', label: '中英術語字典', sub: 'dink、ATP、第三球下切等術語的中英對照與解釋' },
                     ];
                     const body = `

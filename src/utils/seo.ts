@@ -1,4 +1,4 @@
-import { TOURNAMENTS_2026 } from '../data/tournamentsData';
+import { TOURNAMENTS } from '../data/tournamentsData';
 import { GAME_SEO } from '../data/gameSeoData';
 
 // SEO 元數據配置
@@ -190,7 +190,7 @@ export const getPageKeywords = (page: string): string => {
 
 
 // SportsEvent Schema for 2026 tournaments (AI Search Overview 優化)
-// 由 TOURNAMENTS_2026 動態產生，賽事資料更新時自動同步
+// 由 TOURNAMENTS 動態產生，賽事資料更新時自動同步
 export const tournamentsEventData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -198,8 +198,8 @@ export const tournamentsEventData = {
       "@type": "ItemList",
       "name": "2026 台灣匹克球賽事總覽",
       "description": "中華民國匹克球總會 (CTPF) 2026 年度認證賽事、職業聯賽與國際賽事完整列表",
-      "numberOfItems": TOURNAMENTS_2026.length,
-      "itemListElement": TOURNAMENTS_2026.map((t, i) => ({
+      "numberOfItems": TOURNAMENTS.length,
+      "itemListElement": TOURNAMENTS.map((t, i) => ({
         "@type": "SportsEvent",
         "position": i + 1,
         "name": t.name,

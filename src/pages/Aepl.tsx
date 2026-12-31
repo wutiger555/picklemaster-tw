@@ -13,11 +13,12 @@ const H2 = 'font-round text-[36px] leading-[1.1] md:text-[56px]';
 
 const FAQS = [
   { q: 'AEPL 是什麼？', a: 'AEPL（亞洲菁英匹克球聯盟）是台灣第一個匹克球職業聯賽，由亞洲菁英匹克球股份有限公司於 2026 年 5 月成立，定位為「台灣匹克球賽事的最高殿堂」。創始賽季 6 支企業隊、全台 8 站巡迴、總獎金新台幣 100 萬元，藝人林志穎擔任賽事大使。' },
-  { q: 'AEPL 的比賽怎麼進行？', a: '採企業隊際制：每隊編制 6-10 名選手，每個分站登錄 4 人出賽，8 月起巡迴全台 8 站，賽季已延至 12 月，總決賽日期待聯盟公布。分站刻意選在人潮聚集的公共場域（如台中火車站空中廊道、高雄駁二特區），讓路過民眾就能看到職業比賽。' },
-  { q: '有哪些球隊？', a: '創始賽季共 6 隊：桃園永豐雲豹（TPBL 雲豹體系，七站五冠）、新竹 YANKEY ACE（新竹、桃園站冠軍）、台南旭日雷霆（尚騰汽車×寶嘉聯合，兩亞兩季）、新北蘆沐、Ahhh（台北場館品牌）、富瑞特科技。' },
+  { q: 'AEPL 的比賽怎麼進行？', a: '採企業隊際制：每隊編制 6-10 名選手，每個分站登錄 4 人出賽，創始賽季 8 月到 12 月巡迴全台 8 站，12 月 19、20 日在宜蘭打年度總決賽。分站刻意選在人潮聚集的公共場域（如台中火車站空中廊道、高雄駁二特區），讓路過民眾就能看到職業比賽。' },
+  { q: 'AEPL 2026 年度總冠軍是誰？', a: '台南旭日雷霆。12 月 20 日在宜蘭運動公園的年度總決賽，以 3:0（21:10、21:20、21:13）擊敗新北蘆沐，拿下隊史首冠。季軍是桃園永豐雲豹，八個分站中拿了六座冠軍。' },
+  { q: '有哪些球隊？', a: '創始賽季共 6 隊：台南旭日雷霆（尚騰汽車×寶嘉聯合，年度總冠軍）、桃園永豐雲豹（TPBL 雲豹體系，八個分站六冠）、新竹 YANKEY ACE（新竹、桃園站冠軍）、新北蘆沐（年度亞軍）、Ahhh（台北場館品牌）、富瑞特科技。' },
   {
     q: '在哪裡可以看比賽？',
-    a: '分站均在開放公共場域舉行，現場觀賽免費。已完賽七站：台中火車站空中廊道、高雄駁二特區、宜蘭運動公園、新竹孔廟前廣場、新北市政府市民廣場、台北 101 水舞廣場（因雨移至桃園補賽）、桃園藝文廣場；第 8 站 12 月 5、6 日在台南登場（場館待公布），總決賽日期公布後本站將即時更新。',
+    a: '分站均在開放公共場域舉行，現場觀賽免費。創始賽季走過：台中火車站空中廊道、高雄駁二特區、宜蘭運動公園、新竹孔廟前廣場、新北市政府市民廣場、台北 101 水舞廣場（因雨移至桃園補賽）、桃園藝文廣場、台南市體育公園，總決賽在宜蘭運動公園風雨球場。2027 年第二季的賽程還沒公布。',
   },
 ];
 
@@ -41,7 +42,7 @@ const placeOf = (key: string, r: (typeof DONE)[number]): Place | undefined => {
 const BOARD = AEPL_TEAMS.map((team) => {
   const places = DONE.map((r) => placeOf(KEY[team.id], r));
   const n = (p: Place) => places.filter((x) => x === p).length;
-  return { team, places, order: n('冠') * 100 + n('亞') * 10 + n('季') };
+  return { team, places, order: (places[DONE.findIndex((r) => r.title === '年度總決賽')] === '冠' ? 1000 : 0) + n('冠') * 100 + n('亞') * 10 + n('季') };
 }).sort((a, b) => b.order - a.order);
 const PLACE_STYLE: Record<Place, string> = { 冠: 'bg-ball', 亞: 'bg-kitchen', 季: 'bg-white' };
 
@@ -58,7 +59,7 @@ const ROUNDS = [
   { name: '混雙', who: ['男', '女'] },
 ];
 
-const Dot = ({ p }: { p: Place }) => <span className={`grid h-9 w-9 place-items-center rounded-full border-[3px] border-ink font-bold leading-none md:h-11 md:w-11 ${PLACE_STYLE[p]}`}>{p}</span>;
+const Dot = ({ p }: { p: Place }) => <span className={`grid h-9 w-9 place-items-center rounded-full border-[3px] border-ink font-bold leading-none xl:h-10 xl:w-10 ${PLACE_STYLE[p]}`}>{p}</span>;
 
 const Aepl = () => {
   usePageTitle('AEPL 職業聯賽專區');
@@ -101,7 +102,7 @@ const Aepl = () => {
     <div className="bg-white">
       <SEOHead
         customTitle="AEPL 職業聯賽專區｜台灣匹克球職業聯盟 球隊・賽程・戰力分析"
-        customDescription="台灣第一個匹克球職業聯賽 AEPL 完整追蹤：七站戰罷桃園永豐雲豹五冠、新竹 YANKEY ACE 兩冠；6 隊戰力卡、各站戰報與比分、第 8 站 12/5-6 台南、Dreambreaker 賽制解說。總獎金百萬的創始賽季一站掌握。"
+        customDescription="台灣第一個匹克球職業聯賽 AEPL 完整追蹤：創始賽季由台南旭日雷霆奪下年度總冠軍，桃園永豐雲豹八個分站六冠；6 隊戰力卡、八站與總決賽戰報、比分、Dreambreaker 賽制解說。總獎金百萬的創始賽季一站掌握。"
       />
 
       <PageHero title="AEPL 職業聯賽專區" lead="台灣第一個匹克球職業聯賽。六支企業隊，全台八站，總獎金一百萬元。">
@@ -120,10 +121,10 @@ const Aepl = () => {
         <h2 id="teams" className={H2}>
           六支球隊
         </h2>
-        <p className="mb-8 mt-3 text-[17px] leading-relaxed">每站前三名。點隊名看是誰出錢、誰上場。</p>
-        <div className="grid gap-x-12 gap-y-10 lg:grid-cols-[1.35fr_1fr]">
+        <p className="mb-8 mt-3 text-[17px] leading-relaxed">每站前三名，年度總冠軍排最前面。點隊名看是誰出錢、誰上場。</p>
+        <div className="grid gap-x-10 gap-y-10 lg:grid-cols-[1.7fr_1fr]">
           <div className="no-scrollbar -mx-4 min-w-0 self-start overflow-x-auto px-4">
-            <table className="w-full min-w-[560px] border-collapse text-left">
+            <table className="w-full min-w-[600px] border-collapse text-left">
               <thead>
                 <tr className="border-b-[3px] border-ink">
                   <th scope="col" className="sr-only">
@@ -131,7 +132,7 @@ const Aepl = () => {
                   </th>
                   {DONE.map((r) => (
                     <th key={r.station} scope="col" className="pb-2 text-center">
-                      {r.title.replace('站', '')}
+                      {r.title.replace(/站|年度/, '')}
                     </th>
                   ))}
                 </tr>

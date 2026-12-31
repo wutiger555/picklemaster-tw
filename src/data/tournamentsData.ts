@@ -123,15 +123,15 @@ const RAW_TOURNAMENTS: Tournament[] = [
     name: '2026 AEPL 亞洲菁英匹克球聯盟創始賽季',
     nameEn: 'Asia Elite Pickleball League 2026 Inaugural Season',
     date: '2026-08-29',
-    endDate: '2026-11-30',
-    dateLabel: '2026 年 8 月 29 日開幕（8 - 11 月，8 站分站賽 + 11 月總決賽）',
-    venue: '開幕戰：台中火車站空中廊道（後續巡迴雙北、桃園、新竹、宜蘭、台中、台南、高雄）',
+    endDate: '2026-12-20',
+    dateLabel: '2026 年 8 月 29 日 - 12 月 20 日',
+    venue: '全台 8 站巡迴，總決賽在宜蘭運動公園風雨球場',
     city: '全台',
     region: '全國',
     level: '全國',
-    status: 'ongoing',
+    status: 'completed',
     organizer: '亞洲菁英匹克球股份有限公司 (AEPL)',
-    summary: '台灣第一個匹克球職業聯賽，2026 年 5 月宣布成立，創始賽季 8 月 29、30 日於台中火車站空中廊道開幕。6 支企業隊參戰（台南旭日雷霆〔尚騰汽車集團與寶嘉聯合共同成立〕、桃園雲豹、Ahhh、蘆沐、富瑞特科技等，橫跨汽車、能源、科技產業），賽季 8 至 11 月朝全台 8 站推進、11 月總決賽，總獎金新台幣 100 萬元。前三站台中（8/30）、高雄（9/20）、宜蘭（10/4）冠軍皆由桃園永豐雲豹拿下，三場冠軍戰都以 3:2 在第 5 回合 Dreambreaker 分出勝負；第 4 站新竹（10/18）由新竹 YANKEY ACE 在主場 3:1 終結雲豹連勝，第 5 站新北（11/1）雲豹 3:1 討回、拿下本季第 4 冠。第 6 站 11/14-15 台北。藝人林志穎擔任賽事大使。',
+    summary: '台灣第一個匹克球職業聯賽。6 支企業隊從 8 月 29 日台中火車站空中廊道開打，巡迴全台 8 站，12 月 20 日在宜蘭運動公園打完年度總決賽，總獎金新台幣 100 萬元。台南旭日雷霆在總決賽 3:0（21:10、21:20、21:13）擊敗新北蘆沐，拿下第一個年度總冠軍；桃園永豐雲豹收下六個分站冠軍，總決賽第三；新竹 YANKEY ACE 拿下新竹、桃園兩站。藝人林志穎擔任賽事大使。',
     categories: ['職業隊際賽'],
     featured: true,
   },
@@ -608,12 +608,12 @@ const withLiveStatus = (t: Tournament, today: string): Tournament => {
   return t;
 };
 
-export const TOURNAMENTS_2026: Tournament[] = RAW_TOURNAMENTS.map(t => withLiveStatus(t, todayInTaiwan()));
+export const TOURNAMENTS: Tournament[] = RAW_TOURNAMENTS.map(t => withLiveStatus(t, todayInTaiwan()));
 
 // 取得即將到來的賽事（依照今天日期）
 export const getUpcomingTournaments = (limit?: number): Tournament[] => {
   const today = todayInTaiwan();
-  const upcoming = TOURNAMENTS_2026
+  const upcoming = TOURNAMENTS
     .filter(t => t.date >= today && t.status !== 'completed')
     .sort((a, b) => a.date.localeCompare(b.date));
   return limit ? upcoming.slice(0, limit) : upcoming;
@@ -621,12 +621,12 @@ export const getUpcomingTournaments = (limit?: number): Tournament[] => {
 
 // 取得重點賽事
 export const getFeaturedTournaments = (): Tournament[] => {
-  return TOURNAMENTS_2026.filter(t => t.featured);
+  return TOURNAMENTS.filter(t => t.featured);
 };
 
 // 依等級分組
 export const getTournamentsByLevel = (level: TournamentLevel): Tournament[] => {
-  return TOURNAMENTS_2026.filter(t => t.level === level);
+  return TOURNAMENTS.filter(t => t.level === level);
 };
 
 // 2026 年台灣匹克球生態統計（來源：CTPF、遠見雜誌報導）
@@ -634,7 +634,7 @@ export const TAIWAN_PICKLEBALL_STATS_2026 = {
   estimatedPlayers: 1_200_000,    // 預估 2026 年球友人數（遠見：2024=14萬, 2025=50萬, 2026=120萬）
   certifiedCoaches: 1400,          // CTPF 已認證 C 級教練
   knownCourts: 231,                // 全台已知球場（本站收錄 231 座，持續新增）
-  tournamentsYear: TOURNAMENTS_2026.length,
+  tournamentsYear: TOURNAMENTS.length,
   governingBody: '中華民國匹克球協會 (CTPF)',
   chairman: '陳朝鍵',
   lastUpdated: '2026-11-23',

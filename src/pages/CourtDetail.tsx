@@ -1,29 +1,62 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { m, LazyMotion, domAnimation } from 'framer-motion';
 import type { Court, CourtsData } from '../types';
+import { getOpenState } from '../utils/openingHours';
 import { parseCourtSlug, courtSlug } from '../utils/slugify';
 import { getCityByName } from '../utils/cityData';
 import WeatherWidget from '../components/common/WeatherWidget';
 import SEOHead from '../components/common/SEOHead';
-import OpenNowBadge from '../components/court/OpenNowBadge';
-import CourtStatusNotice, { CourtStatusChip } from '../components/court/CourtStatusNotice';
+import CourtCard from '../components/court/CourtCard';
+import { TYPE_NAME } from '../components/court/courtTypes';
+import CourtStatusNotice from '../components/court/CourtStatusNotice';
 import { reportUrl } from '../config/community';
 import CourtReviews from '../components/court/CourtReviews';
-import { formatCourts, formatCourtsPhrase, formatCourtsTitleSegment } from '../utils/courtsCount';
+import { setJsonLd } from '../utils/initialPage';
+import { formatCourts, formatCourtsPhrase, formatCourtsTitleSegment, isCourtsCountUnknown } from '../utils/courtsCount';
 
 const TYPE_LABEL = (t: Court['type']) => (t === 'indoor' ? '室內' : t === 'covered' ? '風雨' : '戶外');
 const PRICE_TIERS = [
-  { key: 'weekday' as const, label: '平日', tone: 'border-neutral-200 bg-neutral-50 text-neutral-800' },
-  { key: 'weekend' as const, label: '假日', tone: 'border-amber-200 bg-amber-50 text-amber-900' },
-  { key: 'offpeak' as const, label: '離峰', tone: 'border-emerald-200 bg-emerald-50 text-emerald-900' },
-  { key: 'peak' as const, label: '尖峰', tone: 'border-rose-200 bg-rose-50 text-rose-900' },
-  { key: 'rental' as const, label: '球具租借', tone: 'border-sky-200 bg-sky-50 text-sky-900' },
-  { key: 'membership' as const, label: '會員', tone: 'border-violet-200 bg-violet-50 text-violet-900' },
-];
+  { key: 'weekday', label: '平日' },
+  { key: 'weekend', label: '假日' },
+  { key: 'offpeak', label: '離峰' },
+  { key: 'peak', label: '尖峰' },
+  { key: 'rental', label: '租球具' },
+  { key: 'membership', label: '會員' },
+] as const;
 
 const OWN_LABEL: Record<string, string> = { public: '公營', private: '民營', school: '學校', community: '社區' };
 const is24h = (h?: string) => /24\s*小時/.test(h || '');
+
+const H2 = 'font-round text-[32px] leading-tight md:text-[44px]';
+const LINK = 'inline-flex min-h-[44px] items-center font-bold text-deck underline decoration-2 underline-offset-4 hover:text-ink';
+const SURFACE: Record<string, string> = { wood: '木地板', synthetic: '合成地板', acrylic: '壓克力地面', concrete: '水泥地', asphalt: '柏油地', PU: 'PU 地面' };
+const same = (a?: string, b?: string) => a?.replace(/臺/g, '台').replace(/\s/g, '') === b?.replace(/臺/g, '台').replace(/\s/g, '');
+const Out = ({ href, children, className = LINK }: { href: string; children: ReactNode; className?: string }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+    {children}
+  </a>
+);
+
+/** 有幾面就畫幾面，排成一片；太多面就畫到 24 面為止 */
+const Field = ({ court }: { court: Court }) => {
+  // 面數未公告就不畫——畫一面假的比不畫更糟
+  if (isCourtsCountUnknown(court.courts_count)) return null;
+  const n = Math.max(1, Math.min(24, court.courts_count));
+  const cols = n <= 3 ? n : n <= 8 ? Math.ceil(n / 2) : Math.min(8, Math.ceil(n / 3));
+  const rows = Math.ceil(n / cols);
+  return (
+    <svg viewBox={`0 0 ${cols * 78 + 8} ${rows * 144 + 8}`} className="block max-h-[230px] w-full md:max-h-[360px]" role="img" aria-label={`${formatCourts(court.courts_count)}球場`}>
+      {Array.from({ length: n }, (_, i) => (
+        <g key={i} transform={`translate(${(i % cols) * 78 + 8} ${Math.floor(i / cols) * 144 + 8})`}>
+          <rect width={62} height={128} fill={court.type === 'outdoor' ? '#2C7A57' : court.type === 'covered' ? '#D9502F' : '#10263D'} stroke="#fff" strokeWidth={3} />
+          <rect y={42} width={62} height={44} fill="#7CC0E6" stroke="#fff" strokeWidth={3} />
+          <path d="M31 0V42M31 86V128" stroke="#fff" strokeWidth={3} />
+          <path d="M-4 64H66" stroke="#E4F03F" strokeWidth={5} />
+        </g>
+      ))}
+    </svg>
+  );
+};
 
 const CourtDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -102,24 +135,11 @@ const CourtDetail = () => {
         { '@type': 'BreadcrumbList', itemListElement: crumbs },
       ],
     };
-    const old = document.querySelector('script[data-structured="court-detail"]');
-    if (old) old.remove();
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.setAttribute('data-structured', 'court-detail');
-    script.textContent = JSON.stringify(data);
-    document.head.appendChild(script);
-    return () => { script.remove(); };
+    return setJsonLd('court-detail', data).remove;
   }, [court, cityInfo]);
 
   if (court === 'not-found') return <Navigate to="/courts" replace />;
-  if (!court) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-neutral-500">載入中...</div>
-      </div>
-    );
-  }
+  if (!court) return <div className="min-h-[80vh] bg-deck" aria-busy="true" />;
 
   const isOutdoor = court.type === 'outdoor' || court.type === 'covered';
   const typeLabel = TYPE_LABEL(court.type);
@@ -132,537 +152,227 @@ const CourtDetail = () => {
   const navigateUrl = `https://www.google.com/maps/dir/?api=1&destination=${court.location.lat},${court.location.lng}`;
   const transitUrl = `https://www.google.com/maps/dir/?api=1&destination=${court.location.lat},${court.location.lng}&travelmode=transit`;
 
+  const open = getOpenState(court.opening_hours);
+  const ip = court.iplay;
+  const iplayPage = ip?.page || 'https://iplay.sports.gov.tw/';
+  const line = court.contact_details?.line;
+  const facts: [string, ReactNode][] = [
+    ['開放時間', court.opening_hours],
+    ['費用', court.price || feeLabel],
+    ['場地', [`${TYPE_NAME[court.type] ?? '戶外'} ${formatCourts(court.courts_count)}`, court.surface && (SURFACE[court.surface] ?? court.surface), court.ownership && (OWN_LABEL[court.ownership] || court.ownership)].filter(Boolean).join('，')],
+    ['電話', court.contact || (ip?.tel && <a href={`tel:${ip.tel.replace(/[^0-9+#]/g, '')}`} className={LINK}>{ip.tel}</a>)],
+    ['大眾運輸', ip?.transit],
+    ['停車', ip?.park],
+    ['現場', [ip?.indoor_outdoor, ip?.lighting && '晚上有燈', ip?.air_conditioning && '有冷氣'].filter(Boolean).join('，')],
+    ['設施', court.facilities?.join('、')],
+    ['場館登記時段', !same(ip?.open_time, court.opening_hours) && ip?.open_time],
+    ['場館登記地址', !same(ip?.address, court.location.address) && ip?.address],
+    ['營運單位', ip?.operator],
+  ];
+  const prices = PRICE_TIERS.filter((t) => court.price_details?.[t.key]);
+  const contacts: [string, string | undefined][] = [
+    ['LINE', line && (line.startsWith('http') ? line : `https://line.me/R/ti/p/${encodeURIComponent(line)}`)],
+    ['Instagram', court.contact_details?.instagram],
+    ['Facebook', court.contact_details?.facebook],
+    ['官網', court.website || ip?.website],
+  ];
+  const pill = 'inline-flex h-12 items-center rounded-full px-6 text-[17px] font-bold';
+
   return (
-    <LazyMotion features={domAnimation}>
+    <div className="bg-white">
       <SEOHead
         customTitle={`${court.name}｜${court.location.city}${court.location.district || ''}${court.name.includes('匹克球') ? '' : '匹克球場'}・${typeLabel}${formatCourtsTitleSegment(court.courts_count)}${feeLabel}`}
         customDescription={`${court.name}位於${court.location.address}，為${typeLabel}${feeLabel}匹克球場，${formatCourtsPhrase(court.courts_count)}。開放時間：${court.opening_hours || '依現場公告'}。${court.fee !== 'free' && court.price ? `費用：${court.price}。` : ''}`}
       />
-      <div className="min-h-screen bg-gradient-to-b from-white via-neutral-50/30 to-white">
-        <section className="pt-8 pb-8 md:pt-12">
-          <div className="container mx-auto px-4 max-w-5xl">
-            {/* Breadcrumb */}
-            <nav className="flex flex-wrap items-center gap-1.5 text-sm text-neutral-500 mb-5" aria-label="breadcrumb">
-              <Link to="/" className="hover:text-emerald-600 transition-colors">首頁</Link>
-              <span className="text-neutral-300">/</span>
-              <Link to="/courts" className="hover:text-emerald-600 transition-colors">球場地圖</Link>
-              {cityInfo && (
-                <>
-                  <span className="text-neutral-300">/</span>
-                  <Link to={`/courts/${cityInfo.slug}`} className="hover:text-emerald-600 transition-colors">{court.location.city}</Link>
-                </>
-              )}
-              <span className="text-neutral-300">/</span>
-              <span className="text-neutral-800 font-medium line-clamp-1">{court.name}</span>
-            </nav>
-
-            <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
-                {court.type === 'indoor' ? '室內' : court.type === 'covered' ? '風雨球場' : '戶外'}
-              </span>
-              <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${court.fee === 'free' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}`}>
-                {court.fee === 'free' ? '免費' : '付費'}
-              </span>
-              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-700">
-                {formatCourts(court.courts_count)}
-              </span>
-              {is24h(court.opening_hours) && (
-                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-700">24 小時</span>
-              )}
-              {!court.status ? <OpenNowBadge openingHours={court.opening_hours} size="md" /> : <CourtStatusChip status={court.status} />}
-              {court.is_new && (
-                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-orange-400 to-amber-400 text-white">
-                  NEW
+      <section className="bg-deck text-white">
+        <div className="container mx-auto grid max-w-6xl items-center gap-x-14 gap-y-8 px-4 py-9 md:grid-cols-[1.3fr_1fr] md:py-14">
+          <div>
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[17px] font-bold">
+              {!court.status && open.status !== 'unknown' && (
+                <span className={`rounded-full px-4 py-1.5 ${open.status === 'open' ? 'bg-ball text-ink' : 'border-2 border-white'}`}>
+                  {open.status === 'open' ? (open.always ? '24 小時開放' : `開放中${open.closesAt ? `，${open.closesAt} 打烊` : ''}`) : `打烊了${open.opensAt ? `，${open.opensAt} 開` : ''}`}
                 </span>
               )}
-            </div>
-
-            <m.h1
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-3xl md:text-5xl font-black text-neutral-900 mb-2 tracking-tight"
-            >
-              {court.name}
-            </m.h1>
-            <p className="text-neutral-600 text-base md:text-lg">
-              📍 {court.location.address}
+              {court.is_new && <span>新收錄</span>}
             </p>
+            <h1 className="mt-3 text-balance font-round text-[clamp(36px,9.5vw,68px)] leading-[1.1] tracking-[-0.02em]">{court.name}</h1>
+            <p className="mt-4 text-xl font-bold">
+              {TYPE_NAME[court.type] ?? '戶外'} {formatCourts(court.courts_count)}，{feeLabel}
+              {is24h(court.opening_hours) && open.status === 'unknown' && '，24 小時'}
+            </p>
+            <p className="mt-1 text-[17px]">{court.location.address}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Out href={navigateUrl} className={`${pill} bg-ball text-ink hover:bg-white`}>
+                導航過去
+              </Out>
+              {court.booking_url && !court.status && (
+                <Out href={court.booking_url} className={`${pill} bg-white text-ink hover:bg-ball`}>
+                  線上預約
+                </Out>
+              )}
+              {!court.status && (
+                <Link to={`/play/?new&court=${court.id}`} className={`${pill} border-2 border-white hover:bg-white hover:text-ink`}>
+                  在這裡揪人
+                </Link>
+              )}
+            </div>
           </div>
-        </section>
+          <Field court={court} />
+        </div>
+      </section>
 
-        <div className="container mx-auto px-4 max-w-5xl pb-20">
-          <div className="grid md:grid-cols-3 gap-5">
-            {/* Main info */}
-            <div className="md:col-span-2 space-y-5">
-              <CourtStatusNotice court={court} />
-              <section className="bg-white rounded-2xl border border-neutral-100 p-6">
-                <h2 className="text-xl font-bold text-neutral-900 mb-4">基本資訊</h2>
-                <dl className="grid grid-cols-2 gap-y-3 text-sm">
-                  <dt className="text-neutral-500">城市</dt>
-                  <dd className="text-neutral-900 font-semibold">{court.location.city}{court.location.district && ` · ${court.location.district}`}</dd>
-
-                  <dt className="text-neutral-500">開放時間</dt>
-                  <dd className="text-neutral-900 font-semibold">
-                    <span className="mr-2">{court.opening_hours}</span>
-                    {!court.status && <OpenNowBadge openingHours={court.opening_hours} />}
-                  </dd>
-
-                  <dt className="text-neutral-500">費用</dt>
-                  <dd className="text-neutral-900 font-semibold">{court.price || (court.fee === 'free' ? '免費' : '付費')}</dd>
-
-                  <dt className="text-neutral-500">球場數</dt>
-                  <dd className="text-neutral-900 font-semibold">{formatCourts(court.courts_count)}</dd>
-
-                  {court.surface && (
-                    <>
-                      <dt className="text-neutral-500">場地材質</dt>
-                      <dd className="text-neutral-900 font-semibold">{court.surface}</dd>
-                    </>
-                  )}
-
-                  {court.ownership && (
-                    <>
-                      <dt className="text-neutral-500">經營類型</dt>
-                      <dd className="text-neutral-900 font-semibold">
-                        {OWN_LABEL[court.ownership] || court.ownership}
-                      </dd>
-                    </>
-                  )}
-
-                  {court.contact && (
-                    <>
-                      <dt className="text-neutral-500">聯絡方式</dt>
-                      <dd className="text-neutral-900 font-semibold">{court.contact}</dd>
-                    </>
-                  )}
-
-                </dl>
-
-                {/* 資料新鮮度 + 回報入口：讓使用者知道資料何時查證過，並能直接指正 */}
-                <div className="mt-5 pt-4 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                  <p className="text-xs text-neutral-500 leading-relaxed">
-                    {court.last_updated ? (
-                      <>
-                        <span className="text-emerald-600 font-bold">✓</span> 資料最後查證{' '}
-                        <time dateTime={court.last_updated} className="font-semibold text-neutral-700">
-                          {court.last_updated}
-                        </time>
-                      </>
-                    ) : (
-                      <>資料由本站人工整理</>
-                    )}
-                    <span className="text-neutral-400 ml-2">費用與時段請以場館現場公告為準</span>
-                    {court.iplay && (
-                      <>
-                        <br />
-                        <span className="text-neutral-400">
-                          場館位置與聯絡資料部分來源：
-                          <a
-                            href={court.iplay.page || 'https://iplay.sports.gov.tw/'}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="underline hover:text-emerald-600"
-                          >
-                            運動部全國運動場館資訊網 iPlay
-                          </a>
-                          （{court.iplay.venue}）
-                        </span>
-                      </>
-                    )}
-                  </p>
-                  {reportLink && (
-                    <a
-                      href={reportLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-neutral-600 hover:text-emerald-700 border border-neutral-200 hover:border-emerald-300 rounded-full px-3 py-1.5 transition-colors"
-                    >
-                      🚩 回報資訊有誤
-                    </a>
-                  )}
-                </div>
-              </section>
-
-              {/* 分時價格（本站深度資料：多數平台只給單一價格區間） */}
-              {court.price_details && Object.values(court.price_details).some(Boolean) && (
-                <section className="bg-white rounded-2xl border border-neutral-100 p-6">
-                  <h2 className="text-xl font-bold text-neutral-900 mb-1">收費細節</h2>
-                  <p className="text-xs text-neutral-500 mb-4">依時段分級，實際價格以場館公告為準</p>
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    {PRICE_TIERS.map(({ key, label, tone }) => {
-                      const val = court.price_details?.[key];
-                      if (!val) return null;
-                      return (
-                        <div key={key} className={`rounded-xl border p-4 ${tone}`}>
-                          <div className="text-xs font-bold uppercase tracking-wider mb-1 opacity-70">{label}</div>
-                          <div className="text-sm font-semibold leading-relaxed">{val}</div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </section>
-              )}
-
-              {/* 場地實景（依 iPlay 開放授權重製，逐張人工檢視過內容與肖像） */}
-              {court.iplay?.photos && court.iplay.photos.length > 0 && (
-                <section className="bg-white rounded-2xl border border-neutral-100 p-6">
-                  <h2 className="text-xl font-bold text-neutral-900 mb-1">場地實景</h2>
-                  <p className="text-xs text-neutral-500 mb-4">
-                    由官方場館登記資料取得，照片拍攝時間見各圖說明
-                  </p>
-                  <div className={`grid gap-3 ${court.iplay.photos.length > 1 ? 'sm:grid-cols-2' : ''}`}>
-                    {court.iplay.photos.map(ph => (
-                      <figure key={ph.src} className="m-0">
-                        <img
-                          src={ph.src}
-                          alt={`${court.name}－${ph.caption}（${ph.taken}）`}
-                          width={ph.width}
-                          height={ph.height}
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-auto rounded-xl border border-neutral-100 bg-neutral-50"
-                        />
-                        <figcaption className="mt-1.5 text-xs text-neutral-500">
-                          {ph.caption}
-                          <span className="text-neutral-400">・{ph.taken} 拍攝</span>
-                        </figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                  <p className="mt-4 pt-3 border-t border-neutral-100 text-xs text-neutral-400">
-                    照片來源：
-                    <a
-                      href={court.iplay.page || 'https://iplay.sports.gov.tw/'}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline hover:text-emerald-600"
-                    >
-                      運動部全國運動場館資訊網 iPlay
-                    </a>
-                    ，依政府網站資料開放宣告使用。照片為場館登記時所攝，現場狀況可能已改變。
-                  </p>
-                </section>
-              )}
-
-              {/* 怎麼去：大眾運輸與現場條件（資料來源 iPlay，多數平台沒有這層） */}
-              {court.iplay && (court.iplay.transit || court.iplay.park || court.iplay.indoor_outdoor) && (
-                <section className="bg-white rounded-2xl border border-neutral-100 p-6">
-                  <h2 className="text-xl font-bold text-neutral-900 mb-1">怎麼去</h2>
-                  <p className="text-xs text-neutral-500 mb-4">
-                    官方登記的抵達方式與現場條件，實際狀況請以場館公告為準
-                  </p>
-
-                  {(court.iplay.indoor_outdoor || court.iplay.lighting || court.iplay.air_conditioning) && (
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {court.iplay.indoor_outdoor && (
-                        <span className="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold">
-                          {court.iplay.indoor_outdoor}
-                        </span>
-                      )}
-                      {court.iplay.lighting && (
-                        <span className="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-semibold">
-                          💡 夜間照明
-                        </span>
-                      )}
-                      {court.iplay.air_conditioning && (
-                        <span className="px-2.5 py-1 rounded-full bg-sky-50 text-sky-800 text-xs font-semibold">
-                          ❄️ 有空調
-                        </span>
-                      )}
+      <div className="container mx-auto max-w-6xl px-4 py-12 md:py-16">
+        {court.status && (
+          <div className="mb-12">
+            <CourtStatusNotice court={court} />
+          </div>
+        )}
+        <div className="grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          <div className="space-y-14">
+            <section>
+              <h2 className={`${H2} mb-4`}>去之前先看</h2>
+              <dl className="border-t-[3px] border-ink">
+                {facts
+                  .filter(([, v]) => v)
+                  .map(([k, v]) => (
+                    <div key={k} className="grid gap-x-6 gap-y-0.5 border-b border-neutral-300 py-3.5 text-[17px] leading-relaxed sm:grid-cols-[130px_1fr]">
+                      <dt>{k}</dt>
+                      <dd className="font-bold">{v}</dd>
                     </div>
-                  )}
+                  ))}
+              </dl>
+              {ip?.note && <p className="mt-4 border-l-[6px] border-rally pl-4 text-[17px] leading-relaxed">{ip.note}</p>}
+              <p className="mt-4 text-[15px] leading-relaxed text-neutral-600">
+                {court.last_updated ? (
+                  <>
+                    <time dateTime={court.last_updated}>{court.last_updated}</time> 查證過。
+                  </>
+                ) : (
+                  '資料由本站整理。'
+                )}
+                時段和費用以現場公告為準。
+                {ip && (
+                  <>
+                    部分資料來自
+                    <Out href={iplayPage} className="mx-1 underline underline-offset-2">
+                      運動部全國運動場館資訊網 iPlay
+                    </Out>
+                    （{ip.venue}）。
+                  </>
+                )}
+              </p>
+              {reportLink && <Out href={reportLink}>資料有錯，回報</Out>}
+            </section>
 
-                  <div className="space-y-3 text-sm">
-                    {court.iplay.transit && (
-                      <div className="flex gap-3">
-                        <span className="shrink-0 text-neutral-400 w-16">大眾運輸</span>
-                        <p className="text-neutral-800 leading-relaxed">{court.iplay.transit}</p>
-                      </div>
-                    )}
-                    {court.iplay.park && (
-                      <div className="flex gap-3">
-                        <span className="shrink-0 text-neutral-400 w-16">停車</span>
-                        <p className="text-neutral-800">{court.iplay.park}</p>
-                      </div>
-                    )}
-                    {court.iplay.address && court.iplay.address !== court.location.address && (
-                      <div className="flex gap-3">
-                        <span className="shrink-0 text-neutral-400 w-16">官方地址</span>
-                        <p className="text-neutral-800">{court.iplay.address}</p>
-                      </div>
-                    )}
-                    {court.iplay.open_time && (
-                      <div className="flex gap-3">
-                        <span className="shrink-0 text-neutral-400 w-16">官方時段</span>
-                        <p className="text-neutral-800">{court.iplay.open_time}</p>
-                      </div>
-                    )}
-                    {court.iplay.operator && (
-                      <div className="flex gap-3">
-                        <span className="shrink-0 text-neutral-400 w-16">營運單位</span>
-                        <p className="text-neutral-800">{court.iplay.operator}</p>
-                      </div>
-                    )}
-                    {court.iplay.tel && (
-                      <div className="flex gap-3">
-                        <span className="shrink-0 text-neutral-400 w-16">場館電話</span>
-                        <a href={`tel:${court.iplay.tel.replace(/[^0-9+#]/g, '')}`} className="text-emerald-700 font-semibold hover:text-emerald-800">
-                          {court.iplay.tel}
-                        </a>
-                      </div>
-                    )}
-                    {court.iplay.website && (
-                      <div className="flex gap-3">
-                        <span className="shrink-0 text-neutral-400 w-16">官方網站</span>
-                        <a
-                          href={court.iplay.website}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-emerald-700 font-semibold hover:text-emerald-800 break-all"
-                        >
-                          {court.iplay.website}
-                        </a>
-                      </div>
-                    )}
-                  </div>
+            {prices.length > 0 && (
+              <section>
+                <h2 className={`${H2} mb-4`}>什麼時候多少錢</h2>
+                <dl className="grid gap-1 sm:grid-cols-2">
+                  {prices.map((t) => (
+                    <div key={t.key} className="bg-kitchen-light p-5">
+                      <dt className="font-round text-xl">{t.label}</dt>
+                      <dd className="mt-1 text-[17px] leading-relaxed">{court.price_details?.[t.key]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
 
-                  {court.iplay.note && (
-                    <p className="mt-4 pt-3 border-t border-neutral-100 text-xs text-amber-800 bg-amber-50 -mx-2 px-3 py-2 rounded-lg">
-                      ⚠️ {court.iplay.note}
-                    </p>
-                  )}
-                </section>
-              )}
+            {!!ip?.photos?.length && (
+              <section>
+                <h2 className={`${H2} mb-4`}>現場長這樣</h2>
+                <div className={`grid gap-2 ${ip.photos.length > 1 ? 'sm:grid-cols-2' : ''}`}>
+                  {ip.photos.map((ph) => (
+                    <figure key={ph.src}>
+                      <img src={ph.src} alt={`${court.name}，${ph.caption}`} width={ph.width} height={ph.height} loading="lazy" decoding="async" className="h-auto w-full bg-neutral-100" />
+                      <figcaption className="mt-2 text-[15px]">
+                        {ph.caption}，{ph.taken} 拍攝
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+                <p className="mt-3 text-[15px] leading-relaxed text-neutral-600">
+                  照片來自
+                  <Out href={iplayPage} className="mx-1 underline underline-offset-2">
+                    運動部全國運動場館資訊網 iPlay
+                  </Out>
+                  ，依政府網站資料開放宣告使用。現場可能已經不一樣。
+                </p>
+              </section>
+            )}
 
-              {/* 預約與聯絡管道（台灣球館多靠 LINE／IG 預約） */}
-              {(court.booking_url || court.website || (court.contact_details && Object.values(court.contact_details).some(Boolean))) && (
-                <section className="bg-white rounded-2xl border border-neutral-100 p-6">
-                  <h2 className="text-xl font-bold text-neutral-900 mb-4">預約與聯絡管道</h2>
-                  <div className="flex flex-wrap gap-2">
-                    {court.booking_url && (
-                      <a href={court.booking_url} target="_blank" rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-neutral-900 text-white text-sm font-bold hover:bg-neutral-800 transition-colors">
-                        📝 線上預約
-                      </a>
-                    )}
-                    {court.contact_details?.line && (
-                      <a href={court.contact_details.line.startsWith('http') ? court.contact_details.line : `https://line.me/R/ti/p/${encodeURIComponent(court.contact_details.line)}`}
-                        target="_blank" rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#06C755] text-white text-sm font-bold hover:brightness-95 transition-all">
-                        LINE {court.contact_details.line.startsWith('@') ? court.contact_details.line : '社群'}
-                      </a>
-                    )}
-                    {court.contact_details?.instagram && (
-                      <a href={court.contact_details.instagram} target="_blank" rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-fuchsia-500 to-orange-400 text-white text-sm font-bold hover:brightness-95 transition-all">
-                        📷 Instagram
-                      </a>
-                    )}
-                    {court.contact_details?.facebook && (
-                      <a href={court.contact_details.facebook} target="_blank" rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1877F2] text-white text-sm font-bold hover:brightness-95 transition-all">
-                        Facebook
-                      </a>
-                    )}
-                    {court.website && (
-                      <a href={court.website} target="_blank" rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border-2 border-neutral-200 text-neutral-700 text-sm font-bold hover:border-emerald-300 transition-colors">
-                        🌐 官網
-                      </a>
-                    )}
-                  </div>
-                </section>
-              )}
-
-              {court.features && court.features.length > 0 && (
-                <section className="bg-white rounded-2xl border border-neutral-100 p-6">
-                  <h2 className="text-xl font-bold text-neutral-900 mb-4">場地特色</h2>
-                  <ul className="space-y-2">
-                    {court.features.map((f, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm text-neutral-700">
-                        <span className="text-emerald-500 mt-0.5">✓</span>
-                        <span>{f}</span>
+            {(court.reviews || !!court.features?.length) && (
+              <section>
+                <h2 className={`${H2} mb-4`}>這裡的特色</h2>
+                {court.reviews && <p className="text-[19px] leading-[1.75]">{court.reviews}</p>}
+                {!!court.features?.length && (
+                  <ul className="mt-4 space-y-2.5 text-[17px] leading-relaxed">
+                    {court.features.map((f) => (
+                      <li key={f} className="flex gap-3">
+                        <span aria-hidden className="mt-[7px] h-3.5 w-3.5 shrink-0 rounded-full border-2 border-ink bg-ball" />
+                        {f}
                       </li>
                     ))}
                   </ul>
-                </section>
-              )}
+                )}
+              </section>
+            )}
 
-              {court.facilities && court.facilities.length > 0 && (
-                <section className="bg-white rounded-2xl border border-neutral-100 p-6">
-                  <h2 className="text-xl font-bold text-neutral-900 mb-4">設施</h2>
-                  <div className="flex flex-wrap gap-2">
-                    {court.facilities.map((f, i) => (
-                      <span key={i} className="text-sm bg-neutral-100 text-neutral-700 px-3 py-1 rounded-full">{f}</span>
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              {!court.status && <CourtReviews courtId={court.id} courtName={court.name} />}
-
-              {court.reviews && (
-                <section className="bg-white rounded-2xl border border-neutral-100 p-6">
-                  <h2 className="text-xl font-bold text-neutral-900 mb-3">場地說明</h2>
-                  <p className="text-neutral-700 leading-relaxed">{court.reviews}</p>
-                </section>
-              )}
-
-            </div>
-
-            {/* Sidebar */}
-            <aside className="space-y-4">
-              {isOutdoor && (
-                <WeatherWidget lat={court.location.lat} lng={court.location.lng} />
-              )}
-
-              <div className="bg-white rounded-2xl border border-neutral-100 p-5">
-                <h3 className="text-sm font-bold text-neutral-500 uppercase tracking-wider mb-3">快速動作</h3>
-                <div className="space-y-2">
-                  <a
-                    href={navigateUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block w-full text-center bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold px-4 py-3 rounded-xl hover:shadow-lg transition-shadow"
-                  >
-                    🧭 開車導航
-                  </a>
-                  <a
-                    href={transitUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block w-full text-center bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-bold px-4 py-3 rounded-xl hover:shadow-lg transition-shadow"
-                    title="開啟 Google Maps 大眾運輸路線，自動帶入即時公車/捷運班次"
-                  >
-                    🚌 大眾運輸路線
-                  </a>
-                  <a
-                    href={mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block w-full text-center bg-white border-2 border-neutral-200 hover:border-emerald-300 text-neutral-900 font-bold px-4 py-3 rounded-xl transition-colors"
-                  >
-                    📍 Google 地圖檢視
-                  </a>
-                  {!court.status && (
-                    <Link
-                      to={`/play/?new&court=${court.id}`}
-                      className="block w-full text-center bg-lime-300 hover:bg-lime-400 text-lime-950 font-bold px-4 py-3 rounded-xl transition-colors"
-                    >
-                      🙌 在這裡開一團揪人
-                    </Link>
-                  )}
-                  {court.booking_url && (
-                    <a
-                      href={court.booking_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block w-full text-center bg-neutral-900 text-white font-bold px-4 py-3 rounded-xl hover:bg-neutral-800"
-                    >
-                      📝 線上預約
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              {/* 看場地實景 —— 一律連往原平台檢視，本站不轉載他人照片 */}
-              <div className="bg-white rounded-2xl border border-neutral-100 p-5">
-                <h3 className="text-sm font-bold text-neutral-500 uppercase tracking-wider mb-1">看場地實景</h3>
-                <p className="text-xs text-neutral-400 mb-3">於原平台開啟，照片版權屬各原作者</p>
-                <div className="space-y-2">
-                  <a
-                    href={photosUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-2 w-full bg-white border-2 border-neutral-200 hover:border-emerald-300 text-neutral-900 font-bold px-4 py-3 rounded-xl transition-colors"
-                  >
-                    <span>📷 Google 地圖照片</span>
-                    <span className="text-xs font-normal text-neutral-400">開新分頁 ↗</span>
-                  </a>
-                  {isOutdoor && (
-                    <a
-                      href={streetViewUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title="戶外／風雨球場可用街景先看周邊環境與出入口"
-                      className="flex items-center justify-between gap-2 w-full bg-white border-2 border-neutral-200 hover:border-sky-300 text-neutral-900 font-bold px-4 py-3 rounded-xl transition-colors"
-                    >
-                      <span>🛣️ Google 街景</span>
-                      <span className="text-xs font-normal text-neutral-400">開新分頁 ↗</span>
-                    </a>
-                  )}
-                  {court.contact_details?.instagram && (
-                    <a
-                      href={court.contact_details.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title="球館官方 IG 通常有最新場地照片"
-                      className="flex items-center justify-between gap-2 w-full bg-white border-2 border-neutral-200 hover:border-fuchsia-300 text-neutral-900 font-bold px-4 py-3 rounded-xl transition-colors"
-                    >
-                      <span>📸 官方 IG 照片</span>
-                      <span className="text-xs font-normal text-neutral-400">開新分頁 ↗</span>
-                    </a>
-                  )}
-                  {court.contact_details?.facebook && (
-                    <a
-                      href={court.contact_details.facebook}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-between gap-2 w-full bg-white border-2 border-neutral-200 hover:border-blue-300 text-neutral-900 font-bold px-4 py-3 rounded-xl transition-colors"
-                    >
-                      <span>📘 官方 FB 相簿</span>
-                      <span className="text-xs font-normal text-neutral-400">開新分頁 ↗</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              <div className="bg-white rounded-2xl border border-neutral-100 p-5">
-                <h3 className="text-sm font-bold text-neutral-500 uppercase tracking-wider mb-2">地理位置</h3>
-                <div className="text-xs text-neutral-500 space-y-1">
-                  <div>緯度 {court.location.lat}</div>
-                  <div>經度 {court.location.lng}</div>
-                </div>
-              </div>
-            </aside>
+            {!court.status && <CourtReviews courtId={court.id} courtName={court.name} />}
           </div>
 
-          {/* 同城其他球場（內部連結） */}
-          {siblings.length > 0 && (
-            <section className="mt-8">
-              <div className="flex items-baseline justify-between gap-3 mb-4">
-                <h2 className="text-xl font-bold text-neutral-900">{court.location.city}其他匹克球場</h2>
-                {cityInfo && (
-                  <Link to={`/courts/${cityInfo.slug}`} className="text-sm text-emerald-600 font-semibold hover:text-emerald-700 whitespace-nowrap">
-                    看全部 →
-                  </Link>
-                )}
-              </div>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {siblings.map(s => (
-                  <Link
-                    key={s.id}
-                    to={`/courts/${courtSlug(s.id)}`}
-                    className="group bg-white rounded-2xl border border-neutral-100 p-4 hover:border-emerald-200 hover:shadow-lg hover:shadow-emerald-900/5 transition-all"
-                  >
-                    <div className="flex items-start justify-between gap-2 mb-1.5">
-                      <span className="font-bold text-neutral-900 text-sm leading-snug group-hover:text-emerald-700 transition-colors line-clamp-2">{s.name}</span>
-                      {s.is_new && <span className="shrink-0 px-1.5 py-0.5 bg-orange-100 text-orange-700 text-[10px] font-bold rounded">NEW</span>}
-                    </div>
-                    <p className="text-xs text-neutral-500 line-clamp-1 mb-2">{s.location.district || s.location.city}</p>
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                      <span className="px-1.5 py-0.5 rounded-full bg-neutral-100 text-neutral-600">{TYPE_LABEL(s.type)}</span>
-                      <span className={`px-1.5 py-0.5 rounded-full ${s.fee === 'free' ? 'bg-green-50 text-green-600' : 'bg-amber-50 text-amber-600'}`}>{s.fee === 'free' ? '免費' : '付費'}</span>
-                      <span className="px-1.5 py-0.5 rounded-full bg-neutral-100 text-neutral-600">{formatCourts(s.courts_count)}</span>
-                    </div>
-                  </Link>
+          <aside className="space-y-10">
+            {isOutdoor && <WeatherWidget lat={court.location.lat} lng={court.location.lng} />}
+            <section>
+              <h2 className="mb-3 font-round text-[28px] leading-tight">怎麼去、先看看</h2>
+              <ul className="border-t-[3px] border-ink">
+                {[
+                  ['公車捷運路線', transitUrl],
+                  ['在 Google 地圖打開', mapsUrl],
+                  ['看別人拍的照片', photosUrl],
+                  ...(isOutdoor ? [['用街景看附近', streetViewUrl]] : []),
+                ].map(([k, href]) => (
+                  <li key={k} className="border-b border-neutral-300 py-1">
+                    <Out href={href}>{k}</Out>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </section>
-          )}
+            {contacts.some((c) => c[1]) && (
+              <section>
+                <h2 className="mb-3 font-round text-[28px] leading-tight">聯絡球館</h2>
+                <div className="flex flex-wrap gap-2">
+                  {contacts.map(
+                    ([k, href]) =>
+                      href && (
+                        <Out key={k} href={href} className="inline-flex h-12 items-center rounded-full border-2 border-ink px-5 text-[17px] font-bold hover:bg-ball">
+                          {k}
+                        </Out>
+                      ),
+                  )}
+                </div>
+              </section>
+            )}
+          </aside>
         </div>
+
+        {siblings.length > 0 && (
+          <section className="mt-20">
+            <h2 className={`${H2} mb-6`}>{court.location.city}還有這些</h2>
+            <div className="grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+              {siblings.map((s) => (
+                <CourtCard key={s.id} court={s} />
+              ))}
+            </div>
+            {cityInfo && (
+              <Link to={`/courts/${cityInfo.slug}`} className={`${pill} mt-6 bg-ink text-white hover:bg-deck`}>
+                看{court.location.city}全部球場
+              </Link>
+            )}
+          </section>
+        )}
       </div>
-    </LazyMotion>
+    </div>
   );
 };
 

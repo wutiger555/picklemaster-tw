@@ -18,7 +18,7 @@
   <meta name="apple-mobile-web-app-title" content="Picklemaster TW" />
 
   <!-- Theme Color -->
-  <meta name="theme-color" content="#10b981" />
+  <meta name="theme-color" content="#2C7A57" />
 
   <!-- Google AdSense（帳號驗證 + 廣告腳本） -->
   <meta name="google-adsense-account" content="ca-pub-1245763004722958">
@@ -66,10 +66,14 @@
   <link rel="canonical" href="https://picklemastertw.com/articles/paddle-specs-explained-2026/" />
 
   <!-- Preconnect to critical external origins (saves ~100-300ms on first paint) -->
-  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
   <link rel="dns-prefetch" href="https://images.unsplash.com">
   <link rel="dns-prefetch" href="https://api.open-meteo.com">
   <link rel="dns-prefetch" href="https://www.youtube.com">
+
+  <!-- 標題字：昭源環方。非阻塞載入，載到之前先用系統字 -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@900&display=swap"
+    media="print" onload="this.media='all'">
 
   <!-- JSON-LD Structured Data (2026 AI-Search Optimized) -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"匹克球拍規格全解析：厚度、揮重、扭轉慣量到底在講什麼","description":"為什麼兩支同重量的球拍打起來天差地遠？本文拆解核心厚度、靜態重量與揮重的差異、扭轉慣量如何決定容錯、四種面板材質的實戰差異、核心結構的演進，以及 2026 年 USAP 把 PBCoR 上限收緊到 .43 對你的影響。","articleSection":"器材評測","author":{"@type":"Organization","name":"Picklemaster Taiwan"},"publisher":{"@type":"Organization","name":"Picklemaster Taiwan","logo":{"@type":"ImageObject","url":"https://picklemastertw.com/android-chrome-v2-512x512.png"}},"mainEntityOfPage":"https://picklemastertw.com/articles/paddle-specs-explained-2026/","datePublished":"2026-09-02","dateModified":"2026-09-02"}</script>
@@ -97,14 +101,14 @@
   </noscript>
 
   <title>匹克球拍規格全解析：厚度、揮重、扭轉慣量到底在講什麼 | 匹克球深度專欄</title>
-  <script type="module" crossorigin src="/assets/index-9Lf8W3Ia.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/vendor-react-BWu-_AVp.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-three-core-CfaIVu1o.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-three-fiber-BTrURcCn.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-three-drei-Dd22CFIS.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-framer-BKmw5esz.js">
+  <script type="module" crossorigin src="/assets/index-CUh1aDIQ.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/vendor-react-BVxit8Ub.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-three-core-CsNT9nIR.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-three-fiber-W1DDNHUy.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-three-drei-DWvPtVtg.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-framer-Cbk5_WXC.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-lenis-BbENNM21.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-KpMcy22X.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-BeMybo_m.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"揮重（swing weight）和一般說的重量有什麼不同？","acceptedAnswer":{"@type":"Answer","text":"靜態重量是拍子放在秤上的數字；揮重是揮動時的轉動慣量，反映質量分布。同樣 8 oz 的兩支拍，質量集中在拍頭的揮起來會重得多。揮重才是決定你揮不揮得動的關鍵，常見區間為新手 105-115、中階 112-118、進階 115-122。"}},{"@type":"Question","name":"扭轉慣量多少算好？","acceptedAnswer":{"@type":"Answer","text":"業界參考基準是大於 6.5 屬於高容錯。扭轉慣量衡量球拍抵抗扭轉的能力，數字越高，打在拍面外側時方向與速度的損失越小。寬型拍先天優於長型拍，因為質量在左右方向分布得更開。"}},{"@type":"Question","name":"原始碳纖（Raw Carbon）和 T700 碳纖是同一件事嗎？","acceptedAnswer":{"@type":"Answer","text":"不是。T700 是碳纖維的材料等級標號，原始碳纖指的是表面不上漆、保留粗糙質地的表面處理方式。兩者可以並存——很多球拍是 T700 材料搭配原始表面處理。旋轉能力主要取決於表面處理，不是材料等級。"}},{"@type":"Question","name":"2026 年 PBCoR 改成 .43 會影響我的球拍嗎？","acceptedAnswer":{"@type":"Answer","text":"休閒打球沒有影響。若要參加 USAP 認證賽事，需確認球拍仍在現行認證清單上——部分早期通過 .44 標準的球拍在新規下可能已被除名。認證清單會滾動更新，比賽前建議以協會官方清單為準。"}},{"@type":"Question","name":"為什麼我的球拍越打越沒力？","acceptedAnswer":{"@type":"Answer","text":"最可能是核心衰減。傳統聚合物蜂窩核心會隨使用時間塌陷，典型徵兆是出球變軟、擊球聲音變悶，高頻率使用（每週三次以上）約一到兩年會有感。發泡核心的球拍在這點上衰減明顯較慢。"}}]}</script>
 </head>
 
@@ -122,7 +126,7 @@
   </script>
   <div id="root">
       <main style="max-width:880px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;color:#1f2937;line-height:1.7;">
-        <nav aria-label="breadcrumb" style="font-size:13px;color:#6b7280;margin-bottom:16px;"><a href="/" style="color:#0d9488;text-decoration:none;">首頁</a> › <a href="/articles" style="color:#0d9488;text-decoration:none;">深度專欄</a> › <span>匹克球拍規格全解析：厚度、揮重、扭轉慣量到底在講什麼</span></nav>
+        <nav aria-label="breadcrumb" style="font-size:13px;color:#6b7280;margin-bottom:16px;"><a href="/" style="color:#0d9488;text-decoration:none;">首頁</a> › <a href="/articles/" style="color:#0d9488;text-decoration:none;">深度專欄</a> › <span>匹克球拍規格全解析：厚度、揮重、扭轉慣量到底在講什麼</span></nav>
         <h1 style="font-size:30px;font-weight:800;margin:0 0 12px;">匹克球拍規格全解析：厚度、揮重、扭轉慣量到底在講什麼</h1>
         
         <p style="font-size:14px;color:#6b7280;margin:0 0 12px;">器材評測 · 閱讀約 14 分鐘 · 更新 2026-09-02</p>
@@ -131,7 +135,7 @@
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">為什麼規格表看起來都差不多</h2>
           <p>打開任何一個球拍銷售頁，規格表大同小異：碳纖維面板、聚合物核心、16mm、8 oz。但同樣這組數字的兩支拍，實際打起來可能是完全不同的東西。</p>
 <p>原因是<strong>行銷規格與性能規格是兩回事</strong>。廠商列的是材料清單，真正決定手感的是幾個很少被標示的物理量——揮重、扭轉慣量、平衡點。這些需要專業儀器量測，國外有幾個獨立測試站（Pickleball Studio、JohnKew、Pickleball Effect）用統一流程量測數百款球拍，那些數字才是真正能跨品牌比較的依據。</p>
-<p>這篇文章的目的，是讓你看懂這些數字背後代表的實戰意義。看完之後，你在本站<a href="/paddles">球拍資料庫</a>用「專業篩選」時，會知道自己在篩什麼。</p>
+<p>這篇文章的目的，是讓你看懂這些數字背後代表的實戰意義。看完之後，你在本站<a href="/paddles/">球拍資料庫</a>用「專業篩選」時，會知道自己在篩什麼。</p>
         </section>
         <section style="margin-bottom:24px;font-size:16px;line-height:1.75;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">核心厚度：13mm 到 20mm 的實戰差異</h2>
@@ -212,7 +216,7 @@
 <p><strong>我想要更好的小球控制</strong><br/>→ 16-20mm 厚芯、發泡核心、揮重不要太高</p>
 <p><strong>我的手肘不舒服</strong><br/>→ 厚芯、寬型、避震技術、避開高剛性熱壓拍、握把不要太細</p>
 <p><strong>我從網球轉過來</strong><br/>→ 5.5" 長握把、長型或混合拍面、8.0 oz 附近</p>
-<p>本站<a href="/paddles">球拍資料庫</a>的「專業篩選」正是依這些維度設計的：拍型定位 × 核心厚度 × 重量級距 × 拍面材質 × 核心材質 × 品牌國別，六軸可以交叉篩選。每支拍的詳細頁也會逐條解讀它的規格在實戰上代表什麼。</p>
+<p>本站<a href="/paddles/">球拍資料庫</a>的「專業篩選」正是依這些維度設計的：拍型定位 × 核心厚度 × 重量級距 × 拍面材質 × 核心材質 × 品牌國別，六軸可以交叉篩選。每支拍的詳細頁也會逐條解讀它的規格在實戰上代表什麼。</p>
         </section>
         <section style="margin-bottom:24px;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">常見問題</h2>
@@ -229,13 +233,13 @@
         </section>
         <section style="margin-bottom:24px;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">參考資料</h2>
-          <ul style="margin:0;padding-left:20px;font-size:14px;"><li><a href="https://usapickleball.org/equipment/equipment-standards/" rel="noopener" style="color:#0d9488;">USA Pickleball 器材規範</a></li><li><a href="/paddles" rel="noopener" style="color:#0d9488;">本站球拍完整資料庫（含專業篩選）</a></li></ul>
+          <ul style="margin:0;padding-left:20px;font-size:14px;"><li><a href="https://usapickleball.org/equipment/equipment-standards/" rel="noopener" style="color:#0d9488;">USA Pickleball 器材規範</a></li><li><a href="/paddles/" rel="noopener" style="color:#0d9488;">本站球拍完整資料庫（含專業篩選）</a></li></ul>
         </section>
         <section style="margin-bottom:24px;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">延伸閱讀</h2>
-          <ul style="margin:0;padding-left:20px;font-size:15px;"><li style="margin-bottom:6px;"><a href="/articles/beginner-first-paddle-2026" style="color:#0d9488;">2026 新手第一支匹克球拍：不是挑最好的，是挑最不會拖累你的</a></li><li style="margin-bottom:6px;"><a href="/articles/buy-paddle-taiwan-2026" style="color:#0d9488;">2026 台灣買匹克球拍完全指南：正版通路、水貨真相、價格行情</a></li><li style="margin-bottom:6px;"><a href="/articles/taiwan-pro-pickleball-2026" style="color:#0d9488;">台灣匹克球「職業元年」全解析：AEPL 開打，然後呢？</a></li><li style="margin-bottom:6px;"><a href="/articles/2026-best-pickleball-paddles" style="color:#0d9488;">2026 十大匹克球拍完整評測</a></li><li style="margin-bottom:6px;"><a href="/articles/pickleball-vs-tennis-badminton-padel" style="color:#0d9488;">匹克球 vs 網球 vs 羽球 vs Padel 完整比較</a></li><li style="margin-bottom:6px;"><a href="/articles/2026-best-pickleball-shoes" style="color:#0d9488;">2026 最佳匹克球鞋選購指南</a></li></ul>
+          <ul style="margin:0;padding-left:20px;font-size:15px;"><li style="margin-bottom:6px;"><a href="/articles/beginner-first-paddle-2026/" style="color:#0d9488;">2026 新手第一支匹克球拍：不是挑最好的，是挑最不會拖累你的</a></li><li style="margin-bottom:6px;"><a href="/articles/buy-paddle-taiwan-2026/" style="color:#0d9488;">2026 台灣買匹克球拍完全指南：正版通路、水貨真相、價格行情</a></li><li style="margin-bottom:6px;"><a href="/articles/taiwan-pro-pickleball-2026/" style="color:#0d9488;">台灣匹克球「職業元年」全解析：AEPL 開打，然後呢？</a></li><li style="margin-bottom:6px;"><a href="/articles/2026-best-pickleball-paddles/" style="color:#0d9488;">2026 十大匹克球拍完整評測</a></li><li style="margin-bottom:6px;"><a href="/articles/pickleball-vs-tennis-badminton-padel/" style="color:#0d9488;">匹克球 vs 網球 vs 羽球 vs Padel 完整比較</a></li><li style="margin-bottom:6px;"><a href="/articles/2026-best-pickleball-shoes/" style="color:#0d9488;">2026 最佳匹克球鞋選購指南</a></li></ul>
         </section>
-        <p style="font-size:15px;"><a href="/articles" style="color:#0d9488;">所有深度專欄</a>　·　<a href="/courts" style="color:#0d9488;">找球場開打</a>　·　<a href="/newcomer-guide" style="color:#0d9488;">新手懶人包</a></p>
+        <p style="font-size:15px;"><a href="/articles/" style="color:#0d9488;">所有深度專欄</a>　·　<a href="/courts/" style="color:#0d9488;">找球場開打</a>　·　<a href="/newcomer-guide/" style="color:#0d9488;">新手懶人包</a></p>
       </main></div>
 
   <!-- Service Worker Registration for PWA -->

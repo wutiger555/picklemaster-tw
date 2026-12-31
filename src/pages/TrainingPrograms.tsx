@@ -1,109 +1,67 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { TRAINING_PROGRAMS, PROGRAM_LEVELS, PROGRAM_FOCUSES, type ProgramLevel, type ProgramFocus } from '../data/trainingProgramsData';
+import { TRAINING_PROGRAMS, PROGRAM_LEVELS, type ProgramLevel } from '../data/trainingProgramsData';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
+import Chips from '../components/common/Chips';
 
+const LONGEST = Math.max(...TRAINING_PROGRAMS.map((p) => parseInt(p.duration)));
+
+/** 每套課表畫成一排球，一顆是一週：要投入多久，看一眼就知道 */
 const TrainingPrograms = () => {
-  const [levelFilter, setLevelFilter] = useState<'all' | ProgramLevel>('all');
-  const [focusFilter, setFocusFilter] = useState<'all' | ProgramFocus>('all');
-
-  const filtered = useMemo(() => {
-    return TRAINING_PROGRAMS
-      .filter(p => levelFilter === 'all' || p.level === levelFilter)
-      .filter(p => focusFilter === 'all' || p.focus === focusFilter);
-  }, [levelFilter, focusFilter]);
+  const [level, setLevel] = useState<'全部' | ProgramLevel>('全部');
+  const list = useMemo(() => TRAINING_PROGRAMS.filter((p) => level === '全部' || p.level === level), [level]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white via-neutral-50/30 to-white">
+    <>
       <SEOHead page="training-programs" />
-
-      <section className="pt-20 pb-12 md:pt-28 md:pb-16">
-        <div className="container mx-auto px-4 max-w-5xl text-center">
-          <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-emerald-600 bg-emerald-50 px-4 py-1.5 rounded-full mb-6">
-            Training Programs · {TRAINING_PROGRAMS.length} 套系統菜單
-          </span>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-black text-neutral-900 mb-4 tracking-tight leading-tight"
-          >
-            匹克球<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-blue-500">系統訓練菜單</span>
-          </motion.h1>
-          <p className="text-base md:text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-            從新手 8 週入門到 Reset 大師 4 週，每套菜單都有逐週逐日的具體練習項目。跟著做就會進步。
-          </p>
-        </div>
-      </section>
-
-      <section className="container mx-auto px-4 max-w-6xl">
-        <div className="bg-white rounded-2xl shadow-sm border border-neutral-100 p-4 mb-6 space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold text-neutral-500 uppercase tracking-wider px-2">等級：</span>
-            <button onClick={() => setLevelFilter('all')} className={`px-3 py-1 rounded-full text-xs font-semibold transition ${levelFilter === 'all' ? 'bg-neutral-900 text-white' : 'text-neutral-600 hover:bg-neutral-100'}`}>全部</button>
-            {PROGRAM_LEVELS.map(l => {
-              const count = TRAINING_PROGRAMS.filter(p => p.level === l).length;
-              if (count === 0) return null;
-              return (
-                <button key={l} onClick={() => setLevelFilter(l)} className={`px-3 py-1 rounded-full text-xs font-semibold transition ${levelFilter === l ? 'bg-neutral-900 text-white' : 'text-neutral-600 hover:bg-neutral-100'}`}>{l} ({count})</button>
-              );
-            })}
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold text-neutral-500 uppercase tracking-wider px-2">專注：</span>
-            <button onClick={() => setFocusFilter('all')} className={`px-3 py-1 rounded-full text-xs font-semibold transition ${focusFilter === 'all' ? 'bg-emerald-500 text-white' : 'text-neutral-600 hover:bg-neutral-100'}`}>全部</button>
-            {PROGRAM_FOCUSES.map(f => {
-              const count = TRAINING_PROGRAMS.filter(p => p.focus === f).length;
-              if (count === 0) return null;
-              return (
-                <button key={f} onClick={() => setFocusFilter(f)} className={`px-3 py-1 rounded-full text-xs font-semibold transition ${focusFilter === f ? 'bg-emerald-500 text-white' : 'text-neutral-600 hover:bg-neutral-100'}`}>{f} ({count})</button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pb-20">
-          {filtered.map((p, i) => (
-            <motion.article
-              key={p.slug}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: Math.min(i * 0.05, 0.3) }}
-            >
-              <Link
-                to={`/training-programs/${p.slug}`}
-                className="group block bg-white rounded-2xl border border-neutral-100 overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 h-full"
-              >
-                <div className={`h-32 bg-gradient-to-br ${p.accentGradient} flex items-center justify-center text-7xl text-white relative`}>
-                  {p.emoji}
-                  {p.featured && (
-                    <span className="absolute top-3 right-3 text-xs font-bold bg-yellow-400 text-yellow-900 px-2.5 py-1 rounded-full">⭐ 精選</span>
-                  )}
-                </div>
-                <div className="p-5">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-700">{p.level}</span>
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">{p.focus}</span>
-                    <span className="text-xs text-neutral-500 ml-auto">⏱ {p.duration}</span>
-                  </div>
-                  <h2 className="text-xl font-bold text-neutral-900 mb-2 leading-tight group-hover:text-emerald-600 transition-colors">{p.title}</h2>
-                  <p className="text-sm text-neutral-600 leading-relaxed mb-3">{p.subtitle}</p>
-                  <div className="bg-emerald-50 rounded-lg p-3 mb-3">
-                    <div className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider mb-1">完成後</div>
-                    <p className="text-xs text-emerald-900 leading-snug">{p.outcome}</p>
-                  </div>
-                  <div className="flex items-center justify-between text-xs text-neutral-500">
-                    <span>📅 {p.weeklyHours}/週</span>
-                    <span className="text-emerald-600 font-semibold group-hover:translate-x-1 transition-transform">查看完整菜單 →</span>
-                  </div>
-                </div>
-              </Link>
-            </motion.article>
-          ))}
-        </div>
-      </section>
-    </div>
+      <PageHero title="匹克球訓練菜單" lead={`${TRAINING_PROGRAMS.length} 套課表，每週每天練什麼都排好了。一顆球是一週，照著打勾就好。`} />
+      <div className="container mx-auto max-w-6xl px-4 py-10 md:py-14">
+        <Chips
+          label="程度"
+          value={level}
+          onChange={setLevel}
+          options={[{ value: '全部', label: '全部', count: TRAINING_PROGRAMS.length }, ...PROGRAM_LEVELS.map((l) => ({ value: l, label: l, count: TRAINING_PROGRAMS.filter((p) => p.level === l).length })).filter((o) => o.count)]}
+        />
+        <ul className="mt-6 border-t-[3px] border-ink">
+          {list.map((p) => {
+            const weeks = parseInt(p.duration);
+            return (
+              <li key={p.slug} className="border-b border-neutral-300">
+                <Link to={`/training-programs/${p.slug}`} className="group block py-7 md:py-9">
+                  <span className="grid gap-x-10 gap-y-4 md:grid-cols-[1fr_1fr] md:items-end">
+                    <span>
+                      <span className="block font-round text-[28px] leading-[1.15] group-hover:underline group-hover:decoration-[3px] group-hover:underline-offset-[6px] md:text-[38px]">{p.title}</span>
+                      <span className="mt-2 block text-[17px] leading-relaxed">{p.subtitle}</span>
+                    </span>
+                    <span className="block md:pb-1">
+                      <span className="block text-[17px] leading-relaxed">
+                        <strong>練完可以：</strong>
+                        {p.outcome}
+                      </span>
+                    </span>
+                  </span>
+                  {/* 場線上的球 */}
+                  <span className="relative mt-6 block h-12 bg-deck" aria-label={`${weeks} 週，每週 ${p.weeklyHours}`} role="img">
+                    <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 bg-white" />
+                    <span className="absolute inset-y-0 left-0 flex items-center" style={{ width: `${(weeks / LONGEST) * 68}%` }}>
+                      {Array.from({ length: weeks }, (_, i) => (
+                        <span key={i} className="flex flex-1 justify-center">
+                          <span className="h-[18px] w-[18px] rounded-full border-2 border-ink bg-ball transition-transform duration-300 group-hover:-translate-y-2 md:h-6 md:w-6" style={{ transitionDelay: `${i * 35}ms` }} />
+                        </span>
+                      ))}
+                    </span>
+                    <span className="absolute right-0 top-0 flex h-full items-center bg-ink px-3 text-[15px] font-bold tabular-nums text-white md:px-4">
+                      {p.duration}，每週 {p.weeklyHours}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </>
   );
 };
 

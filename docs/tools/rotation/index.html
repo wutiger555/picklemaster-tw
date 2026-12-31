@@ -18,7 +18,7 @@
   <meta name="apple-mobile-web-app-title" content="Picklemaster TW" />
 
   <!-- Theme Color -->
-  <meta name="theme-color" content="#10b981" />
+  <meta name="theme-color" content="#2C7A57" />
 
   <!-- Google AdSense（帳號驗證 + 廣告腳本） -->
   <meta name="google-adsense-account" content="ca-pub-1245763004722958">
@@ -66,10 +66,14 @@
   <link rel="canonical" href="https://picklemastertw.com/tools/rotation/" />
 
   <!-- Preconnect to critical external origins (saves ~100-300ms on first paint) -->
-  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
   <link rel="dns-prefetch" href="https://images.unsplash.com">
   <link rel="dns-prefetch" href="https://api.open-meteo.com">
   <link rel="dns-prefetch" href="https://www.youtube.com">
+
+  <!-- 標題字：昭源環方。非阻塞載入，載到之前先用系統字 -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@900&display=swap"
+    media="print" onload="this.media='all'">
 
   <!-- JSON-LD Structured Data (2026 AI-Search Optimized) -->
   <script type="application/ld+json">
@@ -188,14 +192,15 @@
   </noscript>
 
   <title>雙打輪轉排程器 | 4-16 人約球自動排輪次</title>
-  <script type="module" crossorigin src="/assets/index-9Lf8W3Ia.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/vendor-react-BWu-_AVp.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-three-core-CfaIVu1o.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-three-fiber-BTrURcCn.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-three-drei-Dd22CFIS.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-framer-BKmw5esz.js">
+  <script type="module" crossorigin src="/assets/index-CUh1aDIQ.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/vendor-react-BVxit8Ub.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-three-core-CsNT9nIR.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-three-fiber-W1DDNHUy.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-three-drei-DWvPtVtg.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-framer-Cbk5_WXC.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-lenis-BbENNM21.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-KpMcy22X.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-BeMybo_m.css">
+<link rel="preload" as="image" type="image/webp" href="/scene/rotation.webp" fetchpriority="high" />
 </head>
 
 <body>
@@ -219,20 +224,20 @@
         
         <section style="margin-bottom:24px;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">延伸閱讀</h2>
-          <ul style="margin:0;padding-left:20px;font-size:15px;"><li style="margin-bottom:8px;"><a href="/glossary" style="color:#0d9488;font-weight:600;">什麼是球敘、排拍？</a><br><span style="color:#6b7280;font-size:13px;">台灣球敘現場的輪場規矩</span></li><li style="margin-bottom:8px;"><a href="/tools/bracket" style="color:#0d9488;font-weight:600;">賽程表產生器</a><br><span style="color:#6b7280;font-size:13px;">要辦正式比賽時改用這個</span></li></ul>
+          <ul style="margin:0;padding-left:20px;font-size:15px;"><li style="margin-bottom:8px;"><a href="/glossary/" style="color:#0d9488;font-weight:600;">什麼是球敘、排拍？</a><br><span style="color:#6b7280;font-size:13px;">台灣球敘現場的輪場規矩</span></li><li style="margin-bottom:8px;"><a href="/tools/bracket/" style="color:#0d9488;font-weight:600;">賽程表產生器</a><br><span style="color:#6b7280;font-size:13px;">要辦正式比賽時改用這個</span></li></ul>
         </section>
         
         
         <section style="margin-bottom:24px;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">怎麼用</h2>
-          <dl style="margin:0;"><dt style="font-weight:600;font-size:16px;margin:12px 0 2px;">1. 設定人數、輪數、場地數</dt><dd style="margin:0;font-size:15px;color:#4b5563;">支援 4 到 16 人、最多 20 輪、最多 8 面場地。</dd><dt style="font-weight:600;font-size:16px;margin:12px 0 2px;">2. 填入球員名字</dt><dd style="margin:0;font-size:15px;color:#4b5563;">不填也可以，預設顯示「球員 1、球員 2…」。</dd><dt style="font-weight:600;font-size:16px;margin:12px 0 2px;">3. 產生並列印輪轉表</dt><dd style="margin:0;font-size:15px;color:#4b5563;">每一輪列出各場地的兩組搭檔，按「列印輪轉表」就能印出來帶去球場，不需註冊，資料只在你的瀏覽器裡。</dd></dl>
+          <dl style="margin:0;"><dt style="font-weight:600;font-size:16px;margin:12px 0 2px;">1. 設定人數、輪數、場地數</dt><dd style="margin:0;font-size:15px;color:#4b5563;">支援 4 到 16 人、最多 20 回合、最多 4 面場地。</dd><dt style="font-weight:600;font-size:16px;margin:12px 0 2px;">2. 填入球員名字</dt><dd style="margin:0;font-size:15px;color:#4b5563;">不填也可以，預設顯示「球員 1、球員 2…」。</dd><dt style="font-weight:600;font-size:16px;margin:12px 0 2px;">3. 產生並列印輪轉表</dt><dd style="margin:0;font-size:15px;color:#4b5563;">每一輪列出各場地的兩組搭檔，按「列印輪轉表」就能印出來帶去球場，不需註冊，資料只在你的瀏覽器裡。</dd></dl>
         </section>
         <section style="margin-bottom:24px;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">排點原則</h2>
           <dl style="margin:0;"><dt style="font-weight:600;font-size:16px;margin:12px 0 2px;">搭檔盡量不重複</dt><dd style="margin:0;font-size:15px;color:#4b5563;">每輪安排時會優先挑還沒當過搭檔的組合，讓大家輪流跟不同人配對。</dd><dt style="font-weight:600;font-size:16px;margin:12px 0 2px;">人數多於場地時輪流下場</dt><dd style="margin:0;font-size:15px;color:#4b5563;">每面場地 4 人，排不進場的人那一輪休息，每輪的組合會重新排列，避免固定同一批人一直坐板凳。</dd></dl>
         </section>
         
-        <p style="font-size:15px;"><a href="/courts" style="color:#0d9488;">找球場</a>　·　<a href="/faq" style="color:#0d9488;">常見問題</a></p>
+        <p style="font-size:15px;"><a href="/courts/" style="color:#0d9488;">找球場</a>　·　<a href="/faq/" style="color:#0d9488;">常見問題</a></p>
       </main></div>
 
   <!-- Service Worker Registration for PWA -->

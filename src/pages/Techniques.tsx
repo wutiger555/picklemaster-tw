@@ -1,138 +1,44 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { m, LazyMotion, domAnimation } from 'framer-motion';
 import { TECHNIQUES, TECHNIQUE_CATEGORIES, TECHNIQUE_LEVELS, type TechniqueCategory, type TechniqueLevel } from '../data/techniquesData';
+import { TECHNIQUE_BOARDS } from '../data/boards';
+import CourtBoard from '../components/board/CourtBoard';
+import Chips from '../components/common/Chips';
+import LevelBalls from '../components/common/LevelBalls';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 
-const LEVEL_COLORS: Record<TechniqueLevel, string> = {
-  '新手': 'bg-slate-100 text-slate-700',
-  '初階': 'bg-emerald-100 text-emerald-700',
-  '中階': 'bg-blue-100 text-blue-700',
-  '進階': 'bg-purple-100 text-purple-700',
-  '高手': 'bg-rose-100 text-rose-700',
-};
-
 const Techniques = () => {
-  const [categoryFilter, setCategoryFilter] = useState<'all' | TechniqueCategory>('all');
-  const [levelFilter, setLevelFilter] = useState<'all' | TechniqueLevel>('all');
-
-  const filtered = useMemo(() => {
-    return TECHNIQUES
-      .filter(t => categoryFilter === 'all' || t.category === categoryFilter)
-      .filter(t => levelFilter === 'all' || t.level === levelFilter);
-  }, [categoryFilter, levelFilter]);
+  const [category, setCategory] = useState<'all' | TechniqueCategory>('all');
+  const [level, setLevel] = useState<'all' | TechniqueLevel>('all');
+  const filtered = useMemo(() => TECHNIQUES.filter((t) => (category === 'all' || t.category === category) && (level === 'all' || t.level === level)), [category, level]);
 
   return (
-    <LazyMotion features={domAnimation}>
+    <div className="bg-white">
       <SEOHead page="techniques" />
-      <div className="min-h-screen bg-gradient-to-b from-white via-neutral-50/30 to-white">
-        <section className="pt-20 pb-12 md:pt-28 md:pb-16">
-          <div className="container mx-auto px-4 max-w-5xl text-center">
-            <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-emerald-600 bg-emerald-50 px-4 py-1.5 rounded-full mb-6">
-              Techniques · 技巧百科
-            </span>
-            <m.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-4xl md:text-6xl font-black text-neutral-900 mb-4 tracking-tight leading-tight"
-            >
-              匹克球技巧<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-blue-500">完全百科</span>
-            </m.h1>
-            <p className="text-base md:text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-              {TECHNIQUES.length} 個深度技巧教學，每則含步驟分解、常見錯誤、專屬練習菜單與職業選手心法。
-            </p>
-          </div>
-        </section>
-
-        <section className="container mx-auto px-4 max-w-6xl">
-          <div className="bg-white rounded-2xl shadow-sm border border-neutral-100 p-4 mb-6 space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold text-neutral-500 uppercase tracking-wider px-2">分類：</span>
-              <button
-                onClick={() => setCategoryFilter('all')}
-                className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all ${
-                  categoryFilter === 'all' ? 'bg-neutral-900 text-white' : 'text-neutral-600 hover:bg-neutral-100'
-                }`}
-              >
-                全部
-              </button>
-              {TECHNIQUE_CATEGORIES.map(c => (
-                <button
-                  key={c}
-                  onClick={() => setCategoryFilter(c)}
-                  className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all ${
-                    categoryFilter === c ? 'bg-neutral-900 text-white' : 'text-neutral-600 hover:bg-neutral-100'
-                  }`}
-                >
-                  {c}
-                </button>
-              ))}
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold text-neutral-500 uppercase tracking-wider px-2">等級：</span>
-              <button
-                onClick={() => setLevelFilter('all')}
-                className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all ${
-                  levelFilter === 'all' ? 'bg-emerald-500 text-white' : 'text-neutral-600 hover:bg-neutral-100'
-                }`}
-              >
-                全部
-              </button>
-              {TECHNIQUE_LEVELS.map(l => (
-                <button
-                  key={l}
-                  onClick={() => setLevelFilter(l)}
-                  className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all ${
-                    levelFilter === l ? 'bg-emerald-500 text-white' : 'text-neutral-600 hover:bg-neutral-100'
-                  }`}
-                >
-                  {l}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pb-20">
-            {filtered.map((t, i) => (
-              <m.article
-                key={t.slug}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: Math.min(i * 0.03, 0.25) }}
-              >
-                <Link
-                  to={`/techniques/${t.slug}`}
-                  className="group block bg-white rounded-2xl border border-neutral-100 p-5 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full"
-                >
-                  <div className="flex flex-wrap items-center gap-2 mb-3">
-                    <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${LEVEL_COLORS[t.level]}`}>
-                      {t.level}
-                    </span>
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-600">
-                      {t.category}
-                    </span>
-                    <span className="ml-auto text-xs text-neutral-400">
-                      難度 {'★'.repeat(t.difficulty)}
-                    </span>
-                  </div>
-                  <h2 className="text-lg font-bold text-neutral-900 mb-1 group-hover:text-emerald-600 transition-colors">
-                    {t.name}
-                  </h2>
-                  <p className="text-sm text-neutral-400 font-medium mb-2">{t.nameEn}</p>
-                  <p className="text-sm text-neutral-600 leading-relaxed mb-3">{t.tagline}</p>
-                  <div className="flex items-center justify-between text-xs text-neutral-500">
-                    <span>⏱️ {t.timeToLearn}</span>
-                    <span className="text-emerald-600 font-semibold group-hover:translate-x-1 transition-transform">
-                      深入了解 →
-                    </span>
-                  </div>
-                </Link>
-              </m.article>
-            ))}
-          </div>
-        </section>
+      <PageHero title="匹克球技巧百科" lead={`${TECHNIQUES.length} 招的球路、步驟、常見錯誤與練習菜單。先看圖，再決定要練哪一招。`} />
+      <div className="container mx-auto max-w-6xl px-4 py-6 md:py-10">
+        <div className="space-y-2.5">
+          <Chips label="分類" value={category} onChange={setCategory} options={[{ value: 'all' as const, label: '全部' }, ...TECHNIQUE_CATEGORIES.filter((c) => TECHNIQUES.some((t) => t.category === c)).map((c) => ({ value: c, label: c }))]} />
+          <Chips label="程度" value={level} onChange={setLevel} options={[{ value: 'all' as const, label: '全部程度' }, ...TECHNIQUE_LEVELS.filter((l) => TECHNIQUES.some((t) => t.level === l)).map((l) => ({ value: l, label: l }))]} />
+        </div>
+        {!filtered.length && <p className="py-16 text-lg">這個組合沒有技巧。換一個程度，或把分類改回「全部」。</p>}
+        <ul className="mt-7 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((t) => (
+            <li key={t.slug}>
+              <Link to={`/techniques/${t.slug}`} className="group block">
+                <CourtBoard board={TECHNIQUE_BOARDS[t.slug]} layout="landscape" still label={`${t.name}的站位與球路`} className="overflow-hidden ring-ball transition-shadow group-hover:ring-4" />
+                <div className="mt-3 flex items-center justify-between gap-3">
+                  <h2 className="font-round text-[22px] leading-tight underline-offset-4 group-hover:underline">{t.name}</h2>
+                  <LevelBalls value={t.difficulty} />
+                </div>
+                <p className="mt-1 leading-relaxed text-neutral-700">{t.tagline}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
-    </LazyMotion>
+    </div>
   );
 };
 

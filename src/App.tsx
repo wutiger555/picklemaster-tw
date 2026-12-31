@@ -1,13 +1,15 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { PageViewTracker } from './utils/analytics';
 import { Suspense, lazy } from 'react';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
+import ZoneBar from './components/layout/ZoneBar';
 import ScrollToTop from './components/ScrollToTop';
 import LoadingSpinner from './components/common/LoadingSpinner';
 import DomainNotice from './components/common/DomainNotice';
 import Home from './pages/Home';
 import { ROUTES } from './utils/constants';
+import TrailingSlash from './utils/TrailingSlash';
 
 // Lazy load pages
 const Rules = lazy(() => import('./pages/Rules'));
@@ -49,12 +51,24 @@ const NewsDetail = lazy(() => import('./pages/NewsDetail'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const Contact = lazy(() => import('./pages/Contact'));
 const PickleGangApp = lazy(() => import('./pages/PickleGangApp'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 const DataMethod = lazy(() => import('./pages/DataMethod'));
+const CourtTour = lazy(() => import('./pages/CourtTour'));
 const Play = lazy(() => import('./pages/play/Play'));
 
 // Lenis Smooth Scroll
 import Lenis from '@studio-freight/lenis';
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
+
+/** 遊戲頁用遊戲自己的配色（src/styles/skin.css），離開就換回網站的 */
+const SkinSwitch = () => {
+  const inGame = useLocation().pathname.startsWith(ROUTES.GAME);
+  useLayoutEffect(() => {
+    if (inGame) document.documentElement.dataset.skin = 'game';
+    else delete document.documentElement.dataset.skin;
+  }, [inGame]);
+  return null;
+};
 
 function App() {
   useEffect(() => {
@@ -86,11 +100,14 @@ function App() {
 
   return (
     <Router>
+      <TrailingSlash>
       <ScrollToTop />
       <PageViewTracker />
+      <SkinSwitch />
       <div className="flex flex-col min-h-screen">
         <DomainNotice />
         <Header />
+        <ZoneBar />
         <main className="flex-grow">
           <Suspense fallback={<LoadingSpinner />}>
             <Routes>
@@ -134,13 +151,16 @@ function App() {
               <Route path={ROUTES.PRIVACY_POLICY} element={<PrivacyPolicy />} />
               <Route path={ROUTES.CONTACT} element={<Contact />} />
               <Route path={ROUTES.DATA_METHOD} element={<DataMethod />} />
+              <Route path={ROUTES.COURT_TOUR} element={<CourtTour />} />
               <Route path={ROUTES.PLAY} element={<Play />} />
               <Route path={ROUTES.PICKLE_GANG} element={<PickleGangApp />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </main>
         <Footer />
       </div>
+      </TrailingSlash>
     </Router>
   );
 }

@@ -1,168 +1,108 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import PageHero from '../../components/layout/PageHero';
 import SEOHead from '../../components/common/SEOHead';
+import Stepper from '../../components/tools/Stepper';
+import { ROUTES } from '../../utils/constants';
 
-// DUPR 簡化演算法（近似）
-// 實際 DUPR 使用複雜的動態貝葉斯更新，但核心原理為「Elo-like」機制：
-// - 贏較高評分對手 → 分數增加較多
-// - 輸給較低評分對手 → 分數下降較多
-// - 分數差距（score differential）也會影響
-// 此處採用簡化 Elo 公式以供球友學習與預估
-const K_FACTOR = 0.16; // 新手高 K、老手低 K 簡化
+// DUPR 沒有公開完整公式，這裡用簡化的 Elo 讓球友抓感覺：
+// 贏分數高的人加得多，輸給分數低的人扣得多，比分差距再微調。
+const K_FACTOR = 0.16;
 const SCORE_DIFF_MULTIPLIER = 0.01;
 
-interface MatchResult {
-  myScore: number;
-  oppScore: number;
-  won: boolean;
-  ratingDelta: number;
+const winChance = (me: number, opp: number) => 1 / (1 + Math.pow(10, opp - me));
+
+function change(me: number, opp: number, a: number, b: number) {
+  const base = K_FACTOR * ((a > b ? 1 : 0) - winChance(me, opp));
+  return Math.round(base * (1 + Math.abs(a - b) * SCORE_DIFF_MULTIPLIER) * 1000) / 1000;
+}
+
+const signed = (n: number) => `${n > 0 ? '+' : ''}${n.toFixed(3)}`;
+
+const OUTCOMES: [string, number, number][] = [
+  ['大勝', 11, 2],
+  ['險勝', 11, 9],
+  ['險敗', 9, 11],
+  ['大敗', 2, 11],
+];
+
+function Side({ who, tone, rating, onRating, score, onScore }: {
+  who: string; tone: string; rating: number; onRating: (v: number) => void; score: number; onScore: (v: number) => void;
+}) {
+  return (
+    <div className={`p-6 text-white md:p-8 ${tone}`}>
+      <label className="block">
+        <span className="font-bold">{who}的 DUPR</span>
+        <output className="mt-1 block font-round text-[64px] leading-none tabular-nums md:text-[88px]">{rating.toFixed(2)}</output>
+        <input type="range" aria-label={`${who}的 DUPR`} min={1} max={8} step={0.05} value={rating} onChange={(e) => onRating(+e.target.value)} className="mt-4 h-8 w-full accent-ball" />
+      </label>
+      <div className="mt-5 border-t-2 border-white pt-5">
+        <Stepper label={`${who}這場拿幾分`} value={score} onChange={onScore} min={0} max={30} />
+      </div>
+    </div>
+  );
 }
 
 const DuprSimulator = () => {
-  const [myRating, setMyRating] = useState(3.5);
-  const [oppRating, setOppRating] = useState(3.8);
-  const [myScore, setMyScore] = useState(11);
-  const [oppScore, setOppScore] = useState(7);
+  const [me, setMe] = useState(3.5);
+  const [opp, setOpp] = useState(3.8);
+  const [a, setA] = useState(11);
+  const [b, setB] = useState(7);
 
-  const result: MatchResult = useMemo(() => {
-    const won = myScore > oppScore;
-    // Elo expected win probability
-    const expected = 1 / (1 + Math.pow(10, (oppRating - myRating) / 1.0));
-    const actual = won ? 1 : 0;
-    // 基礎變動
-    let delta = K_FACTOR * (actual - expected);
-    // 比分差距影響
-    const scoreDiff = Math.abs(myScore - oppScore);
-    delta *= 1 + scoreDiff * SCORE_DIFF_MULTIPLIER;
-    return {
-      myScore,
-      oppScore,
-      won,
-      ratingDelta: Math.round(delta * 1000) / 1000,
-    };
-  }, [myRating, oppRating, myScore, oppScore]);
-
-  const newRating = Math.round((myRating + result.ratingDelta) * 1000) / 1000;
+  const chance = Math.round(winChance(me, opp) * 100);
+  const tie = a === b;
+  const delta = change(me, opp, a, b);
+  const biggest = Math.max(...OUTCOMES.map(([, x, y]) => Math.abs(change(me, opp, x, y))));
 
   return (
     <>
       <SEOHead page="tool-dupr" />
-      <div className="min-h-screen bg-gradient-to-b from-white via-neutral-50/30 to-white">
-        <section className="pt-16 pb-8 md:pt-24">
-          <div className="container mx-auto px-4 max-w-4xl">
-            <Link to="/tools" className="inline-flex items-center gap-1 text-sm text-neutral-500 hover:text-emerald-600 mb-6">
-              ← 返回工具
-            </Link>
-            <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-emerald-600 bg-emerald-50 px-4 py-1.5 rounded-full mb-4">
-              Tool · DUPR Simulator
-            </span>
-            <h1 className="text-4xl md:text-5xl font-black text-neutral-900 mb-3 tracking-tight">
-              DUPR 評分模擬器
-            </h1>
-            <p className="text-neutral-600 text-base md:text-lg max-w-2xl">
-              輸入你和對手的 DUPR 評分與比賽結果，預估下一場對你評分的影響。幫助你規劃挑戰對手、評估風險。
-            </p>
-          </div>
-        </section>
+      <PageHero title="DUPR 評分模擬器" lead="輸入你和對手的分數與比賽結果，看這場會讓你的分數怎麼變。" />
 
-        <div className="container mx-auto px-4 max-w-4xl pb-20">
-          <div className="grid md:grid-cols-2 gap-5">
-            {/* Inputs */}
-            <div className="bg-white rounded-2xl border border-neutral-100 p-6 md:p-8 space-y-5">
-              <h2 className="text-xl font-bold text-neutral-900">比賽設定</h2>
-
-              <div>
-                <label className="text-sm font-semibold text-neutral-700 mb-2 block">
-                  你的 DUPR: <span className="text-emerald-600 font-black">{myRating.toFixed(2)}</span>
-                </label>
-                <input
-                  type="range"
-                  min="1.0"
-                  max="8.0"
-                  step="0.01"
-                  value={myRating}
-                  onChange={e => setMyRating(parseFloat(e.target.value))}
-                  className="w-full accent-emerald-500"
-                />
-              </div>
-
-              <div>
-                <label className="text-sm font-semibold text-neutral-700 mb-2 block">
-                  對手 DUPR: <span className="text-blue-600 font-black">{oppRating.toFixed(2)}</span>
-                </label>
-                <input
-                  type="range"
-                  min="1.0"
-                  max="8.0"
-                  step="0.01"
-                  value={oppRating}
-                  onChange={e => setOppRating(parseFloat(e.target.value))}
-                  className="w-full accent-blue-500"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3 pt-3 border-t border-neutral-100">
-                <div>
-                  <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider mb-1 block">你的得分</label>
-                  <input
-                    type="number"
-                    min="0"
-                    max="30"
-                    value={myScore}
-                    onChange={e => setMyScore(parseInt(e.target.value) || 0)}
-                    className="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 outline-none font-bold text-lg"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider mb-1 block">對手得分</label>
-                  <input
-                    type="number"
-                    min="0"
-                    max="30"
-                    value={oppScore}
-                    onChange={e => setOppScore(parseInt(e.target.value) || 0)}
-                    className="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none font-bold text-lg"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Result */}
-            <div className="bg-gradient-to-br from-neutral-900 to-neutral-800 text-white rounded-2xl p-6 md:p-8">
-              <div className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400 mb-3">模擬結果</div>
-              <div className={`text-2xl font-bold mb-6 ${result.won ? 'text-emerald-400' : 'text-rose-400'}`}>
-                {result.won ? '✓ 你贏了' : '✗ 你輸了'} · {result.myScore} : {result.oppScore}
-              </div>
-
-              <div className="space-y-4">
-                <div className="bg-white/5 rounded-xl p-4">
-                  <div className="text-xs text-neutral-400 mb-1">目前 DUPR</div>
-                  <div className="text-3xl font-black">{myRating.toFixed(2)}</div>
-                </div>
-
-                <div className="text-center">
-                  <div className={`text-4xl font-black ${result.ratingDelta > 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                    {result.ratingDelta > 0 ? '+' : ''}{result.ratingDelta.toFixed(3)}
-                  </div>
-                  <div className="text-xs text-neutral-400 mt-1">預估變動</div>
-                </div>
-
-                <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4">
-                  <div className="text-xs text-emerald-300 mb-1">預估新 DUPR</div>
-                  <div className="text-3xl font-black text-emerald-400">{newRating.toFixed(2)}</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-6 bg-amber-50 border border-amber-200 rounded-2xl p-5 text-sm text-amber-900">
-            <div className="font-bold mb-1">⚠️ 使用說明</div>
-            此模擬器採用簡化版 Elo 演算法，實際 DUPR 使用複雜的動態貝葉斯模型，會納入更多歷史比賽、雙方搭檔、時間衰減等因素。結果僅供參考，請以
-            <a href="https://mydupr.com/" target="_blank" rel="noopener" className="underline font-semibold mx-1">DUPR 官方</a>
-            實際計算為準。
-          </div>
+      <section className="container mx-auto max-w-6xl px-4 py-10 md:py-14">
+        <div className="grid md:grid-cols-2">
+          <Side who="你" tone="bg-turf" rating={me} onRating={setMe} score={a} onScore={setA} />
+          <Side who="對手" tone="bg-deck" rating={opp} onRating={setOpp} score={b} onScore={setB} />
         </div>
-      </div>
+        <div className="bg-ball p-6 text-ink md:grid md:grid-cols-2 md:items-end md:gap-10 md:p-8" aria-live="polite">
+          <div>
+            <p className="font-bold">{tie ? '還沒分出勝負' : a > b ? '你贏了' : '你輸了'}，{a} 比 {b}</p>
+            <p className="mt-1 font-round text-[72px] leading-none tabular-nums md:text-[120px]">{tie ? '0' : signed(delta)}</p>
+          </div>
+          <p className="mt-4 text-[17px] leading-relaxed md:mt-0">
+            打完大約是 <b className="font-round text-[28px] tabular-nums">{(me + (tie ? 0 : delta)).toFixed(2)}</b>。
+            賽前估你的贏面是 {chance}%，{chance < 50 ? '所以贏了加得多，輸了扣得少。' : chance > 50 ? '所以贏了加得少，輸了扣得多。' : '輸贏的加減一樣多。'}
+          </p>
+        </div>
+      </section>
+
+      <section className="container mx-auto max-w-6xl px-4 pb-14 md:pb-20">
+        <h2 className="font-round text-[32px] leading-tight md:text-[44px]">換個比分會怎樣</h2>
+        <ul className="mt-6 border-t-[3px] border-ink">
+          {OUTCOMES.map(([name, x, y]) => {
+            const d = change(me, opp, x, y);
+            const on = a === x && b === y;
+            const w = `${(Math.abs(d) / biggest) * 50}%`;
+            return (
+              <li key={name} className="border-b border-neutral-300">
+                <button type="button" aria-pressed={on} onClick={() => { setA(x); setB(y); }} className={`grid min-h-[64px] w-full grid-cols-[86px_1fr_72px] items-center gap-3 px-2 text-left ${on ? 'bg-kitchen-light' : 'hover:bg-neutral-100'}`}>
+                  <span><b className="block text-[17px]">{name}</b><span className="tabular-nums">{x} 比 {y}</span></span>
+                  <span className="relative h-7" aria-hidden>
+                    <i className="absolute inset-y-[-8px] left-1/2 w-[3px] -translate-x-1/2 bg-ink" />
+                    <i className={`absolute inset-y-0 ${d > 0 ? 'left-1/2 bg-turf' : 'right-1/2 bg-rally'}`} style={{ width: w }} />
+                  </span>
+                  <b className="text-right font-round text-xl tabular-nums">{signed(d)}</b>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-6 max-w-[62ch] text-[17px] leading-relaxed">
+          這是簡化算法，只用來抓感覺。真正的 DUPR 還會看搭檔、過去戰績和比賽新舊，以
+          <a href="https://mydupr.com/" target="_blank" rel="noopener" className="mx-1 font-bold text-deck underline decoration-2 underline-offset-4">DUPR 官方</a>為準。
+        </p>
+        <Link to={ROUTES.RATINGS} className="mt-6 inline-flex h-12 items-center rounded-full bg-ink px-6 text-[17px] font-bold text-white hover:bg-deck">看每一級打得到什麼</Link>
+      </section>
     </>
   );
 };

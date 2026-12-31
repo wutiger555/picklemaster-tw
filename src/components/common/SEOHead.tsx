@@ -6,11 +6,11 @@ import {
   equipmentProductData,
   courtsLocationData,
   learningCourseData,
-  faqStructuredData,
   tournamentsEventData,
   ratingsDefinedTermSet,
   glossaryDefinedTermSet
 } from '../../utils/seo';
+import { dropInitialJsonLd, initialHead, isInitialPage, setJsonLd } from '../../utils/initialPage';
 
 interface SEOHeadProps {
   page?: string;
@@ -33,9 +33,11 @@ const SEOHead: React.FC<SEOHeadProps> = ({ page, customTitle, customDescription,
   const currentPage = page || getPageFromPath(location.pathname);
   const seoConfig = pageSEO[currentPage] || pageSEO.home;
 
-  const title = propTitle || customTitle || seoConfig.title;
-  const description = propDescription || customDescription || seoConfig.description;
-  const keywords = seoConfig.keywords;
+  // 直接打開的頁面，HTML 裡的標題和描述是照那一頁寫的，沿用
+  const kept = isInitialPage(location.pathname) ? initialHead : null;
+  const title = kept?.title || propTitle || customTitle || seoConfig.title;
+  const description = kept?.description || propDescription || customDescription || seoConfig.description;
+  const keywords = kept?.keywords || seoConfig.keywords;
 
   // 預渲染頁與 sitemap 都用帶尾斜線的網址（GitHub Pages 會把 /rules 轉到 /rules/），
   // 但 SPA 內部導覽的 pathname 不帶尾斜線，直接套用會把 canonical 覆寫成會轉址的網址。
@@ -106,40 +108,14 @@ const SEOHead: React.FC<SEOHeadProps> = ({ page, customTitle, customDescription,
     }
     canonical.setAttribute('href', canonicalUrl);
 
-    // 添加麵包屑結構化資料
+    // 結構化資料，離開頁面時一併拿掉
+    dropInitialJsonLd(location.pathname);
+    const added: { remove: () => void }[] = [];
     const breadcrumbItems = getBreadcrumbItems(currentPage);
     if (breadcrumbItems.length > 1) {
-      const breadcrumbData = generateBreadcrumbStructuredData(breadcrumbItems);
-
-      // 移除舊的麵包屑資料
-      const oldBreadcrumb = document.querySelector('script[data-breadcrumb]');
-      if (oldBreadcrumb) {
-        oldBreadcrumb.remove();
-      }
-
-      // 添加新的麵包屑資料
-      const script = document.createElement('script');
-      script.type = 'application/ld+json';
-      script.setAttribute('data-breadcrumb', 'true');
-      script.textContent = JSON.stringify(breadcrumbData);
-      document.head.appendChild(script);
+      added.push(setJsonLd('breadcrumb', generateBreadcrumbStructuredData(breadcrumbItems)));
     }
-
-    // 添加頁面特定的結構化資料
-    const addStructuredData = (data: any, dataType: string) => {
-      // 移除舊的資料
-      const oldData = document.querySelector(`script[data-structured="${dataType}"]`);
-      if (oldData) {
-        oldData.remove();
-      }
-
-      // 添加新的資料
-      const script = document.createElement('script');
-      script.type = 'application/ld+json';
-      script.setAttribute('data-structured', dataType);
-      script.textContent = JSON.stringify(data);
-      document.head.appendChild(script);
-    };
+    const addStructuredData = (data: object, key: string) => added.push(setJsonLd(key, data));
 
     // 根據頁面添加對應的結構化資料
     if (currentPage === 'equipment') {
@@ -148,18 +124,14 @@ const SEOHead: React.FC<SEOHeadProps> = ({ page, customTitle, customDescription,
       addStructuredData(courtsLocationData, 'courts');
     } else if (currentPage === 'learning') {
       addStructuredData(learningCourseData, 'learning');
-    } else if (currentPage === 'faq') {
-      addStructuredData(faqStructuredData, 'faq');
     } else if (currentPage === 'tournaments') {
       addStructuredData(tournamentsEventData, 'tournaments');
     } else if (currentPage === 'ratings') {
       addStructuredData(ratingsDefinedTermSet, 'ratings');
     } else if (currentPage === 'glossary') {
       addStructuredData(glossaryDefinedTermSet, 'glossary');
-    } else if (currentPage === 'home') {
-      // Home 頁也載入 FAQ 以增加 AI Overview 曝光
-      addStructuredData(faqStructuredData, 'faq-home');
     }
+    return () => added.forEach((x) => x.remove());
   }, [title, description, keywords, location.pathname, currentPage]);
 
   return null; // 這是一個只執行副作用的組件

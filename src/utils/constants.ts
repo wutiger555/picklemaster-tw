@@ -63,6 +63,7 @@ export const ROUTES = {
   PRIVACY_POLICY: '/privacy-policy',
   CONTACT: '/contact',
   DATA_METHOD: '/data-method',
+  COURT_TOUR: '/court-tour',
   PLAY: '/play',
   PICKLE_GANG: '/pickle-gang',
 } as const;

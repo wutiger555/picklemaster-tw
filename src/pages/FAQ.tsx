@@ -1,160 +1,121 @@
 import { useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { usePageTitle } from '../hooks/usePageTitle';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 import { FAQ_DATA, FAQ_CATEGORIES, getFaqCountByCategory, generateFaqStructuredData, type FAQCategory } from '../data/faqData';
+import { setJsonLd } from '../utils/initialPage';
 
-const CATEGORY_COLORS: Record<FAQCategory, string> = {
-  基礎入門: 'from-emerald-400 to-teal-500',
-  規則細節: 'from-blue-400 to-indigo-500',
-  裝備器材: 'from-amber-400 to-orange-500',
-  技術訓練: 'from-purple-400 to-pink-500',
-  比賽賽事: 'from-rose-400 to-red-500',
-  球場設施: 'from-cyan-400 to-blue-500',
-  社群生活: 'from-yellow-400 to-amber-500',
-  運動健康: 'from-lime-400 to-green-500',
-};
-
+/** 左邊挑主題、右邊看問題；搜尋時跨主題一起找 */
 const FAQ = () => {
   usePageTitle('常見問題 FAQ');
-  const [activeCategory, setActiveCategory] = useState<'全部' | FAQCategory>('全部');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [cat, setCat] = useState<FAQCategory>(FAQ_CATEGORIES[0]);
+  const [q, setQ] = useState('');
+  const [open, setOpen] = useState<string | null>(FAQ_DATA[0].question);
 
-  useEffect(() => {
-    const schema = generateFaqStructuredData();
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.setAttribute('data-faq', 'true');
-    script.textContent = JSON.stringify(schema);
-    document.head.appendChild(script);
-    return () => {
-      const old = document.querySelector('script[data-faq]');
-      if (old) old.remove();
-    };
-  }, []);
+  useEffect(() => setJsonLd('faq', generateFaqStructuredData()).remove, []);
 
-  const filtered = useMemo(() => {
-    return FAQ_DATA.filter(f => {
-      const matchCat = activeCategory === '全部' || f.category === activeCategory;
-      const q = searchQuery.trim().toLowerCase();
-      const matchSearch = !q || f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q);
-      return matchCat && matchSearch;
-    });
-  }, [activeCategory, searchQuery]);
+  const word = q.trim().toLowerCase();
+  const items = useMemo(
+    () => new Set(FAQ_DATA.filter((f) => (word ? `${f.question}${f.answer}`.toLowerCase().includes(word) : f.category === cat))),
+    [cat, word],
+  );
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white via-neutral-50/30 to-white">
+    <>
       <SEOHead page="faq" />
+      <PageHero title="匹克球常見問題" lead={`從「什麼是匹克球」到「心臟病能打嗎」，${FAQ_DATA.length} 題直接給答案。`}>
+        <label className="block max-w-md">
+          <span className="sr-only">搜尋問題</span>
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="打關鍵字，例如：膝蓋、費用、廚房"
+            className="h-14 w-full rounded-full border-0 bg-white px-6 text-[17px] text-ink outline-none placeholder:text-neutral-500 focus:ring-4 focus:ring-ball"
+          />
+        </label>
+      </PageHero>
 
-      {/* Hero */}
-      <section className="pt-20 pb-12 md:pt-28 md:pb-16">
-        <div className="container mx-auto px-4 max-w-5xl text-center">
-          <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-emerald-600 bg-emerald-50 px-4 py-1.5 rounded-full mb-6">
-            FAQ · {FAQ_DATA.length} 題完整解答
-          </span>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-black text-neutral-900 mb-4 tracking-tight leading-tight"
-          >
-            匹克球<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-blue-500">常見問題大全</span>
-          </motion.h1>
-          <p className="text-base md:text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-            從「什麼是匹克球」到「心臟病能打嗎」，{FAQ_DATA.length} 題深度問答涵蓋 {FAQ_CATEGORIES.length} 大類別。
-          </p>
-        </div>
-      </section>
+      <div className="container mx-auto grid max-w-6xl gap-x-14 gap-y-6 px-4 py-10 md:grid-cols-[230px_1fr] md:py-16">
+        <nav aria-label="問題主題" className={`min-w-0 ${word ? 'opacity-40' : ''}`}>
+          <ul className="no-scrollbar -mx-4 flex gap-5 overflow-x-auto px-4 md:sticky md:top-28 md:mx-0 md:block md:px-0">
+            {FAQ_CATEGORIES.map((c) => {
+              const on = !word && c === cat;
+              return (
+                <li key={c} className="shrink-0">
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => {
+                      setQ('');
+                      setCat(c);
+                      setOpen(null);
+                    }}
+                    className={`flex items-baseline gap-2 border-b-4 py-1.5 font-round text-[22px] leading-tight md:text-[26px] ${on ? 'border-ball text-ink' : 'border-transparent text-neutral-500 hover:text-ink'}`}
+                  >
+                    {c}
+                    <span className="font-sans text-sm font-bold tabular-nums">{getFaqCountByCategory(c)}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
 
-      <section className="container mx-auto px-4 max-w-5xl">
-        {/* Search */}
-        <div className="bg-white rounded-2xl shadow-sm border border-neutral-100 p-4 mb-6">
-          <div className="relative">
-            <svg className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            <input
-              type="search"
-              placeholder="搜尋問題關鍵字..."
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 rounded-xl border border-neutral-200 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-200 outline-none transition text-base"
-            />
-          </div>
-
-          <div className="flex flex-wrap gap-2 mt-4">
-            <button
-              onClick={() => setActiveCategory('全部')}
-              className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all ${
-                activeCategory === '全部' ? 'bg-neutral-900 text-white' : 'text-neutral-600 hover:bg-neutral-100'
-              }`}
-            >
-              全部 ({FAQ_DATA.length})
-            </button>
-            {FAQ_CATEGORIES.map(c => (
-              <button
-                key={c}
-                onClick={() => setActiveCategory(c)}
-                className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all ${
-                  activeCategory === c ? 'bg-neutral-900 text-white' : 'text-neutral-600 hover:bg-neutral-100'
-                }`}
-              >
-                {c} ({getFaqCountByCategory(c)})
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* FAQ List */}
-        <div className="space-y-3 pb-20">
-          {filtered.map((faq, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: Math.min(i * 0.015, 0.3) }}
-              className="bg-white rounded-2xl border border-neutral-100 overflow-hidden"
-            >
-              <button
-                onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                className="w-full px-5 py-4 md:px-6 md:py-5 flex items-start justify-between gap-4 text-left hover:bg-neutral-50 transition-colors"
-              >
-                <div className="flex items-start gap-3 flex-1">
-                  <span className={`flex-shrink-0 inline-block text-xs font-bold px-2 py-0.5 rounded-full text-white bg-gradient-to-r ${CATEGORY_COLORS[faq.category]}`}>
-                    {faq.category}
-                  </span>
-                  <span className="font-bold text-neutral-900">{faq.question}</span>
-                </div>
-                <span className={`flex-shrink-0 text-2xl text-neutral-400 transition-transform ${openIndex === i ? 'rotate-45' : ''}`}>+</span>
-              </button>
-              {openIndex === i && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  className="px-5 pb-4 md:px-6 md:pb-5 border-t border-neutral-100"
-                >
-                  <p className="text-neutral-700 leading-relaxed pt-3 whitespace-pre-line">{faq.answer}</p>
-                  {faq.relatedLinks && faq.relatedLinks.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mt-3">
-                      {faq.relatedLinks.map(l => (
-                        <a key={l.url} href={l.url} className="text-xs text-emerald-600 hover:underline">→ {l.text}</a>
-                      ))}
-                    </div>
-                  )}
-                </motion.div>
-              )}
-            </motion.div>
-          ))}
-
-          {filtered.length === 0 && (
-            <div className="text-center py-16 text-neutral-500">
-              <p className="text-lg">找不到相關問題</p>
-              <p className="text-sm mt-1">試試其他關鍵字？</p>
-            </div>
+        <div aria-live="polite" className="min-w-0">
+          {word && (
+            <p className="mb-4 text-lg">
+              「{q.trim()}」找到 <strong>{items.size}</strong> 題
+            </p>
           )}
+          <ul className="border-t-[3px] border-ink">
+            {/* 每一題都留在頁面裡，沒選到的先藏起來，搜尋引擎才讀得到 */}
+            {FAQ_DATA.map((f, i) => {
+              const on = open === f.question;
+              return (
+                <li key={f.question} hidden={!items.has(f)} className="border-b border-neutral-300">
+                  <h2>
+                    <button
+                      type="button"
+                      aria-expanded={on}
+                      aria-controls={`faq-${i}`}
+                      onClick={() => setOpen(on ? null : f.question)}
+                      className="group flex w-full items-center justify-between gap-6 py-4 text-left text-lg font-bold leading-snug md:text-xl"
+                    >
+                      <span className="group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{f.question}</span>
+                      {/* 收合是球停在左邊，打開就滾到右邊 */}
+                      <span aria-hidden className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${on ? 'bg-turf' : 'bg-neutral-200'}`}>
+                        <span className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full border-2 border-ink bg-ball transition-transform duration-200 ${on ? 'translate-x-5' : ''}`} />
+                      </span>
+                    </button>
+                  </h2>
+                  <div id={`faq-${i}`} hidden={!on} className="max-w-[42em] pb-6 pr-4">
+                      <p className="whitespace-pre-line text-[17px] leading-[1.85]">{f.answer}</p>
+                      {!!f.relatedLinks?.length && (
+                        <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+                          {f.relatedLinks.map((l) =>
+                            l.url.startsWith('/') ? (
+                              <Link key={l.url} to={l.url} className="font-bold text-deck underline decoration-2 underline-offset-4">
+                                {l.text}
+                              </Link>
+                            ) : (
+                              <a key={l.url} href={l.url} className="font-bold text-deck underline decoration-2 underline-offset-4">
+                                {l.text}
+                              </a>
+                            ),
+                          )}
+                        </p>
+                      )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          {!items.size && <p className="py-10 text-lg">沒有找到。換短一點的詞，或從主題裡挑。</p>}
         </div>
-      </section>
-    </div>
+      </div>
+    </>
   );
 };
 

@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { m } from 'framer-motion';
 import { COURT } from '../game/engine/constants';
 import { ATTACK_HEIGHT, HITTER_Z, OPP_LINE_Z, type ShotTrace, traceDrive, traceDrop } from './trajectory';
 
@@ -55,31 +54,19 @@ const verdict = (t: ShotTrace): { tone: Tone; title: string; body: string } => {
   return { tone: 'good', title: '好球！', body: '球落在對方廚房裡、彈起低於網高，對手只能往上挑回來，你有時間上網。' };
 };
 
-const TONE = {
-  good: 'bg-emerald-50 border-emerald-200 text-emerald-800',
-  warn: 'bg-amber-50 border-amber-200 text-amber-800',
-  bad: 'bg-rose-50 border-rose-200 text-rose-800',
-} as const;
-const TONE_ICON = { good: '✓', warn: '!', bad: '✕' } as const;
-const TONE_DOT = { good: 'bg-emerald-500', warn: 'bg-amber-500', bad: 'bg-rose-500' } as const;
+const TONE = { good: 'bg-ball', warn: 'bg-kitchen-light', bad: 'bg-rally' } as const;
 
 const pathD = (t: ShotTrace) => t.pts.map((p, i) => `${i ? 'L' : 'M'}${sx(p.z).toFixed(1)},${sy(p.y).toFixed(1)}`).join('');
 
-/** 簡化的人形（真實身高 1.7 m） */
-const Person = ({ z, color, label, crouch = 0 }: { z: number; color: string; label: string; crouch?: number }) => {
-  const x = sx(z);
-  const h = 1.7 - crouch;
-  return (
-    <g>
-      <circle cx={x} cy={sy(h - 0.12)} r={0.12 * PX} fill={color} />
-      <rect x={x - 0.17 * PX} y={sy(h - 0.26)} width={0.34 * PX} height={(h - 0.26 - 0.85 + crouch * 0.4) * PX} rx={6} fill={color} />
-      <path d={`M${x - 0.1 * PX},${sy(0.85 - crouch * 0.4)} L${x - 0.16 * PX},${GROUND} M${x + 0.1 * PX},${sy(0.85 - crouch * 0.4)} L${x + 0.16 * PX},${GROUND}`} stroke={color} strokeWidth={9} strokeLinecap="round" />
-      <text x={x} y={GROUND + 28} textAnchor="middle" fontSize={17} fontWeight={700} fill="#475569">
-        {label}
-      </text>
-    </g>
-  );
-};
+/** 側面的 3D 球員圖，一張是 2.2 公尺見方，腳底在圖底往上 0.1 公尺 */
+const Person = ({ z, img, label }: { z: number; img: string; label?: string }) => (
+  <g>
+    <image href={img} x={sx(z) - 1.1 * PX} y={sy(2.1)} width={2.2 * PX} height={2.2 * PX} />
+    <text x={sx(z)} y={GROUND + 32} textAnchor="middle" fontWeight={800} fill="#10263D">
+      {label}
+    </text>
+  </g>
+);
 
 const TrajectoryLab = () => {
   const [apex, setApex] = useState(2.2);
@@ -134,9 +121,7 @@ const TrajectoryLab = () => {
               setDepth(p.depth);
               setRun((n) => n + 1);
             }}
-            className={`px-3.5 py-1.5 rounded-full text-sm font-semibold border transition-all ${
-              preset === p.key ? 'bg-neutral-900 text-white border-neutral-900 shadow-md' : 'bg-white text-neutral-700 border-neutral-200 hover:border-emerald-300 hover:text-emerald-700'
-            }`}
+            className={`h-11 rounded-full px-5 text-[17px] font-bold ${preset === p.key ? 'bg-ink text-white' : 'bg-neutral-100 hover:bg-ball'}`}
           >
             {p.label}
           </button>
@@ -145,121 +130,111 @@ const TrajectoryLab = () => {
           type="button"
           onClick={() => setCompare((c) => !c)}
           aria-pressed={compare}
-          className={`px-3.5 py-1.5 rounded-full text-sm font-semibold border transition-all ${
-            compare ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-sky-700 border-sky-200 hover:border-sky-400'
-          }`}
+          className={`h-11 rounded-full border-2 border-ink px-5 text-[17px] font-bold ${compare ? 'bg-rally' : 'bg-white hover:bg-kitchen-light'}`}
         >
-          {compare ? '隱藏抽球對照' : '對照：抽球'}
+          {compare ? '隱藏抽球對照' : '跟抽球比一比'}
         </button>
       </div>
 
-      <div className="relative rounded-2xl overflow-hidden border border-neutral-100 bg-gradient-to-b from-sky-50 via-white to-emerald-50/60">
-        <svg viewBox={`0 0 ${W} ${H + 20}`} className="w-full h-auto block [&_text]:text-[26px] sm:[&_text]:text-[16px]" role="img" aria-label={`第三球下切側視圖：最高點 ${apex.toFixed(1)} 公尺，${v.title}`}>
+      <div className="bg-kitchen-light">
+        <svg viewBox={`0 0 ${W} ${H + 20}`} preserveAspectRatio="xMinYMax slice" className="block aspect-[2.1] w-full sm:aspect-auto sm:h-auto [&_text]:text-[26px] sm:[&_text]:text-[16px]" role="img" aria-label={`第三球下切側視圖：最高點 ${apex.toFixed(1)} 公尺，${v.title}`}>
           <defs>
-            <linearGradient id="tl-path" x1="0" x2="1">
-              <stop offset="0" stopColor="#10b981" />
-              <stop offset="1" stopColor="#059669" />
-            </linearGradient>
             <pattern id="tl-net" width="8" height="8" patternUnits="userSpaceOnUse">
-              <path d="M0,0 L8,8 M8,0 L0,8" stroke="#334155" strokeWidth="0.8" />
+              <path d="M0,0 L8,8 M8,0 L0,8" stroke="#10263D" strokeWidth="0.8" />
             </pattern>
           </defs>
 
           {/* 場地 */}
-          <rect x={sx(COURT.halfLength)} y={GROUND} width={sx(-COURT.halfLength) - sx(COURT.halfLength)} height={10} fill="#1e6091" />
-          <rect x={sx(COURT.kitchen)} y={GROUND} width={sx(-COURT.kitchen) - sx(COURT.kitchen)} height={10} fill="#3b82c4" />
-          <text x={sx(COURT.kitchen / 2)} y={GROUND + 48} textAnchor="middle" fontSize={15} fill="#64748b">
+          <rect x={sx(COURT.halfLength)} y={GROUND} width={sx(-COURT.halfLength) - sx(COURT.halfLength)} height={10} fill="#1F5FAE" />
+          <rect x={sx(COURT.kitchen)} y={GROUND} width={sx(-COURT.kitchen) - sx(COURT.kitchen)} height={10} fill="#7CC0E6" />
+          <text x={sx(COURT.kitchen / 2)} y={GROUND + 48} textAnchor="middle" fontSize={15} fill="#10263D">
             廚房
           </text>
-          <text x={sx(-COURT.kitchen / 2)} y={GROUND + 48} textAnchor="middle" fontSize={15} fill="#64748b">
+          <text x={sx(-COURT.kitchen / 2)} y={GROUND + 48} textAnchor="middle" fontSize={15} fill="#10263D">
             對方廚房
           </text>
 
           {/* 對手攻擊區 */}
-          <rect x={sx(OPP_LINE_Z) - 0.45 * PX} y={sy(2.3)} width={0.9 * PX} height={(2.3 - ATTACK_HEIGHT) * PX} rx={10} fill="#f43f5e" opacity={0.1} />
-          <text x={sx(OPP_LINE_Z)} y={sy(2.3) - 8} textAnchor="middle" fontSize={15} fontWeight={700} fill="#e11d48">
+          <rect x={sx(OPP_LINE_Z) - 0.45 * PX} y={sy(2.3)} width={0.9 * PX} height={(2.3 - ATTACK_HEIGHT) * PX} fill="#F26444" opacity={0.45} />
+          <text x={sx(OPP_LINE_Z)} y={sy(2.3) - 8} textAnchor="middle" fontSize={15} fontWeight={700} fill="#10263D">
             對手攻擊區
           </text>
 
           {/* 上網距離 */}
           {shot.land && shot.land.z < 0 && (
             <g>
-              <line x1={sx(HITTER_Z)} x2={sx(reachZ)} y1={GROUND - 6} y2={GROUND - 6} stroke="#0f172a" strokeWidth={3} strokeDasharray="2 6" strokeLinecap="round" />
-              <path d={`M${sx(reachZ) - 9},${GROUND - 12} L${sx(reachZ) + 1},${GROUND - 6} L${sx(reachZ) - 9},${GROUND}`} fill="none" stroke="#0f172a" strokeWidth={3} strokeLinecap="round" />
+              <line x1={sx(HITTER_Z)} x2={sx(reachZ)} y1={GROUND - 6} y2={GROUND - 6} stroke="#10263D" strokeWidth={3} strokeDasharray="2 6" strokeLinecap="round" />
+              <path d={`M${sx(reachZ) - 9},${GROUND - 12} L${sx(reachZ) + 1},${GROUND - 6} L${sx(reachZ) - 9},${GROUND}`} fill="none" stroke="#10263D" strokeWidth={3} strokeLinecap="round" />
             </g>
           )}
 
           {/* 球網 */}
           <rect x={sx(0) - 3} y={sy(COURT.netCenterHeight)} width={6} height={COURT.netCenterHeight * PX} fill="url(#tl-net)" />
-          <line x1={sx(0)} x2={sx(0)} y1={sy(COURT.netCenterHeight)} y2={GROUND} stroke="#0f172a" strokeWidth={1.5} />
-          <rect x={sx(0) - 4} y={sy(COURT.netCenterHeight) - 3} width={8} height={5} rx={1.5} fill="#f8fafc" stroke="#0f172a" strokeWidth={1} />
+          <line x1={sx(0)} x2={sx(0)} y1={sy(COURT.netCenterHeight)} y2={GROUND} stroke="#10263D" strokeWidth={1.5} />
+          <rect x={sx(0) - 4} y={sy(COURT.netCenterHeight) - 3} width={8} height={5} rx={1.5} fill="#f8fafc" stroke="#10263D" strokeWidth={1} />
 
-          <Person z={HITTER_Z + 0.2} color="#059669" label="你" crouch={0.25} />
-          <Person z={OPP_LINE_Z - 0.35} color="#64748b" label="對手" />
+          <Person z={HITTER_Z + 0.5} img="/scene/side-hit.webp" label="你" />
+          <Person z={OPP_LINE_Z - 0.35} img="/scene/side-wait.webp" />
 
           {/* 抽球對照 */}
-          {compare && <path d={pathD(drive)} fill="none" stroke="#0284c7" strokeWidth={3} strokeDasharray="10 8" opacity={0.75} />}
+          {compare && <path d={pathD(drive)} fill="none" stroke="#F26444" strokeWidth={5} strokeDasharray="10 9" />}
 
           {/* 下切球路 */}
-          <m.path
+          <path
             key={`${apex}-${depth}-${run}`}
             d={pathD(shot)}
+            pathLength={1}
             fill="none"
-            stroke="url(#tl-path)"
-            strokeWidth={4.5}
-            strokeLinecap="round"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: Math.min(1.6, shot.pts[shot.pts.length - 1].t), ease: 'linear', delay: 0.35 }}
+            stroke="#2C7A57"
+            strokeWidth={6}
+            className="draw-path"
+            style={{ animationDuration: `${Math.min(1.6, shot.pts[shot.pts.length - 1].t)}s` }}
           />
           {/* 最高點 */}
-          <line x1={sx(apexPt.z)} x2={sx(apexPt.z)} y1={sy(apexPt.y) + 8} y2={GROUND} stroke="#10b981" strokeWidth={1.5} strokeDasharray="3 5" />
-          <text x={sx(apexPt.z)} y={sy(apexPt.y) - 12} textAnchor="middle" fontSize={16} fontWeight={800} fill="#047857">
-            最高點 {apexPt.y.toFixed(1)} m
+          <line x1={sx(apexPt.z)} x2={sx(apexPt.z)} y1={sy(apexPt.y) + 8} y2={GROUND} stroke="#2C7A57" strokeWidth={1.5} strokeDasharray="3 5" />
+          <text x={sx(apexPt.z)} y={sy(apexPt.y) - 12} textAnchor="middle" fontSize={16} fontWeight={800} fill="#10263D">
+            最高點 {apexPt.y.toFixed(1)} 公尺
           </text>
-          {shot.land && shot.land.z < 0 && <circle cx={sx(shot.land.z)} cy={GROUND} r={7} fill="none" stroke="#047857" strokeWidth={3} />}
-          <circle ref={ball} cx={sx(HITTER_Z)} cy={sy(0.45)} r={8} fill="#e6f53a" stroke="#a3a10f" strokeWidth={1.5} />
+          {shot.land && shot.land.z < 0 && <circle cx={sx(shot.land.z)} cy={GROUND} r={7} fill="none" stroke="#10263D" strokeWidth={3} />}
+          <circle ref={ball} cx={sx(HITTER_Z)} cy={sy(0.45)} r={9} fill="#E4F03F" stroke="#10263D" strokeWidth={2.5} />
         </svg>
       </div>
 
       {/* 控制 */}
       <div className="grid md:grid-cols-2 gap-4 mt-5">
         <label className="block">
-          <span className="flex justify-between text-sm font-semibold text-neutral-700 mb-1.5">
-            弧線最高點 <span className="text-emerald-700 tabular-nums">{apex.toFixed(2)} m</span>
+          <span className="mb-1.5 flex items-baseline justify-between text-[17px] font-bold">
+            弧線最高點 <span className="font-round text-2xl tabular-nums">{apex.toFixed(2)} 公尺</span>
           </span>
-          <input type="range" min={0.9} max={4} step={0.05} value={apex} onChange={(e) => setApex(+e.target.value)} className="w-full accent-emerald-600" />
+          <input type="range" min={0.9} max={4} step={0.05} value={apex} onChange={(e) => setApex(+e.target.value)} className="h-8 w-full accent-ink" />
         </label>
         <label className="block">
-          <span className="flex justify-between text-sm font-semibold text-neutral-700 mb-1.5">
-            落點（離網多遠） <span className="text-emerald-700 tabular-nums">{depth.toFixed(1)} m</span>
+          <span className="mb-1.5 flex items-baseline justify-between text-[17px] font-bold">
+            落點（離網多遠） <span className="font-round text-2xl tabular-nums">{depth.toFixed(1)} 公尺</span>
           </span>
-          <input type="range" min={0.4} max={5.5} step={0.1} value={depth} onChange={(e) => setDepth(+e.target.value)} className="w-full accent-emerald-600" />
+          <input type="range" min={0.4} max={5.5} step={0.1} value={depth} onChange={(e) => setDepth(+e.target.value)} className="h-8 w-full accent-ink" />
         </label>
       </div>
 
-      <div className={`mt-5 rounded-xl border p-4 flex gap-3 ${TONE[v.tone]}`} aria-live="polite">
-        <span className={`flex-shrink-0 w-7 h-7 rounded-full text-white text-sm font-black flex items-center justify-center ${TONE_DOT[v.tone]}`}>{TONE_ICON[v.tone]}</span>
-        <div>
-          <div className="font-bold">{v.title}</div>
-          <div className="text-sm leading-relaxed opacity-90">{v.body}</div>
-        </div>
+      <div className={`mt-5 p-5 md:p-6 ${TONE[v.tone]}`} aria-live="polite">
+        <p className="font-round text-[32px] leading-tight">{v.title}</p>
+        <p className="mt-1 text-[17px] leading-relaxed">{v.body}</p>
       </div>
 
-      <dl className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
+      <dl className="mt-5 grid grid-cols-2 gap-x-6 border-t-[3px] border-ink md:grid-cols-4">
         {[
-          ['過網高度', shot.netMargin > 0 ? `${Math.round(shot.netMargin * 100)} cm` : '掛網'],
-          ['落點', shot.land && shot.land.z < 0 ? (Math.abs(shot.land.z) <= COURT.kitchen ? `廚房內 ${Math.abs(shot.land.z).toFixed(1)} m` : `廚房外 ${Math.abs(shot.land.z).toFixed(1)} m`) : '—'],
-          ['彈起高度', shot.land && shot.land.z < 0 ? `${Math.round(shot.bounceApex * 100)} cm` : '—'],
-          ['你能往前衝', shot.land && shot.land.z < 0 ? (runDist >= HITTER_Z - COURT.kitchen ? '衝得到廚房線' : `${runDist.toFixed(1)} m`) : '—'],
+          ['過網高度', shot.netMargin > 0 ? `${Math.round(shot.netMargin * 100)} 公分` : '掛網'],
+          ['落點', shot.land && shot.land.z < 0 ? (Math.abs(shot.land.z) <= COURT.kitchen ? `廚房內 ${Math.abs(shot.land.z).toFixed(1)} 公尺` : `廚房外 ${Math.abs(shot.land.z).toFixed(1)} 公尺`) : '—'],
+          ['彈起高度', shot.land && shot.land.z < 0 ? `${Math.round(shot.bounceApex * 100)} 公分` : '—'],
+          ['你能往前衝', shot.land && shot.land.z < 0 ? (runDist >= HITTER_Z - COURT.kitchen ? '衝得到廚房線' : `${runDist.toFixed(1)} 公尺`) : '—'],
         ].map(([k, val]) => (
-          <div key={k} className="bg-white rounded-xl border border-neutral-100 p-3">
-            <dt className="text-xs text-neutral-400 font-semibold">{k}</dt>
-            <dd className="text-neutral-900 font-bold mt-0.5 tabular-nums">{val}</dd>
+          <div key={k} className="border-b border-neutral-300 py-3">
+            <dt className="text-[15px]">{k}</dt>
+            <dd className="text-[19px] font-bold tabular-nums">{val}</dd>
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-xs text-neutral-400 leading-relaxed">
+      <p className="mt-4 text-[15px] leading-relaxed">
         球路用本站匹克球遊戲的物理引擎計算（26 g 戶外球、空氣阻力、旋轉與落地反彈），從底線、膝蓋高度出手；網高 34 吋（86 cm）。
         「能往前衝」以每秒 3.5 公尺估算到對手觸球前。
       </p>

@@ -3,91 +3,56 @@
 // 改名後這頁自動跟著變。
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import type { Court, CourtsData } from '../types';
 import { courtSlug } from '../utils/slugify';
 import { COURT_UPDATES, COURT_UPDATE_KIND_LABEL, type CourtUpdate, type CourtUpdateKind } from '../data/courtUpdates';
+import HeroStats from '../components/layout/HeroStats';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 
-const KIND_STYLE: Record<CourtUpdateKind, { dot: string; pill: string }> = {
-  added: { dot: 'bg-emerald-500', pill: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-  corrected: { dot: 'bg-sky-500', pill: 'bg-sky-50 text-sky-700 border-sky-200' },
-  removed: { dot: 'bg-neutral-400', pill: 'bg-neutral-100 text-neutral-600 border-neutral-200' },
-  status: { dot: 'bg-amber-500', pill: 'bg-amber-50 text-amber-700 border-amber-200' },
-};
-
-// 一次列太多球場會把時間軸撐爆，超過就收起來
-const CHIP_LIMIT = 8;
-
-const monthLabel = (ym: string) => {
-  const [y, m] = ym.split('-');
-  return `${y} 年 ${Number(m)} 月`;
-};
-
-const dayLabel = (date: string) => {
-  const [, m, d] = date.split('-');
-  return `${Number(m)}/${Number(d)}`;
-};
-
-const CourtChips = ({ ids, courts }: { ids: number[]; courts: Map<number, Court> }) => {
-  const [expanded, setExpanded] = useState(false);
-  const chip = (id: number) => {
-    const c = courts.get(id);
-    if (!c) return null;
-    return (
-      <Link
-        key={id}
-        to={`/courts/${courtSlug(id)}`}
-        className="inline-flex items-center gap-1 px-2.5 py-1 bg-white border border-neutral-200 rounded-lg text-xs text-neutral-700 hover:border-teal-300 hover:text-teal-700 transition-colors"
-      >
-        <span className="font-medium">{c.name}</span>
-        <span className="text-neutral-400 whitespace-nowrap shrink-0">{c.location.city.replace(/[市縣]$/, '')}</span>
-      </Link>
-    );
-  };
-  const overflow = ids.length - CHIP_LIMIT;
-  return (
-    <div className="mt-3">
-      <div className="flex flex-wrap gap-1.5">{(expanded || overflow <= 0 ? ids : ids.slice(0, CHIP_LIMIT)).map(chip)}</div>
-      {overflow > 0 && (
-        <button
-          type="button"
-          onClick={() => setExpanded(v => !v)}
-          aria-expanded={expanded}
-          className="mt-2 text-xs font-medium text-teal-700 hover:underline"
-        >
-          {expanded ? '收起' : `再看 ${overflow} 座 ↓`}
-        </button>
-      )}
-    </div>
-  );
-};
+const KIND_COLOR: Record<CourtUpdateKind, string> = { added: 'bg-ball', corrected: 'bg-kitchen', removed: 'bg-neutral-300', status: 'bg-rally' };
+/** 一次先列幾座，其他的收起來 */
+const LIMIT = 8;
 
 const UpdateItem = ({ u, courts }: { u: CourtUpdate; courts: Map<number, Court> }) => {
-  const style = KIND_STYLE[u.kind];
+  const [all, setAll] = useState(false);
+  const [, m, d] = u.date.split('-');
+  const ids = u.courtIds ?? [];
   return (
-    <li className="relative pl-7">
-      <span className={`absolute left-0 top-[22px] w-3 h-3 rounded-full ring-4 ring-white ${style.dot}`} aria-hidden />
-      <article className="bg-white rounded-2xl border border-neutral-200 p-5">
-        <div className="flex flex-wrap items-center gap-2 mb-2">
-          <time dateTime={u.date} className="text-sm font-semibold text-neutral-500 tabular-nums">{dayLabel(u.date)}</time>
-          <span className={`px-2 py-0.5 rounded-full border text-xs font-semibold ${style.pill}`}>
-            {COURT_UPDATE_KIND_LABEL[u.kind]}
-          </span>
-        </div>
-        <h3 className="text-lg font-bold text-neutral-900 leading-snug mb-1.5">{u.title}</h3>
-        <p className="text-sm text-neutral-600 leading-relaxed">{u.detail}</p>
-        {u.removedNames && u.removedNames.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 mt-3">
-            {u.removedNames.map(n => (
-              <span key={n} className="px-2.5 py-1 bg-neutral-50 border border-dashed border-neutral-300 rounded-lg text-xs text-neutral-500 line-through decoration-neutral-400">
-                {n}
-              </span>
-            ))}
+    <li className="grid gap-x-8 gap-y-3 border-b border-neutral-300 py-7 md:grid-cols-[130px_1fr]">
+      <div className="flex items-center gap-3 md:block">
+        <time dateTime={u.date} className="font-round text-[30px] leading-none tabular-nums">
+          {Number(m)}/{Number(d)}
+        </time>
+        <p className="flex items-center gap-2 font-bold md:mt-2.5">
+          <span aria-hidden className={`h-4 w-4 rounded-full border-2 border-ink ${KIND_COLOR[u.kind]}`} />
+          {COURT_UPDATE_KIND_LABEL[u.kind]}
+        </p>
+      </div>
+      <div className="min-w-0">
+        <h3 className="text-xl font-bold leading-snug">{u.title}</h3>
+        <p className="mt-2 max-w-[46em] text-[17px] leading-relaxed">{u.detail}</p>
+        {!!u.removedNames?.length && <p className="mt-3 text-[17px] text-neutral-600 line-through">{u.removedNames.join('、')}</p>}
+        {ids.length > 0 && (
+          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-0">
+            {(all ? ids : ids.slice(0, LIMIT)).map((id) => {
+              const c = courts.get(id);
+              return (
+                c && (
+                  <Link key={id} to={`/courts/${courtSlug(id)}`} className="inline-flex min-h-[44px] items-center font-bold text-deck underline decoration-2 underline-offset-4 hover:text-ink">
+                    {c.name}
+                  </Link>
+                )
+              );
+            })}
+            {ids.length > LIMIT && (
+              <button type="button" onClick={() => setAll(!all)} aria-expanded={all} className="h-11 rounded-full bg-neutral-100 px-5 font-bold hover:bg-ball">
+                {all ? '收起來' : `再看 ${ids.length - LIMIT} 座`}
+              </button>
+            )}
           </div>
         )}
-        {u.courtIds && u.courtIds.length > 0 && <CourtChips ids={u.courtIds} courts={courts} />}
-      </article>
+      </div>
     </li>
   );
 };
@@ -125,79 +90,60 @@ const CourtUpdates = () => {
   }, [latestMonth]);
 
   const lastDate = COURT_UPDATES[0]?.date;
+  const [ym, setYm] = useState(latestMonth?.[0]);
+  const list = byMonth.find((m) => m[0] === ym)?.[1] ?? [];
+  // 每個月新增幾座：左到右由舊到新，柱子高度照數量
+  const added = [...byMonth].reverse().map(([month, us]) => ({ month, n: us.filter((u) => u.kind === 'added').reduce((n, u) => n + (u.courtIds?.length || 0), 0), all: us.length }));
+  const max = Math.max(1, ...added.map((a) => a.n));
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50/50 via-white to-orange-50/30">
+    <div className="bg-white">
       <SEOHead
         page="courts"
         customTitle="匹克球場動態 2026｜新開球場、位置修正與歇業紀錄"
         customDescription={`台灣匹克球場地變動很快。這裡按月記錄本站新增的球場、修正的位置與地址、以及確認歇業或重複而移除的資料，最近更新 ${lastDate}。`}
       />
 
-      <header className="container mx-auto px-4 pt-10 md:pt-14 pb-8">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-          <nav className="flex items-center gap-2 text-sm text-neutral-500 mb-5" aria-label="breadcrumb">
-            <Link to="/" className="hover:text-teal-600 transition-colors">首頁</Link>
-            <span className="text-neutral-300">/</span>
-            <Link to="/courts" className="hover:text-teal-600 transition-colors">球場地圖</Link>
-            <span className="text-neutral-300">/</span>
-            <span className="text-neutral-800 font-medium">球場動態</span>
-          </nav>
+      <PageHero title="球場動態" lead="新開、搬家、歇業都記在這裡，每筆都查證過才上線；寫「待查證」的，去之前先打電話確認。">
+        <HeroStats
+          items={[
+            { n: total ?? 0, label: '座收錄中' },
+            { n: monthStats?.added ?? 0, label: `座在 ${Number(monthStats?.month.slice(5))} 月新增` },
+            { n: monthStats?.corrected ?? 0, label: `座在 ${Number(monthStats?.month.slice(5))} 月修正` },
+          ]}
+        />
+      </PageHero>
 
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-3">球場動態</h1>
-          <p className="text-neutral-600 leading-relaxed max-w-2xl mb-6">
-            台灣的匹克球場一個月就能多出十幾座，舊資料也常有地址或位置對不上。這裡記錄本站每一次新增、修正與移除，每筆都經過查證才上線；資料寫「待查證」的地方，代表場館官方還沒公告。
-          </p>
-
-          <div className="flex flex-wrap gap-2">
-            {total !== null && total > 0 && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 border border-teal-100 rounded-full text-sm text-neutral-700 shadow-sm">
-                <span className="w-2 h-2 bg-teal-500 rounded-full" />
-                目前收錄 {total} 座
-              </span>
-            )}
-            {monthStats && monthStats.added > 0 && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 border border-emerald-100 rounded-full text-sm text-neutral-700 shadow-sm">
-                <span className="w-2 h-2 bg-emerald-500 rounded-full" />
-                {Number(monthStats.month.slice(5))} 月新增 {monthStats.added} 座
-              </span>
-            )}
-            {monthStats && monthStats.corrected > 0 && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 border border-sky-100 rounded-full text-sm text-neutral-700 shadow-sm">
-                <span className="w-2 h-2 bg-sky-500 rounded-full" />
-                {Number(monthStats.month.slice(5))} 月修正 {monthStats.corrected} 座
-              </span>
-            )}
-            <Link
-              to="/data-method"
-              className="inline-flex items-center px-3 py-1.5 bg-white border border-neutral-200 rounded-full text-sm text-neutral-600 hover:border-teal-300 hover:text-teal-700 transition-colors"
-            >
-              我們怎麼查證 →
-            </Link>
-          </div>
-        </motion.div>
-      </header>
-
-      <div className="container mx-auto px-4 pb-16">
-        <div className="max-w-3xl">
-          {byMonth.map(([ym, list]) => (
-            <section key={ym} className="mb-10">
-              <h2 className="text-xl font-bold text-neutral-900 mb-4 flex items-baseline gap-3">
-                {monthLabel(ym)}
-                <span className="text-sm font-normal text-neutral-500">{list.length} 筆異動</span>
-              </h2>
-              <ol className="relative space-y-4 before:absolute before:left-[5px] before:top-3 before:bottom-3 before:w-px before:bg-neutral-200">
-                {list.map(u => (
-                  <UpdateItem key={`${u.date}-${u.title}`} u={u} courts={courts} />
-                ))}
-              </ol>
-            </section>
-          ))}
-
-          <p className="text-sm text-neutral-500 leading-relaxed border-t border-neutral-200 pt-6">
-            紀錄從 2026 年 7 月 30 日開始。知道哪裡有新球場，或發現資料有誤？歡迎透過<Link to="/contact" className="text-teal-700 hover:underline">聯絡頁</Link>告訴我們。
-          </p>
+      <div className="container mx-auto max-w-6xl px-4 py-14 md:py-20">
+        <h2 className="font-round text-[36px] leading-[1.1] md:text-[56px]">哪個月多了幾座</h2>
+        <div className="mt-6 grid items-end gap-1" style={{ gridTemplateColumns: `repeat(${added.length}, minmax(0, 1fr))` }} role="group" aria-label="月份">
+          {added.map((a) => {
+            const on = a.month === ym;
+            return (
+              <button key={a.month} type="button" aria-pressed={on} aria-label={`${Number(a.month.slice(5))} 月，新增 ${a.n} 座，共 ${a.all} 筆`} onClick={() => setYm(a.month)} className="group flex h-[230px] flex-col justify-end text-center md:h-[280px]">
+                <span className="font-round text-[28px] leading-tight tabular-nums md:text-[40px]">{a.n}</span>
+                <span className={`block w-full border-[3px] border-ink ${on ? 'bg-ball' : 'bg-kitchen group-hover:bg-kitchen-light'}`} style={{ height: `${Math.max(3, (a.n / max) * 62)}%` }} />
+                <span className={`mt-2 text-[17px] font-bold ${on ? 'underline decoration-[3px] underline-offset-4' : ''}`}>{Number(a.month.slice(5))} 月</span>
+              </button>
+            );
+          })}
         </div>
+
+        <h2 className="mt-14 border-b-[3px] border-ink pb-3 font-round text-[32px] leading-tight md:text-[44px]" aria-live="polite">
+          {Number(ym?.slice(5))} 月的 {list.length} 筆
+        </h2>
+        <ol>
+          {list.map((u) => (
+            <UpdateItem key={`${u.date}-${u.title}`} u={u} courts={courts} />
+          ))}
+        </ol>
+        <p className="mt-8 max-w-[42em] text-[17px] leading-relaxed">
+          紀錄從 2026 年 7 月 30 日開始。知道哪裡開了新球場，或看到資料有錯，
+          <Link to="/contact" className="font-bold text-deck underline decoration-2 underline-offset-4">
+            告訴我們
+          </Link>
+          。
+        </p>
       </div>
     </div>
   );

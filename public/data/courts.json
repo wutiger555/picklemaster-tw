@@ -6392,7 +6392,7 @@
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "依官方線上預約頁開放時段",
-      "contact": "03-355-5374／LINE 官方帳號／IG",
+      "contact": "線上管道已撤，請透過社群私訊確認",
       "contact_details": {
         "phone": "03-355-5374",
         "line": "https://lin.ee/UOgTefa",
@@ -6409,12 +6409,13 @@
         "入門體驗課",
         "Open Play 球敘"
       ],
-      "booking_url": "https://dnapickleball.club/",
-      "website": "https://dnapickleball.club/",
       "is_new": true,
       "added_date": "2026-10",
-      "last_updated": "2026-10-06",
-      "reviews": "桃園區春日路的匹克球專用館，由兩位教練共同經營，提供場地租借、私人教練課、入門體驗課與 Open Play 球敘。官網標示 2 面標準場，收費與開放時段以官方線上預約頁為準。地板材質官方未公告，暫記待查證。"
+      "last_updated": "2027-01-01",
+      "reviews": "桃園區春日路的匹克球專用館，由兩位教練共同經營，提供場地租借、私人教練課、入門體驗課與 Open Play 球敘。官網標示 2 面標準場，收費與開放時段以官方線上預約頁為準。地板材質官方未公告，暫記待查證。",
+      "status": "temporarily_closed",
+      "status_note": "Google 地圖標示「暫時關閉」，官網 dnapickleball.club 整站回 HTTP 404（網域仍在，站台已撤下）。2026-10 時官網還掛著「整修中，暫時無法進行預約」，現已整個不見。地圖分類也從「匹克球場」改為「匹克球教練」。恢復營業日期未見公告，前往前請先私訊確認。",
+      "status_verified": "2027-01-01"
     },
     {
       "id": 162,

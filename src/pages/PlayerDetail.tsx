@@ -1,8 +1,28 @@
 import { useEffect } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { getPlayerBySlug, PLAYERS } from '../data/playersData';
 import SEOHead from '../components/common/SEOHead';
+import PaddleVisual from '../components/equipment/PaddleVisual';
+import StatRadar from '../components/players/StatRadar';
+import { PADDLE_DATABASE } from '../data/paddleDatabase';
+import { getPlayerBySlug, PLAYERS } from '../data/playersData';
+import { ROUTES } from '../utils/constants';
+import { plainText } from '../utils/plainText';
+import { setJsonLd } from '../utils/initialPage';
+
+const H2 = 'font-round text-[32px] leading-tight md:text-[44px]';
+/** 球拍名稱對得上資料庫才給連結；對不上就只寫名字 */
+const words = (s: string) => s.toLowerCase().replace(/\(.*?\)/g, '').split(/[\s/]+/).filter(Boolean);
+const findPaddle = (name: string) => {
+  const w = words(name);
+  return PADDLE_DATABASE.find((p) => {
+    const full = words(`${p.brand} ${p.model}`);
+    return w.length > 1 && w.every((x) => full.includes(x));
+  });
+};
+
+/** 「男雙 #1, 男單 Top 5」這種寫法自己就帶名次，其他的才接上世界第幾 */
+const rankText = (category = '', rank: number) =>
+  /#|Top/.test(category) ? `世界排名 ${category.replace(/\s*#\s*(\d+)/g, '第 $1').replace(/\s*Top\s*(\d+)/g, '前 $1').replace(/,\s*/g, '、')}` : `${category}世界第 ${rank}`;
 
 const PlayerDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -35,16 +55,7 @@ const PlayerDetail = () => {
         { '@type': 'ListItem', position: 3, name: player.name, item: `${base}/players/${player.slug}/` },
       ],
     };
-    const inject = (obj: object, key: string) => {
-      const old = document.querySelector(`script[data-structured="${key}"]`);
-      if (old) old.remove();
-      const s = document.createElement('script');
-      s.type = 'application/ld+json';
-      s.setAttribute('data-structured', key);
-      s.textContent = JSON.stringify(obj);
-      document.head.appendChild(s);
-      return s;
-    };
+    const inject = (obj: object, key: string) => setJsonLd(key, obj);
     const s1 = inject(schema, 'player');
     const s2 = inject(breadcrumbSchema, 'player-breadcrumb');
     return () => { s1.remove(); s2.remove(); };
@@ -52,156 +63,109 @@ const PlayerDetail = () => {
 
   if (!player) return <Navigate to="/pro-players" replace />;
 
-  const related = player.relatedPlayers
-    ? player.relatedPlayers.map(s => PLAYERS.find(p => p.slug === s)).filter(Boolean)
-    : PLAYERS.filter(p => p.category === player.category && p.slug !== player.slug).slice(0, 3);
+  const related = (player.relatedPlayers ? player.relatedPlayers.map((s) => PLAYERS.find((p) => p.slug === s)) : PLAYERS.filter((p) => p.category === player.category && p.slug !== player.slug)).filter((p) => !!p).slice(0, 3);
+  const paddle = findPaddle(player.paddle);
+  const facts = [
+    ['國籍', player.country],
+    ['出生', player.birthYear && `${player.birthYear} 年`],
+    ['身高', player.height],
+    ['慣用手', player.hand],
+    ['DUPR', player.duprRating],
+    ['打法', player.playingStyle],
+  ].filter((f) => f[1]);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="bg-white">
       <SEOHead
         customTitle={`${player.name} ${player.nameZh ? `(${player.nameZh}) ` : ''}完整資料 | 球拍、戰績、打法 | 匹克球選手`}
         customDescription={`${player.name} - ${player.country} 匹克球職業選手。${player.bio} 使用球拍：${player.paddle}。DUPR 評分 ${player.duprRating}。`}
       />
 
-      {/* Hero */}
-      <section className={`relative min-h-[60vh] bg-gradient-to-br ${player.accentGradient} text-white overflow-hidden`}>
-        <div
-          className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`,
-            backgroundSize: '20px 20px',
-          }}
-        />
-
-        <div className="container mx-auto px-4 max-w-6xl relative z-10 pt-16 pb-10">
-          <nav className="flex flex-wrap items-center gap-1.5 text-sm text-white/80 mb-6" aria-label="breadcrumb">
-            <Link to="/" className="hover:text-white transition-colors">首頁</Link>
-            <span className="text-white/40">/</span>
-            <Link to="/pro-players" className="hover:text-white transition-colors">職業選手</Link>
-            <span className="text-white/40">/</span>
-            <span className="text-white font-medium line-clamp-1">{player.name}</span>
-          </nav>
-
-          <div className="grid md:grid-cols-5 gap-6 items-center">
-            <div className="md:col-span-2 text-center">
-              <div className="text-[160px] leading-none">{player.emoji}</div>
-              <div className="text-4xl mt-2">{player.countryFlag}</div>
+      <section className="border-t-[5px] border-white/90 bg-ink text-white">
+        <div className="container mx-auto grid max-w-6xl items-center gap-x-10 gap-y-4 px-4 py-10 md:grid-cols-[1.35fr_1fr] md:py-14">
+          <div>
+            {player.rank && (
+              <p className="inline-block rounded-full bg-ball px-4 py-1.5 text-[17px] font-bold text-ink">
+                {rankText(player.rankCategory, player.rank)}
+              </p>
+            )}
+            <h1 className="mt-4 font-round text-[clamp(44px,12vw,104px)] leading-[0.98] tracking-[-0.025em]">{player.name}</h1>
+            {player.nameZh && player.nameZh !== player.name && <p className="mt-3 text-2xl">{player.nameZh}</p>}
+            <p className="mt-5 max-w-[32em] text-[19px] leading-[1.75]">{plainText(player.bio)}</p>
+          </div>
+          <div className="mx-auto w-full max-w-[420px]">
+            <StatRadar players={[player]} />
+          </div>
+        </div>
+        <dl className="container mx-auto grid max-w-6xl grid-cols-2 gap-x-6 px-4 pb-10 sm:grid-cols-3 lg:grid-cols-6">
+          {facts.map(([k, v]) => (
+            <div key={k} className="border-t-2 border-white/40 py-3">
+              <dt>{k}</dt>
+              <dd className="font-round text-2xl leading-tight">{v}</dd>
             </div>
+          ))}
+        </dl>
+      </section>
 
-            <div className="md:col-span-3">
-              <div className="flex flex-wrap items-center gap-2 mb-3">
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm uppercase tracking-wider">
-                  {player.category}
-                </span>
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm">
-                  {player.playingStyle}
-                </span>
-                {player.rank && (
-                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-white/30 backdrop-blur-sm">
-                    世界 #{player.rank} {player.rankCategory}
-                  </span>
-                )}
-              </div>
+      <section className="container mx-auto grid max-w-6xl gap-x-16 gap-y-14 px-4 py-14 md:grid-cols-2 md:py-20">
+        <div>
+          <h2 className={H2}>招牌球</h2>
+          <p className="mt-4 text-[21px] leading-[1.6]">{plainText(player.signatureShot)}</p>
+          {player.quote && <blockquote className="mt-8 border-l-[6px] border-ball pl-5 font-round text-[26px] leading-snug">「{player.quote.replace(/^["「]|["」]$/g, '')}」</blockquote>}
 
-              <motion.h1
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="text-4xl md:text-6xl font-black tracking-tight leading-tight mb-2"
-              >
-                {player.name}
-              </motion.h1>
-              {player.nameZh && player.nameZh !== player.name && (
-                <p className="text-xl md:text-2xl opacity-80 mb-3">{player.nameZh}</p>
+          <h2 className={`${H2} mt-12`}>用的球拍</h2>
+          <div className="mt-4 flex items-center gap-6">
+            {paddle && (
+              <span className="flex h-[170px] w-[130px] shrink-0 items-center justify-center bg-ball">
+                <PaddleVisual paddle={paddle} className="h-[150px] w-[100px] object-contain mix-blend-multiply" />
+              </span>
+            )}
+            <div>
+              <p className="font-round text-[26px] leading-tight">{player.paddle}</p>
+              {paddle && (
+                <Link to={`/paddles/${paddle.slug}`} className="mt-1 inline-flex min-h-[44px] items-center font-bold text-deck underline decoration-2 underline-offset-4">
+                  看這支球拍
+                </Link>
               )}
-              <p className="text-base md:text-lg opacity-95 leading-relaxed max-w-2xl">{player.bio}</p>
-
-              {player.quote && (
-                <blockquote className="mt-5 pl-4 border-l-4 border-white/50 italic text-sm md:text-base opacity-90">
-                  "{player.quote}"
-                </blockquote>
-              )}
+              {!!player.sponsors?.length && <p className="mt-1">贊助商：{player.sponsors.join('、')}</p>}
             </div>
           </div>
+        </div>
+        <div>
+          <h2 className={`${H2} mb-4`}>拿過什麼</h2>
+          <ol className="border-t-[3px] border-ink">
+            {player.achievements.map((a, i) => (
+              <li key={i} className="grid grid-cols-[84px_1fr] gap-4 border-b border-neutral-300 py-3.5 text-[17px] leading-relaxed">
+                <span className="font-round text-xl tabular-nums">{a.year}</span>
+                {plainText(a.event)}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* Info Grid */}
-      <div className="container mx-auto px-4 max-w-6xl py-12">
-        <div className="grid md:grid-cols-2 gap-5">
-          {/* Left: Basic Info */}
-          <div className="space-y-5">
-            <div className="bg-white rounded-2xl border border-neutral-100 p-6">
-              <h2 className="text-sm font-bold text-neutral-500 uppercase tracking-wider mb-4">基本資料</h2>
-              <dl className="text-sm space-y-2">
-                <div className="flex justify-between"><dt className="text-neutral-500">國籍</dt><dd className="font-semibold">{player.country}</dd></div>
-                {player.birthYear && <div className="flex justify-between"><dt className="text-neutral-500">出生</dt><dd className="font-semibold">{player.birthYear}（{new Date().getFullYear() - player.birthYear} 歲）</dd></div>}
-                {player.height && <div className="flex justify-between"><dt className="text-neutral-500">身高</dt><dd className="font-semibold">{player.height}</dd></div>}
-                <div className="flex justify-between"><dt className="text-neutral-500">慣用手</dt><dd className="font-semibold">{player.hand}</dd></div>
-                {player.duprRating && <div className="flex justify-between"><dt className="text-neutral-500">DUPR 評分</dt><dd className="font-semibold text-emerald-600">{player.duprRating}</dd></div>}
-                <div className="flex justify-between"><dt className="text-neutral-500">打法</dt><dd className="font-semibold">{player.playingStyle}</dd></div>
-              </dl>
-            </div>
-
-            <div className="bg-white rounded-2xl border border-neutral-100 p-6">
-              <h2 className="text-sm font-bold text-neutral-500 uppercase tracking-wider mb-4">🎒 使用裝備</h2>
-              <div className="text-neutral-900 font-bold mb-1">{player.paddle}</div>
-              <div className="text-sm text-neutral-500">贊助品牌：{player.paddleBrand}</div>
-              {player.sponsors && player.sponsors.length > 0 && (
-                <div className="mt-3 pt-3 border-t border-neutral-100">
-                  <div className="text-xs text-neutral-400 mb-1">贊助商</div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {player.sponsors.map(s => (
-                      <span key={s} className="text-xs bg-neutral-100 text-neutral-700 px-2 py-0.5 rounded-md">{s}</span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div className="bg-gradient-to-br from-neutral-900 to-neutral-800 text-white rounded-2xl p-6">
-              <h2 className="text-sm font-bold opacity-70 uppercase tracking-wider mb-3">⭐ 招牌技巧</h2>
-              <p className="text-lg font-bold">{player.signatureShot}</p>
-            </div>
-          </div>
-
-          {/* Right: Achievements */}
-          <div className="bg-white rounded-2xl border border-neutral-100 p-6">
-            <h2 className="text-sm font-bold text-neutral-500 uppercase tracking-wider mb-4">🏆 生涯成就</h2>
-            <div className="space-y-3">
-              {player.achievements.map((a, i) => (
-                <div key={i} className="border-l-2 border-emerald-400 pl-3">
-                  <div className="text-xs font-bold text-emerald-600">{a.year}</div>
-                  <div className="text-sm text-neutral-700 leading-snug">{a.event}</div>
-                </div>
+      {related.length > 0 && (
+        <section className="bg-kitchen-light">
+          <div className="container mx-auto max-w-6xl px-4 py-12 md:py-16">
+            <h2 className={`${H2} mb-6`}>也看看這幾位</h2>
+            <ul className="grid gap-1 md:grid-cols-3">
+              {related.map((p) => (
+                <li key={p!.slug}>
+                  <Link to={`/players/${p!.slug}`} className="flex h-full min-h-[130px] flex-col justify-end bg-ink p-5 text-white hover:bg-ball hover:text-ink">
+                    <span className="font-round text-[28px] leading-tight">{p!.name}</span>
+                    <span className="mt-1">
+                      {p!.country}，{p!.playingStyle}
+                    </span>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
+            <Link to={ROUTES.PRO_PLAYERS} className="mt-8 inline-flex h-12 items-center rounded-full bg-ink px-6 text-[17px] font-bold text-white hover:bg-deck">
+              回選手列表
+            </Link>
           </div>
-        </div>
-
-        {/* Related Players */}
-        {related.length > 0 && (
-          <section className="mt-16">
-            <h2 className="text-2xl font-bold text-neutral-900 mb-5">相關選手</h2>
-            <div className="grid md:grid-cols-3 gap-4">
-              {related.map(p => p && (
-                <Link
-                  key={p.slug}
-                  to={`/players/${p.slug}`}
-                  className={`block rounded-2xl overflow-hidden shadow hover:shadow-lg transition bg-gradient-to-br ${p.accentGradient} text-white p-5 hover:-translate-y-1 duration-300`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="text-5xl">{p.emoji}</div>
-                    <div>
-                      <div className="font-black text-lg">{p.name}</div>
-                      <div className="text-xs opacity-80">{p.country} · {p.category}</div>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-      </div>
+        </section>
+      )}
     </div>
   );
 };

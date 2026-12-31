@@ -29,6 +29,13 @@ export const COURT_UPDATE_KIND_LABEL: Record<CourtUpdateKind, string> = {
 // 新的在前
 export const COURT_UPDATES: CourtUpdate[] = [
   {
+    date: '2027-01-01',
+    kind: 'status',
+    title: 'DNA Pickleball Club 標記暫時關閉，官網已整站撤下',
+    detail: '巡檢抓到 booking_url 與 website 都回 HTTP 404，序列重驗兩輪都一樣。Google 地圖標示「暫時關閉」，分類也從「匹克球場」改成「匹克球教練」。2026 年 10 月時官網還掛著「整修中，暫時無法進行預約」，現在整個站台不見了（網域仍在）。兩個管道一致，故標記暫時關閉並移除失效的官網與訂場連結，社群管道保留。',
+    courtIds: [161],
+  },
+  {
     date: '2026-12-09',
     kind: 'corrected',
     title: 'DOPE 水獺綠洲換了訂場系統，營業時間與價格一併更新',

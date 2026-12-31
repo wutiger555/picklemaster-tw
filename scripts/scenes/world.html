@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script><script type="module">
+import * as T from 'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import{MeshoptDecoder}from'three/addons/libs/meshopt_decoder.module.js';import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';import{clone}from'three/addons/utils/SkeletonUtils.js';
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.toneMapping=T.LinearToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.body.append(r.domElement);
+const s=new T.Scene();s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new T.PerspectiveCamera(20,1,.05,200);
+const hemi=new T.HemisphereLight('#eef5ff','#8a94a8',.5);s.add(hemi);
+const L=(c,i,sh)=>{const l=new T.DirectionalLight(c,i);if(sh){l.castShadow=true;l.shadow.mapSize.set(4096,4096);const q=l.shadow.camera;q.left=q.bottom=-9;q.right=q.top=9;q.far=60;l.shadow.bias=-.0004;l.shadow.normalBias=.012;l.shadow.radius=4}s.add(l);s.add(l.target);return l};
+const key=L('#fff0dc',2.5,1),rim=L('#bfe0ff',2.4),rim2=L('#fff',1.1);
+// 球場漆的顆粒
+const grain=(()=>{const c=document.createElement('canvas');c.width=c.height=1024;const g=c.getContext('2d');const d=g.createImageData(1024,1024);let q=7;const R=()=>(q=(q*16807)%2147483647)/2147483647;for(let i=0;i<d.data.length;i+=4){const v=248+R()*7-(R()>.985?14:0);d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=16;return t})();
+const HW=3.048,HL=6.7056,K=2.1336,LN=.0508;let G=new T.Group();s.add(G);
+const flat=(w,l,x,z,y,col,g=1)=>{const m=new T.MeshBasicMaterial({color:col,toneMapped:false});if(g){const t=grain.clone();t.repeat.set(w/1.6,l/1.6);t.needsUpdate=true;m.map=t}const p=new T.Mesh(new T.PlaneGeometry(w,l),m);p.rotation.x=-Math.PI/2;p.position.set(x,y,z);G.add(p);return p};
+const netTex=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.strokeStyle='#0c1620';g.lineWidth=5;g.strokeRect(0,0,32,32);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(150,20);t.anisotropy=16;return t})();
+const court=(o,cx=0,cz=0,ry=0)=>{const w=2*HW,l=2*HL,ln=o.line||'#ffffff',k=o.kline||ln,W=(o.lw||1)*LN;const save=G;const g=new T.Group();G=g;
+flat(w,l,0,0,.004,o.court);flat(w,2*K,0,0,.006,o.kitchen);
+for(const q of[-1,1]){flat(W,l,q*(HW-W/2),0,.009,ln,0);flat(w,W,0,q*(HL-W/2),.009,ln,0);flat(w,W,0,q*(K-W/2),.0095,k,0);flat(W,HL-K,0,q*(HL+K)/2,.009,ln,0)}
+if(o.net!==0){for(const q of[-1,1]){const p=new T.Mesh(new T.CylinderGeometry(.035,.035,.93,16),new T.MeshStandardMaterial({color:'#16232f',roughness:.45}));p.position.set(q*3.35,.465,0);p.castShadow=true;g.add(p)}
+const n=new T.Mesh(new T.PlaneGeometry(6.7,.82),new T.MeshBasicMaterial({map:netTex,transparent:true,side:2,depthWrite:false,opacity:o.netA||.75}));n.position.y=.45;g.add(n);const t=new T.Mesh(new T.BoxGeometry(6.7,.055,.02),new T.MeshStandardMaterial({color:'#fff',roughness:.8}));t.position.y=.87;t.castShadow=true;g.add(t)}
+G=save;g.position.set(cx,0,cz);g.rotation.y=ry;G.add(g)};
+const ballMat=(()=>{const cv=document.createElement('canvas');cv.width=2048;cv.height=1024;const g=cv.getContext('2d');g.fillStyle='#e4f22e';g.fillRect(0,0,2048,1024);const N=38;for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,a=i*2.39996,v=Math.acos(y)/Math.PI,u=(a/(2*Math.PI))%1,sx=1/Math.max(.25,Math.sin(v*Math.PI));for(const du of[-1,0,1]){g.fillStyle='#7d8a14';g.beginPath();g.ellipse((u+du)*2048,v*1024,30*sx,30,0,0,7);g.fill();g.fillStyle='#39430a';g.beginPath();g.ellipse((u+du)*2048,v*1024-4,25*sx,25,0,0,7);g.fill()}}const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;return new T.MeshStandardMaterial({map:t,roughness:.42})})();
+const balls=[...Array(80)].map(()=>{const b=new T.Mesh(new T.SphereGeometry(.0375,64,48),ballMat);b.castShadow=true;b.visible=false;s.add(b);return b});
+const src={};const P=[];const base=async w=>src[w]||(src[w]=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/public/3d/'+w+'.glb'));
+const actor=async(i,who)=>{if(P[i]?.who===who)return P[i];if(P[i])s.remove(P[i].sc);const g=await base(who);const sc=clone(g.scene);sc.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;o.frustumCulled=false;if(o.material.map)o.material.map.anisotropy=16;if(o.morphTargetInfluences)o.morphTargetInfluences=[...o.morphTargetInfluences]}});const mx=new T.AnimationMixer(sc);const A={};for(const c of g.animations){const a=mx.clipAction(c);a.play();a.setEffectiveWeight(0);A[c.name]=a}s.add(sc);return P[i]={who,sc,mx,A}};
+const pose=(p,ls)=>{for(const k in p.A)p.A[k].setEffectiveWeight(0);for(const[c,t,w]of ls){const a=p.A[c];if(!a)throw Error('clip '+c);a.time=Math.min(Math.max(t,0),a.getClip().duration);a.setEffectiveWeight(w)}p.mx.update(0);p.sc.updateMatrixWorld(true)};
+const sweet=p=>p.sc.getObjectByName('paddle').localToWorld(new T.Vector3(0,.25,0));
+const face=(p,sm=0,ef=0)=>p.sc.traverse(o=>{const d=o.morphTargetDictionary;if(d&&'smile'in d){o.morphTargetInfluences[d.smile]=sm;o.morphTargetInfluences[d.effort]=ef}});
+const props=new T.Group();s.add(props);
+const setup=async o=>{while(G.children.length)G.remove(G.children[0]);props.clear();s.background=new T.Color(o.world);G.add((()=>{const m=flat(160,160,0,0,0,o.world);return m})());
+if(o.courts)for(const c of o.courts)court({...o,...c},c.x,c.z,c.ry||0);else if(o.court)court(o);
+const sh=new T.Mesh(new T.PlaneGeometry(160,160),new T.ShadowMaterial({color:o.shadow||'#06121f',opacity:o.sa??.42}));sh.rotation.x=-Math.PI/2;sh.position.y=.014;sh.receiveShadow=true;G.add(sh);
+const c=o.cam;cam.fov=c.fov||20;cam.position.set(...c.p);cam.up.set(...(c.up||[0,1,0]));cam.lookAt(...c.l);if(c.roll)cam.rotateZ(c.roll);cam.setViewOffset?.call;cam.aspect=o.w/o.h;cam.clearViewOffset();if(c.off)cam.setViewOffset(o.w,o.h,c.off[0]*o.w,c.off[1]*o.h,o.w,o.h);cam.updateProjectionMatrix();
+const at=new T.Vector3(...(o.sunAt||c.l));at.y=0;const pl=(l,d)=>{l.position.copy(at).add(new T.Vector3(...d));l.target.position.copy(at);l.target.updateMatrixWorld()};pl(key,o.sun||[-8,9,4]);pl(rim,o.rim||[7,5,-8]);pl(rim2,[-7,4,-7]);
+key.intensity=o.ki??2.5;key.color.set(o.kc||'#fff0dc');rim.intensity=o.ri??2.4;rim.color.set(o.rc||'#bfe0ff');hemi.intensity=o.hi??.5;s.environmentIntensity=o.env??1;
+const Q=(o.sr||9);const q=key.shadow.camera;q.left=q.bottom=-Q;q.right=q.top=Q;q.updateProjectionMatrix();key.shadow.radius=o.soft||4;
+for(const b of balls)b.visible=false;for(const p of P)if(p)p.sc.visible=false;
+let bi=0;for(let i=0;i<(o.men||[]).length;i++){const m=o.men[i];const p=await actor(i,m.who);p.sc.visible=true;p.sc.position.set(m.x||0,0,m.z||0);p.sc.rotation.y=m.ry||0;if(m.clip)pose(p,[[m.clip,m.t,1]]);face(p,m.sm||0,m.ef||0);if(m.ball){const b=balls[bi++];b.visible=true;b.scale.setScalar(1);const q=sweet(p);if(m.ball!==1)q.add(new T.Vector3(...m.ball));b.position.copy(q)}}
+for(const[x,y,z,k=1,rx=0,ry=0]of o.balls||[]){const b=balls[bi++];b.visible=true;b.position.set(x,y,z);b.scale.setScalar(k);b.rotation.set(rx,ry,0)}
+for(const d of o.paddles||[]){const p=await actor(6,d.who);const n=p.sc.getObjectByName('paddle');p.sc.visible=false;const g=new T.Group();n.traverse(o2=>{if(o2.isMesh){const m=new T.Mesh(o2.geometry,o2.material);m.castShadow=m.receiveShadow=true;let q=o2;const M=new T.Matrix4();while(q!==n){M.premultiply((q.updateMatrix(),q.matrix));q=q.parent}m.applyMatrix4(M);g.add(m)}});g.position.set(...d.p);g.rotation.set(...d.r);g.scale.setScalar(d.k||1);props.add(g)}
+r.setPixelRatio(1);r.setSize(o.w*(o.ss||1),o.h*(o.ss||1));};
+window.still=async o=>{await setup(o);r.render(s,cam);return P.filter(Boolean).slice(0,(o.men||[]).length).map(p=>sweet(p).toArray().map(v=>+v.toFixed(2)))};
+window.T=T;window.W={setup,pose,sweet,P,balls,render:()=>r.render(s,cam),cam,actor,src,face};await import("./rally.js");window.ready=1</script>

@@ -60,7 +60,9 @@ function prerenderShell({ crumbs, h1, bodyHtml }) {
       </main>`;
 }
 function injectPrerender(content, shellHtml) {
-    return content.replace('<div id="root"></div>', `<div id="root">${shellHtml}</div>`);
+    // 站內連結補上結尾斜線，跟 canonical 一致，不用再被 GitHub Pages 轉址一次
+    const linked = shellHtml.replace(/href="(\/[^"?#.]*[^"?#./])(?=["?#])/g, 'href="$1/');
+    return content.replace('<div id="root"></div>', () => `<div id="root">${linked}</div>`);
 }
 
 // SEO Data (Copied from src/utils/seo.ts)
@@ -749,7 +751,7 @@ pageSEO['privacy-policy'] = {
 // React 端是 src/pages/PickleGangApp.tsx，兩邊內容要一致。
 pageSEO['pickle-gang'] = {
     title: '匹克球硬邦幫 App｜客服與隱私權政策',
-    description: '手機遊戲「匹克球硬邦幫」的客服聯絡方式、常見問題與隱私權政策。完全免費、沒有廣告與內購、不蒐集任何個人資料。',
+    description: '手機遊戲「匹克球硬邦幫」的客服聯絡方式、常見問題與隱私權政策。完全免費、沒有廣告與內購。',
     keywords: '匹克球硬邦幫,匹克球遊戲,匹克球 app,pickleball game,匹克球硬邦幫 客服',
 };
 
@@ -757,6 +759,12 @@ pageSEO['play'] = {
     title: '匹克球揪團約打｜臨打報名・固定球敘，不用註冊',
     description: '找匹克球臨打與球友：全台各地球場的固定球敘時段（本站逐筆查證）與線上揪團。挑一團、取個暱稱就能報名，額滿自動候補、有人取消自動遞補，不用註冊也不用下載 App。',
     keywords: '匹克球揪團,匹克球臨打,匹克球零打,匹克球約打,匹克球球敘,匹克球找球友,pickleball open play taiwan',
+};
+
+pageSEO['court-tour'] = {
+    title: '走進球場｜用 3D 逛台灣的匹克球場',
+    description: '把青年公園、臺中車站、鹿江光電球場、新生公園搬進瀏覽器，走進去逛、看球員對打，找找藏在場邊的製作紀錄。3D 模型可以免費下載。',
+    keywords: '匹克球場 3D,匹克球 3D 模型下載,青年公園匹克球,臺中車站匹克球,鹿江光電球場,新生公園匹克球',
 };
 
 pageSEO['data-method'] = {
@@ -1640,11 +1648,11 @@ async function generateStaticPages() {
             },
             {
                 route: 'pickle-gang', h1: '匹克球硬邦幫', crumb: '匹克球硬邦幫 App',
-                intro: 'iPhone 遊戲「匹克球硬邦幫」的客服與隱私權政策。遇到問題、發現錯誤或有建議，請來信 support@picklemastertw.com。完全免費、沒有廣告與內購；1.0 版不連網、不蒐集任何個人資料，進度只存在你的手機上。',
+                intro: 'iPhone 遊戲「匹克球硬邦幫」的客服與隱私權政策。遇到問題、發現錯誤或有建議，請來信 support@picklemastertw.com。完全免費、沒有廣告與內購。單機玩法不用網路，存檔會備份到你自己的 iCloud；線上配對需要連線，人數不足時由電腦球員補位。',
                 items: [
                     { href: 'mailto:support@picklemastertw.com', label: '聯絡客服：support@picklemastertw.com', sub: '來信時附上手機型號、iOS 版本、App 版本與發生的情況，通常三個工作天內回覆' },
-                    { href: '/pickle-gang/#faq', label: '換手機或重新安裝，進度會不見嗎？', sub: '1.0 版的進度只存在手機上，沒有雲端存檔；刪除 App 或換手機會重新開始。雲端存檔會在之後的版本加入' },
-                    { href: '/pickle-gang/#privacy', label: '隱私權政策', sub: '不蒐集任何資料：不需註冊、不連網、沒有廣告、內購或追蹤工具。暱稱、進度與設定只存在你的手機，可在「設定」裡刪除我的資料，或直接刪除 App' },
+                    { href: '/pickle-gang/#faq', label: '換手機或重新安裝，進度會不見嗎？', sub: '手機登入 iCloud 時會自動備份，換手機或重裝後用同一個 Apple 帳號就能接著玩；沒有登入的話，進度只存在這支手機上' },
+                    { href: '/pickle-gang/#privacy', label: '隱私權政策', sub: '不需註冊，沒有廣告、內購或追蹤工具。只有進入線上配對時，才會把角色外觀和比賽操作傳到伺服器。在「設定 → 關於與授權」可以刪除我的資料' },
                     { href: '/pickle-gang/#faq', label: '遊戲裡的角色是真人嗎？', sub: '不是。角色是虛構的惡搞角色，不代表任何真實人物；遊戲也沒有任何球員或廠商的授權或贊助' },
                 ],
                 foot: '<a href="/privacy-policy" style="color:#0d9488;">網站隱私權政策</a>　·　<a href="/contact" style="color:#0d9488;">聯絡我們</a>',
@@ -1849,7 +1857,7 @@ async function generateStaticPages() {
                     ],
                     sections: [
                         { heading: '怎麼用', terms: [
-                            { t: '1. 設定人數、輪數、場地數', d: '支援 4 到 16 人、最多 20 輪、最多 8 面場地。' },
+                            { t: '1. 設定人數、輪數、場地數', d: '支援 4 到 16 人、最多 20 回合、最多 4 面場地。' },
                             { t: '2. 填入球員名字', d: '不填也可以，預設顯示「球員 1、球員 2…」。' },
                             { t: '3. 產生並列印輪轉表', d: '每一輪列出各場地的兩組搭檔，按「列印輪轉表」就能印出來帶去球場，不需註冊，資料只在你的瀏覽器裡。' },
                         ] },
@@ -2031,6 +2039,19 @@ async function generateStaticPages() {
                         { t: '發現資料有誤怎麼辦', d: '查證再勤也追不上所有變動。發現地址、費用、時段與現場不符，或知道本站還沒收錄的場地，歡迎透過聯絡頁告訴我們 —— 更正會連同新的查證日期一起更新。' },
                     ],
                     foot: '<a href="/courts" style="color:#0d9488;">全台球場地圖</a>　·　<a href="/contact" style="color:#0d9488;">回報資料錯誤</a>　·　<a href="/about" style="color:#0d9488;">關於本站</a>',
+                },
+                {
+                    // 內容與 src/components/court-tour/courts.ts 一致
+                    route: 'court-tour', h1: '走進球場', crumb: '走進球場',
+                    ...(() => {
+                        const { TOUR } = loadTsModule('src/components/court-tour/courts.ts');
+                        return {
+                            intro: `${TOUR.length} 座台灣的匹克球場，用 3D 走進去逛：可以從場邊、高處看球員對打，也可以走進場裡。每座球場的場邊藏了 3 顆小黃球，點開是當初的製作紀錄。球場和兩位球員的 3D 模型可以免費下載，用 CC BY 4.0 授權，註明出處就能使用、修改，商業用途也可以。`,
+                            termsHeading: '可以逛的球場',
+                            terms: TOUR.map(c => ({ t: c.name, meta: c.place, d: c.about })),
+                        };
+                    })(),
+                    foot: '<a href="/courts" style="color:#0d9488;">全台球場地圖</a>　·　<a href="/techniques" style="color:#0d9488;">技巧百科</a>',
                 },
                 {
                     // 揪團大廳：預渲染本站查證的固定球敘（自有資料）。使用者開的團是前端即時載入、noindex，不進這裡。
@@ -2755,6 +2776,23 @@ async function generateStaticPages() {
                 n++;
             }
             console.log(`  Added share images to ${n} section pages`);
+        }
+
+        // ===== 頁首大圖預先載入（LCP）=====
+        // 頁首的圖要等程式跑起來才會出現，先告訴瀏覽器去抓
+        {
+            const { SCENES, sceneUrl } = loadTsModule('src/config/scenes.ts');
+            const preload = (href, media) => `<link rel="preload" as="image" type="image/webp" href="${href}"${media ? ` media="${media}"` : ''} fetchpriority="high" />`;
+            const tags = { '/': preload('/scene/rally-wide.webp', '(min-width: 1024px)') + '\n' + preload('/scene/rally-tall.webp', '(max-width: 1023.98px)') };
+            for (const [route, id] of Object.entries(SCENES)) tags[route] = preload(sceneUrl(id));
+            let n = 0;
+            for (const [route, tag] of Object.entries(tags)) {
+                const filePath = path.join(BUILD_DIR, route, 'index.html');
+                if (!fs.existsSync(filePath)) continue;
+                fs.writeFileSync(filePath, fs.readFileSync(filePath, 'utf-8').replace('</head>', `${tag}\n</head>`));
+                n++;
+            }
+            console.log(`  Added hero preload to ${n} pages`);
         }
 
         // Generate Sitemap.xml (2026 enhanced)

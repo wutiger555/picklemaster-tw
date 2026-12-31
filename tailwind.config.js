@@ -1,5 +1,9 @@
 import designTokens from './src/styles/designTokens';
 
+// 色階值在 src/styles/skin.css；網站與遊戲頁各一套，用 <html data-skin> 切換
+const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+const scale = (name) => Object.fromEntries(STEPS.map((s) => [s, `rgb(var(--${name}-${s}) / <alpha-value>)`]));
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -11,12 +15,27 @@ export default {
       // 色彩系統 - 導入 Design Tokens
       colors: {
         ...designTokens.colors,
+        emerald: scale('emerald'),
+        teal: scale('teal'),
+        primary: scale('emerald'),
+        blue: scale('blue'),
+        secondary: scale('blue'),
+        neutral: { ...scale('neutral'), 0: '#ffffff', 1000: '#000000' },
+        // 球場本身的顏色：外圍綠、場內藍、廚房淺藍、球黃、對手球路的珊瑚紅、墨色
+        turf: { DEFAULT: '#2C7A57', dark: '#1D5A3F', light: '#3C9470' },
+        deck: { DEFAULT: '#1F5FAE', dark: '#174A8A', light: '#3D7FCC' },
+        kitchen: { DEFAULT: '#7CC0E6', dark: '#4C9FCF', light: '#C4E3F4' },
+        ball: { DEFAULT: '#E4F03F', dark: '#C3D021' },
+        rally: { DEFAULT: '#F26444', dark: '#C9421F' },
+        ink: '#10263D',
+        paper: '#F4F8FB',
       },
 
       // 字體家族
       fontFamily: {
         sans: designTokens.fontFamily.sans,
         display: designTokens.fontFamily.display,
+        round: ['"Chiron GoRound TC"', ...designTokens.fontFamily.sans],
         mono: designTokens.fontFamily.mono,
       },
 

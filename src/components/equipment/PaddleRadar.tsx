@@ -33,21 +33,21 @@ const PaddleRadar = ({ paddles, seriesColors }: { paddles: Paddle[]; seriesColor
       <polygon
         key={f}
         points={AXES.map((_, i) => axisPoint(i, RADIUS * f).join(',')).join(' ')}
-        fill={f === 1 ? 'rgba(16,185,129,0.04)' : 'none'}
-        stroke="#e5e5e5"
+        fill="none"
+        stroke="#C9D0D8"
         strokeWidth="1"
       />
     ))}
     {/* 軸線 */}
     {AXES.map((_, i) => {
       const [x, y] = axisPoint(i, RADIUS);
-      return <line key={i} x1={CENTER} y1={CENTER} x2={x} y2={y} stroke="#e5e5e5" strokeWidth="1" />;
+      return <line key={i} x1={CENTER} y1={CENTER} x2={x} y2={y} stroke="#C9D0D8" strokeWidth="1" />;
     })}
     {/* 軸標籤 */}
     {AXES.map((axis, i) => {
       const [x, y] = axisPoint(i, RADIUS + 20);
       return (
-        <text key={axis.key} x={x} y={y + 4} textAnchor="middle" fontSize="12" fontWeight="700" fill="#737373">
+        <text key={axis.key} x={x} y={y + 4} textAnchor="middle" fontSize="15" fontWeight="700" fill="#10263D">
           {axis.label}
         </text>
       );

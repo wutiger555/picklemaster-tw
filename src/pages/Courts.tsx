@@ -1,6 +1,5 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import type { CourtsData, Court } from '../types';
 import CourtMap, { type MapViewBounds } from '../components/map/CourtMap';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -9,25 +8,16 @@ import { useGeolocation } from '../hooks/useGeolocation';
 import { distanceKm, formatDistance } from '../utils/geo';
 import { courtSlug } from '../utils/slugify';
 import { getCityByName } from '../utils/cityData';
+import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
+import CourtStrip from '../components/court/CourtStrip';
+import { TYPE_NAME } from '../components/court/courtTypes';
 import WeatherBadge from '../components/court/WeatherBadge';
 import CourtQuickSheet from '../components/court/CourtQuickSheet';
 import { NEW_COURT_FORM_URL, REPORT_FORM_URL } from '../config/community';
 import OpenNowBadge from '../components/court/OpenNowBadge';
 import { CourtStatusChip } from '../components/court/CourtStatusNotice';
 import { formatCourts } from '../utils/courtsCount';
-
-// Pickleball Icon Component
-const PickleballIcon = ({ className = "w-6 h-6" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
-    <circle cx="8" cy="9" r="1.5" fill="currentColor" />
-    <circle cx="16" cy="9" r="1.5" fill="currentColor" />
-    <circle cx="12" cy="15" r="1.5" fill="currentColor" />
-    <circle cx="8" cy="15" r="1.5" fill="currentColor" />
-    <circle cx="16" cy="15" r="1.5" fill="currentColor" />
-  </svg>
-);
 
 type SortBy = 'recommended' | 'distance';
 
@@ -38,6 +28,11 @@ const bookingHref = (c: Court): string | null => {
   if (line) return line.startsWith('http') ? line : `https://line.me/R/ti/p/${encodeURIComponent(line)}`;
   return null;
 };
+// 縣市由北到南
+const CITY_ORDER = ['台北市', '新北市', '基隆市', '桃園市', '新竹縣', '新竹市', '苗栗縣', '台中市', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣', '台南市', '高雄市', '屏東縣', '宜蘭縣', '花蓮縣', '台東縣'];
+const PAGE = 15;
+const cityPath = (city: string) => `/courts/${getCityByName(city)?.slug ?? ''}`;
+
 const isBookable = (c: Court): boolean => !!bookingHref(c);
 
 // 從網址還原篩選狀態（可分享的篩選連結）— 在 state 初始化當下讀取，支援 SPA 導航
@@ -58,9 +53,7 @@ const Courts = () => {
   const [filterCity, setFilterCity] = useState<string>(() => readParam('city') || 'all');
   const [showNewOnly, setShowNewOnly] = useState(() => readParam('new') === '1');
   const [searchQuery, setSearchQuery] = useState(() => readParam('q') || '');
-  const [viewMode, setViewMode] = useState<'map' | 'list'>(() => pick('view', ['map', 'list'] as const, 'map'));
-  const [showFilters, setShowFilters] = useState(false);
-  const [collapsedCities, setCollapsedCities] = useState<Set<string>>(new Set());
+  const [shown, setShown] = useState(PAGE);
   const [playableNow, setPlayableNow] = useState(() => readParam('now') === '1');
   const [bookableOnly, setBookableOnly] = useState(() => readParam('book') === '1');
   // court 參數要在首次 render 就抓住：URL 同步 effect 會在資料載入前先清掉它
@@ -90,17 +83,6 @@ const Courts = () => {
     setBoundsFilter(v);
     setMapBounds(v ? boundsRef.current : null);
   }, []);
-
-  const toggleCity = (city: string) => {
-    setCollapsedCities(prev => {
-      const next = new Set(prev);
-      if (next.has(city)) next.delete(city); else next.add(city);
-      return next;
-    });
-  };
-
-  // 縣市顯示順序：由北至南，讓總覽呈現地理直覺
-  const CITY_ORDER = ['台北市', '新北市', '基隆市', '桃園市', '新竹縣', '新竹市', '苗栗縣', '台中市', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣', '台南市', '高雄市', '屏東縣', '宜蘭縣', '花蓮縣', '台東縣'];
 
   useEffect(() => {
     fetch('/data/courts.json')
@@ -134,11 +116,10 @@ const Courts = () => {
     if (showNewOnly) params.set('new', '1');
     if (playableNow) params.set('now', '1');
     if (bookableOnly) params.set('book', '1');
-    if (viewMode !== 'map') params.set('view', viewMode);
     if (selectedCourt) params.set('court', String(selectedCourt.id));
     const qs = params.toString();
     window.history.replaceState(null, '', qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
-  }, [searchQuery, filterType, filterFee, filterOwnership, filterCity, showNewOnly, playableNow, bookableOnly, viewMode, selectedCourt]);
+  }, [searchQuery, filterType, filterFee, filterOwnership, filterCity, showNewOnly, playableNow, bookableOnly, selectedCourt]);
 
   // 全螢幕地圖時鎖住頁面捲動（含 Lenis）
   useEffect(() => {
@@ -167,7 +148,7 @@ const Courts = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, [mapExpanded]);
 
-  const cities = [...new Set(courtsData?.courts.map((c: Court) => c.location.city).filter(Boolean) || [])].sort();
+  const cities = [...new Set(courtsData?.courts.map((c: Court) => c.location.city).filter(Boolean) || [])] as string[];
 
   // 戶外 + 風雨球場座標 → 天氣（Open-Meteo 多座標單次請求，30 分鐘 localStorage 快取）
   const weatherCoords = useMemo(() => {
@@ -250,8 +231,8 @@ const Courts = () => {
   }, [searchQuery]);
   const fitSignature = `${filterType}|${filterFee}|${filterOwnership}|${filterCity}|${showNewOnly}|${playableNow}|${bookableOnly}|${debouncedQuery}`;
 
-  const typeLabels: Record<string, string> = { indoor: '室內', outdoor: '戶外', covered: '風雨' };
-  const ownershipLabels: Record<string, string> = { public: '公營', private: '民營', school: '學校', community: '社區' };
+  // 換條件就從頭看起
+  useEffect(() => setShown(PAGE), [fitSignature, sortBy, boundsFilter]);
 
   const clearFilters = () => {
     setFilterType('all');
@@ -275,839 +256,295 @@ const Courts = () => {
     userLocation ? distanceKm(userLocation.lat, userLocation.lng, court.location.lat, court.location.lng) : null;
 
   const hasActiveFilters = filterType !== 'all' || filterFee !== 'all' || filterOwnership !== 'all' || filterCity !== 'all' || showNewOnly || playableNow || bookableOnly || searchQuery;
-  const activeFilterCount = [filterType !== 'all', filterFee !== 'all', filterOwnership !== 'all', filterCity !== 'all', showNewOnly, playableNow, bookableOnly].filter(Boolean).length;
+  const cityCounts = CITY_ORDER.concat(cities.filter((c) => !CITY_ORDER.includes(c)))
+    .map((city) => ({ city, n: filteredCourts.filter((c: Court) => c.location.city === city).length }))
+    .filter((x) => x.n);
+  const directory = CITY_ORDER.concat(cities.filter((c) => !CITY_ORDER.includes(c)))
+    .map((city) => ({ city, courts: (courtsData?.courts ?? []).filter((c: Court) => c.location.city === city) }))
+    .filter((x) => x.courts.length);
+  /** 還沒選縣市、也沒搜尋時，先讓人挑縣市 */
+  const picking = filterCity === 'all' && !searchQuery && !boundsFilter && !(sortBy === 'distance' && userLocation);
+  const cityGuide = filterCity !== 'all' ? getCityByName(filterCity) : undefined;
 
-  // 側欄球場卡片（縣市分組模式與距離排序模式共用）
-  const renderCourtCard = (court: Court) => {
+  const toggles: { label: string; on: boolean; set: () => void; title?: string }[] = [
+    { label: '離我最近', on: sortBy === 'distance' && !!userLocation, set: handleSortDistance, title: '第一次使用會詢問你的位置' },
+    { label: '現在能打', on: playableNow, set: () => setPlayableNow((v) => !v), title: '不看正在下雨、或兩小時內會下雨的戶外場' },
+    { label: '免費', on: filterFee === 'free', set: () => setFilterFee((v) => (v === 'free' ? 'all' : 'free')) },
+    { label: '室內', on: filterType === 'indoor', set: () => setFilterType((v) => (v === 'indoor' ? 'all' : 'indoor')) },
+    { label: '戶外', on: filterType === 'outdoor', set: () => setFilterType((v) => (v === 'outdoor' ? 'all' : 'outdoor')) },
+    { label: '有遮雨棚', on: filterType === 'covered', set: () => setFilterType((v) => (v === 'covered' ? 'all' : 'covered')) },
+    { label: '可以預約', on: bookableOnly, set: () => setBookableOnly((v) => !v), title: '可以線上或用 LINE 預約' },
+    ...(stats.newCourts ? [{ label: '新場地', on: showNewOnly, set: () => setShowNewOnly((v) => !v) }] : []),
+  ];
+
+  /** 一座球場一列；點了在地圖上找到它，並露出導航、預約 */
+  const renderCourt = (court: Court) => {
     const dist = courtDistance(court);
+    const on = selectedCourt?.id === court.id;
+    const maps = `https://www.google.com/maps/dir/?api=1&destination=${court.location.lat},${court.location.lng}`;
+    const book = bookingHref(court);
     return (
-      <div
-        key={court.id}
-        onClick={() => setSelectedCourt(court)}
-        className={`p-4 border-b border-neutral-100 cursor-pointer transition-all hover:bg-teal-50/50 ${selectedCourt?.id === court.id
-          ? 'bg-gradient-to-r from-teal-50 to-cyan-50 border-l-4 border-l-teal-500'
-          : ''
-          }`}
-      >
-        <div className="flex items-start justify-between gap-2 mb-2">
-          <Link
-            to={`/courts/${courtSlug(court.id)}`}
-            onClick={(e) => e.stopPropagation()}
-            className="font-semibold text-neutral-900 text-sm leading-tight hover:text-emerald-600 hover:underline"
-          >
-            {court.name}
-          </Link>
-          <div className="flex-shrink-0 flex items-center gap-1.5">
-            {dist !== null && (
-              <span className="px-1.5 py-0.5 bg-teal-50 border border-teal-100 text-teal-700 text-xs font-semibold rounded whitespace-nowrap">
-                {formatDistance(dist)}
-              </span>
-            )}
-            {court.is_new && (
-              <span className="px-1.5 py-0.5 bg-gradient-to-r from-orange-100 to-amber-100 text-orange-700 text-xs font-semibold rounded">
-                NEW
-              </span>
-            )}
-          </div>
-        </div>
-        <div className="flex items-center justify-between gap-2 mb-2.5">
-          <p className="text-xs text-neutral-500 line-clamp-1 flex-1">
-            {court.location.address}
-          </p>
-          <div className="flex-shrink-0 flex items-center gap-2">
-            <a
-              href={`https://www.google.com/maps/dir/?api=1&destination=${court.location.lat},${court.location.lng}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 text-xs text-teal-600 hover:text-teal-700 hover:underline font-medium"
-              title="開車導航（Google Maps）"
-            >
-              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-              </svg>
-              導航
-            </a>
-            <a
-              href={`https://www.google.com/maps/dir/?api=1&destination=${court.location.lat},${court.location.lng}&travelmode=transit`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 text-xs text-sky-600 hover:text-sky-700 hover:underline font-medium"
-              title="大眾運輸路線（含即時公車/捷運班次）"
-            >
-              <span aria-hidden>🚌</span>
-              公車
-            </a>
-            {bookingHref(court) && (
-              <a
-                href={bookingHref(court)!}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1 text-xs text-emerald-700 hover:text-emerald-800 hover:underline font-bold"
-                title="線上預約／LINE 預約"
-              >
-                <span aria-hidden>📝</span>
-                預約
+      <li key={court.id} className={`border-b border-neutral-300 ${on ? 'bg-kitchen-light' : ''}`}>
+        <button type="button" aria-pressed={on} onClick={() => setSelectedCourt(on ? null : court)} className="group block w-full px-3 py-4 text-left">
+          <span className="flex items-start justify-between gap-3">
+            <span className="text-lg font-bold leading-snug group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
+              {court.name}
+              {court.is_new && <span className="ml-2 inline-block rounded-full bg-ball px-2 align-middle text-sm">新</span>}
+            </span>
+            {dist !== null && <span className="shrink-0 pt-0.5 font-bold tabular-nums">{formatDistance(dist)}</span>}
+          </span>
+          <span className="mt-2 flex items-center gap-3">
+            <CourtStrip court={court} />
+            <span className="shrink-0 text-[15px] font-bold">
+              {TYPE_NAME[court.type] ?? '戶外'} {formatCourts(court.courts_count)}，{court.fee === 'free' ? '免費' : '付費'}
+            </span>
+          </span>
+          <span className="mt-1.5 flex flex-wrap items-center gap-x-4">
+            {court.status ? <CourtStatusChip status={court.status} /> : <OpenNowBadge openingHours={court.opening_hours} />}
+            {court.type !== 'indoor' && <WeatherBadge lat={court.location.lat} lng={court.location.lng} weather={weatherMap.get(weatherKey(court.location.lat, court.location.lng))} />}
+          </span>
+        </button>
+        {on && (
+          <div className="px-3 pb-4">
+            <p className="text-[15px] leading-relaxed">{court.location.address}</p>
+            <p className="mt-3 flex flex-wrap gap-2">
+              <Link to={`/courts/${courtSlug(court.id)}`} className="inline-flex h-11 items-center rounded-full bg-ink px-5 font-bold text-white hover:bg-deck">
+                詳細介紹
+              </Link>
+              <a href={maps} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center rounded-full bg-ball px-5 font-bold hover:bg-white">
+                導航
               </a>
-            )}
+              <a href={`${maps}&travelmode=transit`} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center rounded-full border-2 border-ink px-4 font-bold hover:bg-white">
+                搭車過去
+              </a>
+              {book && (
+                <a href={book} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center rounded-full border-2 border-ink px-4 font-bold hover:bg-white">
+                  預約
+                </a>
+              )}
+            </p>
           </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${court.type === 'indoor' ? 'bg-blue-50 text-blue-600' :
-            court.type === 'covered' ? 'bg-purple-50 text-purple-600' :
-              'bg-emerald-50 text-emerald-600'
-            }`}>
-            {typeLabels[court.type] || '戶外'}
-          </span>
-          <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${court.fee === 'free' ? 'bg-green-50 text-green-600' : 'bg-amber-50 text-amber-600'
-            }`}>
-            {court.fee === 'free' ? '免費' : '付費'}
-          </span>
-          <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-neutral-100 text-neutral-600">
-            {formatCourts(court.courts_count, true)}
-          </span>
-          {court.status ? <CourtStatusChip status={court.status} /> : <OpenNowBadge openingHours={court.opening_hours} />}
-          {court.type === 'outdoor' && (
-            <WeatherBadge lat={court.location.lat} lng={court.location.lng} weather={weatherMap.get(weatherKey(court.location.lat, court.location.lng))} />
-          )}
-        </div>
-
-        {/* 明確的詳情入口：讓使用者知道每個球場有獨立介紹頁 */}
-        <Link
-          to={`/courts/${courtSlug(court.id)}`}
-          onClick={(e) => e.stopPropagation()}
-          className="mt-2.5 flex items-center justify-between gap-1 px-3 py-2 rounded-lg bg-neutral-50 hover:bg-teal-50 text-neutral-600 hover:text-teal-700 text-xs font-semibold transition-colors group/detail"
-        >
-          <span>查看場地介紹、費用與交通</span>
-          <svg className="w-3.5 h-3.5 group-hover/detail:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
-        </Link>
-      </div>
+        )}
+      </li>
     );
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-teal-50 via-white to-orange-50">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="text-center"
-        >
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-            className="inline-block mb-4"
-          >
-            <PickleballIcon className="w-16 h-16 text-teal-500" />
-          </motion.div>
-          <p className="text-neutral-600 font-medium">探索全台球場中...</p>
-        </motion.div>
-      </div>
-    );
-  }
+  if (loading) return <div className="grid min-h-screen place-items-center text-lg font-bold">球場載入中</div>;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50/50 via-white to-orange-50/30">
+    <div className="bg-white">
       <SEOHead page="courts" />
 
-      {/* Hero Header */}
-      <header className="relative overflow-hidden">
-        {/* Decorative Background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute -top-20 -right-20 w-80 h-80 bg-gradient-to-br from-teal-200/30 to-cyan-200/20 rounded-full blur-3xl" />
-          <div className="absolute -bottom-10 -left-10 w-60 h-60 bg-gradient-to-br from-orange-200/30 to-yellow-200/20 rounded-full blur-3xl" />
-          {/* Pickleball pattern */}
-          <div className="absolute top-10 right-10 opacity-5">
-            <PickleballIcon className="w-32 h-32 text-teal-900" />
-          </div>
-        </div>
+      <PageHero title="全台匹克球場地圖" lead={`${stats.total} 座球場，看得到現在有沒有開、會不會下雨。`}>
+        <label className="block max-w-md">
+          <span className="sr-only">搜尋球場</span>
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="球場名字、地址或縣市"
+            className="h-14 w-full rounded-full border-0 bg-white px-6 text-[17px] text-ink outline-none placeholder:text-neutral-500 focus:ring-4 focus:ring-ball"
+          />
+        </label>
+        <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-bold">
+          {[
+            [`${stats.free} 座免費`, '/courts/free'],
+            [`${stats.newCourts} 座新場地`, '/courts/updates'],
+            ['走進 3D 球場', '/court-tour'],
+          ].map(([l, to]) => (
+            <Link key={to} to={to} className="py-1 underline decoration-2 underline-offset-4 hover:text-ball">
+              {l}
+            </Link>
+          ))}
+        </p>
+      </PageHero>
 
-        <div className="container mx-auto px-4 py-10 md:py-14 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="flex items-center gap-3 mb-3">
-              <motion.div
-                whileHover={{ rotate: 180 }}
-                transition={{ duration: 0.5 }}
-                className="p-2 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-xl shadow-lg shadow-teal-500/25"
-              >
-                <PickleballIcon className="w-6 h-6 text-white" />
-              </motion.div>
-              <span className="text-teal-600 font-semibold text-sm tracking-wide uppercase">Court Finder</span>
-            </div>
-
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-3">
-              全台匹克球場地圖
-            </h1>
-            <p className="text-neutral-600 text-lg max-w-xl mb-6">
-              收錄 {stats.total} 座球場，快速找到適合你的場地開始揮拍
-            </p>
-
-            {/* Quick Stats Pills */}
-            <div className="flex flex-wrap gap-2">
-              <motion.span
-                whileHover={{ scale: 1.05 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 backdrop-blur-sm border border-teal-100 rounded-full text-sm text-neutral-700 shadow-sm"
-              >
-                <span className="w-2 h-2 bg-blue-500 rounded-full" />
-                {stats.indoor} 室內
-              </motion.span>
-              <motion.span
-                whileHover={{ scale: 1.05 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 backdrop-blur-sm border border-teal-100 rounded-full text-sm text-neutral-700 shadow-sm"
-              >
-                <span className="w-2 h-2 bg-emerald-500 rounded-full" />
-                {stats.outdoor} 戶外
-              </motion.span>
-              <motion.span
-                whileHover={{ scale: 1.05 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 backdrop-blur-sm border border-teal-100 rounded-full text-sm text-neutral-700 shadow-sm"
-              >
-                <span className="w-2 h-2 bg-green-400 rounded-full" />
-                {stats.free} 免費
-              </motion.span>
-              {stats.newCourts > 0 && (
-                <motion.span
-                  whileHover={{ scale: 1.05 }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-full text-sm text-orange-700 font-medium shadow-sm"
-                >
-                  <span className="w-2 h-2 bg-orange-500 rounded-full animate-pulse" />
-                  {stats.newCourts} 新場地
-                </motion.span>
-              )}
-              <Link
-                to="/courts/updates"
-                className="inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-neutral-200 rounded-full text-sm text-neutral-600 hover:border-teal-300 hover:text-teal-700 transition-colors"
-              >
-                球場動態 →
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </header>
-
-      {/* Toolbar */}
-      <div className="sticky top-[88px] z-30 bg-white border-b border-neutral-200/80 shadow-sm">
-        <div className="container mx-auto px-4 py-3">
-          <div className="flex flex-col lg:flex-row lg:items-center gap-3">
-            {/* Search */}
-            <div className="flex-1 relative group">
-              <svg className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-400 group-focus-within:text-teal-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-              <input
-                type="text"
-                placeholder="搜尋球場..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-11 pr-4 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl focus:bg-white focus:border-teal-400 focus:ring-2 focus:ring-teal-100 focus:outline-none transition-all text-sm"
-              />
-            </div>
-
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
-              {/* Quick Filters */}
-              <div className="flex items-center gap-1.5 flex-shrink-0">
-                {['all', 'indoor', 'outdoor'].map((type) => (
-                  <motion.button
-                    key={type}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => setFilterType(type as typeof filterType)}
-                    className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${filterType === type
-                        ? 'bg-gradient-to-r from-teal-500 to-cyan-500 text-white shadow-md shadow-teal-500/25'
-                        : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
-                      }`}
-                  >
-                    {type === 'all' ? '全部' : typeLabels[type]}
-                  </motion.button>
-                ))}
-              </div>
-
-              <div className="w-px h-6 bg-neutral-200 flex-shrink-0" />
-
-              {/* Playable Now — weather-aware filter for outdoor courts */}
-              <motion.button
-                whileTap={{ scale: 0.95 }}
-                onClick={() => setPlayableNow(v => !v)}
-                title="篩掉戶外正在下雨或 2 小時內會下雨的球場（室內/風雨場一律保留）"
-                className={`px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 flex-shrink-0 ${playableNow
-                    ? 'bg-gradient-to-r from-sky-500 to-emerald-500 text-white shadow-md shadow-sky-500/25'
-                    : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
-                  }`}
-              >
-                <span aria-hidden>{playableNow ? '✓' : '☔'}</span>
-                現在能打
-              </motion.button>
-
-              {/* Distance sort — triggers geolocation on first use */}
-              <motion.button
-                whileTap={{ scale: 0.95 }}
-                onClick={handleSortDistance}
-                title="依你的位置由近到遠排序（首次使用會請求定位權限）"
-                className={`px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 flex-shrink-0 ${sortBy === 'distance'
-                    ? 'bg-gradient-to-r from-teal-500 to-emerald-500 text-white shadow-md shadow-teal-500/25'
-                    : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
-                  }`}
-              >
-                {isLocating ? (
-                  <span className="w-3.5 h-3.5 border-2 border-neutral-300 border-t-teal-500 rounded-full animate-spin" />
-                ) : (
-                  <span aria-hidden>📍</span>
-                )}
-                離我最近
-              </motion.button>
-
-              {/* Bookable filter — 可線上／LINE 預約 */}
-              <motion.button
-                whileTap={{ scale: 0.95 }}
-                onClick={() => setBookableOnly(v => !v)}
-                title="只顯示可線上預約或有 LINE 預約管道的球場"
-                className={`px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 flex-shrink-0 ${bookableOnly
-                    ? 'bg-gradient-to-r from-emerald-500 to-green-500 text-white shadow-md shadow-emerald-500/25'
-                    : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
-                  }`}
-              >
-                <span aria-hidden>📝</span>
-                可預約
-              </motion.button>
-
-              <div className="w-px h-6 bg-neutral-200 flex-shrink-0" />
-
-              {/* Fee Toggle */}
-              <div className="flex items-center bg-neutral-100 rounded-lg p-1 flex-shrink-0">
-                {['all', 'free', 'paid'].map((fee) => (
-                  <button
-                    key={fee}
-                    onClick={() => setFilterFee(fee as typeof filterFee)}
-                    className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all ${filterFee === fee
-                        ? 'bg-white text-neutral-900 shadow-sm'
-                        : 'text-neutral-500 hover:text-neutral-700'
-                      }`}
-                  >
-                    {fee === 'all' ? '全部' : fee === 'free' ? '免費' : '付費'}
-                  </button>
-                ))}
-              </div>
-
-              <div className="w-px h-6 bg-neutral-200 flex-shrink-0" />
-
-              {/* More Filters */}
-              <motion.button
-                whileTap={{ scale: 0.95 }}
-                onClick={() => setShowFilters(!showFilters)}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex-shrink-0 ${showFilters || activeFilterCount > 0
-                    ? 'bg-teal-50 text-teal-700 border border-teal-200'
-                    : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
-                  }`}
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
-                </svg>
-                篩選
-                {activeFilterCount > 0 && (
-                  <span className="ml-1 px-1.5 py-0.5 bg-teal-500 text-white text-xs rounded-full">
-                    {activeFilterCount}
-                  </span>
-                )}
-              </motion.button>
-
-              {hasActiveFilters && (
-                <button
-                  onClick={clearFilters}
-                  className="px-3 py-2 text-neutral-500 hover:text-neutral-700 text-sm font-medium transition-colors flex-shrink-0"
-                >
-                  清除
-                </button>
-              )}
-
-              <div className="w-px h-6 bg-neutral-200 flex-shrink-0" />
-
-              {/* View Toggle */}
-              <div className="flex bg-neutral-100 rounded-lg p-1 flex-shrink-0">
-                <button
-                  onClick={() => setViewMode('map')}
-                  className={`p-2 rounded-md transition-all ${viewMode === 'map' ? 'bg-white text-neutral-900 shadow-sm' : 'text-neutral-500 hover:text-neutral-700'
-                    }`}
-                  title="地圖模式"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-                  </svg>
-                </button>
-                <button
-                  onClick={() => setViewMode('list')}
-                  className={`p-2 rounded-md transition-all ${viewMode === 'list' ? 'bg-white text-neutral-900 shadow-sm' : 'text-neutral-500 hover:text-neutral-700'
-                    }`}
-                  title="列表模式"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Extended Filters */}
-          <AnimatePresence>
-            {showFilters && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="overflow-hidden"
-              >
-                <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-neutral-100 mt-3">
-                  <select
-                    value={filterCity}
-                    onChange={(e) => setFilterCity(e.target.value)}
-                    className="px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-lg focus:border-teal-400 focus:ring-1 focus:ring-teal-100 focus:outline-none text-sm"
-                  >
-                    <option value="all">全部城市</option>
-                    {cities.map((city) => (
-                      <option key={city} value={city}>{city}</option>
-                    ))}
-                  </select>
-
-                  <select
-                    value={filterOwnership}
-                    onChange={(e) => setFilterOwnership(e.target.value as typeof filterOwnership)}
-                    className="px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-lg focus:border-teal-400 focus:ring-1 focus:ring-teal-100 focus:outline-none text-sm"
-                  >
-                    <option value="all">全部經營類型</option>
-                    <option value="public">公營</option>
-                    <option value="private">民營</option>
-                    <option value="school">學校</option>
-                    <option value="community">社區</option>
-                  </select>
-
-                  {stats.newCourts > 0 && (
-                    <label className="flex items-center gap-2 cursor-pointer group">
-                      <div className="relative">
-                        <input
-                          type="checkbox"
-                          checked={showNewOnly}
-                          onChange={(e) => setShowNewOnly(e.target.checked)}
-                          className="sr-only"
-                        />
-                        <div className={`w-9 h-5 rounded-full transition-colors ${showNewOnly ? 'bg-orange-500' : 'bg-neutral-300'}`}>
-                          <div className={`w-4 h-4 bg-white rounded-full shadow-sm transform transition-transform absolute top-0.5 ${showNewOnly ? 'translate-x-4' : 'translate-x-0.5'}`} />
-                        </div>
-                      </div>
-                      <span className={`text-sm font-medium ${showNewOnly ? 'text-orange-600' : 'text-neutral-600'}`}>
-                        只看新場地
-                      </span>
-                    </label>
-                  )}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Results Count */}
-          <div className="flex items-center justify-between mt-3 text-sm">
-            <span className="text-neutral-500">
-              找到 <span className="font-semibold text-neutral-900">{listCourts.length}</span> 座球場
-              {boundsFilter && (
-                <span className="ml-1.5 text-xs text-teal-600 font-medium">（限地圖範圍）</span>
-              )}
-              {sortBy === 'distance' && userLocation && (
-                <span className="ml-1.5 text-xs text-teal-600 font-medium">· 由近到遠</span>
-              )}
-            </span>
-            <a
-              href="https://pickleball.org.tw/stadium/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-400 hover:text-teal-600 transition-colors text-xs"
+      <div className="sticky top-16 z-30 border-b-[3px] border-ink bg-white">
+        <div role="group" aria-label="篩選球場" className="no-scrollbar container mx-auto flex max-w-6xl gap-1.5 overflow-x-auto px-4 py-2.5">
+          {toggles.map((x) => (
+            <button
+              key={x.label}
+              type="button"
+              title={x.title}
+              aria-pressed={x.on}
+              onClick={x.set}
+              className={`flex h-11 shrink-0 items-center whitespace-nowrap rounded-full px-4 text-base font-bold ${x.on ? 'bg-ink text-white' : 'bg-neutral-100 hover:bg-ball'}`}
             >
-              資料來源：中華民國匹克球協會
-            </a>
-          </div>
+              {x.label}
+            </button>
+          ))}
+          <label className="relative shrink-0">
+            <span className="sr-only">經營類型</span>
+            <select
+              value={filterOwnership}
+              onChange={(e) => setFilterOwnership(e.target.value as typeof filterOwnership)}
+              className={`h-11 rounded-full border-0 pl-4 pr-9 text-base font-bold ${filterOwnership !== 'all' ? 'bg-ink text-white' : 'bg-neutral-100'}`}
+            >
+              <option value="all">誰經營的</option>
+              <option value="public">公營</option>
+              <option value="private">民營</option>
+              <option value="school">學校</option>
+              <option value="community">社區</option>
+            </select>
+          </label>
         </div>
       </div>
 
-      {/* Content */}
-      <div className="container mx-auto px-4 py-6">
-        {viewMode === 'map' ? (
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
-            {/* Map — sticky on desktop so it stays visible while user scrolls the list */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className={mapExpanded
-                ? 'fixed inset-0 z-[60]'
-                : 'lg:col-span-3 xl:col-span-3 lg:sticky lg:top-[170px] lg:self-start isolate'}
-            >
-              <div className={mapExpanded
-                ? 'w-full h-full bg-white'
-                : 'bg-white rounded-2xl overflow-hidden shadow-lg shadow-neutral-900/5 border border-neutral-200/80 h-[55vh] min-h-[380px] max-h-[560px] supports-[height:1svh]:h-[55svh] lg:h-[calc(100vh-210px)] lg:supports-[height:1svh]:h-[calc(100svh-210px)] lg:min-h-[480px] lg:max-h-none'}
-              >
-                <CourtMap
-                  courts={filteredCourts}
-                  selectedCourt={selectedCourt}
-                  onCourtSelect={setSelectedCourt}
-                  userLocation={userLocation}
-                  isLocating={isLocating}
-                  locationError={locationError}
-                  onLocate={() => locate()}
-                  fitSignature={fitSignature}
-                  initialFit={initialFit}
-                  boundsFilter={boundsFilter}
-                  onBoundsFilterChange={handleBoundsFilterChange}
-                  onBoundsChange={handleBoundsChange}
-                  isExpanded={mapExpanded}
-                  onToggleExpand={() => setMapExpanded(v => !v)}
-                />
-              </div>
-            </motion.div>
+      <div className="container mx-auto grid max-w-6xl items-start gap-x-8 px-4 py-6 lg:grid-cols-[1fr_400px]">
+        <div className={mapExpanded ? 'fixed inset-0 z-[60]' : 'isolate lg:sticky lg:top-[152px]'}>
+          <div className={mapExpanded ? 'h-full w-full bg-white' : 'h-[52vh] min-h-[360px] max-h-[520px] overflow-hidden border-[3px] border-ink bg-white supports-[height:1svh]:h-[52svh] lg:h-[calc(100vh-176px)] lg:max-h-none'}>
+            <CourtMap
+              courts={filteredCourts}
+              selectedCourt={selectedCourt}
+              onCourtSelect={setSelectedCourt}
+              userLocation={userLocation}
+              isLocating={isLocating}
+              locationError={locationError}
+              onLocate={() => locate()}
+              fitSignature={fitSignature}
+              initialFit={initialFit}
+              boundsFilter={boundsFilter}
+              onBoundsFilterChange={handleBoundsFilterChange}
+              onBoundsChange={handleBoundsChange}
+              isExpanded={mapExpanded}
+              onToggleExpand={() => setMapExpanded((v) => !v)}
+            />
+          </div>
+        </div>
 
-            {/* Court List Sidebar */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="lg:col-span-2"
-            >
-              <div className="bg-white rounded-2xl shadow-lg shadow-neutral-900/5 border border-neutral-200/80 overflow-hidden">
-                <div className="p-4 border-b border-neutral-100 bg-gradient-to-r from-neutral-50 to-white">
-                  <div className="flex items-baseline justify-between gap-2 mb-2">
-                    <h2 className="font-semibold text-neutral-900">球場列表</h2>
-                    <span className="text-xs text-neutral-500">
-                      共 <span className="font-semibold text-neutral-700">{listCourts.length}</span> 座 · {sortBy === 'distance' && userLocation ? '依距離' : '依縣市'}
-                    </span>
-                  </div>
-                  {sortBy !== 'distance' && (() => {
-                    const allCities = [...new Set(listCourts.map((c: Court) => c.location.city || '其他'))];
-                    const allCollapsed = allCities.length > 0 && allCities.every(c => collapsedCities.has(c));
-                    return (
-                      <div className="flex items-center gap-3 mb-3 text-xs">
-                        <button
-                          onClick={() => setCollapsedCities(allCollapsed ? new Set() : new Set(allCities))}
-                          className="text-teal-600 hover:text-teal-700 font-medium"
-                        >
-                          {allCollapsed ? '展開全部' : '收合全部'}
-                        </button>
-                        <span className="text-neutral-400">·</span>
-                        <span className="text-neutral-500">點球場看地圖，點「詳情」看完整介紹</span>
-                      </div>
-                    );
-                  })()}
-                  {/* 縣市數量總覽 chips */}
-                  {sortBy !== 'distance' && (() => {
-                    const counts: Record<string, number> = {};
-                    listCourts.forEach((c: Court) => {
-                      const k = c.location.city || '其他';
-                      counts[k] = (counts[k] || 0) + 1;
-                    });
-                    const orderedCities = Object.keys(counts).sort((a, b) => {
-                      const ai = CITY_ORDER.indexOf(a);
-                      const bi = CITY_ORDER.indexOf(b);
-                      if (ai === -1 && bi === -1) return a.localeCompare(b);
-                      if (ai === -1) return 1;
-                      if (bi === -1) return -1;
-                      return ai - bi;
-                    });
-                    return (
-                      <div className="flex flex-wrap gap-1.5">
-                        {orderedCities.map(city => (
-                          <button
-                            key={city}
-                            onClick={() => {
-                              // 1. 展開該縣市（如果摺疊中）
-                              setCollapsedCities(prev => {
-                                if (!prev.has(city)) return prev;
-                                const next = new Set(prev);
-                                next.delete(city);
-                                return next;
-                              });
-                              // 2. 等 React commit 後再跳轉，配合 Lenis 平滑捲動
-                              setTimeout(() => {
-                                const target = document.getElementById(`city-section-${city}`);
-                                if (!target) return;
-                                const lenis = (window as unknown as { __lenis?: { scrollTo: (t: Element, opts?: { offset?: number; duration?: number }) => void } }).__lenis;
-                                if (lenis?.scrollTo) {
-                                  lenis.scrollTo(target, { offset: -180, duration: 1.0 });
-                                } else {
-                                  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                                }
-                              }, 50);
-                            }}
-                            className="px-2 py-0.5 text-xs font-medium rounded-full transition-colors bg-neutral-100 text-neutral-600 hover:bg-teal-50 hover:text-teal-700"
-                          >
-                            {city} <span className="opacity-70">{counts[city]}</span>
-                          </button>
+        <section aria-label="球場清單" className="mt-7 min-w-0 lg:mt-0">
+          {picking ? (
+            <>
+              <h2 className="font-round text-[30px] leading-tight">先挑一個縣市</h2>
+              <ul className="mt-3 border-t-[3px] border-ink">
+                {cityCounts.map(({ city, n }) => (
+                  <li key={city} className="border-b border-neutral-300">
+                    {/* 直接點是在這頁篩選；連結本身指向那個縣市的攻略頁，開新分頁、爬蟲都走得到 */}
+                    <Link
+                      to={cityPath(city)}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+                        e.preventDefault();
+                        setFilterCity(city);
+                      }}
+                      className="group flex w-full items-center gap-4 px-1 py-2.5 text-left hover:bg-ball"
+                    >
+                      <span className="w-[4.2em] shrink-0 text-lg font-bold">{city}</span>
+                      {/* 一座球場一顆球 */}
+                      <span aria-hidden className="flex min-w-0 flex-1 flex-wrap gap-[3px]">
+                        {Array.from({ length: n }, (_, i) => (
+                          <span key={i} className="h-[9px] w-[9px] rounded-full bg-deck" />
                         ))}
-                      </div>
-                    );
-                  })()}
-                </div>
-                <div>
-                  {listCourts.length === 0 ? (
-                    <div className="p-8 text-center">
-                      <PickleballIcon className="w-12 h-12 text-neutral-300 mx-auto mb-3" />
-                      <p className="text-neutral-500 mb-3">
-                        {boundsFilter ? '目前地圖範圍內沒有符合的球場' : '沒有符合條件的球場'}
-                      </p>
-                      {boundsFilter && (
-                        <button
-                          onClick={() => handleBoundsFilterChange(false)}
-                          className="text-sm text-teal-600 hover:text-teal-700 font-medium"
-                        >
-                          關閉「只看地圖範圍」
-                        </button>
-                      )}
-                    </div>
-                  ) : sortBy === 'distance' && userLocation ? (
-                    /* 距離排序：攤平列表，由近到遠 */
-                    <div>
-                      <div className="px-4 py-2.5 bg-teal-50/60 border-b border-teal-100 text-xs font-semibold text-teal-700 flex items-center gap-1.5">
-                        <span aria-hidden>📍</span> 依你的位置由近到遠
-                      </div>
-                      {listCourts.map((court: Court) => renderCourtCard(court))}
-                    </div>
-                  ) : (() => {
-                    // 依縣市分組
-                    const groups: Record<string, Court[]> = {};
-                    listCourts.forEach((c: Court) => {
-                      const k = c.location.city || '其他';
-                      if (!groups[k]) groups[k] = [];
-                      groups[k].push(c);
-                    });
-                    const orderedCities = Object.keys(groups).sort((a, b) => {
-                      const ai = CITY_ORDER.indexOf(a);
-                      const bi = CITY_ORDER.indexOf(b);
-                      if (ai === -1 && bi === -1) return a.localeCompare(b);
-                      if (ai === -1) return 1;
-                      if (bi === -1) return -1;
-                      return ai - bi;
-                    });
-                    return orderedCities.map(city => {
-                      const cityCourts = groups[city];
-                      const isCollapsed = collapsedCities.has(city);
-                      return (
-                        <div key={city} id={`city-section-${city}`} className="scroll-mt-[180px]">
-                          <div className="flex items-center bg-neutral-50 border-b border-neutral-200">
-                            <button
-                              onClick={() => toggleCity(city)}
-                              className="flex-1 flex items-center gap-2 px-4 py-2.5 hover:bg-neutral-100 transition-colors"
-                            >
-                              <svg
-                                className={`w-3.5 h-3.5 text-neutral-500 transition-transform ${isCollapsed ? '' : 'rotate-90'}`}
-                                viewBox="0 0 20 20" fill="currentColor"
-                              >
-                                <path fillRule="evenodd" d="M6 4l8 6-8 6V4z" clipRule="evenodd" />
-                              </svg>
-                              <span className="font-semibold text-sm text-neutral-800">{city}</span>
-                              <span className="text-xs text-neutral-500">{cityCourts.length} 座</span>
-                            </button>
-                            {getCityByName(city) && (
-                              <Link
-                                to={`/courts/${getCityByName(city)!.slug}`}
-                                className="px-3 py-2.5 text-xs font-medium text-emerald-600 hover:text-emerald-700 hover:underline whitespace-nowrap"
-                              >
-                                攻略 →
-                              </Link>
-                            )}
-                          </div>
-                          {!isCollapsed && cityCourts.map((court: Court) => renderCourtCard(court))}
-                        </div>
-                      );
-                    });
-                  })()}
-                </div>
+                      </span>
+                      <span className="shrink-0 font-round text-2xl tabular-nums">{n}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {!cityCounts.length && <p className="py-8 text-lg">沒有符合的球場，少選一個條件試試。</p>}
+            </>
+          ) : (
+            <>
+              <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+                <h2 className="font-round text-[30px] leading-tight" aria-live="polite">
+                  {filterCity !== 'all' ? filterCity : sortBy === 'distance' && userLocation ? '離你最近' : boundsFilter ? '地圖範圍內' : '找到'} {listCourts.length} 座
+                </h2>
+                <p className="flex gap-4 font-bold text-deck">
+                  {cityGuide && (
+                    <Link to={`/courts/${cityGuide.slug}`} className="py-1 underline decoration-2 underline-offset-4 hover:text-ink">
+                      {cityGuide.shortName}攻略
+                    </Link>
+                  )}
+                  {filterCity !== 'all' ? (
+                    <button type="button" onClick={() => (setFilterCity('all'), setSelectedCourt(null))} className="py-1 underline decoration-2 underline-offset-4 hover:text-ink">
+                      換縣市
+                    </button>
+                  ) : (
+                    hasActiveFilters && (
+                      <button type="button" onClick={clearFilters} className="py-1 underline decoration-2 underline-offset-4 hover:text-ink">
+                        清除條件
+                      </button>
+                    )
+                  )}
+                </p>
               </div>
-            </motion.div>
-          </div>
-        ) : (
-          /* List View */
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="space-y-4"
-          >
-            {listCourts.length === 0 ? (
-              <div className="bg-white rounded-2xl p-12 text-center border border-neutral-200">
-                <PickleballIcon className="w-16 h-16 text-neutral-300 mx-auto mb-4" />
-                <p className="text-neutral-500 text-lg">沒有符合條件的球場</p>
-                <button onClick={clearFilters} className="mt-4 text-teal-600 hover:text-teal-700 font-medium">
-                  清除所有篩選
+              <ul className="mt-3 border-t-[3px] border-ink">{listCourts.slice(0, shown).map(renderCourt)}</ul>
+              {listCourts.length > shown && (
+                <button type="button" onClick={() => setShown((n) => n + PAGE)} className="mt-5 h-12 rounded-full bg-ink px-6 text-[17px] font-bold text-white hover:bg-deck">
+                  再看 {Math.min(PAGE, listCourts.length - shown)} 座
                 </button>
-              </div>
-            ) : (
-              listCourts.map((court: Court, index: number) => (
-                <motion.div
-                  key={court.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: Math.min(index * 0.05, 0.5) }}
-                  whileHover={{ y: -2 }}
-                  className="bg-white rounded-2xl border border-neutral-200 p-5 hover:shadow-lg hover:shadow-neutral-900/5 transition-all"
-                >
-                  <div className="flex flex-col md:flex-row md:items-start gap-4">
-                    <div className="flex-1">
-                      <div className="flex items-start gap-3 mb-2">
-                        <Link to={`/courts/${courtSlug(court.id)}`} className="font-bold text-neutral-900 text-lg hover:text-emerald-600 hover:underline">
-                          {court.name}
-                        </Link>
-                        {courtDistance(court) !== null && (
-                          <span className="px-2 py-0.5 bg-teal-50 border border-teal-100 text-teal-700 text-xs font-bold rounded whitespace-nowrap self-center">
-                            📍 {formatDistance(courtDistance(court)!)}
-                          </span>
-                        )}
-                        {court.is_new && (
-                          <span className="px-2 py-0.5 bg-gradient-to-r from-orange-100 to-amber-100 text-orange-700 text-xs font-bold rounded">
-                            NEW
-                          </span>
-                        )}
-                        {court.status && (
-                          <span className="px-2 py-0.5 bg-rose-100 text-rose-700 text-xs font-bold rounded self-center whitespace-nowrap">
-                            {court.status === 'permanently_closed' ? '已歇業' : '暫時關閉'}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-sm text-neutral-500 mb-4 flex items-center gap-1">
-                        <svg className="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                        </svg>
-                        {court.location.address}
-                      </p>
-
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-3 text-sm mb-4">
-                        <div>
-                          <span className="text-neutral-400 text-xs">類型</span>
-                          <p className="font-semibold text-neutral-800">{typeLabels[court.type] || '戶外'}</p>
-                        </div>
-                        <div>
-                          <span className="text-neutral-400 text-xs">球場數</span>
-                          <p className="font-semibold text-neutral-800">{formatCourts(court.courts_count)}</p>
-                        </div>
-                        <div>
-                          <span className="text-neutral-400 text-xs">經營</span>
-                          <p className="font-semibold text-neutral-800">{ownershipLabels[court.ownership] || '公營'}</p>
-                        </div>
-                        <div>
-                          <span className="text-neutral-400 text-xs">收費</span>
-                          <p className={`font-semibold ${court.fee === 'free' ? 'text-emerald-600' : 'text-amber-600'}`}>
-                            {court.fee === 'free' ? '免費' : court.price}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2 text-sm text-neutral-600">
-                        <svg className="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        {court.opening_hours}
-                      </div>
-
-                      {court.features && court.features.length > 0 && (
-                        <div className="mt-3 flex flex-wrap gap-1.5">
-                          {court.features.map((feature: string, i: number) => (
-                            <span key={i} className="px-2.5 py-1 bg-teal-50 text-teal-700 text-xs font-medium rounded-full">
-                              {feature}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="flex flex-col gap-2.5 md:items-end min-w-[160px]">
-                      {court.contact && (
-                        <a
-                          href={`tel:${court.contact}`}
-                          className="flex items-center gap-2 text-sm text-neutral-600 hover:text-teal-600 transition-colors"
-                        >
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                          </svg>
-                          {court.contact}
-                        </a>
-                      )}
-                      <div className="flex gap-2 flex-wrap md:flex-nowrap">
-                        <Link
-                          to={`/courts/${courtSlug(court.id)}`}
-                          className="inline-flex items-center gap-1 px-4 py-2 bg-gradient-to-r from-teal-500 to-cyan-500 text-white text-sm font-semibold rounded-lg hover:shadow-lg hover:shadow-teal-500/25 transition-shadow"
-                        >
-                          場地詳情
-                          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
-                        </Link>
-                        {court.booking_url && (
-                          <a
-                            href={court.booking_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-4 py-2 border border-neutral-200 text-neutral-700 text-sm font-medium rounded-lg hover:bg-neutral-50 transition-colors"
-                          >
-                            預約
-                          </a>
-                        )}
-                        {court.website && (
-                          <a
-                            href={court.website}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-4 py-2 border border-neutral-200 text-neutral-700 text-sm font-medium rounded-lg hover:bg-neutral-50 transition-colors"
-                          >
-                            官網
-                          </a>
-                        )}
-                        <button
-                          onClick={() => {
-                            setSelectedCourt(court);
-                            setViewMode('map');
-                          }}
-                          className="px-4 py-2 border border-neutral-200 text-neutral-600 text-sm font-medium rounded-lg hover:bg-neutral-50 hover:border-teal-200 hover:text-teal-600 transition-colors"
-                        >
-                          地圖
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              ))
-            )}
-          </motion.div>
-        )}
+              )}
+              {!listCourts.length && (
+                <p className="py-8 text-lg">
+                  {boundsFilter ? '這個地圖範圍裡沒有球場。把地圖拉遠，或關掉「只看地圖範圍」。' : '沒有符合的球場，少選一個條件試試。'}
+                </p>
+              )}
+            </>
+          )}
+          <p className="mt-6 text-[15px] text-neutral-600">
+            部分資料來自
+            <a href="https://pickleball.org.tw/stadium/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+              中華民國匹克球協會
+            </a>
+            ，由本站逐一查證。
+          </p>
+        </section>
       </div>
 
-      {/* 社群補漏入口（Phase 0）：全台場地由本站人工盤查，仰賴球友回報缺漏 */}
+      {/* 完整目錄：上面的清單要先選縣市才看得到，這裡一次列完 */}
+      {!!courtsData && (
+        <details className="group container mx-auto mb-16 mt-12 max-w-6xl px-4">
+          <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 border-y-[3px] border-ink py-3 hover:bg-kitchen-light [&::-webkit-details-marker]:hidden">
+            <h2 className="font-round text-[24px] leading-tight md:text-[32px]">全部 {courtsData.courts.length} 座球場</h2>
+            <span aria-hidden className="relative h-6 w-11 shrink-0 rounded-full bg-neutral-200 transition-colors group-open:bg-turf">
+              <span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full border-2 border-ink bg-ball transition-transform duration-200 group-open:translate-x-5" />
+            </span>
+          </summary>
+          <div className="gap-x-10 pt-6 sm:columns-2 lg:columns-3">
+            {directory.map(({ city, courts }) => (
+              <section key={city} className="mb-8">
+                <h3 className="break-after-avoid border-b border-neutral-300 pb-1.5 font-round text-xl">
+                  <Link to={cityPath(city)} className="underline-offset-4 hover:underline">
+                    {city}匹克球場
+                  </Link>
+                </h3>
+                <ul>
+                  {courts.map((c) => (
+                    <li key={c.id}>
+                      <Link to={`/courts/${courtSlug(c.id)}`} className="flex min-h-[44px] items-center py-1.5 leading-snug underline-offset-4 hover:underline">
+                        {c.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </details>
+      )}
+
+      {/* 社群補漏入口：場地由本站人工盤查，靠球友回報缺漏 */}
       {(NEW_COURT_FORM_URL || REPORT_FORM_URL) && (
-        <div className="container mx-auto px-4 pb-12">
-          <div className="rounded-2xl border border-dashed border-neutral-300 bg-white/70 p-6 text-center">
-            <h2 className="text-base font-bold text-neutral-900 mb-1">找不到你常去的球場？</h2>
-            <p className="text-sm text-neutral-500 mb-4 max-w-lg mx-auto">
-              全台場地由本站逐一查證整理，難免有新開幕或變動來不及跟上。你的一則回報，會讓下一個找場的球友少跑一趟。
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
+        <section className="mt-10 bg-ball">
+          <div className="container mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-10 gap-y-5 px-4 py-10">
+            <div>
+              <h2 className="font-round text-[32px] leading-tight md:text-[44px]">找不到你常去的球場？</h2>
+              <p className="mt-2 max-w-[34em] text-[17px] leading-relaxed">新開的、搬走的，總有來不及跟上的。你回報一次，下一個人就少跑一趟。</p>
+            </div>
+            <p className="flex flex-wrap gap-2.5">
               {NEW_COURT_FORM_URL && (
-                <a
-                  href={NEW_COURT_FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-neutral-900 text-white text-sm font-bold rounded-xl hover:bg-neutral-800 transition-colors"
-                >
-                  ➕ 新增球場
+                <a href={NEW_COURT_FORM_URL} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-full bg-ink px-6 text-[17px] font-bold text-white hover:bg-deck">
+                  新增球場
                 </a>
               )}
               {REPORT_FORM_URL && (
-                <a
-                  href={REPORT_FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 border border-neutral-200 text-neutral-700 text-sm font-bold rounded-xl hover:border-emerald-300 hover:text-emerald-700 transition-colors"
-                >
-                  🚩 回報資訊有誤
+                <a href={REPORT_FORM_URL} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-full bg-white px-6 text-[17px] font-bold hover:bg-ink hover:text-white">
+                  回報資料有誤
                 </a>
               )}
-            </div>
+            </p>
           </div>
-        </div>
+        </section>
       )}
 
       {/* 行動版底部快覽面板：桌面版由地圖 popup 呈現，lg 以上隱藏 */}

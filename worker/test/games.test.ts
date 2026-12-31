@@ -22,6 +22,20 @@ describe('開團', () => {
     expect(bad3.json.error.code).toBe('invalid_courts_booked');
   });
 
+  it('暫時關閉的球場不能開團', async () => {
+    const r = await api('/api/games', { token: await newPlayer(), body: { courtId: 25, title: '測試團', startsAt: inDays(2), capacity: 6 } }); // 新莊運動中心整修中
+    expect(r.json.error.code).toBe('court_closed');
+  });
+
+  it('面數沒公告的球場可以訂多面，上限 12 面；室內外未確認就不回傳類型', async () => {
+    const { game } = await newGame(await newPlayer(), { courtId: 291, courtsBooked: 2, capacity: 10 }); // LOOP：面數、室內外都未公告
+    expect(game.courtsBooked).toBe(2);
+    expect(game.court.name).toContain('LOOP');
+    expect(game.court.type).toBeUndefined();
+    const over = await api('/api/games', { token: await newPlayer(), body: { courtId: 291, title: '測試團', startsAt: inDays(2), courtsBooked: 13, capacity: 10 } });
+    expect(over.json.error.code).toBe('invalid_courts_booked');
+  });
+
   it('沒有球友身分不能開團', async () => {
     const r = await api('/api/games', { body: { courtId: 8, title: '測試團', startsAt: inDays(2), capacity: 6 } });
     expect(r.status).toBe(401);

@@ -45,17 +45,17 @@ describe('固定球敘：我會去', () => {
   });
 
   it('刪除資料時一併刪掉「我會去」；過期兩天後每日清理會刪', async () => {
-    // 萬華運動中心（courtId 15）的球敘在週三；跟其他測試用不同球場，避免共用資料互相影響
-    const WANHUA = 15;
+    // 五股公民會館（courtId 46）的球敘在週三；跟其他測試用不同球場，避免共用資料互相影響
+    const WUGU = 46;
     const date = nextDate([3]);
     const [a, b] = await Promise.all([newPlayer(), newPlayer()]);
-    const ra = await api('/api/interests', { token: a, body: { courtId: WANHUA, date } });
-    const rb = await api('/api/interests', { token: b, body: { courtId: WANHUA, date } });
+    const ra = await api('/api/interests', { token: a, body: { courtId: WUGU, date } });
+    const rb = await api('/api/interests', { token: b, body: { courtId: WUGU, date } });
     expect([ra.json.count, rb.json.count], ra.text + rb.text).toEqual([1, 2]);
     const del = await api('/api/me', { method: 'DELETE', token: a });
     expect(del.status, del.text).toBe(200);
     let r = await api(`/api/interests?from=${date}&to=${date}`);
-    expect(r.json.interests, r.text).toEqual([{ courtId: WANHUA, date, count: 1, mine: false }]);
+    expect(r.json.interests, r.text).toEqual([{ courtId: WUGU, date, count: 1, mine: false }]);
     await runDaily(env, Date.parse(`${date}T00:00:00+08:00`) + 3 * DAY);
     r = await api(`/api/interests?from=${date}&to=${date}`);
     expect(r.json.interests).toEqual([]);

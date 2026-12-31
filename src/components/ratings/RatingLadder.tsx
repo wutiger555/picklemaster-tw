@@ -28,7 +28,7 @@ const RatingLadder = () => {
             style={{ height: `${28 + k * 12}%` }}
             className={`relative flex flex-1 flex-col items-center justify-start overflow-hidden border-2 border-b-0 border-ink pt-2 transition-colors sm:pt-3 ${k === i ? 'bg-ball' : k < i ? 'bg-turf text-white' : 'bg-white hover:bg-neutral-100'}`}
           >
-            <span className="font-round text-[13px] leading-tight sm:text-xl">{x.level}</span>
+            <span className="font-round text-sm leading-tight sm:text-xl">{x.level}</span>
             <span className="mt-0.5 hidden text-sm tabular-nums sm:block">{x.range}</span>
           </button>
         ))}

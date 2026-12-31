@@ -330,7 +330,7 @@ export default function PlayCreate() {
                 ))}
               </div>
               <div className="mx-0.5 mb-2 flex justify-between font-round tabular-nums text-[15px] text-neutral-600">{['2.0', '2.5', '3.0', '3.5', '4.0', '4.5', '5.0'].map((x) => <span key={x}>{x}</span>)}</div>
-              <p className="mb-3 text-[17px]"><b className="font-round tabular-nums text-lg">{lv[0].toFixed(1)} 到 {lv[1].toFixed(1)}</b>　{levelDesc(lv[0])}</p>
+              <p className="mb-3 text-[17px]"><b className="font-round tabular-nums text-lg">{lv[0].toFixed(1)} 到 {lv[1].toFixed(1)}</b>，{levelDesc(lv[0])}</p>
             </div>
             <label className="mb-4 flex items-center gap-2 text-[15px] text-ink"><input type="checkbox" checked={anyLevel} onChange={(e) => setAnyLevel(e.target.checked)} className="h-6 w-6 accent-ink" />程度不限</label>
 

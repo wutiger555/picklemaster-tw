@@ -15,7 +15,7 @@ const RallyHero = () => {
 
   useEffect(() => {
     if (prefersReduced()) return;
-    const wide = window.matchMedia('(min-width: 768px)');
+    const wide = window.matchMedia('(min-width: 1024px)');
     const pick = () => {
       setReady(false);
       setSrc(wide.matches ? '/scene/rally-wide.mp4' : '/scene/rally-tall.mp4');
@@ -40,8 +40,8 @@ const RallyHero = () => {
   return (
     <section className="relative isolate h-[min(calc(100svh-64px),720px)] min-h-[560px] overflow-hidden bg-turf text-white md:h-[min(calc(100svh-64px),820px)] md:min-h-[600px]">
       <picture>
-        <source media="(min-width: 768px)" srcSet="/scene/rally-wide.webp" />
-        <img src="/scene/rally-tall.webp" alt="兩位球員在廚房線隔著球網對打" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-bottom" />
+        <source media="(min-width: 1024px)" srcSet="/scene/rally-wide.webp" />
+        <img src="/scene/rally-tall.webp" alt="兩位球員在廚房線隔著球網對打" {...{ fetchpriority: 'high' }} className="absolute inset-0 -z-20 h-full w-full object-cover object-bottom" />
       </picture>
       {src && (
         <video

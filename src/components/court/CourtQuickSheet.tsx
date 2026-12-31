@@ -6,7 +6,8 @@ import { courtSlug } from '../../utils/slugify';
 import WeatherBadge from './WeatherBadge';
 import OpenNowBadge from './OpenNowBadge';
 import { CourtStatusChip } from './CourtStatusNotice';
-import CourtStrip, { TYPE_NAME } from './CourtStrip';
+import CourtStrip from './CourtStrip';
+import { TYPE_NAME } from './courtTypes';
 
 interface Props {
   court: Court | null;

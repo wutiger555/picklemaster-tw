@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CourtLines, PickleBall } from '../board/CourtBoard';
+import RuleList, { type Rule } from '../common/RuleList';
 
 /**
  * 點球場看規則。橫放、我方在左；座標單位是英尺（x 0-20、y 0-44，我方底線 y=44）。
@@ -7,7 +8,6 @@ import { CourtLines, PickleBall } from '../board/CourtBoard';
  * 資料來源：USA Pickleball Official Rulebook
  */
 type AreaId = 'kitchen' | 'even' | 'odd' | 'baseline' | 'sideline' | 'centerline';
-type Rule = { ok?: boolean; text: string };
 
 const AREAS: { id: AreaId; label: string; title: string; size: string; rules: Rule[] }[] = [
   {
@@ -154,7 +154,7 @@ const InteractiveCourt = () => {
         </svg>
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="選一個區域">
           {AREAS.map((x) => (
-            <button key={x.id} type="button" aria-pressed={id === x.id} onClick={() => setId(x.id)} className={`h-10 rounded-full px-4 text-[15px] font-bold transition-colors ${id === x.id ? 'bg-ink text-white' : 'bg-neutral-100 hover:bg-ball'}`}>
+            <button key={x.id} type="button" aria-pressed={id === x.id} onClick={() => setId(x.id)} className={`h-11 rounded-full px-4 text-[17px] font-bold transition-colors ${id === x.id ? 'bg-ink text-white' : 'bg-neutral-100 hover:bg-ball'}`}>
               {x.label}
             </button>
           ))}
@@ -164,21 +164,8 @@ const InteractiveCourt = () => {
       <div aria-live="polite">
         <h2 className="font-round text-[28px] leading-tight">{a.title}</h2>
         <p className="mt-1 text-neutral-600">{a.size}</p>
-        <ul className="mt-5 space-y-3.5">
-          {a.rules.map((r) => (
-            <li key={r.text} className="flex gap-3 text-[17px] leading-relaxed">
-              {r.ok === undefined ? (
-                <span aria-hidden className="mx-1 mt-1.5 h-4 w-4 shrink-0 rounded-full border-2 border-ink bg-ball" />
-              ) : (
-                <svg viewBox="0 0 24 24" className={`mt-0.5 h-6 w-6 shrink-0 ${r.ok ? 'text-turf' : 'text-rally'}`} fill="none" stroke="currentColor" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d={r.ok ? 'M5 12.5l5 5L19.5 7' : 'M6 6l12 12M18 6L6 18'} />
-                </svg>
-              )}
-              {r.text}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 text-sm text-neutral-600">資料來源：USA Pickleball Official Rulebook。球網中央高 34 吋（86 公分），兩側 36 吋（91 公分）。</p>
+        <RuleList rules={a.rules} className="mt-5" />
+        <p className="mt-6 text-[15px]">資料來源：USA Pickleball Official Rulebook。球網中央高 34 吋（86 公分），兩側 36 吋（91 公分）。</p>
       </div>
     </div>
   );

@@ -1,8 +1,6 @@
 import type { Court } from '../../types';
+import { TYPE_NAME, TYPE_COLOR } from './courtTypes';
 
-export const TYPE_NAME: Record<string, string> = { indoor: '室內', outdoor: '戶外', covered: '有遮雨棚' };
-/** 室內藍、戶外綠、風雨珊瑚：地圖上的球也用同一組顏色 */
-export const TYPE_COLOR: Record<string, string> = { indoor: '#1F5FAE', outdoor: '#2C7A57', covered: '#D9502F' };
 const MAX = 12;
 
 /** 有幾面場就畫幾面小球場，一眼看出場地大小 */

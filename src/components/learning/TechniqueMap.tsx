@@ -78,7 +78,7 @@ const TechniqueMap = () => {
                 aria-pressed={on}
                 onClick={() => pick(x.slug)}
                 style={pct(s.at)}
-                className={`absolute flex h-9 -translate-x-1/2 -translate-y-1/2 items-center whitespace-nowrap rounded-full border-2 border-ink px-2.5 text-[15px] font-bold transition-[transform,background-color,opacity] duration-200 sm:px-3.5 ${
+                className={`absolute flex h-11 -translate-x-1/2 -translate-y-1/2 items-center whitespace-nowrap rounded-full border-2 border-ink px-2.5 text-[15px] font-bold transition-[transform,background-color,opacity] duration-200 sm:px-3.5 ${
                   on ? 'z-10 scale-110 bg-ball text-ink' : 'bg-white text-ink hover:bg-ball'
                 } ${dim && !on ? 'opacity-35' : ''}`}
               >

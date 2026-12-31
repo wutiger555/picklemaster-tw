@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import type { Court } from '../../types';
 import { courtSlug } from '../../utils/slugify';
 import { is24h } from '../../utils/courtAttributes';
-import CourtStrip, { TYPE_NAME } from './CourtStrip';
+import CourtStrip from './CourtStrip';
+import { TYPE_NAME } from './courtTypes';
 
 const CourtCard = ({ court }: { court: Court }) => (
   <article className="flex flex-col border-t-[3px] border-ink pb-6 pt-4">

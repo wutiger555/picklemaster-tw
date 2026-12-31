@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import SideCourt, { toPath, type Pt } from './SideCourt';
+import SideCourt from './SideCourt';
+import { toPath, type Pt } from './sideCourt.geometry';
 
 /** 過三點的拋物線：出手、最高點高度、落點 */
 const arc = (x0: number, y0: number, x1: number, top: number): Pt[] => {

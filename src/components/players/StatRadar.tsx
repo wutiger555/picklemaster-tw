@@ -1,4 +1,5 @@
 import type { Player, PlayerStats } from '../../data/playersData';
+import { SIDE } from './statColors';
 
 const AXES: [keyof PlayerStats, string][] = [
   ['power', '力量'],
@@ -17,7 +18,6 @@ const at = (i: number, k: number): [number, number] => {
 };
 const poly = (f: (i: number) => number) => AXES.map((_, i) => at(i, f(i)).map((v) => v.toFixed(1)).join(',')).join(' ');
 
-export const SIDE = ['#E4F03F', '#F26444'];
 
 /** 五項能力的雷達圖，最多疊兩位選手 */
 const StatRadar = ({ players }: { players: Player[] }) => (

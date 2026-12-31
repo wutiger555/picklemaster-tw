@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import SideCourt, { NET, px, py, toPath, type Pt } from './SideCourt';
+import SideCourt from './SideCourt';
+import { NET, px, py, toPath, type Pt } from './sideCourt.geometry';
 
 const G = 32.2;
 const SPEED = 45;

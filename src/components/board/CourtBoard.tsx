@@ -119,23 +119,29 @@ interface Props {
   /** 放在深色底上時，步驟文字用白色 */
   dark?: boolean;
   label: string;
+  /** 由外面決定播哪一步（播完停住）；不給就自動輪播 */
+  pin?: number;
 }
 
-const CourtBoard = ({ board, layout = 'portrait', still = false, caption = true, className = '', dark = false, label }: Props) => {
+const CourtBoard = ({ board, layout = 'portrait', still = false, caption = true, className = '', dark = false, label, pin }: Props) => {
   const p = useMemo(() => project(layout), [layout]);
   const [state, setState] = useState<{ step: number; k: number }>({ step: 0, k: 0 });
   // 手動選了某一步就停在那一步的結尾；null = 自動播放
-  const [pinned, setPinned] = useState<number | null>(null);
+  const [pinned, setPinned] = useState<number | null>(pin ?? null);
   const root = useRef<HTMLDivElement>(null);
   const visible = useRef(true);
   const n = board.steps.length;
 
-  useEffect(() => setPinned(null), [board]);
+  useEffect(() => setPinned(pin ?? null), [board, pin]);
 
   useEffect(() => {
     if (still) return;
     if (pinned === null && reducedMotion()) {
       setState({ step: n - 1, k: 1 });
+      return;
+    }
+    if (pinned !== null && reducedMotion()) {
+      setState({ step: pinned, k: 1 });
       return;
     }
     let raf = 0;
@@ -198,7 +204,7 @@ const CourtBoard = ({ board, layout = 'portrait', still = false, caption = true,
   return (
     <div ref={root} className={className}>
       <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label={label}>
-        <rect width={W} height={H} rx={14} className="fill-turf" />
+        <rect width={W} height={H} className="fill-turf" />
         <CourtLines layout={layout} />
 
         {board.steps.slice(0, step + 1).map((s, i) => {
@@ -249,7 +255,7 @@ const CourtBoard = ({ board, layout = 'portrait', still = false, caption = true,
                 type="button"
                 onClick={() => setPinned(pinned === i ? null : i)}
                 aria-pressed={pinned === i}
-                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-[15px] leading-snug transition-colors ${
+                className={`flex w-full items-center gap-3 px-3 py-2.5 text-left text-[17px] leading-snug transition-colors ${
                   i === step ? 'bg-ball text-ink font-bold' : dark ? 'text-white/90 hover:bg-white/15' : 'text-neutral-600 hover:bg-neutral-100'
                 }`}
               >

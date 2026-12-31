@@ -7,7 +7,7 @@ import { getCityByName } from '../utils/cityData';
 import WeatherWidget from '../components/common/WeatherWidget';
 import SEOHead from '../components/common/SEOHead';
 import CourtCard from '../components/court/CourtCard';
-import { TYPE_NAME } from '../components/court/CourtStrip';
+import { TYPE_NAME } from '../components/court/courtTypes';
 import CourtStatusNotice from '../components/court/CourtStatusNotice';
 import { reportUrl } from '../config/community';
 import CourtReviews from '../components/court/CourtReviews';

@@ -1,247 +1,89 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import type { SearchEntry } from '../../data/searchFilter';
-import { searchEntries } from '../../data/searchFilter';
+import { searchEntries, type SearchEntry } from '../../data/searchFilter';
 
-type SearchResult = SearchEntry;
-
-interface SearchBarProps {
-  variant?: 'header' | 'hero';
-  onClose?: () => void;
-}
-
-const SearchBar: React.FC<SearchBarProps> = ({ variant = 'header', onClose }) => {
+/** 全站搜尋。索引很大，第一次點進來才載入 */
+const SearchBar = ({ onClose }: { onClose?: () => void }) => {
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState<SearchResult[]>([]);
-  const [isOpen, setIsOpen] = useState(false);
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [open, setOpen] = useState(false);
+  const [at, setAt] = useState(0);
   const [index, setIndex] = useState<SearchEntry[] | null>(null);
-  const loadingRef = useRef(false);
+  const loading = useRef(false);
+  const root = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const id = useId();
   const navigate = useNavigate();
-  const searchRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
 
-  // 首次聚焦／輸入才動態載入完整索引（球場+選手+技巧+文章+術語），
-  // 讓大型資料檔 code-split，不打進每頁初始 bundle
-  const ensureIndex = useCallback(() => {
-    if (index || loadingRef.current) return;
-    loadingRef.current = true;
+  const load = useCallback(() => {
+    if (index || loading.current) return;
+    loading.current = true;
     import('../../data/searchIndex')
-      .then(m => m.buildSearchIndex())
+      .then((x) => x.buildSearchIndex())
       .then(setIndex)
-      .catch(() => { loadingRef.current = false; });
+      .catch(() => { loading.current = false; });
   }, [index]);
 
-  // 搜尋邏輯（索引就緒後即時過濾；索引載入中會在 index 到位後自動重跑）
-  useEffect(() => {
-    if (query.trim().length < 1) {
-      setResults([]);
-      setIsOpen(false);
-      return;
-    }
-    ensureIndex();
-    if (!index) return;
-    const filtered = searchEntries(index, query);
-    setResults(filtered);
-    setIsOpen(filtered.length > 0);
-    setSelectedIndex(0);
-  }, [query, index, ensureIndex]);
+  const q = query.trim();
+  const results = q && index ? searchEntries(index, q) : [];
+  const show = open && !!q && !!index;
 
-  // 點擊外部關閉
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    const away = (e: MouseEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener('mousedown', away);
+    return () => document.removeEventListener('mousedown', away);
   }, []);
 
-  // 鍵盤導航
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (!isOpen || results.length === 0) return;
+  useEffect(() => { list.current?.children[at]?.scrollIntoView({ block: 'nearest' }); }, [at]);
 
-    switch (e.key) {
-      case 'ArrowDown':
-        e.preventDefault();
-        setSelectedIndex(prev => (prev + 1) % results.length);
-        break;
-      case 'ArrowUp':
-        e.preventDefault();
-        setSelectedIndex(prev => (prev - 1 + results.length) % results.length);
-        break;
-      case 'Enter':
-        e.preventDefault();
-        if (results[selectedIndex]) {
-          handleSelect(results[selectedIndex]);
-        }
-        break;
-      case 'Escape':
-        setIsOpen(false);
-        inputRef.current?.blur();
-        break;
-    }
-  };
-
-  const handleSelect = (result: SearchResult) => {
-    navigate(result.path);
+  const pick = (r: SearchEntry) => {
+    navigate(r.path);
     setQuery('');
-    setIsOpen(false);
+    setOpen(false);
     onClose?.();
   };
 
-  const getCategoryColor = (category: string) => {
-    const colors = {
-      '球場': 'bg-purple-100 text-purple-700',
-      '學習': 'bg-blue-100 text-blue-700',
-      '裝備': 'bg-orange-100 text-orange-700',
-      '工具': 'bg-green-100 text-green-700',
-      '資源': 'bg-pink-100 text-pink-700',
-      '幫助': 'bg-gray-100 text-gray-700',
-      '選手': 'bg-rose-100 text-rose-700',
-      '技巧': 'bg-cyan-100 text-cyan-700',
-      '文章': 'bg-amber-100 text-amber-700',
-      '術語': 'bg-teal-100 text-teal-700',
-      '賽事': 'bg-indigo-100 text-indigo-700',
-    };
-    return colors[category as keyof typeof colors] || 'bg-gray-100 text-gray-700';
+  const key = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    // 注音選字時的 Enter、方向鍵不算
+    if (e.nativeEvent.isComposing) return;
+    if (e.key === 'Escape') { setOpen(false); e.currentTarget.blur(); return; }
+    if (!show || !results.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      setAt((i) => (i + (e.key === 'ArrowDown' ? 1 : results.length - 1)) % results.length);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (results[at]) pick(results[at]);
+    }
   };
 
-  if (variant === 'hero') {
-    return (
-      <div ref={searchRef} className="relative w-full max-w-2xl">
-        <div className="relative">
-          <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
-            <svg className="h-6 w-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-          </div>
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={handleKeyDown}
-            onFocus={() => { ensureIndex(); if (query.length >= 1) setIsOpen(true); }}
-            placeholder="搜尋球場、規則、裝備..."
-            className="w-full pl-14 pr-5 py-5 text-lg bg-white/95 backdrop-blur-sm border-2 border-gray-200 rounded-2xl focus:border-primary-500 focus:ring-4 focus:ring-primary-200 transition-all outline-none shadow-xl"
-          />
-          {query && (
-            <button
-              onClick={() => {
-                setQuery('');
-                setIsOpen(false);
-              }}
-              className="absolute inset-y-0 right-0 pr-5 flex items-center text-gray-400 hover:text-gray-600"
-            >
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          )}
-        </div>
-
-        {/* 搜尋結果 */}
-        {isOpen && results.length > 0 && (
-          <div className="absolute top-full mt-3 w-full bg-white/98 backdrop-blur-xl rounded-2xl shadow-2xl border border-gray-200 overflow-hidden z-50 max-h-96 overflow-y-auto">
-            {results.map((result, index) => (
-              <button
-                key={result.path}
-                onClick={() => handleSelect(result)}
-                className={`w-full text-left px-6 py-4 border-b border-gray-100 last:border-b-0 transition-all ${
-                  index === selectedIndex
-                    ? 'bg-primary-50'
-                    : 'hover:bg-gray-50'
-                }`}
-              >
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <div className="flex items-center space-x-2 mb-1">
-                      <span className={`text-xs font-semibold px-2 py-1 rounded-lg ${getCategoryColor(result.category)}`}>
-                        {result.category}
-                      </span>
-                      <h4 className="font-bold text-gray-900">{result.title}</h4>
-                    </div>
-                    <p className="text-sm text-gray-600">{result.description}</p>
-                  </div>
-                  <svg className="w-5 h-5 text-gray-400 flex-shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </div>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-    );
-  }
-
-  // Header variant
   return (
-    <div ref={searchRef} className="relative">
-      <div className="relative">
-        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <svg className="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </div>
-        <input
-          ref={inputRef}
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={handleKeyDown}
-          onFocus={() => { ensureIndex(); if (query.length >= 1) setIsOpen(true); }}
-          placeholder="搜尋..."
-          className="w-48 pl-9 pr-3 py-2 text-sm bg-white border border-gray-200 rounded-lg focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-all outline-none"
-        />
-        {query && (
-          <button
-            onClick={() => {
-              setQuery('');
-              setIsOpen(false);
-            }}
-            className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600"
-          >
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        )}
-      </div>
-
-      {/* 搜尋結果 */}
-      {isOpen && results.length > 0 && (
-        <div className="absolute top-full right-0 mt-2 w-80 bg-white rounded-xl shadow-2xl border border-gray-200 overflow-hidden z-50 max-h-96 overflow-y-auto">
-          {results.map((result, index) => (
-            <button
-              key={result.path}
-              onClick={() => handleSelect(result)}
-              className={`w-full text-left px-4 py-3 border-b border-gray-100 last:border-b-0 transition-all ${
-                index === selectedIndex
-                  ? 'bg-primary-50'
-                  : 'hover:bg-gray-50'
-              }`}
-            >
-              <div className="flex items-start justify-between">
-                <div className="flex-1">
-                  <div className="flex items-center space-x-2 mb-1">
-                    <span className={`text-xs font-semibold px-2 py-0.5 rounded ${getCategoryColor(result.category)}`}>
-                      {result.category}
-                    </span>
-                    <h4 className="font-bold text-sm text-gray-900">{result.title}</h4>
-                  </div>
-                  <p className="text-xs text-gray-600">{result.description}</p>
-                </div>
-                <svg className="w-4 h-4 text-gray-400 flex-shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-            </button>
+    <div ref={root} className="relative text-ink">
+      <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" aria-hidden><circle cx={10.5} cy={10.5} r={6.5} /><path d="M15.5 15.5L21 21" /></svg>
+      <input
+        type="search"
+        role="combobox"
+        aria-label="搜尋全站"
+        aria-expanded={show}
+        aria-controls={id}
+        aria-activedescendant={show && results.length ? `${id}-${at}` : undefined}
+        autoComplete="off"
+        value={query}
+        onChange={(e) => { setQuery(e.target.value); setAt(0); setOpen(true); load(); }}
+        onFocus={() => { load(); setOpen(true); }}
+        onKeyDown={key}
+        placeholder="找球場、技巧、選手"
+        className="h-11 w-full rounded-full border-2 border-white bg-white pl-11 pr-4 text-[15px] placeholder:text-neutral-600 focus:border-ink focus:outline-none sm:w-52 [&::-webkit-search-cancel-button]:hidden"
+      />
+      {show && (
+        <ul ref={list} id={id} role="listbox" aria-label="搜尋結果" className="absolute right-0 top-full z-50 mt-2 max-h-[min(460px,60vh)] w-full overflow-y-auto border-[3px] border-ink bg-white sm:w-[400px]">
+          {results.map((r, i) => (
+            <li key={r.path + r.title} id={`${id}-${i}`} role="option" aria-selected={i === at} onMouseEnter={() => setAt(i)} onClick={() => pick(r)} className={`flex cursor-pointer items-start justify-between gap-3 border-b border-neutral-300 px-4 py-3 last:border-b-0 ${i === at ? 'bg-ball' : ''}`}>
+              <span className="min-w-0"><b className="block text-[17px] leading-snug">{r.title}</b><span className="line-clamp-1 text-[15px]">{r.description}</span></span>
+              <span className="flex-none text-[15px] font-bold">{r.category}</span>
+            </li>
           ))}
-        </div>
+          {!results.length && <li className="px-4 py-4 text-[17px]">找不到「{q}」，換個詞試試，例如縣市或技巧名稱。</li>}
+        </ul>
       )}
     </div>
   );

@@ -1,182 +1,161 @@
 import { useMemo, useState } from 'react';
 import PageHero from '../../components/layout/PageHero';
 import SEOHead from '../../components/common/SEOHead';
+import { roundRobin, singleElimination, type Slot } from '../../utils/brackets';
 
-type Format = 'single' | 'double' | 'round-robin';
+type Format = 'single' | 'round-robin';
 
-const nextPowerOf2 = (n: number) => {
-  let p = 1;
-  while (p < n) p *= 2;
-  return p;
-};
+const H2 = 'font-round text-[32px] leading-tight md:text-[44px]';
+const roundName = (games: number) => (games === 1 ? '決賽' : games === 2 ? '準決賽' : `${games * 2} 強`);
 
-interface BracketMatch {
-  round: number;
-  matchIndex: number;
-  p1: string;
-  p2: string;
-}
-
-function generateSingleElim(names: string[]): BracketMatch[][] {
-  const size = nextPowerOf2(names.length);
-  const filled = [...names];
-  while (filled.length < size) filled.push('BYE');
-
-  const rounds: BracketMatch[][] = [];
-  const firstRound: BracketMatch[] = [];
-  for (let i = 0; i < size; i += 2) {
-    firstRound.push({ round: 1, matchIndex: i / 2, p1: filled[i], p2: filled[i + 1] });
-  }
-  rounds.push(firstRound);
-
-  let currentSize = size / 2;
-  let roundNum = 2;
-  while (currentSize >= 1) {
-    const matches: BracketMatch[] = [];
-    for (let i = 0; i < currentSize; i++) {
-      matches.push({ round: roundNum, matchIndex: i, p1: '—', p2: '—' });
-    }
-    rounds.push(matches);
-    currentSize /= 2;
-    roundNum++;
-  }
-  return rounds;
-}
-
-function generateRoundRobin(names: string[]): { round: number; matches: { p1: string; p2: string }[] }[] {
-  const players = [...names];
-  if (players.length % 2 !== 0) players.push('BYE');
-  const n = players.length;
-  const totalRounds = n - 1;
-  const rounds: { round: number; matches: { p1: string; p2: string }[] }[] = [];
-
-  const arr = [...players];
-  for (let r = 0; r < totalRounds; r++) {
-    const matches: { p1: string; p2: string }[] = [];
-    for (let i = 0; i < n / 2; i++) {
-      const a = arr[i];
-      const b = arr[n - 1 - i];
-      if (a !== 'BYE' && b !== 'BYE') matches.push({ p1: a, p2: b });
-    }
-    rounds.push({ round: r + 1, matches });
-    // Rotate: 第一位固定，其他往右輪轉
-    const fixed = arr[0];
-    const rotated = [arr[n - 1], ...arr.slice(1, n - 1)];
-    arr.splice(0, arr.length, fixed, ...rotated);
-  }
-  return rounds;
-}
+const Trophy = ({ on }: { on: boolean }) => (
+  <svg viewBox="0 0 64 64" className="h-16 w-16" aria-hidden>
+    <g fill={on ? '#E4F03F' : '#fff'} stroke="#10263D" strokeWidth={4} strokeLinejoin="round">
+      <path d="M16 14H6c0 12 5 18 13 19M48 14h10c0 12-5 18-13 19" fill="none" />
+      <path d="M15 8h34v16c0 12-7 19-17 19s-17-7-17-19z" /><path d="M32 43v9M20 56h24" strokeLinecap="round" />
+    </g>
+  </svg>
+);
 
 const BracketGenerator = () => {
   const [format, setFormat] = useState<Format>('single');
-  const [playerInput, setPlayerInput] = useState(
-    '林俊傑\n周杰倫\n張學友\n蔡依林\n五月天\n伍佰\n張惠妹\n鄧紫棋'
+  const [input, setInput] = useState('阿哲\n小美\n大頭\nVivi\n阿宏\nKen\n小安\nLeo');
+  const [winners, setWinners] = useState<Record<string, 0 | 1>>({});
+
+  const players = useMemo(() => input.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 32), [input]);
+  const rounds = useMemo(() => singleElimination(players, winners), [players, winners]);
+  const robin = useMemo(() => roundRobin(players.length), [players.length]);
+
+  const setNames = (s: string) => { setInput(s); setWinners({}); };
+  const draw = () => {
+    const p = [...players];
+    for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+    setNames(p.join('\n'));
+  };
+  const win = (key: string, side: 0 | 1) => setWinners((w) => {
+    const n = { ...w };
+    if (n[key] === side) delete n[key]; else n[key] = side;
+    return n;
+  });
+
+  const last = rounds[rounds.length - 1]?.[0];
+  const champion = last?.winner === undefined ? undefined : last.winner === 0 ? last.a : last.b;
+  const wins = players.map(() => 0);
+  robin.forEach((games, r) => games.forEach((g, i) => { const w = winners[`${r}-${i}`]; if (w !== undefined) wins[g[w]]++; }));
+  const table = players.map((n, i) => ({ n, w: wins[i], i })).sort((a, b) => b.w - a.w || a.i - b.i);
+  const total = robin.reduce((s, g) => s + g.length, 0);
+
+  const slot = (v: Slot, on: boolean, lost: boolean, ready: boolean, press: () => void) => (
+    <button type="button" disabled={!ready} aria-pressed={on} onClick={press} className={`block h-11 w-full truncate px-3 text-left text-[17px] ${on ? 'bg-ball font-bold' : lost ? 'text-neutral-600 line-through' : ready ? 'font-bold hover:bg-kitchen-light' : v ? 'font-bold' : 'text-neutral-600'}`}>
+      {v === null ? '輪空' : v ?? '等上一輪'}
+    </button>
   );
-
-  const players = useMemo(
-    () => playerInput.split('\n').map(s => s.trim()).filter(Boolean),
-    [playerInput]
-  );
-
-  const singleElim = useMemo(() => format === 'single' ? generateSingleElim(players) : [], [players, format]);
-  const roundRobin = useMemo(() => format === 'round-robin' ? generateRoundRobin(players) : [], [players, format]);
-
-  const handlePrint = () => window.print();
 
   return (
     <>
       <SEOHead page="tool-bracket" />
-      <div className="min-h-screen bg-white">
-        <div className="print:hidden">
-<PageHero title="比賽籤表產生器" lead="輸入名單，單淘汰或循環賽籤表就排好，可以直接列印。" />
-<div className="h-8 md:h-10" />
-</div>
-
-        <div className="container mx-auto px-4 max-w-5xl pb-20">
-          <div className="bg-white rounded-2xl border border-neutral-100 p-6 mb-6 print:hidden">
-            <div className="grid md:grid-cols-2 gap-5">
-              <div>
-                <label className="text-sm font-semibold text-neutral-700 block mb-2">賽制</label>
-                <div className="flex gap-2">
-                  {([{ k: 'single', l: '單淘汰' }, { k: 'round-robin', l: '循環賽' }] as const).map(opt => (
-                    <button
-                      key={opt.k}
-                      onClick={() => setFormat(opt.k as Format)}
-                      className={`flex-1 px-4 py-2 rounded-xl font-semibold text-sm ${
-                        format === opt.k ? 'bg-neutral-900 text-white' : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
-                      }`}
-                    >
-                      {opt.l}
-                    </button>
-                  ))}
-                </div>
-                <button
-                  onClick={handlePrint}
-                  className="mt-4 w-full bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl hover:bg-emerald-600"
-                >
-                  🖨️ 列印籤表
-                </button>
-              </div>
-              <div>
-                <label className="text-sm font-semibold text-neutral-700 block mb-2">參賽者名單（每行一位）</label>
-                <textarea
-                  value={playerInput}
-                  onChange={e => setPlayerInput(e.target.value)}
-                  rows={8}
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:border-emerald-400 outline-none font-mono text-sm"
-                />
-                <div className="text-xs text-neutral-500 mt-1">共 {players.length} 位</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Single Elimination Display */}
-          {format === 'single' && (
-            <div className="bg-white rounded-2xl border border-neutral-100 p-5 md:p-8 overflow-x-auto">
-              <h2 className="text-xl font-bold text-neutral-900 mb-5">單淘汰籤表 · {players.length} 位</h2>
-              <div className="flex gap-6 min-w-max pb-4">
-                {singleElim.map((round, ri) => (
-                  <div key={ri} className="flex flex-col justify-around gap-3 min-w-[180px]">
-                    <div className="text-xs font-bold text-neutral-500 uppercase tracking-wider mb-1">
-                      {ri === singleElim.length - 1 ? '冠軍' : ri === singleElim.length - 2 ? '決賽' : ri === singleElim.length - 3 ? '準決賽' : `第 ${ri + 1} 輪`}
-                    </div>
-                    {round.map((m, mi) => (
-                      <div key={mi} className="bg-gradient-to-r from-emerald-50 to-transparent rounded-xl p-3 border border-emerald-100">
-                        <div className={`text-sm font-semibold ${m.p1 === 'BYE' ? 'text-neutral-400' : 'text-neutral-900'}`}>{m.p1}</div>
-                        <div className="h-px bg-neutral-200 my-1" />
-                        <div className={`text-sm font-semibold ${m.p2 === 'BYE' ? 'text-neutral-400' : 'text-neutral-900'}`}>{m.p2}</div>
-                      </div>
-                    ))}
-                  </div>
+      <div className="print:hidden">
+        <PageHero title="比賽籤表產生器" lead="輸入名單，單淘汰或循環賽籤表就排好，可以直接列印。" />
+        <section className="bg-kitchen-light">
+          <div className="container mx-auto grid max-w-6xl gap-6 px-4 py-8 md:grid-cols-[1fr_1.2fr] md:gap-12">
+            <div>
+              <b className="block">怎麼比</b>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                {([['single', '單淘汰', '輸一場就結束'], ['round-robin', '循環賽', '每個人都碰一次']] as const).map(([k, l, s]) => (
+                  <button key={k} type="button" aria-pressed={format === k} onClick={() => { setFormat(k); setWinners({}); }} className={`p-4 text-left ${format === k ? 'bg-ink text-white' : 'bg-white hover:bg-ball'}`}>
+                    <b className="block font-round text-2xl">{l}</b>{s}
+                  </button>
                 ))}
               </div>
-            </div>
-          )}
-
-          {/* Round Robin Display */}
-          {format === 'round-robin' && (
-            <div className="space-y-4">
-              {roundRobin.map(r => (
-                <div key={r.round} className="bg-white rounded-2xl border border-neutral-100 p-5 print:break-inside-avoid">
-                  <h2 className="text-lg font-bold text-neutral-900 mb-3">第 {r.round} 輪</h2>
-                  <div className="grid md:grid-cols-2 gap-2">
-                    {r.matches.map((m, mi) => (
-                      <div key={mi} className="bg-neutral-50 rounded-xl p-3 flex items-center justify-center gap-3">
-                        <div className="font-semibold text-neutral-900">{m.p1}</div>
-                        <div className="text-neutral-400 font-bold">VS</div>
-                        <div className="font-semibold text-neutral-900">{m.p2}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-              <div className="text-sm text-neutral-500 bg-blue-50 border border-blue-200 rounded-xl p-4">
-                循環賽共 {roundRobin.length} 輪、總場次 {roundRobin.reduce((s, r) => s + r.matches.length, 0)} 場。每人對戰每個對手各一次。
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button type="button" onClick={draw} className="h-12 rounded-full bg-ball px-6 text-[17px] font-bold hover:bg-ball-dark">重新抽籤</button>
+                <button type="button" onClick={() => window.print()} className="h-12 rounded-full bg-white px-6 text-[17px] font-bold hover:bg-ink hover:text-white">列印</button>
               </div>
             </div>
-          )}
-        </div>
+            <label className="block">
+              <b>名單，一行一位，現在 {players.length} 位，最多 32 位</b>
+              <textarea value={input} onChange={(e) => setNames(e.target.value)} rows={6} className="mt-2 block w-full rounded-[20px] border-2 border-ink bg-white px-5 py-3 text-[17px] leading-relaxed" />
+            </label>
+          </div>
+        </section>
       </div>
+
+      <section className="container mx-auto max-w-6xl px-4 py-14 md:py-20 print:py-0">
+        {players.length < 2 ? <p className="text-[19px]">先填兩個人以上。</p> : format === 'single' ? (
+          <>
+            <h2 className={H2}>{players.length} 人單淘汰</h2>
+            <p className="mt-2 text-[17px] print:hidden">點贏的人，就會晉級到下一輪。</p>
+            <div className="-mx-4 mt-6 overflow-x-auto px-4 pb-4">
+              <div className="flex min-w-max">
+                {rounds.map((games, r) => (
+                  <div key={r} className="flex w-[196px] flex-col">
+                    <h3 className="mr-7 border-b-[3px] border-ink pb-2 font-round text-xl">{roundName(games.length)}</h3>
+                    {games.map((m, i) => {
+                      const ready = !!m.a && !!m.b;
+                      return (
+                        <div key={i} className="relative flex flex-1 items-center py-2">
+                          <div className="w-[168px] divide-y-2 divide-ink border-2 border-ink bg-white">
+                            {slot(m.a, m.winner === 0, m.winner === 1, ready, () => win(`${r}-${i}`, 0))}
+                            {slot(m.b, m.winner === 1, m.winner === 0 && m.b !== null, ready, () => win(`${r}-${i}`, 1))}
+                          </div>
+                          {games.length > 1 && <i aria-hidden className={`absolute left-[168px] h-1/2 w-[14px] border-r-2 border-ink ${i % 2 ? 'bottom-1/2 border-b-2' : 'top-1/2 border-t-2'}`} />}
+                          {(games.length === 1 || i % 2 === 0) && <i aria-hidden className={`absolute h-0 border-t-2 border-ink ${games.length === 1 ? 'left-[168px] top-1/2 w-[28px]' : 'bottom-0 left-[182px] w-[14px]'}`} />}
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
+                <div className="flex w-[150px] flex-col">
+                  <h3 className="border-b-[3px] border-ink pb-2 font-round text-xl">冠軍</h3>
+                  <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center" aria-live="polite">
+                    <Trophy on={!!champion} />
+                    <b className="font-round text-2xl">{champion ?? '還沒產生'}</b>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : (
+          <div className="grid gap-12 md:grid-cols-[1.5fr_1fr]">
+            <div>
+              <h2 className={H2}>{players.length} 人循環賽</h2>
+              <p className="mt-2 text-[17px]">{robin.length} 輪，{total} 場。<span className="print:hidden">點贏的人，右邊的排名會跟著變。</span></p>
+              <ol className="mt-6 border-t-[3px] border-ink">
+                {robin.map((games, r) => (
+                  <li key={r} className="grid gap-3 border-b border-neutral-300 py-4 md:grid-cols-[86px_1fr] print:break-inside-avoid">
+                    <b className="font-round text-xl">第 {r + 1} 輪</b>
+                    <div className="grid gap-2">
+                      {games.map((g, i) => {
+                        const w = winners[`${r}-${i}`];
+                        return (
+                          <div key={i} className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+                            {([0, 1] as const).map((s) => (
+                              <button key={s} type="button" aria-pressed={w === s} onClick={() => win(`${r}-${i}`, s)} className={`h-11 truncate px-3 text-[17px] font-bold ${s ? 'order-3 text-left' : 'text-right'} ${w === s ? 'bg-ball' : 'bg-neutral-100 hover:bg-kitchen-light'}`}>{players[g[s]]}</button>
+                            ))}
+                            <span className="order-2">對</span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="print:hidden">
+              <h2 className="font-round text-[28px] leading-tight">目前排名</h2>
+              <ol className="mt-4 border-t-[3px] border-ink">
+                {table.map((p) => (
+                  <li key={p.i} className="border-b border-neutral-300 py-3">
+                    <span className="flex justify-between gap-3 text-[17px]"><b className="truncate">{p.n}</b><span className="flex-none">{p.w} 勝</span></span>
+                    <i aria-hidden className="mt-1.5 block h-3 bg-turf transition-[width]" style={{ width: `${(p.w / Math.max(1, players.length - 1)) * 100}%` }} />
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-3">同勝場時，先看兩人對戰，再看得失分差。</p>
+            </div>
+          </div>
+        )}
+      </section>
     </>
   );
 };

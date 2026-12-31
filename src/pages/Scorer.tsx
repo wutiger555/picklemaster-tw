@@ -1,364 +1,169 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePageTitle } from '../hooks/usePageTitle';
 import SEOHead from '../components/common/SEOHead';
 
-type ServingSide = 'team1' | 'team2';
+type Team = 0 | 1;
+/** 站在自己場內面向球網時的左右 */
+type Box = 'right' | 'left';
 
-interface GameState {
-  team1Score: number;
-  team2Score: number;
-  servingSide: ServingSide;
+interface Play {
+  score: [number, number];
+  serving: Team;
   server: 1 | 2;
-  targetScore: number;
-  isDoubles: boolean;
+  box: Box;
 }
+
+// 雙打開局由第二發球員開始（0-0-2），這是官方規則：先發球的一方少一次機會
+const start = (doubles: boolean): Play => ({ score: [0, 0], serving: 0, server: doubles ? 2 : 1, box: 'right' });
+const flip = (b: Box): Box => (b === 'right' ? 'left' : 'right');
+
+/** 誰贏這一球：發球方得分並換邊，接球方則換發球 */
+function rally(p: Play, won: Team, doubles: boolean): Play {
+  if (won === p.serving) {
+    const score: [number, number] = [...p.score];
+    score[won]++;
+    return { ...p, score, box: flip(p.box) };
+  }
+  if (doubles && p.server === 1) return { ...p, server: 2, box: flip(p.box) };
+  return { ...p, serving: won, server: 1, box: doubles || p.score[won] % 2 === 0 ? 'right' : 'left' };
+}
+
+function winnerOf(p: Play, target: number): Team | null {
+  const [a, b] = p.score;
+  if (Math.max(a, b) < target || Math.abs(a - b) < 2) return null;
+  return a > b ? 0 : 1;
+}
+
+const ctrl = 'inline-flex h-12 items-center justify-center rounded-full bg-white px-4 text-[17px] font-bold text-ink hover:bg-ball disabled:opacity-40 disabled:hover:bg-white';
 
 const Scorer = () => {
   usePageTitle('匹克球計分器');
+  const [doubles, setDoubles] = useState(true);
+  const [target, setTarget] = useState(11);
+  const [names, setNames] = useState<[string, string]>(['綠隊', '藍隊']);
+  const [history, setHistory] = useState<Play[]>([start(true)]);
+  const [settings, setSettings] = useState(false);
+  const [full, setFull] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
 
-  const [gameState, setGameState] = useState<GameState>({
-    team1Score: 0,
-    team2Score: 0,
-    servingSide: 'team1',
-    server: 1,
-    targetScore: 11,
-    isDoubles: true,
-  });
+  const now = history[history.length - 1];
+  const winner = winnerOf(now, target);
+  const call = doubles
+    ? `${now.score[now.serving]}-${now.score[now.serving ? 0 : 1]}-${now.server}`
+    : `${now.score[now.serving]}-${now.score[now.serving ? 0 : 1]}`;
 
-  const [showSettings, setShowSettings] = useState(false);
-  const [orientation, setOrientation] = useState<'portrait' | 'landscape'>('portrait');
+  const tap = (t: Team) => {
+    if (winner !== null) return;
+    navigator.vibrate?.(t === now.serving ? 50 : [40, 40, 40]);
+    setHistory((h) => [...h, rally(h[h.length - 1], t, doubles)]);
+  };
+  const undo = useCallback(() => setHistory((h) => (h.length > 1 ? h.slice(0, -1) : h)), []);
+  const reset = (d = doubles) => setHistory([start(d)]);
 
-  // 檢測螢幕方向
   useEffect(() => {
-    const handleOrientationChange = () => {
-      setOrientation(window.innerWidth > window.innerHeight ? 'landscape' : 'portrait');
-    };
-    handleOrientationChange();
-    window.addEventListener('resize', handleOrientationChange);
-    return () => window.removeEventListener('resize', handleOrientationChange);
-  }, []);
+    if (settings) dialog.current?.showModal(); else dialog.current?.close();
+  }, [settings]);
 
-  // 觸覺反饋
-  const vibrate = (pattern: number | number[]) => {
-    if ('vibrate' in navigator) {
-      navigator.vibrate(pattern);
-    }
-  };
+  // 放大時不讓後面的頁面跟著捲
+  useEffect(() => {
+    if (!full) return;
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setFull(false); };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', esc);
+    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', esc); };
+  }, [full]);
 
-  // 檢查是否獲勝
-  const checkWin = (score: number, opponentScore: number) => {
-    return score >= gameState.targetScore && score - opponentScore >= 2;
-  };
-
-  // 加分
-  const addScore = (team: 'team1' | 'team2') => {
-    if (gameState.servingSide !== team) return;
-    vibrate(50);
-
-    setGameState(prev => {
-      const newState = { ...prev };
-      if (team === 'team1') {
-        newState.team1Score += 1;
-        if (checkWin(newState.team1Score, newState.team2Score)) {
-          vibrate([100, 50, 100]);
-          setTimeout(() => {
-            if (confirm('Team 1 獲勝！開始新局？')) {
-              resetGame();
-            }
-          }, 300);
-        }
-      } else {
-        newState.team2Score += 1;
-        if (checkWin(newState.team2Score, newState.team1Score)) {
-          vibrate([100, 50, 100]);
-          setTimeout(() => {
-            if (confirm('Team 2 獲勝！開始新局？')) {
-              resetGame();
-            }
-          }, 300);
-        }
-      }
-      return newState;
-    });
-  };
-
-  // 換發球
-  const switchServe = () => {
-    vibrate([50, 50]);
-    setGameState(prev => {
-      const newState = { ...prev };
-      if (prev.isDoubles) {
-        if (prev.server === 1) {
-          newState.server = 2;
-        } else {
-          newState.servingSide = prev.servingSide === 'team1' ? 'team2' : 'team1';
-          newState.server = 1;
-        }
-      } else {
-        newState.servingSide = prev.servingSide === 'team1' ? 'team2' : 'team1';
-      }
-      return newState;
-    });
-  };
-
-  // 重置
-  const resetGame = () => {
-    setGameState(prev => ({
-      ...prev,
-      team1Score: 0,
-      team2Score: 0,
-      servingSide: 'team1',
-      server: 1,
-    }));
-  };
-
-  // 橫屏佈局
-  const LandscapeLayout = () => (
-    <div className="flex h-screen w-screen bg-gradient-to-br from-neutral-900 to-neutral-800">
-      {/* Team 1 */}
+  const half = (t: Team) => {
+    const serving = now.serving === t && winner === null;
+    // 直的：上半場面朝下，右手邊在畫面左側；橫的：左半場面朝右，右手邊在下方
+    const near = (now.box === 'right') === (t === 1);
+    const ball = near ? 'left-[75%] top-[16%] landscape:top-[25%]' : 'left-[25%] top-[16%] landscape:top-[75%]';
+    const side = t === 0 ? 'landscape:left-[14%]' : 'top-[84%] landscape:left-[86%]';
+    return (
       <button
-        onClick={() => addScore('team1')}
-        disabled={gameState.servingSide !== 'team1'}
-        className={`flex-1 flex flex-col items-center justify-center transition-all duration-300 ${gameState.servingSide === 'team1'
-            ? 'bg-gradient-to-br from-emerald-600 to-emerald-700'
-            : 'bg-neutral-800/50 opacity-50'
-          }`}
+        type="button"
+        onClick={() => tap(t)}
+        disabled={winner !== null}
+        aria-label={`${names[t]} ${now.score[t]} 分${serving ? '，發球中' : ''}。這球${names[t]}贏就按這裡`}
+        className={`relative min-h-0 flex-1 text-white focus-visible:z-10 ${t === 0 ? 'bg-turf' : 'bg-deck'}`}
       >
-        <div className="text-white/80 text-2xl font-bold mb-4">TEAM 1</div>
-        {gameState.servingSide === 'team1' && (
-          <div className="mb-6 flex items-center gap-2 bg-white/20 px-6 py-3 rounded-full">
-            <div className="w-3 h-3 bg-white rounded-full animate-pulse" />
-            <span className="text-white text-xl font-bold">
-              發球 {gameState.isDoubles && `· ${gameState.server}`}
-            </span>
-          </div>
-        )}
-        <div className="text-white text-[20rem] font-black leading-none font-mono">
-          {gameState.team1Score}
-        </div>
+        {/* 半面球場：底線、邊線、中線、廚房 */}
+        <span aria-hidden className={`absolute border-white ${t === 0 ? 'inset-x-3 bottom-0 top-3 border-x-4 border-t-4 landscape:inset-y-3 landscape:left-3 landscape:right-0 landscape:border-y-4 landscape:border-l-4 landscape:border-r-0' : 'inset-x-3 bottom-3 top-0 border-x-4 border-b-4 landscape:inset-y-3 landscape:left-0 landscape:right-3 landscape:border-y-4 landscape:border-l-0 landscape:border-r-4'}`}>
+          <i className="absolute left-1/2 top-0 h-full w-1 -translate-x-1/2 bg-white landscape:left-0 landscape:top-1/2 landscape:h-1 landscape:w-full landscape:-translate-y-1/2 landscape:translate-x-0" />
+          <i className={`absolute bg-kitchen ${t === 0 ? 'inset-x-0 bottom-0 h-[16%] border-t-4 border-white landscape:inset-y-0 landscape:left-auto landscape:right-0 landscape:h-auto landscape:w-[16%] landscape:border-l-4 landscape:border-t-0' : 'inset-x-0 top-0 h-[16%] border-b-4 border-white landscape:inset-y-0 landscape:left-0 landscape:right-auto landscape:h-auto landscape:w-[16%] landscape:border-b-0 landscape:border-r-4'}`} />
+        </span>
+        <span className={`absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center px-5 ${t === 0 ? 'bg-turf' : 'bg-deck'}`}>
+          <b className="max-w-[9em] truncate font-round text-[22px] leading-tight md:text-[32px]">{names[t]}</b>
+          <span className="font-round text-[min(24vh,44vw)] leading-[0.95] tabular-nums landscape:text-[min(44vh,24vw)]">{now.score[t]}</span>
+          <span className="h-6 text-[17px] font-bold">{serving ? (doubles ? `第 ${now.server} 發球員` : '發球') : ''}</span>
+        </span>
+        {serving && <i aria-hidden className={`absolute h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-ink bg-ball md:h-12 md:w-12 ${ball} ${side}`} />}
       </button>
-
-      {/* 中間控制 */}
-      <div className="w-32 flex flex-col items-center justify-between py-8 bg-black/90">
-        <div className="text-white/60 text-sm">目標 {gameState.targetScore}</div>
-
-        <div className="flex flex-col gap-4">
-          <button
-            onClick={switchServe}
-            className="w-20 h-20 bg-yellow-500 hover:bg-yellow-600 rounded-2xl text-white font-black text-3xl transition-all active:scale-95 shadow-lg"
-          >
-            ⇅
-          </button>
-          <button
-            onClick={() => setShowSettings(true)}
-            className="w-20 h-20 bg-white/10 hover:bg-white/20 rounded-2xl text-white text-2xl transition-all active:scale-95"
-          >
-            ⚙️
-          </button>
-          <button
-            onClick={resetGame}
-            className="w-20 h-20 bg-red-600 hover:bg-red-700 rounded-2xl text-white text-2xl transition-all active:scale-95 shadow-lg"
-          >
-            ↻
-          </button>
-        </div>
-
-        <div className="text-white/40 text-xs text-center">
-          {gameState.team1Score} - {gameState.team2Score}
-        </div>
-      </div>
-
-      {/* Team 2 */}
-      <button
-        onClick={() => addScore('team2')}
-        disabled={gameState.servingSide !== 'team2'}
-        className={`flex-1 flex flex-col items-center justify-center transition-all duration-300 ${gameState.servingSide === 'team2'
-            ? 'bg-gradient-to-br from-blue-600 to-blue-700'
-            : 'bg-neutral-800/50 opacity-50'
-          }`}
-      >
-        <div className="text-white/80 text-2xl font-bold mb-4">TEAM 2</div>
-        {gameState.servingSide === 'team2' && (
-          <div className="mb-6 flex items-center gap-2 bg-white/20 px-6 py-3 rounded-full">
-            <div className="w-3 h-3 bg-white rounded-full animate-pulse" />
-            <span className="text-white text-xl font-bold">
-              發球 {gameState.isDoubles && `· ${gameState.server}`}
-            </span>
-          </div>
-        )}
-        <div className="text-white text-[20rem] font-black leading-none font-mono">
-          {gameState.team2Score}
-        </div>
-      </button>
-    </div>
-  );
-
-  // 直屏佈局
-  const PortraitLayout = () => (
-    <div className="flex flex-col h-screen w-screen bg-gradient-to-br from-neutral-900 to-neutral-800">
-      {/* Team 1 */}
-      <button
-        onClick={() => addScore('team1')}
-        disabled={gameState.servingSide !== 'team1'}
-        className={`flex-1 flex flex-col items-center justify-center transition-all duration-300 ${gameState.servingSide === 'team1'
-            ? 'bg-gradient-to-br from-emerald-600 to-emerald-700'
-            : 'bg-neutral-800/50 opacity-50'
-          }`}
-      >
-        <div className="text-white/80 text-xl font-bold mb-2">TEAM 1</div>
-        {gameState.servingSide === 'team1' && (
-          <div className="mb-4 flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full">
-            <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
-            <span className="text-white text-sm font-bold">
-              發球 {gameState.isDoubles && `· ${gameState.server}`}
-            </span>
-          </div>
-        )}
-        <div className="text-white text-[10rem] font-black leading-none font-mono">
-          {gameState.team1Score}
-        </div>
-      </button>
-
-      {/* 中間控制 */}
-      <div className="h-24 flex items-center justify-between px-6 bg-black/90">
-        <div className="text-white/60 text-sm">
-          目標 {gameState.targetScore} · {gameState.team1Score}-{gameState.team2Score}
-        </div>
-
-        <div className="flex gap-3">
-          <button
-            onClick={switchServe}
-            className="w-16 h-16 bg-yellow-500 active:bg-yellow-600 rounded-xl text-white font-black text-2xl transition-all shadow-lg"
-          >
-            ⇅
-          </button>
-          <button
-            onClick={() => setShowSettings(true)}
-            className="w-16 h-16 bg-white/10 active:bg-white/20 rounded-xl text-white text-xl transition-all"
-          >
-            ⚙️
-          </button>
-          <button
-            onClick={resetGame}
-            className="w-16 h-16 bg-red-600 active:bg-red-700 rounded-xl text-white text-xl transition-all shadow-lg"
-          >
-            ↻
-          </button>
-        </div>
-      </div>
-
-      {/* Team 2 */}
-      <button
-        onClick={() => addScore('team2')}
-        disabled={gameState.servingSide !== 'team2'}
-        className={`flex-1 flex flex-col items-center justify-center transition-all duration-300 ${gameState.servingSide === 'team2'
-            ? 'bg-gradient-to-br from-blue-600 to-blue-700'
-            : 'bg-neutral-800/50 opacity-50'
-          }`}
-      >
-        <div className="text-white/80 text-xl font-bold mb-2">TEAM 2</div>
-        {gameState.servingSide === 'team2' && (
-          <div className="mb-4 flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full">
-            <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
-            <span className="text-white text-sm font-bold">
-              發球 {gameState.isDoubles && `· ${gameState.server}`}
-            </span>
-          </div>
-        )}
-        <div className="text-white text-[10rem] font-black leading-none font-mono">
-          {gameState.team2Score}
-        </div>
-      </button>
-    </div>
-  );
+    );
+  };
 
   return (
     <>
       <SEOHead page="scorer" />
-      {orientation === 'landscape' ? <LandscapeLayout /> : <PortraitLayout />}
+      <h1 className="sr-only">匹克球計分器</h1>
+      <div className={`flex flex-col landscape:flex-row ${full ? 'fixed inset-0 z-[70]' : 'relative h-[calc(100dvh-106px)] min-h-[560px] landscape:min-h-[360px]'}`}>
+        {half(0)}
+        <div className="z-10 flex flex-none items-center justify-between gap-2 bg-ink px-3 py-3 text-white landscape:w-[132px] landscape:flex-col landscape:justify-center landscape:gap-3">
+          <p className="text-center leading-tight landscape:mb-auto landscape:pt-2"><span className="block text-[15px]">報分</span><b className="font-round text-[26px] tabular-nums landscape:text-[32px]" aria-live="polite">{call}</b></p>
+          <button type="button" className={ctrl} onClick={undo} disabled={history.length < 2}>退一步</button>
+          <button type="button" className={ctrl} onClick={() => setSettings(true)}>設定</button>
+          <button type="button" className={`${ctrl} landscape:mb-auto`} aria-pressed={full} onClick={() => setFull((f) => !f)}>{full ? '縮小' : '放大'}</button>
+        </div>
+        {half(1)}
 
-      {/* 設定面板 */}
-      {showSettings && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center z-50 p-4"
-          onClick={() => setShowSettings(false)}
-        >
-          <motion.div
-            initial={{ scale: 0.9 }}
-            animate={{ scale: 1 }}
-            onClick={(e) => e.stopPropagation()}
-            className="bg-neutral-800 rounded-2xl p-8 max-w-md w-full border border-white/10"
-          >
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-black text-white">設定</h2>
-              <button
-                onClick={() => setShowSettings(false)}
-                className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-lg text-white flex items-center justify-center"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* 比賽類型 */}
-            <div className="mb-6">
-              <label className="block text-white/80 font-bold mb-3">比賽類型</label>
-              <div className="flex gap-3">
-                <button
-                  onClick={() => setGameState(prev => ({ ...prev, isDoubles: true }))}
-                  className={`flex-1 py-4 rounded-xl font-bold transition-all ${gameState.isDoubles
-                      ? 'bg-emerald-600 text-white shadow-lg'
-                      : 'bg-white/10 text-white/60'
-                    }`}
-                >
-                  雙打
-                </button>
-                <button
-                  onClick={() => setGameState(prev => ({ ...prev, isDoubles: false, server: 1 }))}
-                  className={`flex-1 py-4 rounded-xl font-bold transition-all ${!gameState.isDoubles
-                      ? 'bg-emerald-600 text-white shadow-lg'
-                      : 'bg-white/10 text-white/60'
-                    }`}
-                >
-                  單打
-                </button>
-              </div>
-            </div>
-
-            {/* 目標分數 */}
+        {winner !== null && (
+          <div role="alert" className="absolute inset-0 z-20 grid place-items-center bg-ball p-6 text-center text-ink">
             <div>
-              <label className="block text-white/80 font-bold mb-3">目標分數</label>
-              <div className="flex gap-3">
-                {[11, 15, 21].map(score => (
-                  <button
-                    key={score}
-                    onClick={() => setGameState(prev => ({ ...prev, targetScore: score }))}
-                    className={`flex-1 py-4 rounded-xl font-bold text-xl transition-all ${gameState.targetScore === score
-                        ? 'bg-blue-600 text-white shadow-lg'
-                        : 'bg-white/10 text-white/60'
-                      }`}
-                  >
-                    {score}
-                  </button>
-                ))}
+              <p className="font-round text-[clamp(44px,12vw,120px)] leading-none">{names[winner]}贏了</p>
+              <p className="mt-3 font-round text-[clamp(32px,8vw,72px)] leading-none tabular-nums">{now.score[winner]} 比 {now.score[winner ? 0 : 1]}</p>
+              <div className="mt-8 flex justify-center gap-3">
+                <button type="button" autoFocus onClick={() => reset()} className="h-14 rounded-full bg-ink px-8 text-[19px] font-bold text-white hover:bg-deck">再來一局</button>
+                <button type="button" onClick={undo} className="h-14 rounded-full bg-white px-6 text-[19px] font-bold hover:bg-kitchen-light">按錯了，退一步</button>
               </div>
             </div>
+          </div>
+        )}
+      </div>
 
-            {/* 說明 */}
-            <div className="mt-6 bg-white/5 rounded-xl p-4 border border-white/10">
-              <h3 className="font-bold text-white mb-2">💡 使用說明</h3>
-              <ul className="text-sm text-white/70 space-y-1">
-                <li>• 點擊分數區域加分（只有發球方能得分）</li>
-                <li>• 點擊 ⇅ 換發球</li>
-                <li>• 點擊 ↻ 重置比賽</li>
-                <li>• 橫放手機獲得更大顯示</li>
-              </ul>
+      <section className="container mx-auto max-w-6xl px-4 py-12">
+        <h2 className="font-round text-[32px] leading-tight md:text-[44px]">誰贏這一球，就按誰那半場</h2>
+        <p className="mt-3 max-w-[62ch] text-[17px] leading-relaxed">發球方贏就加分、換邊發；接球方贏就換人發球。黃球停在哪一格，下一球就從那格發。雙打開局報「0-0-2」，先發球的一方只有一次機會，這是官方規則。</p>
+      </section>
+
+      <dialog ref={dialog} aria-labelledby="scorer-settings" onClose={() => setSettings(false)} onClick={(e) => { if (e.target === dialog.current) setSettings(false); }} className="w-[min(480px,calc(100vw-32px))] rounded-[28px] bg-white p-0 text-ink backdrop:bg-ink/70">
+        <div className="p-6">
+          <h2 id="scorer-settings" className="font-round text-[32px] leading-tight">設定</h2>
+          <fieldset className="mt-5">
+            <legend className="mb-2 font-bold">單打還是雙打（會重新開始）</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {[true, false].map((d) => <button key={String(d)} type="button" aria-pressed={doubles === d} onClick={() => { if (d !== doubles) { setDoubles(d); reset(d); } }} className={`h-12 rounded-full text-[17px] font-bold ${doubles === d ? 'bg-ink text-white' : 'bg-neutral-100 hover:bg-ball'}`}>{d ? '雙打' : '單打'}</button>)}
             </div>
-          </motion.div>
-        </motion.div>
-      )}
+          </fieldset>
+          <fieldset className="mt-5">
+            <legend className="mb-2 font-bold">打到幾分，要贏 2 分</legend>
+            <div className="grid grid-cols-3 gap-2">
+              {[11, 15, 21].map((n) => <button key={n} type="button" aria-pressed={target === n} onClick={() => setTarget(n)} className={`h-12 rounded-full font-round text-xl ${target === n ? 'bg-ink text-white' : 'bg-neutral-100 hover:bg-ball'}`}>{n}</button>)}
+            </div>
+          </fieldset>
+          <fieldset className="mt-5">
+            <legend className="mb-2 font-bold">隊名</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {([0, 1] as const).map((t) => (
+                <input key={t} aria-label={t ? '另一隊隊名' : '先發球那隊隊名'} maxLength={8} value={names[t]} onChange={(e) => setNames((n) => (t ? [n[0], e.target.value] : [e.target.value, n[1]]))} className="h-12 w-full min-w-0 rounded-full border-2 border-ink px-4 text-[17px]" />
+              ))}
+            </div>
+          </fieldset>
+          <div className="mt-7 flex justify-between gap-2">
+            <button type="button" onClick={() => { reset(); setSettings(false); }} className="h-12 rounded-full bg-neutral-100 px-6 text-[17px] font-bold hover:bg-rally">重新計分</button>
+            <button type="button" onClick={() => setSettings(false)} className="h-12 rounded-full bg-ball px-8 text-[17px] font-bold hover:bg-ball-dark">好</button>
+          </div>
+        </div>
+      </dialog>
     </>
   );
 };

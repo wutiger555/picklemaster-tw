@@ -177,3 +177,16 @@
 .article-content table { display: block; overflow-x: auto; width: 100%; margin: 1.4rem 0; border-collapse: collapse; border-top: 3px solid #10263d; font-size: 1rem; line-height: 1.6; }
 .article-content th, .article-content td { min-width: 7em; padding: 0.7rem 0.9rem 0.7rem 0; border-bottom: 1px solid #cfd5dc; text-align: left; vertical-align: top; }
 .article-content blockquote { margin: 1.4rem 0; padding-left: 1.2rem; border-left: 6px solid #e4f03f; }
+
+/* 球路照時間畫出來；SVG 要設 pathLength={1} */
+.draw-path {
+  stroke-dasharray: 1;
+  animation: draw-path 1s linear .35s backwards;
+}
+@keyframes draw-path {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .draw-path { animation: none; }
+}

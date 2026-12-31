@@ -11,7 +11,7 @@ const SITE_LINKS = [
 
 /** 頁尾是完整的網站目錄，所有頁面都從這裡走得到 */
 const Footer = () => (
-  <footer className="bg-ink text-white">
+  <footer className="print:hidden bg-ink text-white">
     {/* 球網 */}
     <div aria-hidden className="border-t-[6px] border-white">
       <div className="h-7 opacity-30" style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '9px 9px' }} />

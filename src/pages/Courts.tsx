@@ -10,7 +10,8 @@ import { courtSlug } from '../utils/slugify';
 import { getCityByName } from '../utils/cityData';
 import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
-import CourtStrip, { TYPE_NAME } from '../components/court/CourtStrip';
+import CourtStrip from '../components/court/CourtStrip';
+import { TYPE_NAME } from '../components/court/courtTypes';
 import WeatherBadge from '../components/court/WeatherBadge';
 import CourtQuickSheet from '../components/court/CourtQuickSheet';
 import { NEW_COURT_FORM_URL, REPORT_FORM_URL } from '../config/community';
@@ -367,7 +368,7 @@ const Courts = () => {
               {x.label}
             </button>
           ))}
-          <label className="shrink-0">
+          <label className="relative shrink-0">
             <span className="sr-only">經營類型</span>
             <select
               value={filterOwnership}

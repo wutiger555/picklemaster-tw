@@ -1,6 +1,6 @@
 import type { Paddle } from '../../data/paddleDatabase';
 
-export const RATINGS: { key: keyof Paddle['rating']; label: string; what: string }[] = [
+const RATINGS: { key: keyof Paddle['rating']; label: string; what: string }[] = [
   { key: 'power', label: '力量', what: '同樣揮速下，球出去多快。' },
   { key: 'control', label: '控球', what: '落點好不好拿捏，網前小球最有感。' },
   { key: 'spin', label: '旋轉', what: '拍面抓球的能力，發球和下切會更彎。' },

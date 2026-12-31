@@ -89,7 +89,7 @@ const MotionLab = ({ slug }: { slug: string }) => {
       {list.length > 1 && (
         <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="選一種打法">
           {list.map((x, i) => (
-            <button key={x.clip} type="button" aria-pressed={i === which} onClick={() => pick(i)} className={`h-10 rounded-full px-4 text-[15px] font-bold transition-colors ${i === which ? 'bg-ink text-white' : 'bg-neutral-100 hover:bg-ball'}`}>
+            <button key={x.clip} type="button" aria-pressed={i === which} onClick={() => pick(i)} className={`h-11 rounded-full px-4 text-[15px] font-bold transition-colors ${i === which ? 'bg-ink text-white' : 'bg-neutral-100 hover:bg-ball'}`}>
               {x.name}
             </button>
           ))}
@@ -136,7 +136,7 @@ const MotionLab = ({ slug }: { slug: string }) => {
                   clock.yaw = x.yaw;
                   clock.pitch = 0.12;
                 }}
-                className="h-9 rounded-full border-2 border-white/70 bg-turf/60 px-3 text-sm font-bold hover:bg-white hover:text-ink"
+                className="h-11 rounded-full border-2 border-white/70 bg-turf/60 px-3 text-sm font-bold hover:bg-white hover:text-ink"
               >
                 {x.label}
               </button>
@@ -146,7 +146,7 @@ const MotionLab = ({ slug }: { slug: string }) => {
         <dl className="grid grid-cols-4 content-center gap-3 bg-turf-dark p-4 md:grid-cols-1 md:gap-5 md:p-6">
           {READS.map((n) => (
             <div key={n.key}>
-              <dt className="text-[13px] leading-tight text-white/85 md:text-sm">{n.label}</dt>
+              <dt className="text-sm leading-tight text-white/85 md:text-sm">{n.label}</dt>
               <dd ref={(el) => (nums.current[n.key] = el)} className="whitespace-nowrap font-round text-xl tabular-nums text-ball sm:text-2xl md:text-[32px] md:leading-tight">
                 0
               </dd>
@@ -174,7 +174,7 @@ const MotionLab = ({ slug }: { slug: string }) => {
       </div>
       <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="跳到某個階段">
         {m.stages.map(([n, t], i) => (
-          <button key={n} type="button" aria-pressed={stage === i} onClick={() => seek(t)} className={`h-10 rounded-full border-2 px-4 text-[15px] font-bold ${stage === i ? 'border-ink bg-ink text-white' : 'border-neutral-300 hover:border-ink'}`}>
+          <button key={n} type="button" aria-pressed={stage === i} onClick={() => seek(t)} className={`h-11 rounded-full border-2 px-4 text-[15px] font-bold ${stage === i ? 'border-ink bg-ink text-white' : 'border-neutral-300 hover:border-ink'}`}>
             {n}
           </button>
         ))}

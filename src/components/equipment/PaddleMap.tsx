@@ -1,6 +1,6 @@
-import { getArchetype, PADDLE_ARCHETYPES, type Paddle, type PaddleArchetype } from '../../data/paddleDatabase';
+import { getArchetype, PADDLE_ARCHETYPES, type Paddle } from '../../data/paddleDatabase';
+import { ARCH_COLOR } from './archColor';
 
-export const ARCH_COLOR: Record<PaddleArchetype, string> = { 爆發型: '#D9502F', 控制型: '#E4F03F', 旋轉型: '#FFFFFF', 全能型: '#7CC0E6' };
 const HI = 100;
 const LOX = 80;
 const LOY = 72;

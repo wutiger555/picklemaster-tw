@@ -66,7 +66,7 @@ const Header = () => {
   const zone = MENU.find((z) => z.id === open);
 
   return (
-    <header ref={bar} className="sticky top-0 z-50" style={{ background: look.bg, color: look.fg }} onPointerLeave={mouse(() => hover(null, 220))}>
+    <header ref={bar} className="print:hidden sticky top-0 z-50" style={{ background: look.bg, color: look.fg }} onPointerLeave={mouse(() => hover(null, 220))}>
       <div className="container mx-auto flex h-16 max-w-6xl items-center gap-2 px-4">
         <Link to={ROUTES.HOME} className="mr-auto flex shrink-0 items-center gap-2" aria-label="匹克大師台灣首頁">
           <span className="grid h-11 w-11 place-items-center rounded-full bg-white">
@@ -97,7 +97,7 @@ const Header = () => {
         </nav>
 
         <div className="ml-2 hidden sm:block">
-          <SearchBar variant="header" />
+          <SearchBar />
         </div>
         <Link
           to={ROUTES.GAME}
@@ -156,7 +156,7 @@ const Header = () => {
         <div id="mobile-court" data-lenis-prevent className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-turf p-4 pb-10 lg:hidden">
           <div className="mx-auto max-w-md md:max-w-3xl">
             <div className="mb-4 sm:hidden">
-              <SearchBar variant="header" onClose={() => setMobile(false)} />
+              <SearchBar onClose={() => setMobile(false)} />
             </div>
             <CourtNav initial={here ?? 'learn'} onNavigate={() => setMobile(false)} />
           </div>

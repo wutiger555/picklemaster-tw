@@ -68,7 +68,7 @@ const GameTrailerHero = () => {
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-4 pb-4 pt-12 text-left sm:px-6 sm:pb-6 sm:pt-16 md:px-8 md:pb-7 md:pt-24">
         <div className="flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <ComicTitle as="div" stroke={4} className="text-3xl sm:text-4xl md:text-6xl" />
+            <ComicTitle as="div" stroke={4} className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl" />
             
           </div>
           <span className="inline-flex h-12 shrink-0 items-center rounded-full bg-ball px-6 text-[17px] font-bold text-ink group-hover:bg-white">馬上開打</span>

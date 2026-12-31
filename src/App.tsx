@@ -50,6 +50,7 @@ const NewsDetail = lazy(() => import('./pages/NewsDetail'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const Contact = lazy(() => import('./pages/Contact'));
 const PickleGangApp = lazy(() => import('./pages/PickleGangApp'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 const DataMethod = lazy(() => import('./pages/DataMethod'));
 const CourtTour = lazy(() => import('./pages/CourtTour'));
 const Play = lazy(() => import('./pages/play/Play'));
@@ -151,6 +152,7 @@ function App() {
               <Route path={ROUTES.COURT_TOUR} element={<CourtTour />} />
               <Route path={ROUTES.PLAY} element={<Play />} />
               <Route path={ROUTES.PICKLE_GANG} element={<PickleGangApp />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </main>

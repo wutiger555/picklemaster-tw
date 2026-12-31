@@ -43,7 +43,7 @@ const Videos = () => {
                       <span className="min-w-0">
                         <span className="block text-xl font-bold leading-snug group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4 md:text-2xl">{v.title}</span>
                         <span className="mt-1 block text-[15px] text-neutral-600">
-                          <strong className="tabular-nums text-ink">{v.duration}</strong>　{v.channel}　{v.language}
+                          <strong className="tabular-nums text-ink">{v.duration}</strong>，{v.channel}，{v.language}
                         </span>
                         <span className="mt-2 block max-w-[40em] text-[17px] leading-relaxed">{v.whyWatch}</span>
                       </span>

@@ -49,7 +49,7 @@ const WeatherWidget = ({ lat, lng }: Props) => {
           humidity: c.relative_humidity_2m,
           isDay: c.is_day === 1,
         });
-      } catch (e) {
+      } catch {
         setError('天氣資料暫時無法取得');
       } finally {
         setLoading(false);

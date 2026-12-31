@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 import Chips from '../components/common/Chips';
-import StatRadar, { SIDE } from '../components/players/StatRadar';
+import StatRadar from '../components/players/StatRadar';
+import { SIDE } from '../components/players/statColors';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { PLAYERS, PLAYER_CATEGORIES, getPlayerBySlug, type Player, type PlayerCategory } from '../data/playersData';
 

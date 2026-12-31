@@ -540,7 +540,7 @@ export const ARTICLES: Article[] = [
 <p>把已知的時程排在一起，台灣接下來三年的路徑大致是這樣：</p>
 <ul>
 <li><strong>2026 年 8-12 月</strong>：AEPL 創始賽季，全台 8 站，12 月 20 日在宜蘭總決賽落幕，台南旭日雷霆奪下第一個年度總冠軍。</li>
-<li><strong>2026 年 11 月 12-15 日</strong>：<strong>TCI APP ASIA TOUR 亞太職業巡迴賽落腳臺北和平籃球館</strong>——台灣選手不出國就能爭取國際積分的關鍵機會。</li>
+<li><strong>2026 年 11 月</strong>：TCI APP ASIA TOUR 原列 11 月 12 至 15 日在臺北和平籃球館，後來從總會行事曆消失，本站查不到開賽或成績報導。</li>
 <li><strong>2026 年底</strong>：台啤建國廠國際標準場地預計落成，宜蘭運動公園的風雨多元球場（至少 6 面）也規劃於年底完工，國內承辦國際賽的硬體條件補上。</li>
 <li><strong>2027 年</strong>：AEPL 啟動與東南亞國家的合作。</li>
 <li><strong>2028 年</strong>：目標擴大為亞洲區巡迴賽。</li>

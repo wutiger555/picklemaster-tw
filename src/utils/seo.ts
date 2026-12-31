@@ -86,9 +86,9 @@ export const pageSEO: Record<string, SEOConfig> = {
     keywords: '匹克球新手,匹克球入門,匹克球費用,匹克球拍價格,羽球轉匹克球,網球轉匹克球,匹克球教學,台灣匹克球'
   },
   tournaments: {
-    title: '2026 台灣匹克球賽事總覽 | CTPF 全年認證賽、國際積分賽',
-    description: '完整掌握 2026 台灣匹克球 26 場賽事：AEPL 職業聯賽、TMLP 積分巡迴賽全 6 站、TCI APP ASIA TOUR 台北站、金碧盃、新竹縣長盃、南華盃、女子公開賽、臺北公開賽、星動盃、共融盃。報名時間、場地、組別一次看。',
-    keywords: '2026匹克球賽事,台灣匹克球比賽,CTPF賽事,AEPL,亞洲菁英匹克球聯盟,金碧盃,新竹縣長盃,TMLP,臺灣盃匹克球,NAPA盃,港都盃,中正盃,噶瑪蘭盃,臺北匹克球公開賽,星動盃,共融盃,南華盃,TCI APP ASIA TOUR,大專匹克球,匹克球錦標賽,匹克球報名,匹克球職業聯賽'
+    title: '2027 台灣匹克球賽事總覽｜2026 賽果、報名時間、場地',
+    description: '2027 台灣匹克球賽事一次看：臺灣盃 1/30-31 高雄、台萬盃青少年、全國錦標賽、元智盃等 10 場的日期、場地、組別與報名截止，並收錄 2026 年 32 場賽事：AEPL 職業聯賽、台中國際公開賽、大專盃、全國共融盃的紀錄。',
+    keywords: '2027匹克球賽事,2026匹克球賽事,台灣匹克球比賽,匹克球報名,CTPF賽事,2027臺灣盃匹克球,全國匹克球錦標賽,台萬盃,元智盃匹克球,NAPA盃,港都盃,中正盃,臺北匹克球公開賽,AEPL,TMLP,星動盃,共融盃,大專匹克球,匹克球錦標賽,匹克球職業聯賽'
   },
   glossary: {
     title: '匹克球術語大全 | 中英對照字典 - Dink, Erne, ATP 全收錄',
@@ -189,15 +189,15 @@ export const getPageKeywords = (page: string): string => {
 };
 
 
-// SportsEvent Schema for 2026 tournaments (AI Search Overview 優化)
+// SportsEvent Schema for tournaments (AI Search Overview 優化)
 // 由 TOURNAMENTS 動態產生，賽事資料更新時自動同步
 export const tournamentsEventData = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "ItemList",
-      "name": "2026 台灣匹克球賽事總覽",
-      "description": "中華民國匹克球總會 (CTPF) 2026 年度認證賽事、職業聯賽與國際賽事完整列表",
+      "name": "2026–2027 台灣匹克球賽事",
+      "description": "中華民國匹克球總會 (CTPF) 2026 與 2027 年認證賽事、職業聯賽與國際賽事列表",
       "numberOfItems": TOURNAMENTS.length,
       "itemListElement": TOURNAMENTS.map((t, i) => ({
         "@type": "SportsEvent",

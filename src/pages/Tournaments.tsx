@@ -24,7 +24,8 @@ const OPEN = DATED.filter((t) => t.status !== 'completed');
 const monthOf = (t: Tournament) => Number(t.date.slice(5, 7));
 const yearOf = (t: Tournament) => Number(t.date.slice(0, 4));
 const YEARS = [...new Set(DATED.map(yearOf))].sort();
-const FIRST = OPEN[0] ?? DATED[DATED.length - 1];
+/** 先打開下一場還沒開打的月份；跨年賽正在打的時候，也不要停在去年 12 月 */
+const FIRST = OPEN.find((t) => t.status !== 'ongoing') ?? OPEN[0] ?? DATED[DATED.length - 1];
 const openIn = (y: number) => OPEN.filter((t) => yearOf(t) === y).length;
 
 const Row = ({ t }: { t: Tournament }) => {
@@ -155,14 +156,14 @@ const Tournaments = () => {
         )}
         <p className="mt-8 max-w-[46em] text-[15px] leading-relaxed text-neutral-600">
           資料整理自
+          <a href="https://www.ctpf.org.tw/" target="_blank" rel="noopener" className="mx-1 underline underline-offset-2">
+            中華民國匹克球總會
+          </a>
+          、
           <a href="https://pickleball.org.tw/" target="_blank" rel="noopener" className="mx-1 underline underline-offset-2">
             中華民國匹克球協會
           </a>
-          和
-          <a href="https://www.afpickleball.org/" target="_blank" rel="noopener" className="mx-1 underline underline-offset-2">
-            亞洲匹克球聯合會
-          </a>
-          ，{TAIWAN_PICKLEBALL_STATS_2026.lastUpdated} 更新。報名和賽程以主辦單位公告為準。
+          和各賽事的規程與報導，{TAIWAN_PICKLEBALL_STATS_2026.lastUpdated} 更新。報名和賽程以主辦單位公告為準。
         </p>
       </section>
     </div>

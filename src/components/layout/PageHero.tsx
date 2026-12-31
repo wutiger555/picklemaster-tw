@@ -1,33 +1,47 @@
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
-import { locateZone } from '../../config/zones';
-import MiniCourt from './MiniCourt';
+import { lookOf, sceneOf, sceneUrl } from '../../config/scenes';
 
 interface Props {
   title: string;
   lead?: ReactNode;
   /** 標題下方的按鈕、數字等 */
   children?: ReactNode;
-  /** 換掉右側的小球場 */
+  /** 換掉右側的畫面（戰術板、示範圖） */
   aside?: ReactNode;
-  /** 右側放大（戰術板、示範圖） */
-  wideAside?: boolean;
+  /** 指定畫面，不用網址對應的那張 */
+  scene?: string;
 }
 
-/** 全站統一頁首：外圍綠底、白線收邊，右側小球場標出目前在哪一區 */
-const PageHero = ({ title, lead, children, aside, wideAside }: Props) => {
+/**
+ * 全站頁首：地板是這一區的球場漆，畫面從右邊進來，跟標題站在同一塊場地上。
+ * 手機版標題在上、畫面在下。
+ */
+const PageHero = ({ title, lead, children, aside, scene }: Props) => {
   const { pathname } = useLocation();
-  const here = locateZone(pathname);
+  const look = lookOf(pathname);
+  const url = sceneUrl(scene ?? sceneOf(pathname));
   return (
-    <section className="border-b-4 border-white bg-turf text-white">
-      <div className={`container mx-auto grid max-w-6xl items-center gap-8 px-4 py-9 md:py-12 ${wideAside ? 'md:grid-cols-2' : 'md:grid-cols-[1fr_minmax(300px,360px)]'}`}>
-        <div>
-          <h1 className="font-round text-[34px] leading-[1.2] md:text-5xl md:leading-[1.15]">{title}</h1>
-          {lead && <p className="mt-3 max-w-xl text-base leading-relaxed text-white/90 md:text-lg">{lead}</p>}
-          {children && <div className="mt-5">{children}</div>}
+    <section className="relative isolate overflow-hidden" style={{ background: look.bg, color: look.fg }}>
+      {!aside && (
+        <img
+          src={url}
+          alt=""
+          width={2000}
+          height={760}
+          fetchPriority="high"
+          className="hero-fade pointer-events-none absolute right-0 top-0 -z-10 hidden h-full w-auto max-w-none md:block"
+        />
+      )}
+      <div className={`container relative z-10 mx-auto max-w-6xl px-4 pt-9 md:flex md:min-h-[420px] md:items-center md:py-14 ${aside ? 'pb-10 md:gap-12' : ''}`}>
+        <div className={aside ? 'md:w-[44%]' : 'md:w-[54%]'}>
+          <h1 className="text-balance font-round text-[clamp(40px,11vw,52px)] leading-[1.08] tracking-[-0.02em] md:text-[clamp(52px,5.6vw,76px)] md:leading-[1.04]">{title}</h1>
+          {lead && <p className="mt-4 max-w-[26em] text-[17px] leading-relaxed md:mt-5 md:text-xl md:leading-relaxed">{lead}</p>}
+          {children && <div className="mt-6">{children}</div>}
         </div>
-        {aside ?? <MiniCourt current={here?.zone.id} className="hidden md:block" />}
+        {aside && <div className="mt-8 md:mt-0 md:flex-1">{aside}</div>}
       </div>
+      {!aside && <img src={url} alt="" width={2000} height={760} className="hero-rise pointer-events-none -mt-4 h-[230px] w-full object-cover object-[84%_100%] md:hidden" />}
     </section>
   );
 };

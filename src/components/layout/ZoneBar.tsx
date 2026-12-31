@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { locateZone, zoneLinks } from '../../config/zones';
-import ZoneIcon from './ZoneIcon';
+import { LOOKS } from '../../config/scenes';
 
 /** 選單下方的同區分頁列：在一區裡換頁不用再回選單 */
 const ZoneBar = () => {
@@ -17,14 +17,11 @@ const ZoneBar = () => {
   }, [pathname]);
 
   if (!here || here.zone.id === 'game') return null;
+  const look = LOOKS[here.zone.id];
   return (
-    <nav aria-label={`${here.zone.name}的頁面`} className="border-b border-neutral-200 bg-white">
+    <nav aria-label={`${here.zone.name}的頁面`} style={{ background: look.bg, color: look.fg }}>
       <div className="container mx-auto flex max-w-6xl items-center gap-3 px-4">
-        <span className="hidden shrink-0 items-center gap-1.5 font-round text-[15px] text-turf sm:flex">
-          <ZoneIcon id={here.zone.id} className="h-5 w-5" />
-          {here.zone.name}
-        </span>
-        <div ref={list} className="no-scrollbar relative flex gap-1 overflow-x-auto py-1.5">
+        <div ref={list} className="no-scrollbar relative -mx-3 flex gap-0.5 overflow-x-auto pb-1.5 max-md:px-3">
           {zoneLinks(here.zone).map((l) => {
             const on = here.link?.path === l.path;
             return (
@@ -32,9 +29,8 @@ const ZoneBar = () => {
                 key={l.path}
                 to={l.path}
                 aria-current={on ? 'page' : undefined}
-                className={`flex h-9 shrink-0 items-center whitespace-nowrap rounded-full px-3.5 text-[15px] transition-colors ${
-                  on ? 'bg-ball font-bold text-ink' : 'text-neutral-600 hover:bg-neutral-100 hover:text-ink'
-                }`}
+                className={`flex h-9 shrink-0 items-center whitespace-nowrap rounded-full px-3 text-[15px] ${on ? 'font-bold' : 'opacity-90 hover:underline hover:opacity-100'}`}
+                style={on ? { background: look.pop, color: look.onPop } : undefined}
               >
                 {l.label}
               </Link>

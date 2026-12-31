@@ -130,7 +130,7 @@ const TaiwanCourtMap = () => {
         </div>
 
         <div className="md:order-1">
-          <h2 id="court-map" className="font-round text-[32px] leading-tight md:text-5xl">
+          <h2 id="court-map" className="font-round text-[40px] leading-[1.08] tracking-[-0.02em] md:text-6xl">
             {city ? `${city}有 ${inCity.length} 座` : courts ? `全台 ${shown.length} 座球場` : '全台球場'}
           </h2>
           <p className="mt-2 text-lg">

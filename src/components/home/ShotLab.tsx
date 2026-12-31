@@ -84,19 +84,11 @@ const path = (t: ShotTrace, frac = 1) =>
     .map((p, i) => `${i ? 'L' : 'M'}${sx(p.z).toFixed(1)},${sy(p.y).toFixed(1)}`)
     .join('');
 
-const Figure = ({ z, color, ready }: { z: number; color: string; ready?: boolean }) => {
-  const x = sx(z);
-  const d = ready ? -1 : 1; // 拍子朝網子那側
-  return (
-    <g stroke={color} strokeLinecap="round" strokeLinejoin="round" fill="none">
-      <circle cx={x} cy={sy(1.56)} r={9.5} fill={color} />
-      <path d={`M${x},${sy(1.32)}L${x - d * 3},${sy(0.82)}`} strokeWidth={17} />
-      <path d={`M${x - d * 3},${sy(0.78)}l${-d * 9},${0.42 * PX}l${-d * 2},${0.32 * PX}M${x - d * 1},${sy(0.78)}l${d * 11},${0.38 * PX}l${-d * 3},${0.36 * PX}`} strokeWidth={9} />
-      <path d={`M${x},${sy(1.22)}l${d * 19},${ready ? 5 : 20}`} strokeWidth={7} />
-      <rect x={x + d * 19 - (d < 0 ? 13 : 0)} y={sy(1.22) + (ready ? -16 : 8)} width={13} height={22} rx={5} fill="#10263D" stroke="none" />
-    </g>
-  );
-};
+/** 去背球員（scripts/scenes/ 算的側面圖）：整張圖是 3.24 公尺見方，腳底在上緣往下 77.8% */
+const IMG = 3.24 * PX;
+const Player = ({ src, z, show }: { src: string; z: number; show: boolean }) => (
+  <image href={`/scene/${src}.webp`} x={sx(z) - IMG / 2} y={GROUND - IMG * 0.775} width={IMG} height={IMG} visibility={show ? 'visible' : 'hidden'} />
+);
 
 const ShotLab = () => {
   const svg = useRef<SVGSVGElement>(null);
@@ -188,10 +180,10 @@ const ShotLab = () => {
       <div className="container mx-auto max-w-6xl px-4 relative z-10 pt-14 md:pt-20">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <h2 id="shot-lab" className="font-round text-[32px] leading-tight md:text-5xl">
+            <h2 id="shot-lab" className="font-round text-[40px] leading-[1.08] tracking-[-0.02em] md:text-6xl">
               打一球看看
             </h2>
-            <p className="mt-2 text-lg text-ink/80">按住球往後拉，放開就擊出。球路是用真實物理算的。</p>
+            <p className="mt-3 text-lg">按住球往後拉，放開就擊出。球路是用真實物理算的。</p>
           </div>
           <ul className="flex flex-wrap gap-2" aria-label="三種球">
             {GOALS.map((g) => (
@@ -253,8 +245,12 @@ const ShotLab = () => {
             後場
           </text>
 
-          <Figure z={HITTER_Z + 0.55} color="#2C7A57" />
-          <Figure z={OPP_LINE_Z - 0.3} color="#F26444" ready />
+          {/* 三個姿勢都先放著只切換顯示，換動作時才不會閃 */}
+          <Player src="you-ready" z={HITTER_Z + 0.5} show={idle} />
+          <Player src="you-back" z={HITTER_Z + 0.75} show={!!pull} />
+          <Player src="you-hit" z={HITTER_Z + 0.75} show={!!shot && !pull} />
+          <Player src="opp-ready" z={OPP_LINE_Z - 0.3} show={verdict?.title !== '送給對手殺球'} />
+          <Player src="opp-hit" z={OPP_LINE_Z - 0.3} show={verdict?.title === '送給對手殺球'} />
 
           <rect x={sx(0) - 5} y={sy(COURT.netCenterHeight)} width={10} height={COURT.netCenterHeight * PX} fill="url(#lab-net)" />
           <rect x={sx(0) - 7} y={sy(COURT.netCenterHeight) - 4} width={14} height={6} rx={2} fill="#fff" stroke="#10263D" strokeWidth={1.5} />

@@ -84,7 +84,6 @@ const TechniqueDetail = () => {
           title={technique.name}
           lead={technique.tagline}
           aside={board && <CourtBoard board={board} layout="landscape" label={`${technique.name}示範`} dark />}
-          wideAside
         >
           <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
             <div>

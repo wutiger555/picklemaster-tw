@@ -19,7 +19,7 @@ const NewsList = () => {
     <section className="bg-white" aria-labelledby="news">
       <div className="container mx-auto grid max-w-6xl gap-x-14 gap-y-6 px-4 py-14 md:grid-cols-[240px_1fr] md:py-20">
         <div>
-          <h2 id="news" className="font-round text-[32px] leading-tight md:text-5xl">
+          <h2 id="news" className="font-round text-[40px] leading-[1.08] tracking-[-0.02em] md:text-6xl">
             最新消息
           </h2>
           <div className="mt-4 flex flex-wrap gap-2 md:flex-col md:items-start" role="group" aria-label="新聞分類">

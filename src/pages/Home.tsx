@@ -2,6 +2,7 @@ import { Suspense, lazy, type ReactNode } from 'react';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useInView } from '../hooks/useInView';
 import SEOHead from '../components/common/SEOHead';
+import RallyHero from '../components/home/RallyHero';
 import CourtNav from '../components/layout/CourtNav';
 import GameTrailerHero from '../components/hero/GameTrailerHero';
 
@@ -21,13 +22,10 @@ const Home = () => {
   return (
     <>
       <SEOHead page="home" />
-      <section className="overflow-hidden bg-turf text-white">
-        <div className="container mx-auto max-w-6xl px-6 pb-14 pt-8 md:px-8 md:pb-16 md:pt-10">
-          <div className="mb-6 md:mb-9 lg:flex lg:items-end lg:justify-between lg:gap-10">
-            <h1 className="font-round text-[min(8.4vw,40px)] leading-[1.15] md:text-5xl lg:text-6xl">匹克球，從這一球開始</h1>
-            <p className="mt-2 text-[17px] leading-relaxed text-white/90 lg:mt-0 lg:pb-1.5">選一塊場地，球就飛過去。<br className="hidden lg:block" />
-              整個網站都在這面球場上。</p>
-          </div>
+      <RallyHero />
+      <section aria-labelledby="zones" className="overflow-hidden bg-turf-dark text-white">
+        <div className="container mx-auto max-w-6xl px-6 py-14 md:px-8 md:py-20">
+          <h2 id="zones" className="mb-7 font-round text-[min(9.4vw,40px)] leading-[1.08] tracking-[-0.02em] md:mb-9 md:text-6xl">整個網站，一面球場</h2>
           <CourtNav />
         </div>
       </section>
@@ -42,7 +40,7 @@ const Home = () => {
       <section className="bg-turf-dark text-white" aria-labelledby="game">
         <div className="container mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 md:grid-cols-[1fr_1.7fr] md:gap-12 md:py-20">
           <div>
-            <h2 id="game" className="font-round text-[32px] leading-tight md:text-5xl">
+            <h2 id="game" className="font-round text-[40px] leading-[1.08] tracking-[-0.02em] md:text-6xl">
               <span className="inline-block">今天沒場地？</span>
               <span className="inline-block">在手機上打</span>
             </h2>

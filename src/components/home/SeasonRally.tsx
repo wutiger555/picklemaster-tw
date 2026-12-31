@@ -29,9 +29,9 @@ const SeasonRally = () => {
   const champ = champion(s.note);
 
   return (
-    <section className="bg-deck text-white" aria-labelledby="season">
+    <section className="bg-ink text-white" aria-labelledby="season">
       <div className="container mx-auto max-w-6xl px-4 py-14 md:py-20">
-        <h2 id="season" className="font-round text-[32px] leading-tight md:text-5xl">
+        <h2 id="season" className="font-round text-[40px] leading-[1.08] tracking-[-0.02em] md:text-6xl">
           AEPL 這一季打到哪
         </h2>
         <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-1.5 text-[17px]">

@@ -1,161 +1,135 @@
-import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
+import Chips from '../components/common/Chips';
 import { HISTORY_TIMELINE, RULE_EVOLUTION, type HistoryEvent } from '../data/historyData';
-import { Link } from 'react-router-dom';
 
-const CATEGORY_COLORS: Record<HistoryEvent['category'], string> = {
-  全球: 'bg-blue-100 text-blue-700 border-blue-300',
-  台灣: 'bg-red-100 text-red-700 border-red-300',
-  規則: 'bg-purple-100 text-purple-700 border-purple-300',
-  賽事: 'bg-amber-100 text-amber-700 border-amber-300',
-  科技: 'bg-emerald-100 text-emerald-700 border-emerald-300',
-};
+type Cat = '全部' | HistoryEvent['category'];
+const CATS: Cat[] = ['全部', '全球', '台灣', '規則', '賽事', '科技'];
+const STEP = 112;
+const TOP = 34;
+const LOW = 92;
 
+/** 六十年的一場對打：每件大事是球的一個落點，左右翻著看 */
 const History = () => {
-  const [tab, setTab] = useState<'timeline' | 'rules'>('timeline');
-  const [filter, setFilter] = useState<'全部' | HistoryEvent['category']>('全部');
+  const [cat, setCat] = useState<Cat>('全部');
+  const [i, setI] = useState(0);
+  const rail = useRef<HTMLDivElement>(null);
+  const list = useMemo(() => HISTORY_TIMELINE.filter((e) => cat === '全部' || e.category === cat), [cat]);
+  const e = list[Math.min(i, list.length - 1)];
+  const go = (n: number) => setI(Math.max(0, Math.min(list.length - 1, n)));
 
-  const filtered = useMemo(
-    () => HISTORY_TIMELINE.filter(e => filter === '全部' || e.category === filter),
-    [filter]
-  );
+  useEffect(() => {
+    const r = rail.current;
+    if (r) r.scrollTo({ left: i * STEP + STEP / 2 - r.clientWidth / 2, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, [i, list]);
+
+  const x = (k: number) => k * STEP + STEP / 2;
+  const y = (k: number) => (k % 2 ? LOW : TOP);
+  const arc = list
+    .slice(1)
+    .map((_, k) => `M${x(k)},${y(k)}Q${(x(k) + x(k + 1)) / 2},${Math.min(y(k), y(k + 1)) - 26} ${x(k + 1)},${y(k + 1)}`)
+    .join('');
 
   return (
-    <div className="min-h-screen bg-white">
+    <>
       <SEOHead page="history" />
+      <PageHero title="匹克球編年史" lead={`從 1965 年華盛頓州的一個後院，到今天的職業聯賽。${HISTORY_TIMELINE.length} 件大事，像一場打了六十年的球。`} />
 
-      <PageHero title="匹克球編年史" lead={`從 1965 年華盛頓州的一個後院，到今天的職業聯賽。${HISTORY_TIMELINE.length} 個大事，${RULE_EVOLUTION.length} 次規則改變。`} />
-<div className="h-8 md:h-10" />
-
-      <section className="container mx-auto px-4 max-w-5xl">
-        {/* Tabs */}
-        <div className="flex justify-center mb-6">
-          <div className="inline-flex bg-neutral-100 rounded-xl p-1">
-            <button
-              onClick={() => setTab('timeline')}
-              className={`px-5 py-2 rounded-lg font-semibold text-sm transition ${
-                tab === 'timeline' ? 'bg-white text-neutral-900 shadow' : 'text-neutral-600'
-              }`}
-            >
-              📅 時間軸
-            </button>
-            <button
-              onClick={() => setTab('rules')}
-              className={`px-5 py-2 rounded-lg font-semibold text-sm transition ${
-                tab === 'rules' ? 'bg-white text-neutral-900 shadow' : 'text-neutral-600'
-              }`}
-            >
-              ⚖️ 規則演變史
-            </button>
+      <section
+        aria-label="大事年表"
+        className="bg-rally text-ink"
+        onKeyDown={(ev) => {
+          if (ev.key === 'ArrowRight') go(i + 1);
+          else if (ev.key === 'ArrowLeft') go(i - 1);
+          else return;
+          ev.preventDefault();
+        }}
+      >
+        <div className="container mx-auto max-w-6xl px-4 pt-8 md:pt-10">
+          <Chips label="大事分類" value={cat} onChange={(c) => (setCat(c), setI(0))} options={CATS.map((c) => ({ value: c, label: c }))} />
+          <div className="grid min-h-[350px] content-center gap-x-10 gap-y-3 py-8 md:min-h-[320px] md:grid-cols-[auto_1fr] md:items-center" aria-live="polite">
+            <p className="font-round text-[88px] leading-none tracking-[-0.04em] tabular-nums text-white md:text-[176px]">{e.year.slice(0, 4)}</p>
+            <div className="max-w-[34em]">
+              <h2 className="font-round text-[28px] leading-tight md:text-4xl">{e.title}</h2>
+              <p className="mt-3 text-[17px] font-medium leading-relaxed md:text-lg">{e.description}</p>
+              <p className="mt-2 font-bold">
+                {e.year.length > 4 && `${+e.year.slice(5)} 月，`}
+                {e.category}
+              </p>
+            </div>
           </div>
         </div>
-
-        {tab === 'timeline' && (
-          <>
-            {/* Filter */}
-            <div className="flex flex-wrap gap-2 mb-8 justify-center">
-              {(['全部', '全球', '台灣', '規則', '賽事', '科技'] as const).map(c => (
+        <div className="relative border-t-4 border-white bg-ink text-white">
+          <div ref={rail} className="no-scrollbar overflow-x-auto" data-lenis-prevent-touch>
+            <div className="relative h-[150px]" style={{ width: list.length * STEP }}>
+              <svg aria-hidden className="absolute inset-0 h-full w-full">
+                <path d={arc} fill="none" stroke="#fff" strokeOpacity={0.45} strokeWidth={2.5} strokeDasharray="2 7" strokeLinecap="round" />
+              </svg>
+              {list.map((ev, k) => (
                 <button
-                  key={c}
-                  onClick={() => setFilter(c)}
-                  className={`px-4 py-1.5 rounded-full text-sm font-semibold transition ${
-                    filter === c ? 'bg-neutral-900 text-white' : 'text-neutral-600 hover:bg-neutral-100'
-                  }`}
+                  key={`${ev.year}${ev.title}`}
+                  type="button"
+                  aria-current={k === i ? 'step' : undefined}
+                  aria-label={`${ev.year} ${ev.title}`}
+                  onClick={() => setI(k)}
+                  className="group absolute top-0 h-full outline-offset-[-4px]"
+                  style={{ left: k * STEP, width: STEP }}
                 >
-                  {c}
+                  <span
+                    className={`absolute left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white transition-all duration-200 ${k === i ? 'h-9 w-9 bg-ball' : ev.milestone ? 'h-5 w-5 bg-ball group-hover:h-7 group-hover:w-7' : 'h-4 w-4 bg-rally group-hover:h-6 group-hover:w-6'}`}
+                    style={{ top: y(k) }}
+                  />
+                  <span className={`absolute left-1/2 -translate-x-1/2 text-[15px] font-bold tabular-nums ${k === i ? 'text-ball' : ''}`} style={{ top: y(k) + 22 }}>
+                    {ev.year.slice(0, 4)}
+                  </span>
                 </button>
               ))}
             </div>
-
-            {/* Timeline */}
-            <div className="relative pb-20">
-              {/* Central line */}
-              <div className="absolute left-8 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-emerald-300 via-blue-300 to-purple-300" />
-
-              <div className="space-y-8">
-                {filtered.map((event, i) => {
-                  const isEven = i % 2 === 0;
-                  return (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0 }}
-                      whileInView={{ opacity: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5 }}
-                      className={`relative pl-20 md:pl-0 md:grid md:grid-cols-2 md:gap-10 ${isEven ? '' : 'md:flex-row-reverse'}`}
-                    >
-                      {/* Year bubble */}
-                      <div className="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-0">
-                        <div className={`w-16 h-16 rounded-full border-4 ${event.milestone ? 'border-yellow-400 bg-yellow-50' : 'border-white bg-white'} shadow-lg flex items-center justify-center text-2xl`}>
-                          {event.icon}
-                        </div>
-                      </div>
-
-                      {/* Content */}
-                      <div className={`${isEven ? 'md:col-start-1 md:text-right md:pr-10' : 'md:col-start-2 md:pl-10'}`}>
-                        <div className={`bg-white rounded-2xl border p-5 hover:shadow-lg transition-shadow ${event.milestone ? 'border-yellow-300 shadow-md' : 'border-neutral-100'}`}>
-                          <div className={`flex flex-wrap items-center gap-2 mb-2 ${isEven ? 'md:justify-end' : ''}`}>
-                            <span className="text-xl font-black text-neutral-900">{event.year}</span>
-                            <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${CATEGORY_COLORS[event.category]}`}>
-                              {event.category}
-                            </span>
-                            {event.milestone && <span className="text-xs">⭐ 里程碑</span>}
-                          </div>
-                          <h3 className="text-lg font-bold text-neutral-900 mb-2 leading-tight">{event.title}</h3>
-                          <p className="text-sm text-neutral-600 leading-relaxed">{event.description}</p>
-                        </div>
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </div>
-          </>
-        )}
-
-        {tab === 'rules' && (
-          <div className="space-y-4 pb-20">
-            {RULE_EVOLUTION.map((r, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: Math.min(i * 0.03, 0.2) }}
-                className="bg-white rounded-2xl border border-neutral-100 p-6 md:p-7 hover:shadow-md transition-shadow"
-              >
-                <div className="flex flex-wrap items-baseline gap-3 mb-3">
-                  <span className="text-3xl font-black text-emerald-600">{r.year}</span>
-                  <h2 className="text-xl font-bold text-neutral-900">{r.ruleTitle}</h2>
-                </div>
-                <div className="space-y-3 text-sm">
-                  <div>
-                    <span className="text-xs font-bold text-neutral-500 uppercase tracking-wider">變更內容</span>
-                    <p className="text-neutral-700 leading-relaxed mt-1">{r.change}</p>
-                  </div>
-                  <div className="bg-emerald-50 rounded-xl p-3 border-l-4 border-emerald-400">
-                    <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">影響</span>
-                    <p className="text-neutral-700 leading-relaxed mt-1">{r.impact}</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
           </div>
-        )}
-
-        {/* Cross-link */}
-        <div className="mt-8 bg-gradient-to-br from-neutral-900 to-neutral-800 text-white rounded-2xl p-6 md:p-8 text-center">
-          <h2 className="text-2xl font-bold mb-3">想了解更多匹克球文化？</h2>
-          <div className="flex flex-wrap gap-3 justify-center text-sm">
-            <Link to="/pro-players" className="bg-white/10 hover:bg-white/20 px-5 py-2 rounded-full transition">🏆 頂尖選手資料庫</Link>
-            <Link to="/tournaments" className="bg-white/10 hover:bg-white/20 px-5 py-2 rounded-full transition">📅 2026 賽事總覽</Link>
-            <Link to="/glossary" className="bg-white/10 hover:bg-white/20 px-5 py-2 rounded-full transition">📖 80+ 術語字典</Link>
+        </div>
+        <div className="bg-ink pb-8 text-white">
+          <div className="container mx-auto flex max-w-6xl items-center gap-3 px-4 pt-2">
+            {(
+              [
+                ['上一件', -1, 'M14.5 5l-7 7 7 7'],
+                ['下一件', 1, 'M9.5 5l7 7-7 7'],
+              ] as const
+            ).map(([n, d, p]) => (
+              <button key={n} type="button" aria-label={n} disabled={d < 0 ? i === 0 : i >= list.length - 1} onClick={() => go(i + d)} className="grid h-12 w-12 place-items-center rounded-full bg-ball text-ink hover:bg-white disabled:bg-white/20 disabled:text-white/50">
+                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d={p} />
+                </svg>
+              </button>
+            ))}
+            <span className="ml-2 font-bold tabular-nums">
+              {i + 1} / {list.length}
+            </span>
           </div>
         </div>
       </section>
-    </div>
+
+      <section className="container mx-auto max-w-6xl px-4 py-14 md:py-20" aria-labelledby="rules-changed">
+        <h2 id="rules-changed" className="font-round text-[36px] leading-tight md:text-[56px]">
+          規則改了 {RULE_EVOLUTION.length} 次
+        </h2>
+        <ul className="mt-6 border-t-[3px] border-ink">
+          {RULE_EVOLUTION.map((r) => (
+            <li key={`${r.year}${r.ruleTitle}`} className="grid gap-x-10 gap-y-2 border-b border-neutral-300 py-6 md:grid-cols-[120px_1fr_1fr]">
+              <p className="font-round text-[32px] leading-none tabular-nums text-rally-dark">
+                {r.year.slice(0, 4)}
+                {r.year.length > 4 && <span className="ml-2 font-sans text-[15px] font-bold md:ml-0 md:mt-1 md:block">{r.year.slice(4).replace(/[()（）\s]/g, '')}</span>}
+              </p>
+              <div>
+                <h3 className="text-xl font-bold leading-snug">{r.ruleTitle}</h3>
+                <p className="mt-1.5 text-[17px] leading-relaxed">{r.change}</p>
+              </div>
+              <p className="text-[17px] leading-relaxed text-neutral-600">{r.impact}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   );
 };
 

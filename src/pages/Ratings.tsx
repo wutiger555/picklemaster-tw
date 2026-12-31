@@ -14,7 +14,7 @@ const Ratings = () => (
   <div className="bg-white">
     <SEOHead page="ratings" />
     <PageHero title="匹克球 DUPR 評級" lead="拖一下，看每個分數打得到什麼程度，下一級還差什麼。">
-      <Link to={ROUTES.TOOL_DUPR} className="inline-flex h-12 items-center rounded-full bg-ball px-6 text-[17px] font-bold text-ink hover:bg-white">
+      <Link to={ROUTES.TOOL_DUPR} className="inline-flex h-12 items-center rounded-full bg-ink px-6 text-[17px] font-bold text-white hover:bg-deck-dark">
         算這場贏了會加多少
       </Link>
     </PageHero>

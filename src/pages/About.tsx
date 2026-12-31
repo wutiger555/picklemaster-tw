@@ -16,7 +16,6 @@ const About = () => {
       <PageHero
         title="關於匹克大師"
         lead="台灣的匹克球網站：學打球、找球場、揪團、玩遊戲都在這裡。"
-        aside={<img src="/logo.png" alt="" className="mx-auto h-52 w-52 object-contain" />}
       />
       <div className="container mx-auto px-4 py-12 relative z-10">
         <div className="max-w-6xl mx-auto space-y-12">

@@ -418,14 +418,6 @@ const PaddleDatabasePage = () => {
       <PageHero
         title="匹克球拍資料庫"
         lead={`${PADDLE_BRANDS.length} 個品牌、${PADDLE_DATABASE.length} 款球拍，最低 ${minPrice.toLocaleString()} 元起。勾選 2 到 ${MAX_COMPARE} 支可以並排比較。`}
-        aside={
-          <div className="flex items-end justify-center gap-4 md:justify-end" aria-hidden>
-            {['six-zero-ruby', 'joola-perseus-pro-v-16mm', 'elevensix24-jelly-bean'].map((slug, i) => {
-              const p = getPaddleBySlug(slug);
-              return p && <PaddleVisual key={slug} paddle={p} className={['w-16 -rotate-6 md:w-20', 'w-20 md:w-28', 'w-16 rotate-6 md:w-20'][i]} />;
-            })}
-          </div>
-        }
       />
       <div className="h-8 md:h-10" />
 

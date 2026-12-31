@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ZONES, zoneLinks, type Zone, type ZoneId } from '../../config/zones';
-import ZoneIcon from './ZoneIcon';
+import { LOOKS, ZONE_SCENE, sceneUrl } from '../../config/scenes';
 
 /**
  * 整面球場就是選單。比例是真的：20 × 44 英尺，廚房深 7 英尺，
- * 所以格線用 15fr / 7fr / 7fr / 15fr。選一塊場地，球就飛過去落地，那一塊翻成球黃色並打開連結。
+ * 所以格線用 15fr / 7fr / 7fr / 15fr。選一塊場地，球就飛過去落地，打開那一塊的連結。
  * 寬螢幕橫放，手機直放；首頁與手機選單共用。
  */
 
@@ -22,7 +22,17 @@ const isKitchen = (id: ZoneId) => id === 'tools' || id === 'game';
 
 /** 球在每一塊場地裡的落點（佔該區寬高的比例），避開文字 */
 const spotOf = (id: ZoneId, landscape: boolean): [number, number] =>
-  isKitchen(id) ? (landscape ? [0.5, 0.86] : [0.91, 0.74]) : landscape ? [0.88, 0.17] : [0.8, 0.86];
+  isKitchen(id) ? (landscape ? [0.8, 0.09] : [0.92, 0.2]) : landscape ? [0.93, 0.14] : [0.86, 0.1];
+
+/** 每一塊場地的畫面怎麼裁 */
+const ART: Record<ZoneId, string> = {
+  learn: 'inset-x-0 bottom-0 h-[62%] w-full object-[82%_100%] lg:left-auto lg:h-full lg:w-[72%] lg:object-[84%_50%] hero-cell hero-cell-wide',
+  courts: 'inset-x-0 bottom-0 h-[62%] w-full object-[70%_50%] lg:left-auto lg:h-full lg:w-[72%] hero-cell hero-cell-wide',
+  watch: 'inset-x-0 bottom-0 h-[62%] w-full object-[77%_0%] lg:left-auto lg:h-full lg:w-[72%] lg:object-[84%_50%] hero-cell hero-cell-wide',
+  gear: 'inset-x-0 bottom-0 h-[62%] w-full object-[78%_50%] lg:left-auto lg:h-full lg:w-[72%] hero-cell hero-cell-wide',
+  tools: 'inset-y-0 right-0 h-full w-[62%] object-[78%_100%] lg:inset-x-0 lg:bottom-0 lg:top-auto lg:h-[46%] lg:w-full hero-cell hero-cell-tall',
+  game: 'inset-y-0 right-0 h-full w-[62%] object-[42%_60%] lg:inset-x-0 lg:bottom-0 lg:top-auto lg:h-[46%] lg:w-full hero-cell hero-cell-tall',
+};
 
 const BallSvg = () => (
   <svg viewBox="0 0 24 24" className="h-full w-full" aria-hidden>
@@ -119,6 +129,7 @@ const CourtNav = ({ initial = 'learn', onNavigate, className = '' }: Props) => {
     const kitchen = isKitchen(z.id);
     const links = zoneLinks(z).filter((l) => l.key);
     const id = `zone-${z.id}`;
+    const look = LOOKS[z.id];
     return (
       <div
         key={z.id}
@@ -134,10 +145,15 @@ const CourtNav = ({ initial = 'learn', onNavigate, className = '' }: Props) => {
         onFocus={(e) => {
           if (e.target instanceof HTMLAnchorElement) setActive(z.id);
         }}
-        className={`relative flex flex-col transition-colors duration-300 ${PLACE[z.id]} ${
-          on ? 'bg-ball text-ink' : kitchen ? 'bg-kitchen text-ink' : 'bg-deck text-white'
-        } ${kitchen ? 'p-3.5 lg:p-4' : 'p-3.5 sm:p-5'}`}
+        className={`relative isolate flex flex-col overflow-hidden ${PLACE[z.id]} ${kitchen ? 'p-3.5 lg:p-4' : 'p-3.5 sm:p-5 lg:p-6'}`}
+        style={{ background: look.bg, color: look.fg }}
       >
+        <img
+          src={sceneUrl(ZONE_SCENE[z.id])}
+          alt=""
+          loading="lazy"
+          className={`pointer-events-none absolute -z-10 max-w-none object-cover transition-[transform,opacity] duration-500 ease-out ${ART[z.id]} ${on ? 'scale-[1.06] max-lg:opacity-25' : ''}`}
+        />
         {/* 手機上沒選中時整塊場地都是按鈕；寬螢幕放得下，連結一直都在 */}
         {!on && (
           <button type="button" onClick={() => setActive(z.id)} aria-expanded={false} aria-controls={id} className="absolute inset-0 z-10 cursor-pointer lg:hidden">
@@ -146,26 +162,13 @@ const CourtNav = ({ initial = 'learn', onNavigate, className = '' }: Props) => {
             </span>
           </button>
         )}
-        <div className={`flex items-center gap-2 ${kitchen ? 'lg:flex-col lg:items-start' : ''}`}>
-          <ZoneIcon id={z.id} className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" />
-          <Link to={z.hub} onClick={onNavigate} className="font-round text-[22px] leading-tight underline-offset-4 hover:underline sm:text-[26px]">
-            {z.name}
-          </Link>
-        </div>
-        <p aria-hidden className={`${on ? 'hidden lg:block' : ''} mt-1.5 text-sm leading-snug sm:text-[15px] ${kitchen ? 'pr-12 text-ink/80 lg:pr-0' : on ? 'text-ink/80' : 'text-white/85'}`}>
-          {z.blurb}
-        </p>
-        {/* 沒選中的場地畫上大圖示，空著的地方也看得出這裡是什麼 */}
-        {!on && (
-          <ZoneIcon
-            id={z.id}
-            className={`pointer-events-none absolute opacity-25 ${kitchen ? 'bottom-2 right-3 h-14 w-14 lg:bottom-7 lg:left-1/2 lg:right-auto lg:h-24 lg:w-24 lg:-translate-x-1/2' : 'bottom-3 right-3 h-20 w-20 lg:hidden'}`}
-          />
-        )}
-        <ul id={id} className={`mt-1.5 ${on ? '' : 'max-lg:!hidden'} ${kitchen ? 'flex flex-wrap gap-x-4 pr-12 lg:block lg:pr-0' : 'lg:grid lg:grid-cols-2 lg:gap-x-4'}`}>
+        <Link to={z.hub} onClick={onNavigate} className="self-start font-round text-[26px] leading-tight decoration-[3px] underline-offset-[6px] hover:underline sm:text-[30px]">
+          {z.name}
+        </Link>
+        <ul id={id} className={`mt-1.5 ${on ? '' : 'max-lg:!hidden'} ${kitchen ? 'flex flex-wrap gap-x-4 pr-10 lg:block lg:pr-0' : ''}`}>
           {links.map((l) => (
             <li key={l.path}>
-              <Link to={l.path} onClick={onNavigate} className="flex min-h-[34px] items-center text-[15px] font-bold underline-offset-4 hover:underline sm:text-base">
+              <Link to={l.path} onClick={onNavigate} className="flex min-h-[32px] items-center self-start text-base font-bold decoration-2 underline-offset-4 hover:underline">
                 {l.label}
               </Link>
             </li>
@@ -179,7 +182,7 @@ const CourtNav = ({ initial = 'learn', onNavigate, className = '' }: Props) => {
     <nav aria-label="球場選單" className={`relative ${className}`}>
       <div
         ref={court}
-        className="relative grid grid-cols-2 grid-rows-[minmax(218px,15fr)_minmax(102px,7fr)_minmax(102px,7fr)_minmax(218px,15fr)] gap-1 bg-white p-1 lg:aspect-[44/21] lg:grid-cols-[15fr_7fr_7fr_15fr] lg:grid-rows-2 xl:aspect-[44/19]"
+        className="relative grid grid-cols-2 grid-rows-[minmax(218px,15fr)_minmax(102px,7fr)_minmax(102px,7fr)_minmax(218px,15fr)] gap-1 bg-white p-1 lg:aspect-[44/20] lg:grid-cols-[15fr_7fr_7fr_15fr] lg:grid-rows-2"
       >
         {ZONES.map(renderZone)}
         {/* 球網：比球場寬一點，兩端有網柱 */}

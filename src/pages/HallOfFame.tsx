@@ -1,70 +1,71 @@
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 import { FOUNDERS, PIONEERS, LEGENDS, TAIWAN, type HoFMember } from '../data/hallOfFameData';
+import { ROUTES } from '../utils/constants';
 
-const Section = ({ title, members, gradient }: { title: string; members: HoFMember[]; gradient: string }) => (
-  <section className="mb-12">
-    <h2 className={`text-2xl md:text-3xl font-black mb-6 inline-block bg-gradient-to-r ${gradient} bg-clip-text text-transparent`}>
-      {title}
-    </h2>
-    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-      {members.map((m, i) => (
-        <motion.article
-          key={m.name}
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: Math.min(i * 0.05, 0.3) }}
-          className="bg-white rounded-2xl border border-neutral-100 overflow-hidden hover:shadow-xl transition-all"
-        >
-          <div className={`h-32 bg-gradient-to-br ${gradient} flex items-center justify-center text-7xl text-white`}>
-            {m.emoji}
-          </div>
-          <div className="p-5">
-            <h3 className="text-xl font-bold text-neutral-900 mb-1">{m.name}</h3>
-            {m.nameZh && <p className="text-sm text-neutral-400 mb-2">{m.nameZh}</p>}
-            <div className="text-sm text-emerald-600 font-semibold mb-2">{m.role}</div>
-            <div className="text-xs text-neutral-500 mb-3">📅 {m.era}</div>
-            <p className="text-sm text-neutral-700 leading-relaxed mb-3">{m.contribution}</p>
-            {m.inducted && (
-              <div className="text-xs bg-yellow-50 text-yellow-800 border border-yellow-200 rounded-full px-3 py-1 inline-block">
-                🏅 {m.inducted}
-              </div>
-            )}
-          </div>
-        </motion.article>
+const GROUPS: { title: string; members: HoFMember[]; color: string }[] = [
+  { title: '三位後院父親', members: FOUNDERS, color: '#E4F03F' },
+  { title: '建立組織的人', members: PIONEERS, color: '#7CC0E6' },
+  { title: '當代傳奇選手', members: LEGENDS, color: '#F26444' },
+  { title: '在台灣推廣的人', members: TAIWAN, color: '#3C9470' },
+];
+const FROM = 1960;
+const TO = new Date().getFullYear() + 1;
+const pct = (y: number) => ((y - FROM) / (TO - FROM)) * 100;
+const span = (era: string): [number, number] => {
+  const y = era.match(/\d{4}/g)?.map(Number) ?? [];
+  const a = y[0] ?? FROM;
+  return [a, era.includes('至今') ? TO : (y[1] ?? a + 1)];
+};
+
+/** 每個人在同一條年份軸上佔一段：看得出誰接了誰的棒 */
+const HallOfFame = () => (
+  <div className="bg-ink text-white">
+    <SEOHead page="hall-of-fame" />
+    <PageHero title="匹克球名人堂" lead="從 1965 年在後院發明這項運動的三位父親，到今天的世界冠軍。" />
+    <div className="container mx-auto max-w-6xl px-4 pb-20 pt-6">
+      {GROUPS.map((g) => (
+        <section key={g.title} className="mb-14">
+          <h2 className="border-b-4 border-white pb-3 font-round text-[32px] leading-tight md:text-[44px]">{g.title}</h2>
+          <ul>
+            {g.members.map((m) => {
+              const [a, b] = span(m.era);
+              return (
+                <li key={m.name} className="grid gap-x-10 gap-y-3 border-b border-white/25 py-6 md:grid-cols-[300px_1fr]">
+                  <div>
+                    <h3 className="font-round text-[26px] leading-tight">{m.name}</h3>
+                    {m.nameZh && <p className="mt-0.5 text-white/80">{m.nameZh}</p>}
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-white/85">{m.role}</p>
+                  </div>
+                  <div>
+                    <div className="relative h-7" role="img" aria-label={m.era}>
+                      <span className="absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 bg-white/25" />
+                      <span className="absolute top-1/2 h-3 -translate-y-1/2 rounded-full" style={{ left: `${pct(a)}%`, width: `max(12px, ${pct(b) - pct(a)}%)`, background: g.color }} />
+                      <span className={`absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-[15px] font-bold tabular-nums ${a > 1990 ? '-translate-x-full pr-3' : 'hidden'}`} style={{ left: `${pct(a)}%` }}>
+                        {m.era}
+                      </span>
+                    </div>
+                    {a <= 1990 && <p className="text-[15px] font-bold tabular-nums">{m.era}</p>}
+                    <p className="mt-2 max-w-[42em] text-[17px] leading-relaxed">{m.contribution}</p>
+                    {m.inducted && <p className="mt-2 text-[15px] text-ball">{m.inducted}</p>}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       ))}
-    </div>
-  </section>
-);
-
-const HallOfFame = () => {
-  return (
-    <div className="min-h-screen bg-white">
-      <SEOHead page="hall-of-fame" />
-
-      <PageHero title="匹克球名人堂" lead="從 1965 年在後院發明這項運動的三位父親，到今天的世界冠軍。" />
-<div className="h-8 md:h-10" />
-
-      <div className="container mx-auto px-4 max-w-7xl pb-20">
-        <Section title="🌱 創辦人 — 1965 年三位後院父親" members={FOUNDERS} gradient="from-emerald-500 to-teal-500" />
-        <Section title="🏛️ 組織建設者與先鋒" members={PIONEERS} gradient="from-blue-500 to-indigo-500" />
-        <Section title="👑 當代傳奇選手" members={LEGENDS} gradient="from-purple-500 to-pink-500" />
-        <Section title="🇹🇼 台灣推廣者" members={TAIWAN} gradient="from-red-500 to-rose-500" />
-
-        {/* Cross link */}
-        <div className="mt-12 bg-gradient-to-br from-neutral-900 to-neutral-800 text-white rounded-2xl p-6 md:p-8 text-center">
-          <h2 className="text-2xl font-bold mb-3">想了解更多歷史？</h2>
-          <div className="flex flex-wrap gap-3 justify-center text-sm">
-            <Link to="/history" className="bg-white/10 hover:bg-white/20 px-5 py-2 rounded-full transition">📅 60 年編年史</Link>
-            <Link to="/pro-players" className="bg-white/10 hover:bg-white/20 px-5 py-2 rounded-full transition">🏆 25+ 頂尖選手</Link>
-          </div>
-        </div>
+      <div className="flex flex-wrap gap-3">
+        <Link to={ROUTES.HISTORY} className="inline-flex h-12 items-center rounded-full bg-ball px-6 text-[17px] font-bold text-ink hover:bg-white">
+          看匹克球編年史
+        </Link>
+        <Link to={ROUTES.PRO_PLAYERS} className="inline-flex h-12 items-center rounded-full bg-white px-6 text-[17px] font-bold text-ink hover:bg-ball">
+          看現役頂尖選手
+        </Link>
       </div>
     </div>
-  );
-};
+  </div>
+);
 
 export default HallOfFame;

@@ -27,7 +27,7 @@ const Equipment = () => {
     <div className="bg-white">
       <SEOHead page="equipment" />
       <PageHero title="匹克球挑拍指南" lead="先回答幾題，我們挑幾支給你。想弄懂規格，再往下看。">
-        <Link to={ROUTES.PADDLE_DATABASE} className="inline-flex h-12 items-center rounded-full border-2 border-white px-6 text-[17px] font-bold hover:bg-white hover:text-ink">
+        <Link to={ROUTES.PADDLE_DATABASE} className="inline-flex h-12 items-center rounded-full bg-ink px-6 text-[17px] font-bold text-ball hover:bg-deck-dark hover:text-white">
           直接看球拍資料庫
         </Link>
       </PageHero>

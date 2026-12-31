@@ -1,101 +1,50 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { m, LazyMotion, domAnimation } from 'framer-motion';
 import { ARTICLES, ARTICLE_CATEGORIES, type ArticleCategory } from '../data/articlesData';
+import { coverOf } from '../config/covers';
 import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
-
-const CATEGORY_COLORS: Record<ArticleCategory, string> = {
-  器材評測: 'bg-emerald-100 text-emerald-700',
-  運動科學: 'bg-rose-100 text-rose-700',
-  技術戰術: 'bg-blue-100 text-blue-700',
-  族群指南: 'bg-purple-100 text-purple-700',
-  規則知識: 'bg-amber-100 text-amber-700',
-  比較分析: 'bg-teal-100 text-teal-700',
-  產業動態: 'bg-indigo-100 text-indigo-700',
-};
+import Chips from '../components/common/Chips';
 
 const Articles = () => {
-  const [categoryFilter, setCategoryFilter] = useState<'all' | ArticleCategory>('all');
-
-  const filtered = useMemo(() => {
-    return ARTICLES
-      .filter(a => categoryFilter === 'all' || a.category === categoryFilter)
-      .sort((a, b) => b.publishedDate.localeCompare(a.publishedDate));
-  }, [categoryFilter]);
+  const [cat, setCat] = useState<'全部' | ArticleCategory>('全部');
+  const list = useMemo(() => ARTICLES.filter((a) => cat === '全部' || a.category === cat).sort((a, b) => b.publishedDate.localeCompare(a.publishedDate)), [cat]);
 
   return (
-    <LazyMotion features={domAnimation}>
+    <>
       <SEOHead page="articles" />
-      <div className="min-h-screen bg-white">
-        <PageHero title="匹克球深度專欄" lead="器材評測、運動科學、戰術分析。想把一件事弄懂的時候讀。" />
-<div className="h-8 md:h-10" />
-
-        <section className="container mx-auto px-4 max-w-6xl">
-          <div className="flex flex-wrap gap-2 mb-6 bg-white rounded-2xl p-3 shadow-sm border border-neutral-100">
-            <button
-              onClick={() => setCategoryFilter('all')}
-              className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all ${
-                categoryFilter === 'all' ? 'bg-neutral-900 text-white' : 'text-neutral-600 hover:bg-neutral-100'
-              }`}
-            >
-              全部 ({ARTICLES.length})
-            </button>
-            {ARTICLE_CATEGORIES.map(c => {
-              const count = ARTICLES.filter(a => a.category === c).length;
-              if (count === 0) return null;
-              return (
-                <button
-                  key={c}
-                  onClick={() => setCategoryFilter(c)}
-                  className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all ${
-                    categoryFilter === c ? 'bg-neutral-900 text-white' : 'text-neutral-600 hover:bg-neutral-100'
-                  }`}
-                >
-                  {c} ({count})
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 pb-20">
-            {filtered.map((a, i) => (
-              <m.article
-                key={a.slug}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: Math.min(i * 0.04, 0.3) }}
-              >
-                <Link
-                  to={`/articles/${a.slug}`}
-                  className="group block bg-white rounded-2xl border border-neutral-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full"
-                >
-                  <div className="aspect-[16/9] bg-gradient-to-br from-emerald-50 via-blue-50 to-purple-50 flex items-center justify-center text-7xl">
-                    {a.coverEmoji}
-                  </div>
-                  <div className="p-5">
-                    <div className="flex items-center gap-2 mb-3 flex-wrap">
-                      <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${CATEGORY_COLORS[a.category]}`}>
-                        {a.category}
-                      </span>
-                      {a.featured && <span className="text-xs text-yellow-600 font-bold">⭐ 精選</span>}
-                      <span className="text-xs text-neutral-400 ml-auto">{a.readingTime} 分鐘</span>
-                    </div>
-                    <h2 className="text-lg font-bold text-neutral-900 mb-2 leading-tight group-hover:text-emerald-600 transition-colors">
-                      {a.title}
-                    </h2>
-                    <p className="text-sm text-neutral-600 leading-relaxed line-clamp-3 mb-3">{a.summary}</p>
-                    <div className="text-sm font-semibold text-emerald-600 group-hover:translate-x-1 transition-transform inline-block">
-                      閱讀全文 →
-                    </div>
-                  </div>
+      <PageHero title="匹克球深度專欄" lead="器材評測、運動科學、戰術分析。想把一件事弄懂的時候讀。" />
+      <div className="container mx-auto max-w-6xl px-4 py-10 md:py-14">
+        <Chips
+          label="專欄分類"
+          value={cat}
+          onChange={setCat}
+          options={[{ value: '全部', label: '全部', count: ARTICLES.length }, ...ARTICLE_CATEGORIES.map((c) => ({ value: c, label: c, count: ARTICLES.filter((a) => a.category === c).length })).filter((o) => o.count)]}
+        />
+        {/* 最新一篇放大，其餘兩欄 */}
+        <ul className="mt-8 grid gap-x-8 gap-y-12 md:grid-cols-2">
+          {list.map((a, i) => {
+            const lead = i === 0;
+            return (
+              <li key={a.slug} className={lead ? 'md:col-span-2' : ''}>
+                <Link to={`/articles/${a.slug}`} className={`group block ${lead ? 'md:grid md:grid-cols-[1.5fr_1fr] md:items-center md:gap-10' : ''}`}>
+                  <span className={`block overflow-hidden ${lead ? 'aspect-[16/10] md:aspect-[16/9]' : 'aspect-[16/9]'}`}>
+                    <img src={coverOf(a.slug, a.category)} alt="" loading={lead ? 'eager' : 'lazy'} className="h-full w-full object-cover object-[84%_50%] transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
+                  </span>
+                  <span className="mt-4 block md:mt-5">
+                    <span className={`block font-round leading-[1.2] group-hover:underline group-hover:decoration-[3px] group-hover:underline-offset-[6px] ${lead ? 'text-[30px] md:text-[42px]' : 'text-[24px] md:text-[28px]'}`}>{a.title}</span>
+                    <span className="mt-2.5 line-clamp-2 text-[17px] leading-relaxed">{a.summary}</span>
+                    <span className="mt-2 block text-[15px] text-neutral-600">
+                      {a.category}，讀完約 {a.readingTime} 分鐘
+                    </span>
+                  </span>
                 </Link>
-              </m.article>
-            ))}
-          </div>
-        </section>
+              </li>
+            );
+          })}
+        </ul>
       </div>
-    </LazyMotion>
+    </>
   );
 };
 

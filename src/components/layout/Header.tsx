@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ROUTES } from '../../utils/constants';
 import { ZONES, locateZone, type ZoneId } from '../../config/zones';
+import { LOOKS, ZONE_SCENE, lookOf, sceneUrl } from '../../config/scenes';
 import SearchBar from '../search/SearchBar';
 import CourtNav from './CourtNav';
 import ZoneIcon from './ZoneIcon';
@@ -12,6 +13,7 @@ const MENU = ['learn', 'courts', 'watch', 'gear', 'tools'].map((id) => ZONES.fin
 const Header = () => {
   const { pathname } = useLocation();
   const here = locateZone(pathname)?.zone.id;
+  const look = lookOf(pathname);
   const [open, setOpen] = useState<ZoneId | null>(null);
   const [mobile, setMobile] = useState(false);
   const bar = useRef<HTMLElement>(null);
@@ -64,11 +66,13 @@ const Header = () => {
   const zone = MENU.find((z) => z.id === open);
 
   return (
-    <header ref={bar} className="sticky top-0 z-50 border-b border-neutral-200 bg-white text-ink" onPointerLeave={mouse(() => hover(null, 220))}>
+    <header ref={bar} className="sticky top-0 z-50" style={{ background: look.bg, color: look.fg }} onPointerLeave={mouse(() => hover(null, 220))}>
       <div className="container mx-auto flex h-16 max-w-6xl items-center gap-2 px-4">
         <Link to={ROUTES.HOME} className="mr-auto flex shrink-0 items-center gap-2" aria-label="匹克大師台灣首頁">
-          <img src="/logo.webp?v=2" alt="" width={44} height={44} className="h-11 w-11 object-contain" />
-          <span className="font-round text-xl leading-none">匹克大師</span>
+          <span className="grid h-11 w-11 place-items-center rounded-full bg-white">
+            <img src="/logo.webp?v=2" alt="" width={36} height={36} className="h-9 w-9 object-contain" />
+          </span>
+          <span className="font-round text-[22px] leading-none">匹克大師</span>
         </Link>
 
         <nav aria-label="主選單" className="hidden items-center lg:flex">
@@ -83,15 +87,11 @@ const Header = () => {
                 window.clearTimeout(timer.current);
                 setOpen(open === z.id ? null : z.id);
               }}
-              className={`relative flex h-16 items-center gap-1.5 whitespace-nowrap px-3 text-base font-bold transition-colors ${open === z.id ? 'text-turf' : 'hover:text-turf'}`}
+              className={`relative flex h-16 items-center gap-1.5 whitespace-nowrap px-3 text-base font-bold ${open === z.id ? '' : 'opacity-90 hover:opacity-100'}`}
             >
               {z.name}
-              {/* 目前所在的功能區：底線上停一顆球 */}
-              {here === z.id && (
-                <span aria-hidden className="absolute inset-x-3 bottom-0 h-1 bg-turf">
-                  <span className="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink bg-ball" />
-                </span>
-              )}
+              {/* 目前所在或打開的功能區：底下畫一條場線 */}
+              {(open === z.id || (!open && here === z.id)) && <span aria-hidden className="absolute inset-x-3 bottom-3 h-[3px]" style={{ background: look.fg }} />}
             </button>
           ))}
         </nav>
@@ -101,7 +101,8 @@ const Header = () => {
         </div>
         <Link
           to={ROUTES.GAME}
-          className="ml-1 inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-ink px-4 text-[15px] font-bold text-ball transition-colors hover:bg-deck-dark"
+          className="ml-1 inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-4 text-[15px] font-bold"
+          style={{ background: look.pop, color: look.onPop }}
         >
           <ZoneIcon id="game" className="h-5 w-5" />
           打遊戲
@@ -122,23 +123,24 @@ const Header = () => {
       </div>
 
       {zone && (
-        <div id="zone-panel" onPointerEnter={mouse(() => window.clearTimeout(timer.current))} className="absolute inset-x-0 top-full hidden animate-slide-down border-b-4 border-ball bg-deck text-white shadow-xl shadow-ink/20 lg:block">
-          <div className="container mx-auto grid max-w-6xl grid-cols-[220px_1fr] gap-10 px-4 py-8">
-            <div>
-              <ZoneIcon id={zone.id} className="h-10 w-10 text-ball" />
-              <p className="mt-3 font-round text-3xl">{zone.name}</p>
-              <p className="mt-2 text-[15px] leading-relaxed text-white/85">{zone.blurb}</p>
-            </div>
-            <div className="grid grid-cols-3 gap-8">
+        <div
+          id="zone-panel"
+          onPointerEnter={mouse(() => window.clearTimeout(timer.current))}
+          className="absolute inset-x-0 top-full hidden animate-slide-down overflow-hidden shadow-2xl shadow-ink/40 lg:block"
+          style={{ background: LOOKS[zone.id].bg, color: LOOKS[zone.id].fg }}
+        >
+          <img src={sceneUrl(ZONE_SCENE[zone.id])} alt="" className="hero-fade pointer-events-none absolute right-0 top-0 h-full w-auto max-w-none" />
+          <div className="container relative mx-auto max-w-6xl px-4 py-9">
+            <div className="grid w-[74%] grid-cols-3 gap-8">
               {zone.groups.map((g) => (
                 <div key={g.title}>
-                  <p className="border-b-2 border-white/80 pb-2 text-[15px] font-bold">{g.title}</p>
+                  <p className="font-round text-xl">{g.title}</p>
                   <ul className="mt-2">
                     {g.links.map((l) => (
                       <li key={l.path}>
-                        <Link to={l.path} onClick={() => setOpen(null)} className="group -mx-2 block rounded-lg px-2 py-2 hover:bg-white/15">
-                          <span className="block text-[17px] font-bold group-hover:text-ball">{l.label}</span>
-                          <span className="block text-sm leading-snug text-white/80">{l.desc}</span>
+                        <Link to={l.path} onClick={() => setOpen(null)} className="group block py-2">
+                          <span className="block text-[17px] font-bold decoration-[3px] underline-offset-4 group-hover:underline">{l.label}</span>
+                          <span className="block text-sm leading-snug opacity-90">{l.desc}</span>
                         </Link>
                       </li>
                     ))}

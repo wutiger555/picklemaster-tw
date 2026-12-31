@@ -17,14 +17,14 @@ const Footer = () => (
       <div className="h-7 opacity-30" style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '9px 9px' }} />
     </div>
     <div className="container mx-auto max-w-6xl px-4 pb-10 pt-12">
-      <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="border-t border-white/20">
         {ZONES.map((z) => (
-          <div key={z.id}>
-            <h2 className="font-round text-lg text-ball">{z.name}</h2>
-            <ul className="mt-2">
+          <div key={z.id} className="grid gap-x-8 border-b border-white/20 py-3.5 md:grid-cols-[150px_1fr]">
+            <h2 className="font-round text-[22px] leading-[34px]">{z.name}</h2>
+            <ul className="flex flex-wrap gap-x-5">
               {zoneLinks(z).map((l) => (
                 <li key={l.path}>
-                  <Link to={l.path} className="block py-1.5 text-[15px] text-white/80 hover:text-white hover:underline">
+                  <Link to={l.path} className="inline-block py-1 text-base text-white/85 underline-offset-4 hover:text-ball hover:underline">
                     {l.label}
                   </Link>
                 </li>
@@ -33,7 +33,7 @@ const Footer = () => (
           </div>
         ))}
       </div>
-      <div className="mt-12 flex flex-col gap-4 border-t border-white/20 pt-6 text-sm text-white/75 md:flex-row md:items-center md:justify-between">
+      <div className="mt-6 flex flex-col gap-3 text-sm text-white/75 md:flex-row md:items-center md:justify-between">
         <p>
           &copy; {new Date().getFullYear()} {BRAND.NAME_ZH} {BRAND.NAME}
         </p>

@@ -749,6 +749,12 @@ pageSEO['play'] = {
     keywords: '匹克球揪團,匹克球臨打,匹克球零打,匹克球約打,匹克球球敘,匹克球找球友,pickleball open play taiwan',
 };
 
+pageSEO['court-tour'] = {
+    title: '走進球場｜用 3D 逛台灣的匹克球場',
+    description: '把青年公園、臺中車站、鹿江光電球場、新生公園搬進瀏覽器，走進去逛、看球員對打，找找藏在場邊的製作紀錄。',
+    keywords: '匹克球場 3D,青年公園匹克球,臺中車站匹克球,鹿江光電球場,新生公園匹克球',
+};
+
 pageSEO['data-method'] = {
     title: '球場資料怎麼來、怎麼查證｜Picklemaster 資料方法',
     description: '本站的匹克球場資料來源、逐座人工查證流程、歇業複查方式與錯誤回報管道。每座球場都標示最後查證日期。',
@@ -1995,6 +2001,19 @@ async function generateStaticPages() {
                         { t: '發現資料有誤怎麼辦', d: '查證再勤也追不上所有變動。發現地址、費用、時段與現場不符，或知道本站還沒收錄的場地，歡迎透過聯絡頁告訴我們 —— 更正會連同新的查證日期一起更新。' },
                     ],
                     foot: '<a href="/courts" style="color:#0d9488;">全台球場地圖</a>　·　<a href="/contact" style="color:#0d9488;">回報資料錯誤</a>　·　<a href="/about" style="color:#0d9488;">關於本站</a>',
+                },
+                {
+                    // 內容與 src/components/court-tour/courts.ts 一致
+                    route: 'court-tour', h1: '走進球場', crumb: '走進球場',
+                    ...(() => {
+                        const { TOUR } = loadTsModule('src/components/court-tour/courts.ts');
+                        return {
+                            intro: `${TOUR.length} 座台灣的匹克球場，用 3D 走進去逛：可以從場邊、高處看球員對打，也可以走進場裡。每座球場的場邊藏了 3 顆小黃球，點開是當初的製作紀錄。`,
+                            termsHeading: '可以逛的球場',
+                            terms: TOUR.map(c => ({ t: c.name, meta: c.place, d: c.about })),
+                        };
+                    })(),
+                    foot: '<a href="/courts" style="color:#0d9488;">全台球場地圖</a>　·　<a href="/techniques" style="color:#0d9488;">技巧百科</a>',
                 },
                 {
                     // 揪團大廳：預渲染本站查證的固定球敘（自有資料）。使用者開的團是前端即時載入、noindex，不進這裡。

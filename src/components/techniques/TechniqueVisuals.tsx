@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import StrokeDemo from './StrokeDemo';
+import MotionLab from './MotionLab';
+import { hasMotion } from './moves';
 import TrajectoryLab from './TrajectoryLab';
 import ThirdShotPlay from './ThirdShotPlay';
-import { FOREHAND_DRIVE } from './strokeConfig';
 
 /** 技巧頁的動態示範：依技巧 slug 掛上 3D 動作、球路實驗室、戰術動畫 */
 
@@ -13,13 +13,6 @@ interface Visual {
 }
 
 const VISUALS: Record<string, Visual[]> = {
-  'forehand-drive': [
-    {
-      title: '3D 動作示範',
-      desc: '慢動作拆解一次完整的正手抽球。切換視角看轉肩與重心轉移，拖時間軸停在任何一個瞬間。',
-      node: <StrokeDemo cfg={FOREHAND_DRIVE} />,
-    },
-  ],
   'third-shot-drop': [
     {
       title: '球路實驗室',
@@ -35,8 +28,8 @@ const VISUALS: Record<string, Visual[]> = {
 };
 
 const TechniqueVisuals = ({ slug }: { slug: string }) => {
-  const list = VISUALS[slug];
-  if (!list) return null;
+  const list = [...(VISUALS[slug] ?? [])];
+  if (hasMotion(slug)) list.unshift({ title: '動作拆解', desc: '拖畫面可以轉視角，拖時間軸停在任何一刻，看膝蓋、手肘和肩膀各彎多少、轉多少。', node: <MotionLab slug={slug} /> });
   return (
     <>
       {list.map((v) => (

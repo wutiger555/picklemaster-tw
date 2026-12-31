@@ -51,6 +51,7 @@ const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const Contact = lazy(() => import('./pages/Contact'));
 const PickleGangApp = lazy(() => import('./pages/PickleGangApp'));
 const DataMethod = lazy(() => import('./pages/DataMethod'));
+const CourtTour = lazy(() => import('./pages/CourtTour'));
 const Play = lazy(() => import('./pages/play/Play'));
 
 // Lenis Smooth Scroll
@@ -147,6 +148,7 @@ function App() {
               <Route path={ROUTES.PRIVACY_POLICY} element={<PrivacyPolicy />} />
               <Route path={ROUTES.CONTACT} element={<Contact />} />
               <Route path={ROUTES.DATA_METHOD} element={<DataMethod />} />
+              <Route path={ROUTES.COURT_TOUR} element={<CourtTour />} />
               <Route path={ROUTES.PLAY} element={<Play />} />
               <Route path={ROUTES.PICKLE_GANG} element={<PickleGangApp />} />
             </Routes>

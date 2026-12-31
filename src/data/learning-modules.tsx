@@ -1,7 +1,6 @@
 import React from 'react';
-import PaddleAngleVisualizer from '../components/learning/visuals/PaddleAngleVisualizer';
-import TrajectoryVisualizer from '../components/learning/visuals/TrajectoryVisualizer';
-import CourtPositionVisualizer from '../components/learning/visuals/CourtPositionVisualizer';
+import AngleLab from '../components/learning/concepts/AngleLab';
+import ShotArcs from '../components/learning/concepts/ShotArcs';
 
 export interface Lesson {
     id: string;
@@ -88,18 +87,7 @@ export const learningPaths: LearningPath[] = [
                     '基本站位與重心',
                     '常見握拍錯誤',
                 ],
-                content: (
-                    <div className="space-y-6">
-                        <div className="bg-blue-50 p-4 rounded-lg">
-                            <h4 className="font-bold text-blue-900 mb-2">為什麼球總是飛太高？</h4>
-                            <p className="text-blue-800 mb-4">
-                                很多新手會發現自己回擊的球總是飛得很高，給對方殺球的機會。這通常是因為你的球拍角度太過「開放」（拍面朝上）。
-                                使用下方的模擬器來看看球拍角度如何影響球的飛行軌跡。
-                            </p>
-                            <PaddleAngleVisualizer />
-                        </div>
-                    </div>
-                )
+                content: <AngleLab />,
             },
             {
                 id: 'b5',
@@ -139,17 +127,7 @@ export const learningPaths: LearningPath[] = [
                     '截擊（Volley）',
                     '高吊球（Lob）',
                 ],
-                content: (
-                    <div className="space-y-6">
-                        <div className="bg-purple-50 p-4 rounded-lg">
-                            <h4 className="font-bold text-purple-900 mb-2">認識不同的球路</h4>
-                            <p className="text-purple-800 mb-4">
-                                匹克球不只是用力打。學會區分「丁克球」、「抽球」和「高吊球」的使用時機，是進步的關鍵。
-                            </p>
-                            <TrajectoryVisualizer />
-                        </div>
-                    </div>
-                )
+                content: <ShotArcs />,
             },
             {
                 id: 'b8',
@@ -227,18 +205,6 @@ export const learningPaths: LearningPath[] = [
                     '如何練習第三球',
                     '第三球的變化',
                 ],
-                content: (
-                    <div className="space-y-6">
-                        <div className="bg-indigo-50 p-4 rounded-lg">
-                            <h4 className="font-bold text-indigo-900 mb-2">第三球與上網時機</h4>
-                            <p className="text-indigo-800 mb-4">
-                                「第三球小球」是匹克球最核心的戰術。它能讓你安全地從底線移動到網前。
-                                觀察下方的戰術板，了解球員是如何移動的。
-                            </p>
-                            <CourtPositionVisualizer />
-                        </div>
-                    </div>
-                )
             },
             {
                 id: 'i3',

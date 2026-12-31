@@ -19,6 +19,10 @@ const findPaddle = (name: string) => {
   });
 };
 
+/** 「男雙 #1, 男單 Top 5」這種寫法自己就帶名次，其他的才接上世界第幾 */
+const rankText = (category = '', rank: number) =>
+  /#|Top/.test(category) ? `世界排名 ${category.replace(/\s*#\s*(\d+)/g, '第 $1').replace(/\s*Top\s*(\d+)/g, '前 $1').replace(/,\s*/g, '、')}` : `${category}世界第 ${rank}`;
+
 const PlayerDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const player = slug ? getPlayerBySlug(slug) : undefined;
@@ -90,7 +94,7 @@ const PlayerDetail = () => {
           <div>
             {player.rank && (
               <p className="inline-block rounded-full bg-ball px-4 py-1.5 text-[17px] font-bold text-ink">
-                {player.rankCategory}世界第 {player.rank}
+                {rankText(player.rankCategory, player.rank)}
               </p>
             )}
             <h1 className="mt-4 font-round text-[clamp(44px,12vw,104px)] leading-[0.98] tracking-[-0.025em]">{player.name}</h1>

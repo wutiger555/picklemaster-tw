@@ -4,10 +4,7 @@ import ProfileSheet, { type Profile } from '../play/ProfileSheet';
 import { COURT_TAGS, MAX_TAGS, TAG_GROUPS, conflictsOf, tagByKey } from '../../utils/courtTags';
 import { deleteCourtReview, ensurePlayer, getCachedMe, getCourtReviews, putCourtReview, type CourtReviews as Data } from '../../utils/playApi';
 
-const TONE = {
-  good: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-  heads_up: 'border-amber-200 bg-amber-50 text-amber-800',
-} as const;
+const TONE = { good: 'bg-ball', heads_up: 'bg-rally' } as const;
 
 function ago(ms: number) {
   const d = Math.floor((Date.now() - ms) / 86400_000);
@@ -89,74 +86,70 @@ export default function CourtReviews({ courtId, courtName }: { courtId: number; 
   };
 
   return (
-    <section className="bg-white rounded-2xl border border-neutral-100 p-6" aria-labelledby="court-reviews">
-      <div className="mb-1 flex items-baseline justify-between gap-3">
-        <h2 id="court-reviews" className="text-xl font-bold text-neutral-900">球友怎麼說</h2>
-        {data && data.total > 0 && (
-          <span className="whitespace-nowrap text-xs text-neutral-500">
-            {data.total} 位球友 · 近一年{data.updatedAt ? ` · ${ago(data.updatedAt)}更新` : ''}
-          </span>
-        )}
-      </div>
-      <p className="mb-4 text-xs text-neutral-500">打過這裡的球友選的標籤，數字是選了這個標籤的人數。</p>
-
+    <section aria-labelledby="court-reviews">
+      <h2 id="court-reviews" className="font-round text-[32px] leading-tight md:text-[44px]">
+        球友怎麼說
+      </h2>
       {/* 固定高度的佔位，避免載入完成時版面跳動 */}
       {data === null && !failed ? (
-        <div className="min-h-[104px] animate-pulse rounded-xl bg-neutral-50" aria-busy="true" />
+        <div className="mt-4 min-h-[104px]" aria-busy="true" />
       ) : failed ? (
-        <p className="min-h-[56px] text-sm text-neutral-500">暫時讀不到球友評價，稍後再試。</p>
+        <p className="mt-4 min-h-[56px] text-[17px]">現在讀不到球友評價，等一下再試。</p>
       ) : data && data.total > 0 ? (
-        <div className="flex min-h-[56px] flex-wrap gap-2">
-          {data.tags.map(({ tag, count }) => {
-            const t = tagByKey.get(tag);
-            if (!t) return null;
-            return (
-              <span key={tag} className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm ${TONE[t.tone]}`}>
-                {t.label}
-                <b className="font-mono text-xs">{count}</b>
-              </span>
-            );
-          })}
-        </div>
+        <>
+          <p className="mt-3 text-[17px]">
+            近一年 {data.total} 位球友選的，數字是人數{data.updatedAt ? `，${ago(data.updatedAt)}更新` : ''}。
+          </p>
+          <ul className="mt-4 flex min-h-[56px] flex-wrap gap-2">
+            {data.tags.map(({ tag, count }) => {
+              const t = tagByKey.get(tag);
+              return (
+                t && (
+                  <li key={tag} className={`flex h-12 items-center gap-2.5 rounded-full border-[3px] border-ink px-5 text-[17px] font-bold ${TONE[t.tone]}`}>
+                    {t.label}
+                    <span className="font-round text-xl tabular-nums">{count}</span>
+                  </li>
+                )
+              );
+            })}
+          </ul>
+        </>
       ) : (
-        <div className="flex min-h-[56px] items-center gap-3 rounded-xl bg-neutral-50 p-3">
-          <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-lime-300 text-base" aria-hidden>🥒</span>
-          <p className="text-sm text-neutral-600">還沒有球友評過{courtName}。打過的話，花 10 秒幫下一位球友選幾個標籤吧。</p>
-        </div>
+        <p className="mt-4 min-h-[56px] max-w-[34em] text-[17px] leading-relaxed">還沒有人評過這裡。打過的話，選幾個標籤，幫下一個人先知道狀況。</p>
       )}
 
       {!failed && (
-        <button type="button" onClick={startEdit} className="mt-4 h-11 rounded-xl bg-neutral-900 px-4 text-sm font-bold text-white">
-          {data?.mine ? '修改我的評價' : '我來評這座球場'}
+        <button type="button" onClick={startEdit} className="mt-5 h-12 rounded-full bg-ink px-6 text-[17px] font-bold text-white hover:bg-deck">
+          {data?.mine ? '改我的評價' : '我打過，來評'}
         </button>
       )}
 
       <Sheet open={open} onClose={() => setOpen(false)} label="評這座球場">
-        <h2 className="text-lg font-black text-neutral-900">{courtName}</h2>
-        <p className="mb-4 text-[13px] text-neutral-500">選符合你經驗的標籤，最多 {MAX_TAGS} 個。互相矛盾的標籤只能選一個。</p>
+        <h2 className="font-round text-[26px] leading-tight">{courtName}</h2>
+        <p className="mb-5 mt-1 leading-relaxed">選符合你經驗的標籤，最多 {MAX_TAGS} 個。互相矛盾的標籤只能選一個。</p>
         {TAG_GROUPS.map((g) => (
           <fieldset key={g} className="mb-4">
-            <legend className="mb-1.5 text-xs font-bold text-neutral-500">{g}</legend>
+            <legend className="mb-2 font-round text-lg">{g}</legend>
             <div className="flex flex-wrap gap-1.5">
               {COURT_TAGS.filter((t) => t.group === g).map((t) => {
                 const on = picked.includes(t.key);
                 return (
                   <button key={t.key} type="button" aria-pressed={on} onClick={() => toggle(t.key)}
-                    className={`rounded-full border-[1.5px] px-3 py-1.5 text-[13px] font-bold ${on ? (t.tone === 'good' ? 'border-emerald-500 bg-emerald-50 text-emerald-800' : 'border-amber-500 bg-amber-50 text-amber-800') : 'border-transparent bg-neutral-100 text-neutral-700'}`}>
-                    {on ? '✓ ' : ''}{t.label}
+                    className={`h-11 rounded-full border-2 border-ink px-4 font-bold ${on ? TONE[t.tone] : 'bg-white hover:bg-kitchen-light'}`}>
+                    {t.label}
                   </button>
                 );
               })}
             </div>
           </fieldset>
         ))}
-        {error && <p className="mb-3 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{error}</p>}
+        {error && <p className="mb-3 font-bold text-rally-dark" role="alert">{error}</p>}
         <button type="button" onClick={submit} disabled={busy}
-          className="h-[52px] w-full rounded-2xl bg-gradient-to-r from-teal-500 to-emerald-500 text-base font-black text-white shadow-lg shadow-teal-500/25 disabled:opacity-60">
+          className="h-14 w-full rounded-full bg-ink text-lg font-bold text-white hover:bg-deck disabled:opacity-60">
           {busy ? '送出中…' : `送出（已選 ${picked.length}）`}
         </button>
         {data?.mine && (
-          <button type="button" onClick={remove} disabled={busy} className="mt-2 h-11 w-full rounded-2xl text-sm font-bold text-red-600">刪除我的評價</button>
+          <button type="button" onClick={remove} disabled={busy} className="mt-2 h-12 w-full rounded-full font-bold text-rally-dark underline underline-offset-4">刪除我的評價</button>
         )}
       </Sheet>
 

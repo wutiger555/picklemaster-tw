@@ -22,21 +22,12 @@ export const CourtStatusChip = ({ status }: { status?: Court['status'] }) => {
 const CourtStatusNotice = ({ court }: { court: Court }) => {
   if (!court.status) return null;
   return (
-    <div className="rounded-2xl border-2 border-rose-200 bg-rose-50 p-5">
-      <div className="flex items-center gap-2 mb-2">
-        <span className="text-lg" aria-hidden="true">
-          ⚠️
-        </span>
-        <h2 className="text-lg font-bold text-rose-900">此場地目前{LABEL[court.status]}</h2>
-      </div>
-      {court.status_note && <p className="text-sm text-rose-900 leading-relaxed mb-2">{court.status_note}</p>}
+    <div className="bg-rally p-6 text-ink">
+      <h2 className="font-round text-[28px] leading-tight">這座球場{LABEL[court.status]}</h2>
+      {court.status_note && <p className="mt-2 max-w-[42em] text-[17px] leading-relaxed">{court.status_note}</p>}
       {court.status_verified && (
-        <p className="text-xs text-rose-700">
-          查證日期：
-          <time dateTime={court.status_verified} className="font-semibold">
-            {court.status_verified}
-          </time>
-          <span className="ml-2">狀態若已恢復，歡迎回報更正。</span>
+        <p className="mt-2">
+          <time dateTime={court.status_verified}>{court.status_verified}</time> 查證。如果已經恢復，請告訴我們。
         </p>
       )}
     </div>

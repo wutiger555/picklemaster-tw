@@ -1,189 +1,82 @@
-import { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { NEWS_DATA } from '../data/newsData';
-import { optimizeImage, unsplashSrcSet } from '../utils/imageOptimize';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import SEOHead from '../components/common/SEOHead';
+import { sceneUrl } from '../config/scenes';
+import { NEWS_DATA } from '../data/newsData';
 import { ROUTES } from '../utils/constants';
 
+const CATEGORY: Record<string, string> = { Taiwan: '台灣消息', International: '國際消息', Equipment: '裝備', Courts: '新球場', Tournament: '賽事' };
+
+const SCENE: Record<string, string> = { Taiwan: 'aepl', International: 'tournaments', Equipment: 'paddles', Courts: 'courts', Tournament: 'fame' };
+const BTN = 'inline-flex h-12 items-center rounded-full bg-ink px-6 text-[17px] font-bold text-white hover:bg-deck';
+
 const NewsDetail = () => {
-    const { id } = useParams<{ id: string }>();
-    const navigate = useNavigate();
-    const newsItem = NEWS_DATA.find(item => item.id === id);
-    const [imageError, setImageError] = useState(false);
+  const { id } = useParams<{ id: string }>();
+  const item = NEWS_DATA.find((n) => n.id === id);
+  if (!item) return <Navigate to={ROUTES.HOME} replace />;
 
-    useEffect(() => {
-        if (!newsItem) {
-            navigate(ROUTES.HOME);
-        }
-    }, [newsItem, navigate]);
+  const at = NEWS_DATA.indexOf(item);
+  const next = [...NEWS_DATA.slice(at + 1), ...NEWS_DATA.slice(0, at)].filter((n) => !n.archived).slice(0, 3);
 
-    if (!newsItem) return null;
+  return (
+    <div className="bg-white">
+      <SEOHead
+          title={`${item.title} | PickleMaster TW`}
+          description={item.summary}
+          image={item.image}
+      />
 
-    const fallbackGradients: Record<string, string> = {
-        Taiwan: 'from-blue-400 to-indigo-600',
-        International: 'from-violet-400 to-fuchsia-600',
-        Equipment: 'from-amber-400 to-orange-600',
-        Tournament: 'from-emerald-400 to-green-600',
-        Courts: 'from-teal-400 to-cyan-600',
-    };
-
-    const getCategoryIcon = (category: string) => {
-        switch (category) {
-            case 'Equipment':
-                return (
-                    <svg className="w-24 h-24 text-white/90 drop-shadow-lg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M14.5 10.5L9.5 15.5M10.0387 7.02528L5.7868 11.2771C-0.34005 17.404 -0.34005 20.4674 5.7868 26.5942C11.9136 32.7211 14.9771 32.7211 21.1039 26.5942L25.3558 22.3424C31.4827 16.2155 31.4827 13.1521 25.3558 7.02528C19.2289 0.898427 16.1655 0.898427 10.0387 7.02528Z" transform="scale(0.6) translate(8,4)" />
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                );
-            case 'Courts':
-                return (
-                    <svg className="w-24 h-24 text-white/90 drop-shadow-lg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                );
-            default:
-                return (
-                    <svg className="w-24 h-24 text-white/90 drop-shadow-lg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                    </svg>
-                );
-        }
-    };
-
-    return (
-        <div className="min-h-screen bg-neutral-50 pt-20 pb-24">
-            <SEOHead
-                title={`${newsItem.title} | PickleMaster TW`}
-                description={newsItem.summary}
-                image={newsItem.image}
-            />
-
-            <article className="container mx-auto px-4 max-w-4xl">
-                {/* Breadcrumb */}
-                <div className="flex items-center text-sm text-neutral-500 mb-8">
-                    <Link to={ROUTES.HOME} className="hover:text-primary-600 transition-colors">首頁</Link>
-                    <span className="mx-2">/</span>
-                    <span className="text-neutral-900">匹克球新知</span>
-                </div>
-
-                {/* Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="mb-10"
-                >
-                    <div className="flex flex-wrap gap-3 mb-6">
-                        <span className="bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm font-bold">
-                            {newsItem.category === 'Taiwan' ? '台灣消息' :
-                                newsItem.category === 'International' ? '國際快訊' :
-                                    newsItem.category === 'Equipment' ? '裝備新知' :
-                                        newsItem.category === 'Courts' ? '新球場' : newsItem.category}
-                        </span>
-                        <span className="text-neutral-500 flex items-center text-sm">
-                            <svg className="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            {newsItem.date}
-                        </span>
-                    </div>
-
-                    <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-black text-neutral-900 leading-tight mb-6">
-                        {newsItem.title}
-                    </h1>
-
-                    {/* Main Image with Fallback */}
-                    <div className={`relative aspect-video w-full overflow-hidden rounded-2xl shadow-xl mb-10 ${imageError ? `bg-gradient-to-br ${fallbackGradients[newsItem.category] || 'from-gray-400 to-gray-500'}` : 'bg-neutral-200'}`}>
-                        {!imageError ? (
-                            <img
-                                src={optimizeImage(newsItem.image, { width: 1200 })}
-                                srcSet={unsplashSrcSet(newsItem.image, [600, 1200, 1600])}
-                                sizes="(max-width: 768px) 100vw, 1200px"
-                                alt={newsItem.title}
-                                width={1200}
-                                height={675}
-                                className="w-full h-full object-cover"
-                                onError={() => setImageError(true)}
-                                loading="eager"
-                                decoding="async"
-                            />
-                        ) : (
-                            <div className="w-full h-full flex flex-col items-center justify-center relative overflow-hidden text-white">
-                                <div className="absolute inset-0 bg-white/10 skew-x-12 -translate-x-full animate-pulse opacity-20"></div>
-                                <motion.div
-                                    initial={{ scale: 0.8, opacity: 0 }}
-                                    animate={{ scale: 1, opacity: 1 }}
-                                    transition={{ type: "spring" }}
-                                >
-                                    {getCategoryIcon(newsItem.category)}
-                                </motion.div>
-                                <div className="mt-4 px-6 text-center">
-                                    <span className="inline-block px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-sm font-bold tracking-wider uppercase border border-white/20">
-                                        {newsItem.category} Focus
-                                    </span>
-                                </div>
-                            </div>
-                        )}
-                    </div>
-                </motion.div>
-
-                {/* Content */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.2 }}
-                    className="bg-white rounded-2xl p-8 md:p-12 shadow-sm border border-neutral-100"
-                >
-                    <div className="prose prose-lg max-w-none text-neutral-700">
-                        {newsItem.content ? (
-                            <div dangerouslySetInnerHTML={{ __html: newsItem.content }} />
-                        ) : (
-                            <p className="lead text-xl md:text-2xl font-medium text-neutral-800 mb-8 leading-relaxed">
-                                {newsItem.summary}
-                            </p>
-                        )}
-                        {/* Placeholder for more content if we had it */}
-                        {!newsItem.content && (
-                            <div className="space-y-6 text-neutral-600 mt-8">
-                                <p>
-                                    （此為新聞摘要，完整報導請參考原始來源。）
-                                </p>
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Source Link */}
-                    <div className="mt-12 pt-8 border-t border-neutral-100 flex flex-col md:flex-row items-center justify-between gap-6">
-                        <div className="text-sm text-neutral-500">
-                            資料來源：<span className="font-medium text-neutral-900">{newsItem.source}</span>
-                        </div>
-
-                        <div className="flex gap-4">
-                            <Link
-                                to={ROUTES.HOME}
-                                className="px-6 py-3 rounded-xl font-bold text-neutral-600 hover:bg-neutral-100 transition-colors"
-                            >
-                                返回首頁
-                            </Link>
-                            <a
-                                href={newsItem.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="px-6 py-3 rounded-xl font-bold bg-neutral-900 text-white hover:bg-neutral-800 transition-colors flex items-center shadow-lg hover:shadow-xl"
-                            >
-                                閱讀原始文章
-                                <svg className="w-4 h-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </motion.div>
-            </article>
+      <section className="bg-ink text-white">
+        <div className="container mx-auto max-w-6xl px-4 pb-8 pt-9 md:pb-12 md:pt-14">
+          <h1 className="max-w-[18em] text-balance font-round text-[clamp(32px,8vw,64px)] leading-[1.14] tracking-[-0.02em]">{item.title}</h1>
+          <p className="mt-5 text-[17px]">
+            {CATEGORY[item.category] ?? item.category}，{item.date}
+          </p>
         </div>
-    );
+      </section>
+      <div className="bg-[linear-gradient(#10263D_50%,#fff_50%)]">
+        <div className="container mx-auto max-w-6xl px-4">
+          {/* 新聞資料的照片是圖庫照（有些還是羽球），畫面上用自己的場景 */}
+          <img src={sceneUrl(SCENE[item.category] ?? 'tournaments')} alt="" width={2000} height={760} className="h-[210px] w-full object-cover object-[84%_50%] md:h-[400px]" />
+        </div>
+      </div>
+      <div className="container mx-auto max-w-6xl px-4 pb-16 pt-10 md:pt-14">
+        <div className="max-w-[760px]">
+          {item.content ? (
+            <div className="article-content text-[18px] leading-[1.9]" dangerouslySetInnerHTML={{ __html: item.content }} />
+          ) : (
+            <p className="text-[21px] leading-[1.8]">{item.summary}</p>
+          )}
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t-[3px] border-ink pt-6">
+            {item.link.startsWith('/') ? (
+              <Link to={item.link} className={BTN}>
+                看完整資料
+              </Link>
+            ) : (
+              <a href={item.link} target="_blank" rel="noopener noreferrer" className={BTN}>
+                看原始報導
+              </a>
+            )}
+            <p>資料來源：{item.source}</p>
+          </div>
+        </div>
+      </div>
+      <section className="bg-kitchen-light">
+        <div className="container mx-auto max-w-6xl px-4 py-12 md:py-16">
+          <h2 className="mb-5 font-round text-[32px] leading-tight md:text-[44px]">其他消息</h2>
+          <ul className="border-t-[3px] border-ink">
+            {next.map((n) => (
+              <li key={n.id} className="border-b border-ink/25">
+                <Link to={`/news/${n.id}`} className="group grid gap-x-6 py-4 md:grid-cols-[130px_1fr]">
+                  <span className="tabular-nums">{n.date}</span>
+                  <span className="text-xl font-bold leading-snug group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{n.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </div>
+  );
 };
 
 export default NewsDetail;

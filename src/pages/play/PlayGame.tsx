@@ -32,11 +32,11 @@ function Countdown({ to }: { to: number }) {
   const m = Math.floor(s / 60); s -= m * 60;
   const cells: [number, string][] = [...(d ? [[d, '天'] as [number, string]] : []), [h, '時'], [m, '分'], [s, '秒']];
   return (
-    <div className="mt-4 flex gap-1.5" aria-label="距離開打">
+    <div className="mt-5 flex items-baseline gap-4" aria-label="距離開打">
       {cells.map(([v, u]) => (
-        <div key={u} className="min-w-[52px] rounded-xl bg-black/25 px-2 py-1 text-center">
-          <b className="block font-mono text-xl font-extrabold leading-tight tabular-nums">{String(v).padStart(2, '0')}</b>
-          <small className="text-[10px] opacity-80">{u}</small>
+        <div key={u} className="flex items-baseline gap-1">
+          <b className="font-round text-[34px] leading-none tabular-nums text-ball">{String(v).padStart(2, '0')}</b>
+          <small className="text-[17px] font-bold">{u}</small>
         </div>
       ))}
     </div>
@@ -189,14 +189,14 @@ export default function PlayGame({ id }: { id: string }) {
   if (loadError && !game) {
     return (
       <div className="container mx-auto min-h-[80vh] max-w-lg px-4 pt-12 text-center">
-        <h1 className="text-xl font-black text-neutral-900">找不到這一團</h1>
+        <h1 className="text-xl font-bold text-ink">找不到這一團</h1>
         <p className="mt-2 text-neutral-600">{loadError}</p>
-        <Link to="/play/" className="mt-6 inline-flex h-11 items-center rounded-2xl bg-neutral-900 px-5 font-bold text-white">回揪團大廳</Link>
+        <Link to="/play/" className="mt-6 inline-flex h-11 items-center rounded-full bg-ink px-5 font-bold text-white">回揪團大廳</Link>
       </div>
     );
   }
   if (!game) {
-    return <div className="min-h-[100vh] bg-gradient-to-b from-[#2f6fd6] via-[#2f6fd6] to-white" aria-busy="true" />;
+    return <div className="min-h-[100vh] bg-deck" aria-busy="true" />;
   }
 
   const filled = game.confirmed.length;
@@ -214,126 +214,122 @@ export default function PlayGame({ id }: { id: string }) {
     : game.status === 'finished' || game.startsAt <= Date.now() ? '這一團已經開打或結束了' : null;
 
   return (
-    <div className="min-h-screen bg-neutral-50 pb-36">
+    <div className="min-h-screen bg-white pb-36">
       {/* 球場藍的 hero */}
-      <header className="relative bg-gradient-to-br from-[#2f6fd6] to-[#1d4c9e] pb-16 pt-6 text-white md:pt-8">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_100%_0%,rgba(217,242,63,.28),transparent_55%)]" aria-hidden />
-        <div className="container relative mx-auto max-w-2xl px-4">
+      <header className="bg-deck pb-10 pt-6 text-white md:pt-8">
+        <div className="container relative mx-auto max-w-3xl px-4">
           <div className="mb-4 flex items-center justify-between">
-            <button type="button" onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/play/'))} className="rounded-xl bg-white/15 px-3 py-2 text-sm font-bold backdrop-blur">← 揪團大廳</button>
+            <button type="button" onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/play/'))} className="inline-flex h-11 items-center rounded-full border-2 border-white px-5 font-bold hover:bg-white hover:text-ink">回大廳</button>
             <div className="flex gap-2">
               {lat && lng && (
-                <a href={`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`} target="_blank" rel="noopener" className="rounded-xl bg-white/15 px-3 py-2 text-sm font-bold backdrop-blur">導航</a>
+                <a href={`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`} target="_blank" rel="noopener" className="inline-flex h-11 items-center rounded-full border-2 border-white px-5 font-bold hover:bg-white hover:text-ink">導航</a>
               )}
-              <button type="button" onClick={share} className="rounded-xl bg-white/15 px-3 py-2 text-sm font-bold backdrop-blur">分享</button>
+              <button type="button" onClick={share} className="inline-flex h-11 items-center rounded-full border-2 border-white px-5 font-bold hover:bg-white hover:text-ink">分享</button>
             </div>
           </div>
-          <span className="inline-block rounded-full bg-white/15 px-3 py-1 font-mono text-[13px] font-extrabold tracking-wide">
-            {dayLabel(game.startsAt)} {hm(game.startsAt)}–{hm(game.startsAt + game.durationMin * 60000)}
-          </span>
-          <h1 className="mt-2 text-2xl font-black leading-snug md:text-3xl">{game.title}</h1>
-          <p className="mt-1 text-sm text-white/85">
-            {court ? <Link to={`/courts/${courtSlug(court.id)}/`} className="underline decoration-white/40 underline-offset-2">{game.court.name}</Link> : game.court.name}
-            {game.court.district ? ` · ${game.court.city}${game.court.district}` : ''}
+          <p className="font-round text-[26px] tabular-nums md:text-[32px]">
+            {dayLabel(game.startsAt)} {hm(game.startsAt)} 到 {hm(game.startsAt + game.durationMin * 60000)}
+          </p>
+          <h1 className="mt-1 text-balance font-round text-[clamp(34px,9vw,60px)] leading-[1.12] tracking-[-0.02em]">{game.title}</h1>
+          <p className="mt-3 text-[17px]">
+            {court ? <Link to={`/courts/${courtSlug(court.id)}/`} className="underline underline-offset-4">{game.court.name}</Link> : game.court.name}
+            {game.court.district ? `，${game.court.city}${game.court.district}` : ''}
           </p>
           {isOpen && <Countdown to={game.startsAt} />}
         </div>
       </header>
 
-      <div className="container mx-auto -mt-12 max-w-2xl space-y-3 px-4">
+      <div className="container mx-auto max-w-3xl space-y-12 px-4 pt-10">
         {closedText && (
-          <div className="relative rounded-2xl bg-neutral-900 p-4 text-white shadow-lg"><b>{closedText}</b></div>
+          <div className="bg-rally p-5 text-[19px]"><b>{closedText}</b></div>
         )}
 
-        <section className="relative rounded-3xl bg-white p-4 shadow-sm" aria-labelledby="seats">
+        <section className="relative border-t-[3px] border-ink pt-5" aria-labelledby="seats">
           <div className="mb-3 flex items-baseline gap-2">
-            <h2 id="seats" className="font-black text-neutral-900">場上座位</h2>
-            <span className="ml-auto text-xs text-neutral-500"><b className="font-mono text-neutral-900">{filled}</b> / {game.capacity} 人 · 最少 {game.minPlayers} 人成團</span>
+            <h2 id="seats" className="mb-3 font-round text-[28px] leading-tight md:text-[36px]">場上座位</h2>
+            <span className="ml-auto text-[15px] text-neutral-600"><b className="font-round tabular-nums text-ink">{filled}</b> / {game.capacity} 人，最少 {game.minPlayers} 人成團</span>
           </div>
           <CourtSeats players={game.confirmed} courts={game.courtsBooked} capacity={game.capacity} />
           {isOpen && filled < game.minPlayers && (
-            <p className="mt-3 text-xs text-amber-700">還差 {game.minPlayers - filled} 人成團。開打前 3 小時還沒湊到，系統會自動取消並通知大家。</p>
+            <p className="mt-3 text-[15px] text-ink">還差 {game.minPlayers - filled} 人成團。開打前 3 小時還沒湊到，系統會自動取消並通知大家。</p>
           )}
         </section>
 
-        <section className="rounded-3xl bg-white p-4 shadow-sm" aria-labelledby="rack">
+        <section className="border-t-[3px] border-ink pt-5" aria-labelledby="rack">
           <div className="mb-2 flex items-baseline">
-            <h2 id="rack" className="font-black text-neutral-900">候補球拍架</h2>
-            <span className="ml-auto text-xs text-neutral-500">{game.waitlist.length} 人排隊中</span>
+            <h2 id="rack" className="mb-3 font-round text-[28px] leading-tight md:text-[36px]">候補球拍架</h2>
+            <span className="ml-auto text-[15px] text-neutral-600">{game.waitlist.length} 人排隊中</span>
           </div>
           <PaddleRack players={game.waitlist} />
         </section>
 
-        <section className="rounded-3xl bg-white p-4 shadow-sm" aria-labelledby="prep">
-          <h2 id="prep" className="mb-3 font-black text-neutral-900">行前準備</h2>
-          <ul className="grid gap-2 text-sm">
-            <li className="flex items-center gap-3 rounded-2xl bg-neutral-50 p-3">
-              <span className="text-lg" aria-hidden>🥅</span>
-              <span className="flex-1"><b className="block text-neutral-900">球網</b><small className="text-neutral-500">{needsNet(game.court.net) ? (game.court.net === 'self' ? '這座球場要自備球網，請跟團主確認誰帶' : '場地是移動式網，需要有人帶或現場架') : game.court.net === 'provided' ? '場館提供' : '常設球網'}</small></span>
-              {needsNet(game.court.net) && <span className="rounded-lg bg-orange-500 px-2 py-1 text-[11px] font-black text-white">要確認</span>}
+        <section className="border-t-[3px] border-ink pt-5" aria-labelledby="prep">
+          <h2 id="prep" className="mb-3 font-round text-[28px] leading-tight md:text-[36px]">行前準備</h2>
+          <ul className="text-[17px]">
+            <li className="flex items-center gap-3 border-b border-neutral-300 py-3.5">
+              <span className="flex-1"><b className="block text-ink">球網</b><small className="text-[15px]">{needsNet(game.court.net) ? (game.court.net === 'self' ? '這座球場要自備球網，請跟團主確認誰帶' : '場地是移動式網，需要有人帶或現場架') : game.court.net === 'provided' ? '場館提供' : '常設球網'}</small></span>
+              {needsNet(game.court.net) && <span className="rounded-full bg-rally px-4 py-1.5 font-bold">要確認</span>}
             </li>
-            <li className="flex items-center gap-3 rounded-2xl bg-neutral-50 p-3">
-              <span className="text-lg" aria-hidden>🟡</span>
-              <span className="flex-1"><b className="block text-neutral-900">球</b><small className="text-neutral-500">{game.court.type === 'indoor' ? '室內球（26 孔，較軟）' : '戶外球（40 孔，較硬、抗風）'}</small></span>
+            <li className="flex items-center gap-3 border-b border-neutral-300 py-3.5">
+              <span className="flex-1"><b className="block text-ink">球</b><small className="text-[15px]">{game.court.type === 'indoor' ? '室內球（26 孔，較軟）' : '戶外球（40 孔，較硬、抗風）'}</small></span>
             </li>
-            <li className="flex items-center gap-3 rounded-2xl bg-neutral-50 p-3">
-              <span className="text-lg" aria-hidden>👟</span>
-              <span className="flex-1"><b className="block text-neutral-900">鞋子</b><small className="text-neutral-500">穿網球鞋或室內球鞋，跑鞋側向支撐不夠容易扭傷</small></span>
+            <li className="flex items-center gap-3 border-b border-neutral-300 py-3.5">
+              <span className="flex-1"><b className="block text-ink">鞋子</b><small className="text-[15px]">穿網球鞋或室內球鞋，跑鞋側向支撐不夠容易扭傷</small></span>
             </li>
           </ul>
         </section>
 
-        <section className="rounded-3xl bg-white p-4 shadow-sm" aria-labelledby="fee">
+        <section className="border-t-[3px] border-ink pt-5" aria-labelledby="fee">
           <div className="mb-2 flex items-baseline">
-            <h2 id="fee" className="font-black text-neutral-900">費用</h2>
-            <span className="ml-auto text-xs text-neutral-500">現場付給團主，本站不經手款項</span>
+            <h2 id="fee" className="mb-3 font-round text-[28px] leading-tight md:text-[36px]">費用</h2>
+            <span className="ml-auto text-[15px] text-neutral-600">現場付給團主，本站不經手款項</span>
           </div>
           {game.feeTotal ? (
             <div className="flex items-center gap-3">
-              <b className="font-mono text-3xl font-extrabold tabular-nums text-neutral-900">${per}<small className="font-sans text-sm font-medium text-neutral-500"> / 人</small></b>
-              <span className="text-xs text-neutral-500">場租 ${game.feeTotal} ÷ 目前 {filled} 人<br />人越多越便宜，會即時更新</span>
+              <b className="font-round text-[44px] leading-none tabular-nums">{per} <small className="text-[20px]">元一人</small></b>
+              <span className="text-[15px] text-neutral-600">場租 ${game.feeTotal} ÷ 目前 {filled} 人<br />人越多越便宜，會即時更新</span>
             </div>
           ) : (
-            <b className="text-2xl font-black text-emerald-600">免費</b>
+            <b className="text-2xl font-bold text-turf">免費</b>
           )}
-          {game.feeNote && <p className="mt-2 text-sm text-neutral-600">{game.feeNote}</p>}
+          {game.feeNote && <p className="mt-2 text-[15px] text-neutral-600">{game.feeNote}</p>}
         </section>
 
-        <section className="rounded-3xl bg-white p-4 shadow-sm" aria-labelledby="rules">
-          <h2 id="rules" className="mb-3 font-black text-neutral-900">規則</h2>
-          <dl className="grid grid-cols-2 gap-2 text-sm">
+        <section className="border-t-[3px] border-ink pt-5" aria-labelledby="rules">
+          <h2 id="rules" className="mb-3 font-round text-[28px] leading-tight md:text-[36px]">規則</h2>
+          <dl className="grid grid-cols-2 gap-x-6 text-[17px]">
             {[
               ['程度', levelText(game)],
               ['賽制', FORMAT_LABEL[game.format].name],
               ['計分', SCORING_LABEL[game.scoring]],
               ['取消截止', `${dayLabel(game.cancelDeadline)} ${hm(game.cancelDeadline)}`],
             ].map(([k, v]) => (
-              <div key={k} className="rounded-xl bg-neutral-50 px-3 py-2"><dt className="text-[11px] text-neutral-500">{k}</dt><dd className="font-bold text-neutral-900">{v}</dd></div>
+              <div key={k} className="border-b border-neutral-300 py-3"><dt className="text-[15px]">{k}</dt><dd className="font-bold text-ink">{v}</dd></div>
             ))}
           </dl>
-          {game.beginner && <p className="mt-2 text-sm text-lime-800">這一團標示為新手友善，節奏會放慢一點。</p>}
-          {game.note && <p className="mt-2 whitespace-pre-line text-sm text-neutral-700">{game.note}</p>}
+          {game.beginner && <p className="mt-2 text-[15px] text-ink">這一團標示為新手友善，節奏會放慢一點。</p>}
+          {game.note && <p className="mt-2 whitespace-pre-line text-[15px] text-ink">{game.note}</p>}
         </section>
 
         {game.host && (
-          <section className="rounded-3xl bg-white p-4 shadow-sm">
+          <section className="border-t-[3px] border-ink pt-5">
             <div className="flex items-center gap-3">
               <PaddleAvatar name={game.host.nickname} seed={game.host.avatarSeed} size={36} />
               <div className="flex-1">
-                <b className="block text-neutral-900">團主 {game.host.nickname}</b>
-                <small className="text-neutral-500">在本站開過 {game.host.gamesHosted ?? 1} 團{game.recurWeekly ? ' · 每週固定團' : ''}</small>
+                <b className="block text-ink">團主 {game.host.nickname}</b>
+                <small className="text-[15px]">在本站開過 {game.host.gamesHosted ?? 1} 團{game.recurWeekly ? '，每週固定團' : ''}</small>
               </div>
-              {game.viewerIsHost && <button type="button" onClick={() => setHostOpen(true)} className="rounded-xl bg-neutral-900 px-3 py-2 text-xs font-black text-white">管理這一團</button>}
+              {game.viewerIsHost && <button type="button" onClick={() => setHostOpen(true)} className="rounded-full bg-ink px-3 py-2 text-[15px] font-bold text-white">管理這一團</button>}
             </div>
             {game.communityUrl && (
-              <a href={game.communityUrl} target="_blank" rel="noopener nofollow" className="mt-3 flex items-center gap-2 rounded-xl bg-[#e7f9ee] px-3 py-2.5 text-[13px] font-bold text-[#067a3a]">
-                💬 團主的 LINE 社群：聊天、臨時聯絡都在這裡
+              <a href={game.communityUrl} target="_blank" rel="noopener nofollow" className="mt-3 flex items-center gap-2 min-h-[44px] font-bold text-deck underline decoration-2 underline-offset-4">
+                團主的 LINE 社群：聊天、臨時聯絡都在這裡
               </a>
             )}
           </section>
         )}
 
-        <div className="flex flex-wrap justify-center gap-4 pt-2 text-xs text-neutral-500">
+        <div className="flex flex-wrap justify-center gap-4 pt-2 text-[15px] text-neutral-600">
           <button type="button" onClick={downloadIcs} className="underline underline-offset-2">加到行事曆</button>
           <button type="button" onClick={() => copyLink(shareUrl, '報名連結')} className="underline underline-offset-2">複製報名連結</button>
           <button
@@ -358,24 +354,24 @@ export default function PlayGame({ id }: { id: string }) {
 
       {/* 底部固定行動列（拇指區） */}
       {isOpen && (
-        <div className="fixed inset-x-0 bottom-0 z-40 bg-gradient-to-t from-neutral-50 via-neutral-50/95 to-transparent px-4 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-6">
-          <div className="mx-auto flex max-w-2xl gap-2">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t-[3px] border-ink bg-white px-4 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-3">
+          <div className="mx-auto flex max-w-3xl gap-2">
             {iAmHostPlayer ? (
-              <button type="button" onClick={share} className="h-[52px] flex-1 rounded-2xl bg-[#06c755] text-base font-black text-white shadow-lg shadow-[#06c755]/30">分享到 LINE 揪人</button>
+              <button type="button" onClick={share} className="h-[52px] flex-1 rounded-full bg-[#06c755] text-base font-bold text-white">分享到 LINE 揪人</button>
             ) : inGame ? (
               <>
-                <button type="button" disabled={busy} onClick={doLeave} className="h-[52px] flex-1 rounded-2xl bg-white text-base font-bold text-neutral-800 shadow">
+                <button type="button" disabled={busy} onClick={doLeave} className="h-[52px] flex-1 rounded-full bg-white text-base font-bold text-ink">
                   {myStatus === 'waitlist' ? `取消候補（#${game.me?.position}）` : '取消報名'}
                 </button>
-                <button type="button" onClick={share} className="h-[52px] rounded-2xl bg-[#06c755] px-5 text-base font-black text-white shadow-lg shadow-[#06c755]/30">分享</button>
+                <button type="button" onClick={share} className="h-[52px] rounded-full bg-[#06c755] px-5 text-base font-bold text-white">分享</button>
               </>
             ) : (
               <>
                 <button type="button" disabled={busy} onClick={onJoinClick}
-                  className={`h-[52px] flex-1 rounded-2xl text-base font-black shadow-lg transition disabled:opacity-60 ${full ? 'bg-lime-300 text-lime-950 shadow-lime-300/30' : 'bg-gradient-to-r from-teal-500 to-emerald-500 text-white shadow-teal-500/25'}`}>
-                  {busy ? '處理中…' : full ? `掛上球拍架（候補 #${game.waitlist.length + 1}）` : `報名 · 還有 ${game.capacity - filled} 位`}
+                  className={`h-[52px] flex-1 rounded-full text-base font-bold transition disabled:opacity-60 ${full ? 'bg-kitchen text-ink' : 'bg-ball text-ink hover:bg-ball-dark'}`}>
+                  {busy ? '處理中…' : full ? `掛上球拍架（候補 #${game.waitlist.length + 1}）` : `報名，還有 ${game.capacity - filled} 位`}
                 </button>
-                <button type="button" onClick={share} aria-label="分享" className="h-[52px] w-[52px] rounded-2xl bg-white text-lg shadow">↗</button>
+                <button type="button" onClick={share} aria-label="分享" className="h-[52px] rounded-full bg-neutral-100 px-6 text-[17px] font-bold">分享</button>
               </>
             )}
           </div>
@@ -396,38 +392,38 @@ export default function PlayGame({ id }: { id: string }) {
 
       <Sheet open={shareOpen} onClose={() => { setShareOpen(false); params.delete('created'); setParams(params, { replace: true }); }} label="開團完成">
         <div className="text-center">
-          <div className="mx-auto mb-3 grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-br from-teal-500 to-emerald-500 text-3xl text-white shadow-lg">✓</div>
-          <h2 className="text-lg font-black text-neutral-900">開好了！把它丟進 LINE 群組吧</h2>
-          <p className="mt-1 text-sm text-neutral-500">球友點開連結就能報名，不用加好友也不用下載 App。</p>
+          <svg viewBox="0 0 40 40" className="mx-auto mb-3 h-16 w-16" aria-hidden><circle cx={20} cy={20} r={18} fill="#E4F03F" stroke="#10263D" strokeWidth={3} /><path d="M11 21l6 6 12-13" fill="none" stroke="#10263D" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <h2 className="text-lg font-bold text-ink">開好了！把它丟進 LINE 群組吧</h2>
+          <p className="mt-1 text-[15px] text-neutral-600">球友點開連結就能報名，不用加好友也不用下載 App。</p>
         </div>
-        <button type="button" onClick={share} className="mt-5 h-[52px] w-full rounded-2xl bg-[#06c755] text-base font-black text-white">分享到 LINE 群組</button>
+        <button type="button" onClick={share} className="mt-5 h-[52px] w-full rounded-full bg-[#06c755] text-base font-bold text-white">分享到 LINE 群組</button>
         <div className="mt-2 grid grid-cols-2 gap-2">
-          <button type="button" onClick={() => copyLink(shareUrl, '報名連結')} className="h-11 rounded-2xl bg-neutral-100 font-bold text-neutral-800">複製連結</button>
-          <button type="button" onClick={downloadIcs} className="h-11 rounded-2xl bg-neutral-100 font-bold text-neutral-800">加到行事曆</button>
+          <button type="button" onClick={() => copyLink(shareUrl, '報名連結')} className="h-11 rounded-full bg-neutral-100 font-bold text-ink">複製連結</button>
+          <button type="button" onClick={downloadIcs} className="h-11 rounded-full bg-neutral-100 font-bold text-ink">加到行事曆</button>
         </div>
-        <p className="mt-4 rounded-2xl bg-neutral-50 p-3 text-xs text-neutral-600">你是團主，這支手機就能管理這一團。換手機或要讓副團主一起管，按「管理這一團」→「複製管理連結」。</p>
+        <p className="mt-4 text-[15px] leading-relaxed text-neutral-600">你是團主，這支手機就能管理這一團。換手機或要讓副團主一起管，按「管理這一團」→「複製管理連結」。</p>
       </Sheet>
 
       <Sheet open={hostOpen} onClose={() => setHostOpen(false)} label="管理這一團">
-        <h2 className="text-lg font-black text-neutral-900">管理這一團</h2>
-        <div className="mt-4 flex items-center justify-between rounded-2xl bg-neutral-50 p-3">
-          <span><b className="block text-sm text-neutral-900">人數上限</b><small className="text-xs text-neutral-500">調高時，候補的人自動補上</small></span>
+        <h2 className="text-lg font-bold text-ink">管理這一團</h2>
+        <div className="mt-4 flex items-center justify-between rounded-full bg-neutral-100 p-3">
+          <span><b className="block text-[15px] text-ink">人數上限</b><small className="text-[15px] text-neutral-600">調高時，候補的人自動補上</small></span>
           <span className="flex items-center gap-3">
-            <button type="button" disabled={busy} aria-label="減少人數上限" onClick={() => hostAction({ capacity: game.capacity - 1 }, '已調整人數上限')} className="grid h-9 w-9 place-items-center rounded-xl bg-white text-xl font-bold shadow-sm">−</button>
-            <b className="min-w-[28px] text-center font-mono text-xl">{game.capacity}</b>
-            <button type="button" disabled={busy} aria-label="增加人數上限" onClick={() => hostAction({ capacity: game.capacity + 1 }, '已調整人數上限')} className="grid h-9 w-9 place-items-center rounded-xl bg-white text-xl font-bold shadow-sm">+</button>
+            <button type="button" disabled={busy} aria-label="減少人數上限" onClick={() => hostAction({ capacity: game.capacity - 1 }, '已調整人數上限')} className="grid h-9 w-9 place-items-center rounded-full bg-white text-xl font-bold">−</button>
+            <b className="min-w-[28px] text-center font-round tabular-nums text-xl">{game.capacity}</b>
+            <button type="button" disabled={busy} aria-label="增加人數上限" onClick={() => hostAction({ capacity: game.capacity + 1 }, '已調整人數上限')} className="grid h-9 w-9 place-items-center rounded-full bg-white text-xl font-bold">+</button>
           </span>
         </div>
         <button type="button" onClick={() => {
           const key = getManageKey(id);
           if (key) copyLink(`https://picklemastertw.com/play/?g=${id}&k=${key}`, '管理連結');
           else setToast({ title: '這支手機沒有管理連結', sub: '請用開團的那支手機複製' });
-        }} className="mt-2 h-11 w-full rounded-2xl bg-neutral-100 font-bold text-neutral-800">複製管理連結（給副團主或換手機）</button>
+        }} className="mt-2 h-11 w-full rounded-full bg-neutral-100 font-bold text-ink">複製管理連結（給副團主或換手機）</button>
         <div className="mt-4 grid grid-cols-2 gap-2">
-          <button type="button" disabled={busy} onClick={() => window.confirm('確定因為天氣取消這一團？報名的人會在團頁看到取消通知。') && hostAction({ status: 'cancelled', cancelReason: 'weather' }, '已因天氣取消')} className="h-11 rounded-2xl bg-amber-50 font-bold text-amber-800">雨天／高溫取消</button>
-          <button type="button" disabled={busy} onClick={() => window.confirm('確定取消這一團？') && hostAction({ status: 'cancelled', cancelReason: 'host', endSeries: true }, '已取消這一團')} className="h-11 rounded-2xl bg-red-50 font-bold text-red-700">取消這一團</button>
+          <button type="button" disabled={busy} onClick={() => window.confirm('確定因為天氣取消這一團？報名的人會在團頁看到取消通知。') && hostAction({ status: 'cancelled', cancelReason: 'weather' }, '已因天氣取消')} className="h-11 rounded-full bg-rally/20 font-bold text-ink">雨天／高溫取消</button>
+          <button type="button" disabled={busy} onClick={() => window.confirm('確定取消這一團？') && hostAction({ status: 'cancelled', cancelReason: 'host', endSeries: true }, '已取消這一團')} className="h-11 rounded-full bg-rally/20 font-bold text-rally-dark">取消這一團</button>
         </div>
-        <p className="mt-3 text-xs text-neutral-500">因天氣取消不會記入團主的取消紀錄。每週固定團選「取消這一團」會一併結束之後的場次。</p>
+        <p className="mt-3 text-[15px] text-neutral-600">因天氣取消不會記入團主的取消紀錄。每週固定團選「取消這一團」會一併結束之後的場次。</p>
       </Sheet>
 
       <Toast msg={toast} onDone={() => setToast(null)} />

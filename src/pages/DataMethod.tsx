@@ -17,27 +17,19 @@ const daysSince = (iso?: string) => {
 };
 
 const STEPS = [
-  {
-    n: '01',
-    title: '收錄：先確認場地真的存在',
-    body: '新場地來自匹克球協會名錄、運動部 iPlay 場館資訊網、場館社群公告與讀者回報。每一筆都要能對到具體地址與座標才會收錄，不會只憑一則貼文就上架。',
-  },
-  {
-    n: '02',
-    title: '查證：逐座確認並記錄日期',
-    body: '確認地址、球場面數、室內或戶外、收費方式、開放時間。每座球場都記下查證日期，並顯示在該球場頁上 —— 你看得到這筆資料是什麼時候確認的，而不是只能猜。',
-  },
-  {
-    n: '03',
-    title: '機械巡檢：每次更新都跑一遍',
-    body: '自動檢查外部連結是否失效、哪些場地超過 120 天沒查證、資料是否有缺漏或格式錯誤，以及已標記關閉的場地是否該回頭複查。',
-  },
-  {
-    n: '04',
-    title: '歇業複查：機器查不出來的部分人工看',
-    body: '網站回 HTTP 200 不代表場館還在營業 —— 實際遇過官網正常、粉專已刪、Google 地圖標示永久歇業的case。所以營業狀態一律人工查 Google 地圖確認，確認歇業的場地會直接在標題標示【已歇業】而不是悄悄刪掉。',
-  },
+  { title: '先確認真的有這座', body: '新球場來自協會名錄、運動部 iPlay、場館社群和你們的回報。要對得到地址和座標才收錄，只有一則貼文的不收。' },
+  { title: '一座一座查，記下日期', body: '地址、幾面、室內戶外、收不收費、開到幾點。查證日期直接寫在球場頁，你看得到這筆是什麼時候確認的。' },
+  { title: '每次更新，程式先掃一遍', body: '連結壞了、超過 120 天沒查、資料缺漏或格式不對，都會被挑出來。' },
+  { title: '關了沒，用人看', body: '官網打得開不代表還在營業，我們遇過官網正常、Google 地圖卻標永久歇業的。確認歇業會寫【已歇業】，不會偷偷刪掉。' },
 ];
+
+/** 一座球場一顆球，顏色是多久前查過 */
+const AGES = [
+  { label: '一個月內', max: 30, cls: 'bg-ball' },
+  { label: '三個月內', max: 90, cls: 'bg-kitchen' },
+  { label: '更久以前', max: Infinity, cls: 'bg-white' },
+];
+const ageOf = (d: number) => AGES.findIndex((a) => d <= a.max);
 
 const DataMethod = () => {
   const [courts, setCourts] = useState<Court[] | null>(null);
@@ -56,16 +48,15 @@ const DataMethod = () => {
     return {
       total: courts.length,
       verified: ages.length,
+      ages,
       median: ages[Math.floor(ages.length / 2)],
       within90: ages.filter(d => d <= 90).length,
       newest: ages[0],
-      cities: new Set(courts.map(c => c.location.city)).size,
-      surfaces: courts.reduce((n, c) => n + (c.courts_count || 0), 0),
     };
   }, [courts]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50/50 via-white to-orange-50/30">
+    <div className="bg-white">
       <SEOHead
         page="about"
         customTitle="球場資料怎麼來、怎麼查證｜Picklemaster 資料方法"
@@ -77,65 +68,63 @@ const DataMethod = () => {
       />
 
       <PageHero title="球場資料怎麼來、怎麼查證" lead="場館會搬家、會漲價、會歇業，過期的資訊會讓你白跑一趟。所以每一座都人工查過，查證日期直接標在球場頁上。" />
-      <div className="h-8 md:h-10" />
 
-      {stats && (
-        <section className="container mx-auto px-4 pb-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {[
-              { label: '收錄球場', value: `${stats.total} 座`, sub: `${stats.cities} 個縣市・合計 ${stats.surfaces} 面` },
-              { label: '標示查證日期', value: `${stats.verified} / ${stats.total}`, sub: '每座球場頁都看得到' },
-              { label: '查證時距中位數', value: `${stats.median} 天`, sub: `最近一次 ${stats.newest} 天前` },
-              { label: '90 天內查證', value: `${Math.round((stats.within90 / stats.verified) * 100)}%`, sub: `${stats.within90} 座` },
-            ].map(s => (
-              <div key={s.label} className="bg-white rounded-2xl border border-neutral-200 p-5">
-                <p className="text-xs text-neutral-500 mb-1">{s.label}</p>
-                <p className="text-2xl font-bold text-neutral-900 mb-1">{s.value}</p>
-                <p className="text-xs text-neutral-500 leading-snug">{s.sub}</p>
-              </div>
-            ))}
-          </div>
-          <p className="text-xs text-neutral-400 mt-3">數字依 courts.json 即時計算，不是寫死的。</p>
-        </section>
-      )}
-
-      <section className="container mx-auto px-4 pb-12">
-        <h2 className="text-2xl font-bold text-neutral-900 mb-6">查證流程</h2>
-        <div className="space-y-4 max-w-3xl">
-          {STEPS.map(s => (
-            <div key={s.n} className="bg-white rounded-2xl border border-neutral-200 p-6 flex gap-5">
-              <span className="text-2xl font-bold text-teal-600 shrink-0">{s.n}</span>
-              <div>
-                <h3 className="font-bold text-neutral-900 mb-2">{s.title}</h3>
-                <p className="text-sm text-neutral-600 leading-relaxed">{s.body}</p>
-              </div>
+      <section className="container mx-auto min-h-[520px] max-w-6xl px-4 py-14 md:py-20">
+        {stats && (
+          <>
+            <h2 className="font-round text-[36px] leading-[1.1] md:text-[56px]">{stats.total} 座，都查過</h2>
+            <p className="mt-3 max-w-[36em] text-[17px] leading-relaxed">
+              一顆球是一座球場。一半以上在 {stats.median} 天內查過，最近一次是 {stats.newest ? `${stats.newest} 天前` : '今天'}。數字是開這頁時現算的。
+            </p>
+            <div className="mt-7 flex flex-wrap gap-1.5" role="img" aria-label={`${stats.within90} 座在 90 天內查證過，共 ${stats.verified} 座`}>
+              {stats.ages.map((d, i) => (
+                <span key={i} className={`h-5 w-5 rounded-full border-2 border-ink md:h-6 md:w-6 ${AGES[ageOf(d)].cls}`} />
+              ))}
             </div>
-          ))}
+            <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-[17px]">
+              {AGES.map((a, i) => (
+                <li key={a.label} className="flex items-center gap-2.5">
+                  <span aria-hidden className={`h-5 w-5 rounded-full border-2 border-ink ${a.cls}`} />
+                  {a.label} <strong className="tabular-nums">{stats.ages.filter((d) => ageOf(d) === i).length} 座</strong>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+
+      <section className="bg-kitchen-light">
+        <div className="container mx-auto max-w-6xl px-4 py-14 md:py-20">
+          <h2 className="font-round text-[36px] leading-[1.1] md:text-[56px]">怎麼查</h2>
+          <ol className="ml-3 mt-8 border-l-4 border-ink">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="relative pb-9 pl-10 last:pb-0">
+                <span className="absolute -left-[24px] -top-1 grid h-11 w-11 place-items-center rounded-full border-4 border-ink bg-ball font-round text-xl">{i + 1}</span>
+                <h3 className="font-round text-[26px] leading-tight">{s.title}</h3>
+                <p className="mt-2 max-w-[42em] text-[17px] leading-relaxed">{s.body}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section className="container mx-auto px-4 pb-12 max-w-3xl">
-        <h2 className="text-2xl font-bold text-neutral-900 mb-4">資料來源與授權</h2>
-        <p className="text-sm text-neutral-600 leading-relaxed mb-3">
-          部分場館的位置、聯絡方式、大眾運輸與實景照片來自
-          <a href="https://iplay.sports.gov.tw/" target="_blank" rel="noopener noreferrer" className="text-teal-600 hover:underline">運動部全國運動場館資訊網 iPlay</a>
-          ，依政府網站資料開放宣告使用，並在各球場頁標註來源場館名稱。其餘資訊為本站自行查證整理。
-        </p>
-        <h2 className="text-2xl font-bold text-neutral-900 mb-4 mt-8">發現資料有誤？</h2>
-        <p className="text-sm text-neutral-600 leading-relaxed mb-4">
-          查證再勤也追不上所有變動。發現地址、費用、時段與現場不符，或知道本站還沒收錄的場地，
-          歡迎直接告訴我們 —— 更正會連同新的查證日期一起更新。
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <Link to="/contact" className="px-4 py-2.5 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-xl text-sm font-bold shadow-lg shadow-teal-500/25 hover:-translate-y-0.5 transition-all">
-            回報資料錯誤
+      <section className="container mx-auto grid max-w-6xl gap-x-16 gap-y-12 px-4 py-14 md:grid-cols-2 md:py-20">
+        <div>
+          <h2 className="font-round text-[32px] leading-tight md:text-[44px]">看到錯的，跟我們說</h2>
+          <p className="mt-3 text-[17px] leading-relaxed">地址、費用、時段跟現場不一樣，或有球場還沒收錄，寫信來。改好會一起更新查證日期。</p>
+          <Link to="/contact" className="mt-5 inline-flex h-12 items-center rounded-full bg-ink px-6 text-[17px] font-bold text-white hover:bg-deck">
+            回報錯誤
           </Link>
-          <Link to="/courts" className="px-4 py-2.5 bg-white border border-neutral-200 rounded-xl text-sm font-bold text-neutral-700 hover:border-teal-300 transition-colors">
-            全台球場地圖
-          </Link>
-          <Link to="/about" className="px-4 py-2.5 bg-white border border-neutral-200 rounded-xl text-sm font-bold text-neutral-700 hover:border-teal-300 transition-colors">
-            關於本站
-          </Link>
+        </div>
+        <div>
+          <h2 className="font-round text-[32px] leading-tight md:text-[44px]">資料從哪來</h2>
+          <p className="mt-3 text-[17px] leading-relaxed">
+            部分場館的位置、聯絡方式、交通和照片來自
+            <a href="https://iplay.sports.gov.tw/" target="_blank" rel="noopener noreferrer" className="mx-1 font-bold text-deck underline decoration-2 underline-offset-4">
+              運動部全國運動場館資訊網 iPlay
+            </a>
+            ，依政府網站資料開放宣告使用，球場頁上都有註明。其他是我們自己查的。
+          </p>
         </div>
       </section>
     </div>

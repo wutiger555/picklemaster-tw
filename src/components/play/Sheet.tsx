@@ -19,7 +19,7 @@ export function Sheet({ open, onClose, label, children }: { open: boolean; onClo
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-[70] bg-neutral-900/40 backdrop-blur-[2px]"
+            className="fixed inset-0 z-[70] bg-ink/40 backdrop-blur-[2px]"
             aria-hidden
           />
           <motion.div
@@ -37,7 +37,7 @@ export function Sheet({ open, onClose, label, children }: { open: boolean; onClo
               if (info.offset.y > 90 || info.velocity.y > 500) onClose();
             }}
             data-lenis-prevent
-            className="fixed inset-x-0 bottom-0 z-[75] mx-auto max-h-[88vh] max-w-lg overflow-y-auto overscroll-contain rounded-t-3xl bg-white px-5 pb-[calc(env(safe-area-inset-bottom)+20px)] pt-3 shadow-[0_-8px_40px_rgba(0,0,0,0.15)]"
+            className="fixed inset-x-0 bottom-0 z-[75] mx-auto max-h-[88vh] max-w-lg overflow-y-auto overscroll-contain rounded-t-[28px] bg-white px-5 pb-[calc(env(safe-area-inset-bottom)+20px)] pt-3 shadow-[0_-8px_40px_rgba(0,0,0,0.15)]"
           >
             <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-neutral-200" />
             {children}
@@ -69,14 +69,14 @@ export function Toast({ msg, onDone }: { msg: ToastMsg | null; onDone: () => voi
             initial={{ y: -40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -30, opacity: 0 }}
-            className="pointer-events-auto flex items-center gap-3 rounded-2xl bg-neutral-900 px-4 py-3 text-white shadow-2xl"
+            className="pointer-events-auto flex items-center gap-3 rounded-[20px] bg-ink px-5 py-3.5 text-white"
           >
-            <div className="flex-1 text-sm">
+            <div className="flex-1 text-[15px]">
               <b className="block text-[15px]">{msg.title}</b>
-              {msg.sub && <span className="text-neutral-300">{msg.sub}</span>}
+              {msg.sub && <span className="text-white">{msg.sub}</span>}
             </div>
             {msg.action && (
-              <button type="button" onClick={msg.action.onClick} className="whitespace-nowrap text-sm font-black text-lime-300">
+              <button type="button" onClick={msg.action.onClick} className="whitespace-nowrap text-[15px] font-bold text-ball">
                 {msg.action.label}
               </button>
             )}

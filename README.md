@@ -227,7 +227,7 @@ CTPF 認證全年賽事、國際積分賽、分齡賽一次看
 picklemaster-tw/
 ├── 📂 public/
 │   ├── 📂 data/
-│   │   └── courts.json         # 🗺️ 全台 55+ 球場資料
+│   │   └── courts.json         # 🗺️ 全台球場資料
 │   ├── logo.webp               # 🎨 網站 Logo (v2)
 │   ├── favicon-v2.ico          # 🖼️ 網站圖示
 │   ├── og-image.png            # 📸 社群分享預覽圖
@@ -385,10 +385,30 @@ git push origin main
 
 ## 🔧 維護指南
 
-### 添加新球場
-1. 打開 `src/data/courtsData.ts` (或 `public/data/courts.json`)
-2. 按照現有 JSON 格式添加新的球場物件
-3. 提交變更，地圖將自動更新
+### 更新球場
+
+所有球場資料都在 `public/data/courts.json`，改這一個檔案就好。下面這些頁面全部從它算出來，不用另外改：
+
+| 頁面 | 用到的欄位 | 計算的程式 |
+| :-- | :-- | :-- |
+| 縣市頁、球場頁、地圖 | 全部 | `src/utils/courtText.ts` |
+| 行政區頁 `/courts/taipei-neihu` | `location`、`price`、`opening_hours`、`iplay` | `src/utils/districtData.ts` |
+| 場地費行情 `/courts/fees` | `hourly_rate`、`ownership` | `src/utils/courtFees.ts` |
+| 球敘時刻表 `/courts/sessions` | `features` 或 `opening_hours` 裡的「球敘時段：…」 | `src/utils/sessionBoard.ts` |
+
+1. 照現有格式新增或修改球場。查不到的填 `null` 或寫「未公告」，不要猜。
+2. 把 `last_updated` 改成查證當天。標題上的年份和 sitemap 的更新日期都看這一欄。
+3. 整面場出租、算得出每小時價的，把數字填進 `hourly_rate`，要和 `price` 原文一致。規則寫在 `src/types/index.ts`。
+4. 球敘時段寫成「球敘時段：每週二、四 18:30~22:00／每週六 14:00~18:00，NT$200~300（主辦單位）」。
+5. 執行 `npm run check:data`。「錯誤」一定要修，建置會因此中止；「提醒」是建議補的東西。
+
+某個行政區長到 4 座以上時，檢查會提醒你把它加進 `src/utils/districtData.ts` 的 `DISTRICTS`，加一行就多一頁。
+
+### 新增由球場資料算出來的頁面
+1. 在 `src/utils/` 寫計算和文字，React 頁面和預渲染都讀它。
+2. 在 `scripts/pages/court-guides.cjs` 加一頁，用 `writePage`，標題、分享圖、麵包屑、sitemap 會一起處理。
+3. 在 `src/pages/CourtSlugPage.tsx` 的 `FIXED_PAGES` 和 `src/config/zones.ts` 各加一行。
+4. 執行 `npm run build && npm run audit:routes`，會檢查有沒有漏頁。
 
 ### 更新新聞
 1. 編輯 `src/data/newsData.ts`

@@ -53,6 +53,8 @@ export const SCENES: Record<string, string> = {
   [ROUTES.COURTS]: 'courts',
   [ROUTES.PLAY]: 'play',
   '/courts/updates': 'updates',
+  '/courts/fees': 'updates',
+  '/courts/sessions': 'play',
   [ROUTES.DATA_METHOD]: 'updates',
   [ROUTES.TOURNAMENTS]: 'tournaments',
   [ROUTES.AEPL]: 'aepl',

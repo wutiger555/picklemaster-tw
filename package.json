@@ -15,7 +15,9 @@
     "audit:courts": "node scripts/audit-courts.cjs",
     "audit:routes": "node scripts/audit-routes.cjs",
     "reference:export": "node scripts/game-reference/run.mjs scripts/game-reference/export.ts",
-    "reference:check": "node scripts/game-reference/run.mjs scripts/game-reference/check.ts"
+    "reference:check": "node scripts/game-reference/run.mjs scripts/game-reference/check.ts",
+    "test": "node --test scripts/tests/*.test.cjs",
+    "check:data": "node scripts/check-court-data.cjs"
   },
   "dependencies": {
     "@maplibre/maplibre-gl-leaflet": "^0.1.4",

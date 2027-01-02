@@ -1,6 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 const { renderOg } = require('./og-image.cjs');
+const { loadTsModule } = require('./load-ts.cjs');
+const { buildCourtGuides } = require('./pages/court-guides.cjs');
 
 // Configuration
 const BUILD_DIR = path.join(__dirname, '../docs');
@@ -63,6 +65,44 @@ function injectPrerender(content, shellHtml) {
     // 站內連結補上結尾斜線，跟 canonical 一致，不用再被 GitHub Pages 轉址一次
     const linked = shellHtml.replace(/href="(\/[^"?#.]*[^"?#./])(?=["?#])/g, 'href="$1/');
     return content.replace('<div id="root"></div>', () => `<div id="root">${linked}</div>`);
+}
+
+/**
+ * 寫出一個預渲染頁：標題、描述、canonical、OG、結構化資料、分享圖、內文一次處理。
+ * 新頁面都走這裡，不要再複製一整串 content.replace。
+ *   route        'courts/fees'，前後不加斜線
+ *   crumbs       [{ name, href }]，第一個是首頁；最後一個是本頁，不用給 href
+ *   graph        額外的 JSON-LD 節點；麵包屑會自動加
+ *   og           { file, title, badge, subtitle }
+ */
+function writePage(template, { route, title, description, h1, crumbs, graph, bodyHtml, og }) {
+    const canonical = `${BASE_URL}/${route}/`;
+    const urlOf = (href) => (!href ? canonical : href === '/' ? `${BASE_URL}/` : `${BASE_URL}${href}/`);
+    const ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            ...graph,
+            { "@type": "BreadcrumbList", "itemListElement": crumbs.map((c, i) => ({ "@type": "ListItem", "position": i + 1, "name": c.name, "item": urlOf(c.href) })) },
+        ],
+    };
+    // 一律用函式取代：文字裡的「NT$」不能被當成取代語法
+    const put = (content, re, text) => {
+        if (!re.test(content)) throw new Error(`模板找不到 ${re}，${route} 無法寫入`);
+        return content.replace(re, () => text);
+    };
+    let content = template;
+    content = put(content, /<title>.*<\/title>/, `<title>${esc(title)}</title>`);
+    content = put(content, /<meta name="description"[^>]*>/, `<meta name="description" content="${esc(description)}" />`);
+    content = put(content, /<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${canonical}" />`);
+    content = put(content, /<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${esc(title)}" />`);
+    content = put(content, /<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${esc(description)}" />`);
+    content = put(content, /<meta property="og:url" content=".*?" \/>/, `<meta property="og:url" content="${canonical}" />`);
+    content = put(content, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`);
+    content = injectPrerender(content, prerenderShell({ crumbs, h1, bodyHtml }));
+    content = applyOg(content, `og/${og.file}.png`, { title: og.title, type: 'city', badge: og.badge, subtitle: og.subtitle });
+    const dir = path.join(BUILD_DIR, route);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), content);
 }
 
 // SEO Data (Copied from src/utils/seo.ts)
@@ -265,7 +305,7 @@ const pageSEO = {
     },
     game: {
         // 標題、描述、FAQ、截圖都從 src/data/gameSeoData.ts 來（React 頁面也讀同一份）。
-        // 用 getter：此物件在 loadTsModule 的 tsModuleCache 宣告之前就會被求值。
+        // 用 getter：延後到真的要用時才轉譯 TS。
         get title() { return loadTsModule('src/data/gameSeoData.ts').GAME_SEO.title; },
         get description() { return loadTsModule('src/data/gameSeoData.ts').GAME_SEO.description; },
         keywords: '匹克球遊戲,匹克球小遊戲,線上匹克球遊戲,免費匹克球遊戲,匹克球手機遊戲,pickleball game,匹克硬邦幫,3D 匹克球',
@@ -497,7 +537,7 @@ const pageSEO = {
                     "@type": "ItemList",
                     "name": "2026–2027 台灣匹克球賽事",
                     // 由 tournamentsData.ts 產生（與 src/utils/seo.ts 同形），避免手抄清單漏 location 被 Search Console 判重大錯誤。
-                    // 用 getter 延後到序列化時才載入：此物件在 loadTsModule 的 tsModuleCache 宣告之前就會被求值。
+                    // 用 getter 延後到序列化時才載入：延後到真的要用時才轉譯 TS。
                     get numberOfItems() { return loadTsModule('src/data/tournamentsData.ts').TOURNAMENTS.length; },
                     get itemListElement() { return tournamentEvents(); }
                 }
@@ -849,20 +889,7 @@ const ARTICLE_SLUGS = [
  * 用 esbuild 是因為它已經隨 vite 進來、而且比 regex 可靠得多 ——
  * 例如 glossaryData 有一條 termEn 用雙引號，只吃單引號的 regex 會靜默漏掉它。
  */
-const tsModuleCache = new Map();
-function loadTsModule(relPath) {
-    if (tsModuleCache.has(relPath)) return tsModuleCache.get(relPath);
-    const esbuild = require('esbuild');
-    const out = esbuild.buildSync({
-        entryPoints: [path.join(__dirname, '..', relPath)],
-        bundle: true, write: false, format: 'cjs', platform: 'node',
-        jsx: 'automatic', logLevel: 'silent',
-    });
-    const mod = { exports: {} };
-    new Function('module', 'exports', 'require', out.outputFiles[0].text)(mod, mod.exports, require);
-    tsModuleCache.set(relPath, mod.exports);
-    return mod.exports;
-}
+// 實作在 scripts/load-ts.cjs（檔案開頭就載入）
 
 /**
  * /game 的 JSON-LD：VideoGame（含截圖、預告片）＋ FAQPage。
@@ -1073,8 +1100,16 @@ const TECHNIQUE_SLUGS = [
 ];
 
 async function generateStaticPages() {
+    let courtGuides = [];
     try {
         console.log('Starting static page generation...');
+
+        // 球場資料有矛盾就不要往下做
+        {
+            const { errors, warnings } = loadTsModule('src/utils/courtDataCheck.ts').checkCourtData(ALL_COURTS);
+            warnings.forEach(w => console.warn(`  ! ${w}`));
+            if (errors.length) throw new Error(`球場資料有 ${errors.length} 個錯誤：\n${errors.join('\n')}`);
+        }
 
         // Read the template (index.html)
         const templatePath = path.join(BUILD_DIR, 'index.html');
@@ -2036,7 +2071,7 @@ async function generateStaticPages() {
                             })),
                         };
                     })(),
-                    foot: '<a href="/courts" style="color:#0d9488;">全台球場地圖</a>　·　<a href="/tools/rotation" style="color:#0d9488;">輪場排點器</a>　·　<a href="/ratings" style="color:#0d9488;">程度（DUPR）說明</a>',
+                    foot: '<a href="/courts/sessions" style="color:#0d9488;">每天的球敘時間表</a>　·　<a href="/courts" style="color:#0d9488;">全台球場地圖</a>　·　<a href="/tools/rotation" style="color:#0d9488;">輪場排點器</a>　·　<a href="/ratings" style="color:#0d9488;">程度（DUPR）說明</a>',
                 },
                 {
                     route: 'about', h1: '關於 Picklemaster', crumb: '關於我們',
@@ -2179,6 +2214,7 @@ async function generateStaticPages() {
             // 才不會跟 /courts/24h 列出的數量對不起來。
             const courtIs24h = loadTsModule('src/utils/courtAttributes.ts').is24h;
             const ATTRS_FOR_CITY = loadTsModule('src/utils/courtAttributes.ts').COURT_ATTRIBUTES;
+            const { districtsIn, getDistrictOf, kmText, nearestCourts } = loadTsModule('src/utils/districtData.ts');
             const citySlugOf = (cityName) => (CITY_SLUG_MAP.find(c => c.city === cityName) || {}).slug;
 
             // 城市 hub：導言／簡稱取自 src/utils/cityData.ts（單一資料來源，避免重複維護）
@@ -2231,9 +2267,14 @@ async function generateStaticPages() {
         <h1 style="font-size:30px;font-weight:800;margin:0 0 8px;">${esc(city)}匹克球場地圖｜${cityCourts.length} 座場地</h1>
         ${meta.intro ? `<p style="color:#4b5563;margin:0 0 12px;">${esc(meta.intro)}</p>` : ''}
         <p style="color:#6b7280;font-size:14px;margin:0 0 20px;">室內 ${indoor} 座・戶外/風雨 ${outdoor} 座・免費 ${free} 座${open24 ? `・24 小時 ${open24} 座` : ''}</p>
+        ${districtsIn(city).length ? `
+        <section style="margin-bottom:24px;">
+          <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">${esc(city)}各區匹克球場</h2>
+          <ul style="margin:0;padding-left:20px;font-size:15px;">${districtsIn(city).map(d => `<li><a href="/courts/${d.slug}" style="color:#0d9488;">${esc(d.district)}匹克球場</a>（${cityCourts.filter(c => c.location.district === d.district).length} 座）</li>`).join('')}</ul>
+        </section>` : ''}
         <section style="margin-bottom:24px;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">${esc(city)}匹克球場完整名單</h2>
-          <ul style="margin:0;padding-left:20px;font-size:15px;">${cityCourts.map(c => `<li style="margin-bottom:6px;"><a href="/courts/court-${c.id}" style="color:#0d9488;font-weight:600;">${esc(c.name)}</a>（${typeLabelOf(c.type)}・${countText(c)}・${feeTextOf(c)}）— ${esc(c.location.address)}</li>`).join('')}</ul>
+          <ul style="margin:0;padding-left:20px;font-size:15px;">${cityCourts.map(c => `<li style="margin-bottom:6px;"><a href="/courts/court-${c.id}" style="color:#0d9488;font-weight:600;">${esc(c.name)}</a>（${c.status ? `${c.status === 'permanently_closed' ? '已歇業' : '暫時關閉'}・` : ''}${typeLabelOf(c.type)}・${countText(c)}・${feeTextOf(c)}）— ${esc(c.location.address)}</li>`).join('')}</ul>
         </section>
         ${(() => {
                     // 屬性分組：直接回答「台中免費匹克球場地」這類查詢（GSC 上該查詢 73 曝光、排名 9.7）。
@@ -2266,6 +2307,7 @@ async function generateStaticPages() {
                 const city = court.location.city || '';
                 const district = court.location.district || '';
                 const citySlug = citySlugOf(city);
+                const inDistrict = getDistrictOf(court);
                 const typeLabel = typeLabelOf(court.type);
                 const ownLabel = ownLabelOf(court.ownership);
                 const feeText = court.fee === 'free' ? '免費' : (court.price || feeTextOf(court));
@@ -2276,6 +2318,7 @@ async function generateStaticPages() {
           <a href="/" style="color:#0d9488;text-decoration:none;">首頁</a> ›
           <a href="/courts" style="color:#0d9488;text-decoration:none;">球場地圖</a> ›
           ${citySlug ? `<a href="/courts/${citySlug}" style="color:#0d9488;text-decoration:none;">${esc(city)}匹克球場</a> ›` : ''}
+          ${inDistrict ? `<a href="/courts/${inDistrict.slug}" style="color:#0d9488;text-decoration:none;">${esc(district)}匹克球場</a> ›` : ''}
           <span>${esc(court.name)}</span>
         </nav>
         <h1 style="font-size:30px;font-weight:800;margin:0 0 8px;">${esc(court.name)}</h1>
@@ -2327,8 +2370,9 @@ async function generateStaticPages() {
         </section>
         ${siblings && siblings.length ? `
         <section style="margin-bottom:24px;">
-          <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">${esc(city)}其他匹克球場</h2>
-          <ul style="margin:0;padding-left:20px;font-size:15px;">${siblings.map(s => `<li><a href="/courts/court-${s.id}" style="color:#0d9488;">${esc(s.name)}</a>（${typeLabelOf(s.type)}・${countText(s)}・${feeTextOf(s)}）</li>`).join('')}</ul>
+          <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">離這裡最近的匹克球場</h2>
+          <ul style="margin:0;padding-left:20px;font-size:15px;">${siblings.map(({ court: s, km }) => `<li><a href="/courts/court-${s.id}" style="color:#0d9488;">${esc(s.name)}</a>（${typeLabelOf(s.type)}・${countText(s)}・${feeTextOf(s)}，直線 ${kmText(km)}）</li>`).join('')}</ul>
+          ${inDistrict ? `<p style="margin:12px 0 0;font-size:15px;"><a href="/courts/${inDistrict.slug}" style="color:#0d9488;font-weight:600;">比較${esc(district)}全部匹克球場</a></p>` : ''}
           ${citySlug ? `<p style="margin:12px 0 0;font-size:15px;"><a href="/courts/${citySlug}" style="color:#0d9488;font-weight:600;">查看${esc(city)}全部匹克球場 →</a></p>` : ''}
         </section>` : ''}
         <p style="font-size:14px;"><a href="/courts" style="color:#0d9488;">← 返回全台匹克球場地圖</a></p>
@@ -2345,6 +2389,8 @@ async function generateStaticPages() {
                     { "@type": "ListItem", "position": 2, "name": "球場地圖", "item": BASE_URL + "/courts/" },
                 ];
                 if (citySlug) crumbs.push({ "@type": "ListItem", "position": 3, "name": `${city}匹克球場`, "item": `${BASE_URL}/courts/${citySlug}/` });
+                const inDistrict = getDistrictOf(court);
+                if (inDistrict) crumbs.push({ "@type": "ListItem", "position": crumbs.length + 1, "name": `${inDistrict.district}匹克球場`, "item": `${BASE_URL}/courts/${inDistrict.slug}/` });
                 crumbs.push({ "@type": "ListItem", "position": crumbs.length + 1, "name": court.name, "item": canonical });
                 return {
                     "@context": "https://schema.org",
@@ -2381,7 +2427,7 @@ async function generateStaticPages() {
                 const city = court.location.city || '';
                 const district = court.location.district || '';
                 const typeLabel = typeLabelOf(court.type);
-                const siblings = courtsData.courts.filter(c => c.location.city === city && c.id !== court.id).slice(0, 6);
+                const siblings = nearestCourts(court.location, courtsData.courts.filter(c => c.id !== court.id));
                 const statusTag = court.status === 'permanently_closed' ? '【已歇業】' : court.status === 'temporarily_closed' ? '【暫時關閉】' : '';
                 // 場館名本身已含「匹克球」時不再補「匹克球場」，避免標題重複同一個詞被行動版截掉
                 const title = `${statusTag}${court.name}｜${city}${district}${court.name.includes('匹克球') ? '' : '匹克球場'}・${titleTail(court)}`;
@@ -2618,6 +2664,9 @@ async function generateStaticPages() {
                 console.log(`  Prerendered ${COURT_ATTRIBUTES.length} attribute court pages`);
             }
 
+            // ===== 行政區、場地費、球敘時刻表：見 scripts/pages/court-guides.cjs =====
+            courtGuides = buildCourtGuides({ courts: courtsData.courts, citySlugOf, writePage: (page) => writePage(template, page) });
+
             // ===== 球場動態 /courts/updates =====
             // 資料由 src/data/courtUpdates.ts 提供（React 頁面讀同一份）；球場名稱取 courts.json 目前值。
             {
@@ -2719,7 +2768,8 @@ async function generateStaticPages() {
                 }
             }
         } catch (e) {
-            console.warn('  Skip per-court generation:', e.message);
+            // 球場頁佔全站大半，出錯就中止；以前只印警告，會少掉一批頁面卻還是建置成功
+            throw new Error(`球場頁產生失敗：${e.message}`, { cause: e });
         }
 
         // ===== 列表／單元頁的分享預覽圖 =====
@@ -2853,6 +2903,9 @@ async function generateStaticPages() {
                 lastmod: newestOf(cityCourts), changefreq: 'weekly', priority: '0.95',
             });
         }
+
+        // 行政區、場地費、球敘時刻表
+        for (const g of courtGuides) sitemapContent += urlEntry(`${BASE_URL}/${g.route}/`, { lastmod: g.lastmod, changefreq: 'weekly', priority: '0.9' });
 
         // 屬性型球場頁（/courts/free 等）
         for (const attr of loadTsModule('src/utils/courtAttributes.ts').COURT_ATTRIBUTES) {

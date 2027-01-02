@@ -1,0 +1,22 @@
+name: Site checks
+
+# 改網站的 PR 先檢查過再合併。deploy.yml 只在合併到 main 之後才跑，那時才發現就太晚了。
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: 'npm' }
+      - run: npm ci --legacy-peer-deps
+      - run: npm run check:data
+      - run: npm test
+      - run: npm run build
+      - run: npm run audit:routes

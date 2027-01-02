@@ -7,7 +7,7 @@ import WeatherBadge from './WeatherBadge';
 import OpenNowBadge from './OpenNowBadge';
 import { CourtStatusChip } from './CourtStatusNotice';
 import CourtStrip from './CourtStrip';
-import { TYPE_NAME } from './courtTypes';
+import { feeText, sizeText } from '../../utils/courtText';
 
 interface Props {
   court: Court | null;
@@ -68,13 +68,13 @@ export default function CourtQuickSheet({ court, weather, distanceLabel, onClose
               <div className="flex items-center gap-3">
                 <CourtStrip court={court} />
                 <p className="shrink-0 font-bold">
-                  {TYPE_NAME[court.type] ?? '戶外'} {court.courts_count} 面
+                  {sizeText(court)}
                 </p>
               </div>
               <p className="mt-2 flex flex-wrap items-center gap-x-4">
                 {distanceLabel && <strong>離你 {distanceLabel}</strong>}
                 {court.status ? <CourtStatusChip status={court.status} /> : <OpenNowBadge openingHours={court.opening_hours} size="md" />}
-                {court.type !== 'indoor' && <WeatherBadge lat={court.location.lat} lng={court.location.lng} weather={weather} />}
+                {(court.type === 'outdoor' || court.type === 'covered') && <WeatherBadge lat={court.location.lat} lng={court.location.lng} weather={weather} />}
               </p>
               <dl className="mt-3 grid grid-cols-[4em_1fr] gap-y-1.5 border-t border-neutral-300 pt-3 leading-relaxed">
                 <dt className="text-neutral-600">地址</dt>
@@ -82,7 +82,7 @@ export default function CourtQuickSheet({ court, weather, distanceLabel, onClose
                 <dt className="text-neutral-600">開放</dt>
                 <dd>{court.opening_hours || '看現場公告'}</dd>
                 <dt className="text-neutral-600">費用</dt>
-                <dd>{court.price || (court.fee === 'free' ? '免費' : '付費')}</dd>
+                <dd>{court.price || (feeText(court))}</dd>
                 {court.contact && (
                   <>
                     <dt className="text-neutral-600">聯絡</dt>

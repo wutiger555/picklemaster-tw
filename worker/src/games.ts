@@ -71,7 +71,8 @@ export function parseGameInput(body: Record<string, unknown>, now: number): Game
   if (startsAt < now + 10 * 60_000) throw bad('starts_too_soon', '開打時間至少要在 10 分鐘之後');
   if (startsAt > now + 60 * DAY) throw bad('starts_too_far', '最多只能開 60 天內的團');
 
-  const courtsBooked = v.int(body.courtsBooked ?? 1, 'courts_booked', 1, Math.max(1, Math.min(court.courtsCount, 12)), '場地面數');
+  // 面數沒公告的球場不知道上限，就用通用上限 12 面，跟前端一致
+  const courtsBooked = v.int(body.courtsBooked ?? 1, 'courts_booked', 1, Math.max(1, Math.min(court.courtsCount ?? 12, 12)), '場地面數');
   const capacity = v.int(body.capacity, 'capacity', 2, courtsBooked * 8, '人數上限');
   const minPlayers = v.int(body.minPlayers ?? Math.min(4, capacity), 'min_players', 2, capacity, '最低成團人數');
   const levelMin = v.level(body.levelMin, 'level_min');

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
-import { TAIWAN_PICKLEBALL_STATS_2026, TOURNAMENTS_2026, type Tournament, type TournamentLevel } from '../data/tournamentsData';
+import { TAIWAN_PICKLEBALL_STATS_2026, TOURNAMENTS, type Tournament, type TournamentLevel } from '../data/tournamentsData';
 import { ROUTES } from '../utils/constants';
 import { plainText } from '../utils/plainText';
 
@@ -12,20 +12,24 @@ const LEVELS: { id: TournamentLevel; label: string; color: string }[] = [
   { id: '區域', label: '區域賽', color: '#7CC0E6' },
   { id: '分齡', label: '分齡賽', color: '#FFFFFF' },
   { id: '公益', label: '公益賽', color: '#3F9A70' },
-].filter((l) => TOURNAMENTS_2026.some((t) => t.level === l.id)) as { id: TournamentLevel; label: string; color: string }[];
+].filter((l) => TOURNAMENTS.some((t) => t.level === l.id)) as { id: TournamentLevel; label: string; color: string }[];
 const colorOf = (l: TournamentLevel) => LEVELS.find((x) => x.id === l)?.color ?? '#fff';
 
 const STATUS = { upcoming: '還沒開打', registration: '報名中', ongoing: '進行中', completed: '打完了' } as const;
 
 /** 日期還沒公布的只是先佔年底的位置，不放進月曆 */
-const DATED = TOURNAMENTS_2026.filter((t) => !t.dateLabel.includes('尚未')).sort((a, b) => a.date.localeCompare(b.date));
-const UNDATED = TOURNAMENTS_2026.filter((t) => t.dateLabel.includes('尚未'));
+const DATED = TOURNAMENTS.filter((t) => !t.dateLabel.includes('尚未')).sort((a, b) => a.date.localeCompare(b.date));
+const UNDATED = TOURNAMENTS.filter((t) => t.dateLabel.includes('尚未'));
 const OPEN = DATED.filter((t) => t.status !== 'completed');
 const monthOf = (t: Tournament) => Number(t.date.slice(5, 7));
-const START = monthOf(OPEN[0] ?? DATED[DATED.length - 1]);
+const yearOf = (t: Tournament) => Number(t.date.slice(0, 4));
+const YEARS = [...new Set(DATED.map(yearOf))].sort();
+/** 先打開下一場還沒開打的月份；跨年賽正在打的時候，也不要停在去年 12 月 */
+const FIRST = OPEN.find((t) => t.status !== 'ongoing') ?? OPEN[0] ?? DATED[DATED.length - 1];
+const openIn = (y: number) => OPEN.filter((t) => yearOf(t) === y).length;
 
 const Row = ({ t }: { t: Tournament }) => {
-  const day = t.dateLabel.replace(/^2026 年\s*/, '');
+  const day = t.dateLabel.replace(/^\d{4} 年\s*/, '');
   return (
     <li className="grid gap-x-10 gap-y-3 border-b border-neutral-300 py-7 md:grid-cols-[210px_1fr]">
       <div>
@@ -55,16 +59,22 @@ const Row = ({ t }: { t: Tournament }) => {
 };
 
 const Tournaments = () => {
-  const [month, setMonth] = useState(START);
+  const [year, setYear] = useState(yearOf(FIRST));
+  const [month, setMonth] = useState(monthOf(FIRST));
   const [level, setLevel] = useState<TournamentLevel | null>(null);
-  const byMonth = useMemo(() => Array.from({ length: 12 }, (_, i) => DATED.filter((t) => monthOf(t) === i + 1)), []);
+  const byMonth = useMemo(() => Array.from({ length: 12 }, (_, i) => DATED.filter((t) => yearOf(t) === year && monthOf(t) === i + 1)), [year]);
+  const pickYear = (y: number) => {
+    const list = DATED.filter((t) => yearOf(t) === y);
+    setYear(y);
+    setMonth(monthOf(list.find((t) => t.status !== 'completed') ?? list[list.length - 1]));
+  };
   const rows = byMonth[month - 1].filter((t) => !level || t.level === level);
-  const tallest = Math.max(...byMonth.map((m) => m.length));
+  const tallest = Math.max(4, ...byMonth.map((m) => m.length));
 
   return (
     <div className="bg-white">
       <SEOHead page="tournaments" />
-      <PageHero title="2026 台灣匹克球賽事" lead={OPEN.length ? `今年還有 ${OPEN.length} 場可以看、可以報名。` : `2026 年收錄 ${DATED.length} 場，都打完了。明年賽程公布後會更新在這裡。`}>
+      <PageHero title="台灣匹克球賽事" lead={OPEN.length ? `接下來有 ${OPEN.length} 場可以看、可以報名，也能回頭查 ${YEARS[0]} 年的賽果。` : `收錄 ${DATED.length} 場，都打完了。新賽程公布後會更新在這裡。`}>
         <Link to={ROUTES.AEPL} className="inline-flex h-12 items-center rounded-full bg-ball px-6 text-[17px] font-bold text-ink hover:bg-white">
           看 AEPL 職業聯賽
         </Link>
@@ -75,7 +85,16 @@ const Tournaments = () => {
           <h2 id="year" className="font-round text-[36px] leading-[1.1] md:text-[56px]">
             一顆球是一場賽事
           </h2>
-          <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="賽事類型">
+          {YEARS.length > 1 && (
+            <div className="mt-5 flex gap-2" role="group" aria-label="年份">
+              {YEARS.map((y) => (
+                <button key={y} type="button" aria-pressed={year === y} onClick={() => pickYear(y)} className={`h-12 rounded-full px-5 font-round text-xl ${year === y ? 'bg-ball text-ink' : 'border-2 border-white hover:bg-deck-dark'}`}>
+                  {y} 年{openIn(y) ? '' : '賽果'}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="賽事類型">
             {LEVELS.map((l) => (
               <button key={l.id} type="button" aria-pressed={level === l.id} onClick={() => setLevel(level === l.id ? null : l.id)} className={`flex h-11 items-center gap-2 rounded-full border-2 border-white px-4 font-bold ${level === l.id ? 'bg-white text-ink' : 'hover:bg-deck-dark'}`}>
                 <span aria-hidden className="h-4 w-4 rounded-full border-2 border-ink" style={{ background: l.color }} />
@@ -113,7 +132,7 @@ const Tournaments = () => {
 
       <section className="container mx-auto max-w-6xl px-4 py-12 md:py-16" aria-live="polite">
         <h2 className="border-b-[3px] border-ink pb-4 font-round text-[32px] leading-tight md:text-5xl">
-          {month} 月{rows.length ? `，${rows.length} 場` : ''}
+          {year} 年 {month} 月{rows.length ? `，${rows.length} 場` : ''}
         </h2>
         {rows.length ? (
           <ul>
@@ -137,14 +156,14 @@ const Tournaments = () => {
         )}
         <p className="mt-8 max-w-[46em] text-[15px] leading-relaxed text-neutral-600">
           資料整理自
+          <a href="https://www.ctpf.org.tw/" target="_blank" rel="noopener" className="mx-1 underline underline-offset-2">
+            中華民國匹克球總會
+          </a>
+          、
           <a href="https://pickleball.org.tw/" target="_blank" rel="noopener" className="mx-1 underline underline-offset-2">
             中華民國匹克球協會
           </a>
-          和
-          <a href="https://www.afpickleball.org/" target="_blank" rel="noopener" className="mx-1 underline underline-offset-2">
-            亞洲匹克球聯合會
-          </a>
-          ，{TAIWAN_PICKLEBALL_STATS_2026.lastUpdated} 更新。報名和賽程以主辦單位公告為準。
+          和各賽事的規程與報導，{TAIWAN_PICKLEBALL_STATS_2026.lastUpdated} 更新。報名和賽程以主辦單位公告為準。
         </p>
       </section>
     </div>

@@ -1,4 +1,4 @@
-import { TOURNAMENTS_2026 } from '../data/tournamentsData';
+import { TOURNAMENTS } from '../data/tournamentsData';
 import { GAME_SEO } from '../data/gameSeoData';
 
 // SEO 元數據配置
@@ -14,14 +14,14 @@ export interface SEOConfig {
 // 頁面 SEO 配置
 export const pageSEO: Record<string, SEOConfig> = {
   home: {
-    title: '匹克球台灣 Picklemaster | 全台首選教學平台 & 200+ 球場地圖導航',
-    description: '想打匹克球？Picklemaster 提供 2026 最新全台球場地圖、3D 規則教學、裝備選購指南。新手入門必看，一站搞定所有匹克球資訊！立即探索。',
+    title: '匹克球台灣 Picklemaster | 全台首選教學平台 & 300+ 球場地圖導航',
+    description: '想打匹克球？Picklemaster 提供 2027 最新全台球場地圖、3D 規則教學、裝備選購指南。新手入門必看，一站搞定所有匹克球資訊！立即探索。',
     keywords: '匹克球,台灣匹克球,匹克球台灣,pickleball taiwan,匹克球場地圖,匹克球教學,匹克球規則,匹克球裝備,台北匹克球,台中匹克球,高雄匹克球,台南匹克球,匹克球入門',
     ogImage: '/og-image.png'
   },
   courts: {
-    title: '全台匹克球場地圖 2026 » GPS 一鍵找球場 200+ 免費/室內/24H 場地',
-    description: '2026 全台最新匹克球場地圖！收錄 200+ 球場，17 縣市全覆蓋（含花博 MAJI、內湖 PicklePickle、板橋國運、台中 YIYI、雲林 PK Park、花蓮 PKing 等）。GPS 定位找最近球場，篩選室內冷氣、戶外免費、24 小時、風雨球場，桃園/新竹/彰化/嘉義新場全更新。',
+    title: '全台匹克球場地圖 2027 » GPS 一鍵找球場 300+ 免費/室內/24H 場地',
+    description: '2027 全台最新匹克球場地圖！收錄 308 座球場、19 縣市（含花博 MAJI、內湖 PicklePickle、板橋國運、台中 YIYI、雲林 PK Park、花蓮 PKing 等）。GPS 定位找最近球場，篩選室內冷氣、戶外免費、24 小時、風雨球場，桃園/新竹/彰化/嘉義新場全更新。',
     keywords: '匹克球場,匹克球場地,皮克球場地,台灣匹克球場,匹克球場地圖,匹克球場推薦,匹克球場預約,戶外匹克球場,免費匹克球場,室內匹克球場,附近匹克球場,最近匹克球場,24小時匹克球場,台北匹克球場,新北匹克球場,桃園匹克球場地,新竹匹克球場,台中匹克球場,彰化匹克球場,嘉義匹克球場,台南匹克球場,高雄匹克球場,屏東匹克球場,宜蘭匹克球場,花蓮匹克球場,南投匹克球場,天母公園匹克球場,大村匹克球,竹北星空匹克球場,北投匹克球場,信義匹克球場,士林匹克球場,內湖匹克球場,大安匹克球場,松山匹克球場,中和匹克球場,新莊匹克球場,板橋匹克球場,淡水匹克球場,龜山匹克球場,中壢匹克球場,平鎮匹克球場,西屯匹克球場,南屯匹克球場,東區匹克球場,鳳山匹克球場,左營匹克球場,前金匹克球場,埔里匹克球場,大村匹克球場,秀水匹克球場,公園匹克球場,河濱匹克球場,學校匹克球場,運動中心匹克球,網球中心匹克球場,PICKZONE,Pickle Day,Downstairs Pickleball,Social N Pickle,P.dang,Seattle Pickleball,pickleball court taiwan,pickleball court taipei,pickleball court kaohsiung,pickleball court taichung,pickleball court taoyuan,pickleball court hsinchu,pickleball near me'
   },
   rules: {
@@ -86,9 +86,9 @@ export const pageSEO: Record<string, SEOConfig> = {
     keywords: '匹克球新手,匹克球入門,匹克球費用,匹克球拍價格,羽球轉匹克球,網球轉匹克球,匹克球教學,台灣匹克球'
   },
   tournaments: {
-    title: '2026 台灣匹克球賽事總覽 | CTPF 全年認證賽、國際積分賽',
-    description: '完整掌握 2026 台灣匹克球 26 場賽事：AEPL 職業聯賽、TMLP 積分巡迴賽全 6 站、TCI APP ASIA TOUR 台北站、金碧盃、新竹縣長盃、南華盃、女子公開賽、臺北公開賽、星動盃、共融盃。報名時間、場地、組別一次看。',
-    keywords: '2026匹克球賽事,台灣匹克球比賽,CTPF賽事,AEPL,亞洲菁英匹克球聯盟,金碧盃,新竹縣長盃,TMLP,臺灣盃匹克球,NAPA盃,港都盃,中正盃,噶瑪蘭盃,臺北匹克球公開賽,星動盃,共融盃,南華盃,TCI APP ASIA TOUR,大專匹克球,匹克球錦標賽,匹克球報名,匹克球職業聯賽'
+    title: '2027 台灣匹克球賽事總覽｜2026 賽果、報名時間、場地',
+    description: '2027 台灣匹克球賽事一次看：臺灣盃 1/30-31 高雄、台萬盃青少年、全國錦標賽、元智盃等 10 場的日期、場地、組別與報名截止，並收錄 2026 年 32 場賽事：AEPL 職業聯賽、台中國際公開賽、大專盃、全國共融盃的紀錄。',
+    keywords: '2027匹克球賽事,2026匹克球賽事,台灣匹克球比賽,匹克球報名,CTPF賽事,2027臺灣盃匹克球,全國匹克球錦標賽,台萬盃,元智盃匹克球,NAPA盃,港都盃,中正盃,臺北匹克球公開賽,AEPL,TMLP,星動盃,共融盃,大專匹克球,匹克球錦標賽,匹克球職業聯賽'
   },
   glossary: {
     title: '匹克球術語大全 | 中英對照字典 - Dink, Erne, ATP 全收錄',
@@ -147,8 +147,8 @@ export const pageSEO: Record<string, SEOConfig> = {
     keywords: '匹克球歷史,匹克球起源,Pickleball history,匹克球規則演變,CTPF 歷史,匹克球大事紀,匹克球編年史'
   },
   'paddle-database': {
-    title: '匹克球拍完整資料庫 | 27 大品牌 55 款規格對照、並排比較',
-    description: 'JOOLA、Selkirk、Paddletek、Vatic Pro、Ronbus、Niupipo、Facolos、ProKennex 等 27 大品牌 55 款球拍。小紅書熱門、高 CP 值新手拍完整收錄，附拍型定位與六軸專業篩選，支援 2-4 支規格並排比較。',
+    title: '匹克球拍完整資料庫 | 28 個品牌 69 款規格對照、並排比較',
+    description: 'JOOLA、Selkirk、Paddletek、Vatic Pro、Ronbus、Niupipo、Facolos、ProKennex 等 28 個品牌 69 款球拍。小紅書熱門、高 CP 值新手拍完整收錄，附拍型定位與六軸專業篩選，支援 2-4 支規格並排比較。',
     keywords: '匹克球拍資料庫,球拍規格,匹克球拍比較,匹克球拍推薦,新手匹克球拍,JOOLA Perseus,Vatic Pro,Ronbus,Niupipo,高CP值球拍,pickleball paddle database,paddle comparison'
   },
   videos: {
@@ -189,17 +189,17 @@ export const getPageKeywords = (page: string): string => {
 };
 
 
-// SportsEvent Schema for 2026 tournaments (AI Search Overview 優化)
-// 由 TOURNAMENTS_2026 動態產生，賽事資料更新時自動同步
+// SportsEvent Schema for tournaments (AI Search Overview 優化)
+// 由 TOURNAMENTS 動態產生，賽事資料更新時自動同步
 export const tournamentsEventData = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "ItemList",
-      "name": "2026 台灣匹克球賽事總覽",
-      "description": "中華民國匹克球總會 (CTPF) 2026 年度認證賽事、職業聯賽與國際賽事完整列表",
-      "numberOfItems": TOURNAMENTS_2026.length,
-      "itemListElement": TOURNAMENTS_2026.map((t, i) => ({
+      "name": "2026–2027 台灣匹克球賽事",
+      "description": "中華民國匹克球總會 (CTPF) 2026 與 2027 年認證賽事、職業聯賽與國際賽事列表",
+      "numberOfItems": TOURNAMENTS.length,
+      "itemListElement": TOURNAMENTS.map((t, i) => ({
         "@type": "SportsEvent",
         "position": i + 1,
         "name": t.name,
@@ -360,7 +360,7 @@ export const howToStructuredData = {
       "@type": "HowToStep",
       "position": 3,
       "name": "尋找附近球場",
-      "text": "使用我們的球場地圖功能，找到離您最近的匹克球場。台灣目前有 200+ 個球場可供選擇。",
+      "text": "使用我們的球場地圖功能，找到離您最近的匹克球場。台灣目前有 300+ 個球場可供選擇。",
       "url": "https://picklemastertw.com/courts/"
     },
     {
@@ -422,7 +422,7 @@ export const courtsLocationData = {
       "@type": "WebPage",
       "@id": "https://picklemastertw.com/courts#webpage",
       "url": "https://picklemastertw.com/courts/",
-      "name": "台灣匹克球場地圖 2026 | 全台 200+ 球場完整資訊",
+      "name": "台灣匹克球場地圖 2027 | 全台 300+ 球場完整資訊",
       "description": "2026 年台灣最完整的匹克球場地圖！GPS 定位找最近球場、篩選室內/戶外/免費/24 小時/公園/河濱場地。",
       "isPartOf": {
         "@id": "https://picklemastertw.com/#website"
@@ -440,8 +440,8 @@ export const courtsLocationData = {
       "@type": "ItemList",
       "@id": "https://picklemastertw.com/courts#courtlist",
       "name": "台灣匹克球場完整列表",
-      "description": "收錄台北、新北、基隆、桃園、新竹、台中、彰化、南投、雲林、嘉義、台南、高雄、屏東、宜蘭、花蓮等 17 縣市全台 200+ 個匹克球場的完整資訊",
-      "numberOfItems": 231,
+      "description": "收錄台北、新北、基隆、桃園、新竹、台中、彰化、南投、雲林、嘉義、台南、高雄、屏東、宜蘭、花蓮、苗栗、連江等 19 縣市全台 300+ 個匹克球場的完整資訊",
+      "numberOfItems": 308,
       "itemListElement": [
         {
           "@type": "SportsActivityLocation",

@@ -3,6 +3,412 @@ import type { NewsItem } from '../types/news';
 export const NEWS_DATA: NewsItem[] = [
   // ===== 2026 Q4 最新消息 =====
   {
+    id: 'courts-202612-zhunan-sports-center',
+    title: '苗栗竹南鎮全民運動館開幕，匹克球場離峰每小時 280 元',
+    summary: '竹南鎮全民運動館試營運兩個月後，12 月 29 日正式開幕。3 樓綜合球場可打匹克球，每面尖峰每小時 430 元、離峰 280 元。',
+    content: `
+      <p>竹南鎮全民運動館試營運兩個月後，12 月 29 日正式開幕。3 樓綜合球場可打匹克球，每面尖峰每小時 430 元、離峰 280 元。</p>
+
+      <ul>
+        <li>經費 2.1 億元，地上 4 層，附平面停車場</li>
+        <li>3 樓為多功能綜合球場，可打羽球、籃球、五人制足球與匹克球</li>
+        <li>匹克球場每面每小時尖峰 430 元、離峰 280 元</li>
+        <li>健身房單次 50 元、月票 688 元</li>
+        <li>匹克球面數與預約方式報導未提</li>
+      </ul>
+
+      <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://udn.com/news/story/7324/9968961" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">聯合新聞網</a></p>
+    `,
+    date: '2026-12-29',
+    category: 'Courts',
+    image: 'https://images.unsplash.com/photo-1505235687559-28b5f54645b7?q=80&w=2070&auto=format&fit=crop',
+    source: 'Picklemaster Taiwan',
+    link: '/courts',
+    tags: ['Taiwan', '苗栗', '新球場', '2026']
+  },
+  {
+    id: 'int-202612-world-cup-2027-host',
+    title: '2027 匹克球世界盃主辦國四選一，1 月 10 日揭曉',
+    summary: '美國、加拿大、澳洲與菲律賓進入 2027 年匹克球世界盃主辦國決選，1 月 10 日公布。PPA 職業選手也將可以代表國家參賽。',
+    content: `
+      <p>美國、加拿大、澳洲與菲律賓進入 2027 年匹克球世界盃主辦國決選，1 月 10 日公布。PPA 職業選手也將可以代表國家參賽。</p>
+
+      <ul>
+        <li>決選名單為美國、加拿大、澳洲、菲律賓</li>
+        <li>主辦國預定 2027 年 1 月 10 日公布</li>
+        <li>2026 年在越南峴港舉行，約 3,800 名選手、60 多國參加</li>
+        <li>世界盃與 Pickleball Inc. 合作，2027 年起 PPA 選手可代表國家</li>
+        <li>這是 Pickleball World Cup，與 GPF 計畫中的世界錦標賽不同</li>
+      </ul>
+
+      <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://pickleballnewsasia.com/philippines-makes-shortlist-to-host-2027-pickleball-world-cup/" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">Pickleball News Asia</a>、<a href="https://pickleball.com/news/pickleball-inc-and-pickleball-world-cup-unite-to-expand-global-competition-give-ppa-pros-path-to-represent-their-countries" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">Pickleball.com</a></p>
+    `,
+    date: '2026-12-28',
+    category: 'International',
+    image: 'https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?q=80&w=2070&auto=format&fit=crop',
+    source: 'Picklemaster Taiwan',
+    link: '/tournaments',
+    tags: ['世界盃', '國家隊', '2027']
+  },
+  {
+    id: 'int-202612-ppa-asia-2027',
+    title: 'PPA Tour Asia 公布 2027 年前四站，沒有台灣站',
+    summary: '2027 年前四站是曼谷、馬尼拉、檳城與胡志明市，都是 500 級。目前公布的站點沒有台灣；2 月韓國加平另有 125 級賽事開放報名。',
+    content: `
+      <p>2027 年前四站是曼谷、馬尼拉、檳城與胡志明市，都是 500 級。目前公布的站點沒有台灣；2 月韓國加平另有 125 級賽事開放報名。</p>
+
+      <ul>
+        <li>曼谷 1/27-31、馬尼拉 2/24-28、檳城 3/16-20、胡志明市 3/31-4/4</li>
+        <li>125 級：馬尼拉 Helios Cup 2/11-14、韓國加平 2 月 18 或 19 日至 21 日</li>
+        <li>加平站報名到 1/24</li>
+        <li>APP Asia 與 MLP Asia 的 2027 年日期尚未查到</li>
+      </ul>
+
+      <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://pickleballnewsasia.com/ppa-tour-asia-announces-first-four-stops-of-2027/" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">Pickleball News Asia</a>、<a href="https://www.thepicklehub.net/blog/pro-pickleball-schedule-2027" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">The Pickle Hub</a>、<a href="https://studio.camerafi.com/event/6269" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">加平站報名頁</a></p>
+    `,
+    date: '2026-12-27',
+    category: 'International',
+    image: 'https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?q=80&w=2070&auto=format&fit=crop',
+    source: 'Picklemaster Taiwan',
+    link: '/tournaments',
+    tags: ['PPA Asia', '賽程', '2027']
+  },
+  {
+    id: 'tw-202612-taiwan-cup-2027-registration',
+    title: '2027 臺灣盃 1 月底在高雄開打，報名到 1 月 11 日',
+    summary: '臺灣盃 1 月 30、31 日在樹德科大體育館舉行，報名到 1 月 11 日，額滿提前截止。社會組要先加入總會會員並備妥 DUPR 分數。',
+    content: `
+      <p>臺灣盃 1 月 30、31 日在樹德科大體育館舉行，報名到 1 月 11 日，額滿提前截止。社會組要先加入總會會員並備妥 DUPR 分數。</p>
+
+      <ul>
+        <li>1/30 打國中、高中與 3.0、4.0 級；1/31 打國小與 2.5、3.5 級</li>
+        <li>學生組每隊 400 元、社會組每隊 600 元</li>
+        <li>社會組須為總會活動報名會員，DUPR 不收 NR</li>
+        <li>社會組球拍須經 USAP 或 UPA-A 認證</li>
+        <li>落地得分制，一局 21 分，採 GPF 2026 規則</li>
+        <li>1/15 公布名單，1/18 直播抽籤</li>
+      </ul>
+
+      <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://www.ctpf.org.tw/#/news/524" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">中華民國匹克球總會</a>、<a href="https://www.cyc.edu.tw/modules/tadnews/index.php?nsn=96270" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">嘉義縣教育資訊網（規程 PDF）</a></p>
+    `,
+    date: '2026-12-22',
+    category: 'Tournament',
+    image: 'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?q=80&w=2070&auto=format&fit=crop',
+    source: 'Picklemaster Taiwan',
+    link: '/tournaments',
+    tags: ['Taiwan', '臺灣盃', '賽事報名', '2027']
+  },
+  {
+    id: 'int-202612-usap-2027-rulebook',
+    title: 'USA Pickleball 2027 規則上路：分與分之間可以接受指導',
+    summary: '新版規則 1 月 1 日生效。得分間可接受教練指導，抓發球錯誤要在回發球前喊停，在非截擊區對球吹氣或揮拍搧風會判失誤。',
+    content: `
+      <p>新版規則 1 月 1 日生效。得分間可接受教練指導，抓發球錯誤要在回發球前喊停，在非截擊區對球吹氣或揮拍搧風會判失誤。</p>
+
+      <ul>
+        <li>一分結束到下一次報分前可接受場外指導，但不能拖延比賽</li>
+        <li>發球員、接球員或站位錯誤，要在回發球擊出前停球；太晚停球的一方失誤</li>
+        <li>沒報分就發球：回發球前停下可重打，回發球後才停球算失誤</li>
+        <li>有裁判的比賽，發球超過 10 秒先口頭警告，再犯記技術警告</li>
+        <li>在非截擊區或其延伸範圍對球吹氣、揮拍搧風算失誤</li>
+        <li>The Dink 報導 112 項提案通過 50 項</li>
+        <li>PPA、MLP 用另一套 UPA-A 規則；2027 臺灣盃採 GPF 2026 規則，參賽前先看該場規程</li>
+      </ul>
+
+      <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://usapickleball.org/docs/rules/USAP-Rulebook-Change-Document.pdf" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">USA Pickleball 規則變更文件</a>、<a href="https://www.thedinkpickleball.com/usa-pickleball-2027-rulebook/" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">The Dink</a></p>
+    `,
+    date: '2026-12-22',
+    category: 'International',
+    image: 'https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?q=80&w=2070&auto=format&fit=crop',
+    source: 'Picklemaster Taiwan',
+    link: '/rules',
+    tags: ['規則', 'USA Pickleball', '2027']
+  },
+  {
+    id: 'int-202612-usap-paddle-rule',
+    title: '2027 新規則：不合規球拍由賽事總監保管',
+    summary: '在 USA Pickleball 認可賽事，賽前被發現用不合規球拍，除了要換拍，球拍還會由賽事總監暫時保管。拒交可能失去該組剩餘比賽。',
+    content: `
+      <p>在 USA Pickleball 認可賽事，賽前被發現用不合規球拍，除了要換拍，球拍還會由賽事總監暫時保管。拒交可能失去該組剩餘比賽。</p>
+
+      <ul>
+        <li>保管到選手當天或整場賽事打完，由賽事總監決定</li>
+        <li>拒交者，總監可判其該組剩餘比賽全部棄權</li>
+        <li>拿回後又在同賽事使用，當天已打與未打的比賽都判棄權</li>
+        <li>換拍本身不處罰</li>
+        <li>球拍長加寬不超過 24 吋、長度不超過 17 吋，且須標示 USA Pickleball Approved（標示規定前生產的球拍須在認證清單內）</li>
+        <li>適用 USAP 認可賽事，台灣賽事以各自規程為準</li>
+      </ul>
+
+      <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://usapickleball.org/docs/rules/USAP-Rulebook-Change-Document.pdf" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">USA Pickleball 規則變更文件</a></p>
+    `,
+    date: '2026-12-22',
+    category: 'Equipment',
+    image: 'https://images.unsplash.com/photo-1515523110800-9415d13b84a8?q=80&w=2070&auto=format&fit=crop',
+    source: 'Picklemaster Taiwan',
+    link: '/paddles',
+    tags: ['球拍', '規則', 'USA Pickleball', '2027']
+  },
+  {
+    id: 'tw-202612-inclusive-cup',
+    title: '全國共融盃在淡水舉行，輪椅、聽障與心智障礙選手同場',
+    summary: '匹克球總會主辦的全國共融盃 12 月 19、20 日在淡水 Triple Ace 皮蛋匹克球館舉行，身障組免報名費。',
+    content: `
+      <p>匹克球總會主辦的全國共融盃 12 月 19、20 日在淡水 Triple Ace 皮蛋匹克球館舉行，身障組免報名費。</p>
+
+      <ul>
+        <li>設團體接力、輪椅、聽障、心智障礙與傷健組</li>
+        <li>團體組每隊 1,600 元，身障組免費</li>
+        <li>中國科大學生陳柏安獲特教生心智障礙組單打第一</li>
+        <li>完整成績尚未查到</li>
+      </ul>
+
+      <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://www.ctpf.org.tw/#/news/416" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">中華民國匹克球總會</a>、<a href="https://www.unews.com.tw/News/Info/12053" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">大學新聞網</a></p>
+    `,
+    date: '2026-12-20',
+    category: 'Tournament',
+    image: 'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?q=80&w=2070&auto=format&fit=crop',
+    source: 'Picklemaster Taiwan',
+    link: '/tournaments',
+    tags: ['Taiwan', '共融', '身心障礙', '淡水']
+  },
+  {
+    id: 'gear-202612-new-paddles',
+    title: '年底新拍整理：Franklin Whip、Luzz Inferno2 M3、RPM Diesel、Ronbus Refoam 2',
+    summary: '12 月有四支發泡芯新拍上市，定價 220 到 280 美元。Pickleball Effect 的 2026 年度球拍則是 110 美元的 Spartus Spitfire。',
+    content: `
+      <p>12 月有四支發泡芯新拍上市，定價 220 到 280 美元。Pickleball Effect 的 2026 年度球拍則是 110 美元的 Spartus Spitfire。</p>
+
+      <ul>
+        <li><a href="/paddles/luzz-inferno2-m3" class="text-primary-600 hover:underline">Luzz Inferno2 M3</a>：12 月 7 日開賣，239 美元</li>
+        <li><a href="/paddles/franklin-whip-elongated-16mm" class="text-primary-600 hover:underline">Franklin Whip</a>：12 月 9 日上市，259.99 美元</li>
+        <li><a href="/paddles/ronbus-refoam-2-r3-16" class="text-primary-600 hover:underline">Ronbus Refoam 2 R3.16</a>：12 月 17 日上市，219.99 美元</li>
+        <li><a href="/paddles/rpm-diesel-1-16mm" class="text-primary-600 hover:underline">RPM Diesel 1</a>：12 月 20 日上市，279.99 美元，近方形拍面</li>
+        <li><a href="/paddles/spartus-spitfire-elongated" class="text-primary-600 hover:underline">Spartus Spitfire</a>：109.99 美元，還沒查到台灣通路</li>
+      </ul>
+
+      <p>本站球拍資料庫這次新增 14 支，也更正了幾支舊款的拍型、厚度與定價。</p>
+
+      <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://www.thedinkpickleball.com/franklin-whip-paddle-anna-leigh-waters/" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">The Dink</a>、<a href="https://luzzpickleball.com/products/luzz-inferno2-m3" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">Luzz</a>、<a href="https://ronbus.com/products/refoam-2-r3-16" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">Ronbus</a>、<a href="https://rpmpb.com/products/rpm-diesel-1-16mm-pickleball-paddle" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">RPM</a>、<a href="https://pickleballeffect.com/equipment-reviews/2026-pickleball-paddle-awards/" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">Pickleball Effect</a></p>
+    `,
+    date: '2026-12-20',
+    category: 'Equipment',
+    image: 'https://images.unsplash.com/photo-1515523110800-9415d13b84a8?q=80&w=2070&auto=format&fit=crop',
+    source: 'Picklemaster Taiwan',
+    link: '/paddles',
+    tags: ['Equipment', '球拍', '新品', '2026']
+  },
+  {
+    id: 'tw-202612-aepl-final',
+    title: '台南旭日雷霆 3:0 封王！拿下 AEPL 第一個年度總冠軍',
+    summary: 'AEPL 創始賽季 12 月 20 日在宜蘭落幕，台南旭日雷霆以 21:10、21:20、21:13 擊敗新北蘆沐，拿下隊史首冠，也是聯盟第一個年度總冠軍。桃園永豐雲豹第三。',
+    content: `
+      <p>AEPL 創始賽季 12 月 20 日在宜蘭落幕，台南旭日雷霆以 21:10、21:20、21:13 擊敗新北蘆沐，拿下隊史首冠，也是聯盟第一個年度總冠軍。桃園永豐雲豹第三。</p>
+
+      <ul>
+        <li>男雙毛銘／洪浚中 21:10、女雙蔡萱／張玫琪 21:20、混雙毛銘／蔡萱 21:13，三點直落</li>
+        <li>兩隊整季都沒拿過分站冠軍，也是第一次在冠軍戰碰頭</li>
+        <li>季軍戰桃園永豐雲豹先輸男雙，再連贏三點，3:1 擊敗新竹 YANKEY ACE</li>
+        <li>隊長蔡萱：「上次我們在這裡錯過，這次我們拿回榮耀。」10 月的宜蘭站冠軍戰，他們輸給雲豹</li>
+        <li>執行長張智維說，第二季已接觸香港、新加坡、馬來西亞，韓國也有企業想加入</li>
+      </ul>
+
+      <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://tw.sports.yahoo.com/news/aepl%E5%89%B5%E5%A7%8B%E8%B3%BD%E5%AD%A3%E7%B2%BE%E9%87%87%E8%90%BD%E5%B9%95-%E5%8F%B0%E5%8D%97%E6%97%AD%E6%97%A5%E9%9B%B7%E9%9C%86%E7%B8%BD%E6%B1%BA%E8%B3%BD%E7%99%BB%E9%A0%82-020000330.html" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">Yahoo 運動</a>、<a href="https://sports.ltn.com.tw/news/breakingnews/5679145" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">自由體育</a></p>
+    `,
+    date: '2026-12-20',
+    category: 'Taiwan',
+    image: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=2070&auto=format&fit=crop',
+    source: 'Picklemaster Taiwan',
+    link: '/aepl',
+    tags: ['Taiwan', 'AEPL', '職業聯賽', '戰報', '2026']
+  },
+  {
+    id: 'int-202612-usap-gpf-equipment',
+    title: 'USA Pickleball 與 GPF 合作，三年內整合器材檢測標準',
+    summary: '兩個組織 12 月 17 日宣布 2027 到 2029 年的合作計畫，要建立共同的球拍與球檢測方法，並設區域檢測中心。目前沒有公布新的限制數值。',
+    content: `
+      <p>兩個組織 12 月 17 日宣布 2027 到 2029 年的合作計畫，要建立共同的球拍與球檢測方法，並設區域檢測中心。目前沒有公布新的限制數值。</p>
+
+      <ul>
+        <li>計畫期間為 2027 至 2029 年</li>
+        <li>以 ASTM 檢測方法為基礎，涵蓋性能、旋轉與球拍和球的互動</li>
+        <li>規劃區域檢測中心、現場檢測與數位平台</li>
+      </ul>
+
+      <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://usapickleball.org/usap-news/partnerships/usa-pickleball-and-global-pickleball-federation-announce-three-year-initiative-to-advance-global-equipment-standards/" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">USA Pickleball</a></p>
+    `,
+    date: '2026-12-17',
+    category: 'Equipment',
+    image: 'https://images.unsplash.com/photo-1515523110800-9415d13b84a8?q=80&w=2070&auto=format&fit=crop',
+    source: 'Picklemaster Taiwan',
+    link: '/paddles',
+    tags: ['球拍', '器材標準', 'GPF', '2027']
+  },
+  {
+    id: 'int-202612-mlp-2027-schedule',
+    title: 'MLP 公布 2027 賽程，總決賽 8 月回到紐約中央公園',
+    summary: 'MLP 2027 年球季 5 月 20 日在亞利桑那州梅薩開打，8 月 27 至 29 日在紐約中央公園打總決賽。',
+    content: `
+      <p>MLP 2027 年球季 5 月 20 日在亞利桑那州梅薩開打，8 月 27 至 29 日在紐約中央公園打總決賽。</p>
+
+      <ul>
+        <li>例行賽共九週，5/20-23 梅薩揭幕</li>
+        <li>季中賽 7/7-11 在大急流城</li>
+        <li>季後賽 8/6-8 達拉斯、8/13-15 新港灘</li>
+        <li>總決賽 8/27-29，連續第三年在中央公園 Wollman Rink</li>
+        <li>新增波卡拉頓、西雅圖、休士頓三個比賽城市</li>
+        <li>門票 1/12 開放一般購票</li>
+      </ul>
+
+      <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://pickleball.com/news/mlp-releases-2027-schedule-with-three-new-event-locations" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">Pickleball.com</a></p>
+    `,
+    date: '2026-12-16',
+    category: 'International',
+    image: 'https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?q=80&w=2070&auto=format&fit=crop',
+    source: 'Picklemaster Taiwan',
+    link: '/tournaments',
+    tags: ['MLP', '賽程', '2027']
+  },
+  {
+    id: 'tw-202612-star-cup-riverside-courts',
+    title: '星動盃落幕，台北市規劃在河濱增設匹克球場',
+    summary: '第二屆星動盃 12 月 6 日在臺北市體育館舉行。市長蔣萬安表示，市府規劃在彩虹、景美、百齡左岸等河濱地點增設匹克球場。',
+    content: `
+      <p>第二屆星動盃 12 月 6 日在臺北市體育館舉行。市長蔣萬安表示，市府規劃在彩虹、景美、百齡左岸等河濱地點增設匹克球場。</p>
+
+      <ul>
+        <li>主辦單位為台灣優質生命協會，以關懷弱勢兒少為主題</li>
+        <li>曾國城、方芳芳、徐乃麟等藝人參加，王齊麟到場</li>
+        <li>新生特色館 7 月完工，有室內外匹克球場地</li>
+        <li>河濱規劃點為彩虹、景美、百齡左岸，面數與完工時間未公布</li>
+      </ul>
+
+      <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://news.ltn.com.tw/news/Taipei/paper/1781343" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">自由時報</a>、<a href="https://www.cdns.com.tw/articles/1501744" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">中華日報</a>、<a href="https://n.yam.com/Article/20261206558930" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">蕃新聞</a></p>
+    `,
+    date: '2026-12-06',
+    category: 'Taiwan',
+    image: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=2070&auto=format&fit=crop',
+    source: 'Picklemaster Taiwan',
+    link: '/courts',
+    tags: ['Taiwan', '台北', '公益賽', '新球場']
+  },
+  {
+    id: 'tw-202612-aepl-station8',
+    title: '雲豹直落三奪 AEPL 台南站，八個分站拿下六冠',
+    summary: 'AEPL 第 8 站台南站 12 月 6 日落幕，桃園永豐雲豹以 21:15、21:16、21:9 橫掃新北蘆沐，終結女雙在冠軍戰的七連敗。地主台南旭日雷霆拿下季軍。',
+    content: `
+      <p>AEPL 第 8 站台南站 12 月 6 日落幕，桃園永豐雲豹以 21:15、21:16、21:9 橫掃新北蘆沐，終結女雙在冠軍戰的七連敗。地主台南旭日雷霆拿下季軍。</p>
+
+      <ul>
+        <li>女雙莊佩庭／鍾汶㚬拿下第二點，是雲豹本季第一次在冠軍戰贏得女雙</li>
+        <li>4 強對台南旭日雷霆 1:2 落後，追平後在 Dreambreaker 以 21:10 過關</li>
+        <li>季軍戰台南旭日雷霆 3:0 擊敗新竹 YANKEY ACE</li>
+        <li>雲豹八個分站拿下六冠兩亞</li>
+      </ul>
+
+      <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://tw.sports.yahoo.com/news/aepl-%E6%B0%B8%E8%B1%90%E9%9B%B2%E8%B1%B9%E7%B5%82%E7%B5%90%E5%86%A0%E8%BB%8D%E8%B3%BD%E5%A5%B3%E9%9B%997%E9%80%A3%E6%95%97-%E6%A9%AB%E6%8E%83%E8%98%86%E6%B2%90%E6%91%98%E6%9C%AC%E5%AD%A3%E7%AC%AC6%E5%86%A0-150353448.html" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">Yahoo 運動</a>、<a href="https://news.nextapple.com/sports/20261206/C37FFFE29253380BCF7DB979875D6155" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">壹蘋新聞網</a></p>
+    `,
+    date: '2026-12-06',
+    category: 'Taiwan',
+    image: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=2070&auto=format&fit=crop',
+    source: 'Picklemaster Taiwan',
+    link: '/aepl',
+    tags: ['Taiwan', 'AEPL', '職業聯賽', '戰報', '2026']
+  },
+  {
+    id: 'tw-202612-taispo-2027-pickleball',
+    title: 'TaiSPO 2027 設匹克球專區，5 月在南港展覽館',
+    summary: '台灣國際運動及健身展 5 月 13 至 15 日在南港展覽館 2 館舉行，外貿協會與中華民國匹克球協會合作設專區，現場有球場。',
+    content: `
+      <p>台灣國際運動及健身展 5 月 13 至 15 日在南港展覽館 2 館舉行，外貿協會與中華民國匹克球協會合作設專區，現場有球場。</p>
+
+      <ul>
+        <li>專區有體驗教學與示範賽</li>
+        <li>三天展期都可現場選購</li>
+        <li>外貿協會表示全台匹克球場地已超過 200 座</li>
+        <li>這是展覽，不是公開報名的比賽</li>
+      </ul>
+
+      <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://news.cnyes.com/news/id/6677351" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">鉅亨網</a>、<a href="https://www.taispo.com.tw/zh-tw/index.html" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">TaiSPO 官網</a></p>
+    `,
+    date: '2026-12-01',
+    category: 'Taiwan',
+    image: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=2070&auto=format&fit=crop',
+    source: 'Picklemaster Taiwan',
+    link: '/courts',
+    tags: ['Taiwan', 'TaiSPO', '展覽', '2027']
+  },
+  {
+    id: 'tw-202611-sports-budget-28367',
+    title: '全民運動建設經費增至 283.67 億元，匹克球場列入補助',
+    summary: '行政院核定修正計畫，經費由 106 億元增到 283.67 億元，期程延到 2029 年，新增示範型持拍運動館與匹克球等新興運動場地。',
+    content: `
+      <p>行政院核定修正計畫，經費由 106 億元增到 283.67 億元，期程延到 2029 年，新增示範型持拍運動館與匹克球等新興運動場地。</p>
+
+      <ul>
+        <li>中央出 171.04 億元，地方配合 112.63 億元</li>
+        <li>期程延長到民國 118 年</li>
+        <li>新增示範型持拍運動館，以及匹克球、滑板等新興運動場地</li>
+        <li>到 10 月已核定 143 案、逾 47 億元，其中 100 案完工</li>
+        <li>尚未公布匹克球場的縣市與面數</li>
+      </ul>
+
+      <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://udn.com/news/story/7238/9903027" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">聯合新聞網</a>、<a href="https://udn.com/news/story/7314/9903238" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">聯合新聞網</a>、<a href="https://www.mdnkids.com/content.asp?Link_String_=24BR00000UWJDCZ" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">國語日報</a></p>
+    `,
+    date: '2026-11-26',
+    category: 'Courts',
+    image: 'https://images.unsplash.com/photo-1505235687559-28b5f54645b7?q=80&w=2070&auto=format&fit=crop',
+    source: 'Picklemaster Taiwan',
+    link: '/courts',
+    tags: ['Taiwan', '運動部', '政策', '新球場']
+  },
+  {
+    id: 'tw-202611-central-agency-cup',
+    title: '首屆中央機關盃納入匹克球，總統府隊拿下兩冠',
+    summary: '運動部 11 月 23 至 26 日在台大綜合體育館辦中央機關盃，匹克球有 13 個機關、19 隊。總統府「健康隊」拿下男團與混團冠軍，運動部拿下女團。',
+    content: `
+      <p>運動部 11 月 23 至 26 日在台大綜合體育館辦中央機關盃，匹克球有 13 個機關、19 隊。總統府「健康隊」拿下男團與混團冠軍，運動部拿下女團。</p>
+
+      <ul>
+        <li>運動部成立後首次舉辦，羽球與匹克球兩項共 51 個機關、85 隊</li>
+        <li>匹克球第一、二點設搭檔合計 70 歲、85 歲門檻</li>
+        <li>第三點 50 至 59 歲每人加 1 分、60 歲以上加 2 分</li>
+        <li>閉幕日有輪椅選手與一般選手的共融示範賽</li>
+        <li>全民運動署表示明年續辦</li>
+      </ul>
+
+      <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://udn.com/news/story/7005/9904303" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">聯合新聞網</a>、<a href="https://udn.com/news/story/7005/9896890" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">聯合新聞網</a></p>
+    `,
+    date: '2026-11-26',
+    category: 'Tournament',
+    image: 'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?q=80&w=2070&auto=format&fit=crop',
+    source: 'Picklemaster Taiwan',
+    link: '/tournaments',
+    tags: ['Taiwan', '運動部', '戰報', '台北']
+  },
+  {
+    id: 'tw-202611-university-championships-result',
+    title: '大專盃匹克球賽：高雄大學包辦一般組男女團冠軍',
+    summary: '115 學年度大專匹克球錦標賽在樹德科大落幕。一般組男、女團都由高雄大學奪冠，公開組男團為臺灣體大、女團為臺北市立大學。',
+    content: `
+      <p>115 學年度大專匹克球錦標賽在樹德科大落幕。一般組男、女團都由高雄大學奪冠，公開組男團為臺灣體大、女團為臺北市立大學。</p>
+
+      <ul>
+        <li>11/19 至 21 為學生賽，11/22 為教職員工聯誼賽</li>
+        <li>報導稱四天共約 750 場</li>
+        <li>教職員工賽樹德科大拿下 6 項冠軍</li>
+      </ul>
+
+      <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://n.yam.com/Article/20261124127279" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">蕃新聞</a>、<a href="https://n.yam.com/Article/20261204872156" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">蕃新聞</a></p>
+    `,
+    date: '2026-11-24',
+    category: 'Tournament',
+    image: 'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?q=80&w=2070&auto=format&fit=crop',
+    source: 'Picklemaster Taiwan',
+    link: '/tournaments',
+    tags: ['Taiwan', '大專盃', '戰報', '高雄']
+  },
+  {
     id: 'tw-202611-aepl-station7',
     title: 'YANKEY ACE Dreambreaker 22:20 封王！AEPL 桃園站再從雲豹手上奪冠',
     summary: 'AEPL 第 7 站桃園站 11 月 22 日落幕，新竹 YANKEY ACE 在冠軍戰 Dreambreaker 以 22:20 擊敗桃園永豐雲豹，拿下本季第 2 冠；台北 Ahhh 0:2 落後逆轉台南旭日雷霆，本季首度拿下季軍。',
@@ -213,7 +619,7 @@ export const NEWS_DATA: NewsItem[] = [
 
       <p>館內除了 50 公尺泳池與健身中心，還有羽球、籃球、<strong>匹克球</strong>、桌球場地（報導未寫匹克球場面數）。11 月 9 日至 15 日免費試營運，每天分 6 梯、每梯 90 分鐘。</p>
 
-      <p>匹克球場的面數、收費與預約方式確認後，本站會收進 <a href="/courts/chiayi" class="text-primary-600 hover:underline">嘉義市球場頁</a>。</p>
+      <p>本站已收進<a href="/courts/chiayi" class="text-primary-600 hover:underline">嘉義市球場頁</a>，面數官方還沒公告。</p>
 
       <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://udn.com/news/story/7005/9873342" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">聯合新聞網</a>、<a href="https://www.cna.com.tw/postwrite/chi/450014" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">中央社訊息平台</a></p>
     `,
@@ -275,7 +681,7 @@ export const NEWS_DATA: NewsItem[] = [
 
       <p>另外，<strong>竹南全民運動館</strong>於 10 月 16 日結束自營，改由民間團隊接手，3 樓將設匹克球場地，整備完成後至少免費試營運 7 天（日期未公布）。</p>
 
-      <p>苗栗目前本站尚未收錄常態開放的匹克球場，這兩處開放後會優先補上。</p>
+      <p>竹南鎮全民運動館已在 12 月 29 日正式開幕，苗栗的球場可以看<a href="/courts/miaoli" class="text-primary-600 hover:underline">苗栗球場頁</a>。</p>
 
       <p class="mt-8 text-sm text-gray-500">資料來源：<a href="https://n.yam.com/Article/20261028810497" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">台灣捷報（蕃新聞轉載）</a>、<a href="https://www.chinatimes.com/realtimenews/20261020002834-260421" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline">中時新聞網</a></p>
     `,

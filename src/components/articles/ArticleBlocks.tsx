@@ -6,7 +6,7 @@
  */
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { getArchetype, getPaddleBySlug } from '../../data/paddleDatabase';
+import { getArchetype, getPaddleBySlug, priceText } from '../../data/paddleDatabase';
 import PaddleVisual from '../equipment/PaddleVisual';
 import PickThree from '../equipment/PickThree';
 import RatingBars from '../equipment/RatingBars';
@@ -225,7 +225,7 @@ const PaddleCards = ({ slugs, caption }: { slugs: string[]; caption?: string }) 
                 {p.brand}，{getArchetype(p)}
               </span>
               <span className="block text-lg font-bold leading-snug group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{p.model}</span>
-              <span className="block font-bold tabular-nums">{p.priceTWD.toLocaleString()} 元</span>
+              <span className="block font-bold tabular-nums">{priceText(p)}</span>
             </Link>
             <div className="mt-3 hidden md:block">
               <RatingBars rating={p.rating} />

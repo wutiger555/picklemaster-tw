@@ -7,8 +7,10 @@ export interface CourtInfo {
   name: string;
   city: string;
   district?: string;
-  type: 'indoor' | 'outdoor' | 'covered';
-  courtsCount: number;
+  /** 查不到室內外就沒有這個欄位 */
+  type?: 'indoor' | 'outdoor' | 'covered';
+  /** null = 官方沒公告面數 */
+  courtsCount: number | null;
   net?: string;
   closed: boolean;
 }
@@ -17,8 +19,8 @@ interface RawCourt {
   id: number;
   name: string;
   location: { city: string; district?: string };
-  type: 'indoor' | 'outdoor' | 'covered';
-  courts_count: number;
+  type: 'indoor' | 'outdoor' | 'covered' | 'unknown';
+  courts_count: number | null;
   net_type?: string;
   status?: string;
 }
@@ -31,7 +33,7 @@ const COURTS = new Map<number, CourtInfo>(
       name: c.name,
       city: c.location.city,
       district: c.location.district,
-      type: c.type,
+      type: c.type === 'unknown' ? undefined : c.type,
       courtsCount: c.courts_count,
       net: c.net_type,
       closed: c.status === 'permanently_closed' || c.status === 'temporarily_closed',

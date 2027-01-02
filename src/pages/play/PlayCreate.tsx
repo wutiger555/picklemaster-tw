@@ -9,9 +9,10 @@ import { getFixedSessions } from '../../utils/fixedSessions';
 import { distanceKm } from '../../utils/geo';
 import { useGeolocation } from '../../hooks/useGeolocation';
 import type { Court } from '../../types';
+import { feeText } from '../../utils/courtText';
 
 const TIMES: [string, string][] = [['06:30', '晨打'], ['08:00', '早上'], ['10:00', ''], ['14:00', '午後'], ['16:00', ''], ['18:30', '下班'], ['19:00', ''], ['20:00', '夜打']];
-const TYPE = { indoor: '室內', outdoor: '戶外', covered: '風雨' } as const;
+const TYPE = { indoor: '室內', outdoor: '戶外', covered: '風雨', unknown: '室內外未確認' } as const;
 
 function FormatPic({ kind }: { kind: Format }) {
   const court = (x: number, w: number) => <><rect x={x} y="6" width={w} height="34" fill="#1F5FAE" /><path d={`M${x + w / 2} 6v34`} stroke="#fff" strokeWidth="2" /></>;
@@ -75,7 +76,7 @@ export default function PlayCreate() {
     const n = 1;
     setCourtsBooked(n);
     setCapacity(n * 4 + 2);
-    setFee(c.fee === 'free' ? 0 : 700);
+    setFee(c.fee === 'paid' ? 700 : 0);
   };
 
   // 從固定球敘「開成線上團」過來的會帶 ?court=
@@ -234,10 +235,10 @@ export default function PlayCreate() {
               {list.map(({ c, km }) => (
                 <button key={c.id} type="button" onClick={() => pick(c)} aria-pressed={court?.id === c.id}
                   className={`flex min-h-[76px] items-center gap-4 border-b border-neutral-300 px-3 py-3 text-left ${court?.id === c.id ? 'bg-ball' : 'hover:bg-kitchen-light'}`}>
-                  <span className={`grid h-12 w-12 flex-none place-items-center text-[15px] font-bold text-white ${c.type === 'indoor' ? 'bg-ink' : c.type === 'covered' ? 'bg-rally-dark' : 'bg-turf'}`}>{c.courts_count}面</span>
+                  <span className={`grid h-12 w-12 flex-none place-items-center text-[15px] font-bold text-white ${c.type === 'indoor' ? 'bg-ink' : c.type === 'covered' ? 'bg-rally-dark' : 'bg-turf'}`}>{c.courts_count ?? '？'}面</span>
                   <span className="min-w-0 flex-1">
                     <b className="block text-[17px] leading-snug">{c.name}</b>
-                    <small className="text-[15px] text-neutral-600">{c.location.city}{c.location.district ?? ''}，{TYPE[c.type]}，{c.fee === 'free' ? '免費' : '收費'}{needsNet(c.net_type) ? '，要帶網' : ''}{fixedIds.has(c.id) ? '，有固定球敘' : ''}</small>
+                    <small className="text-[15px] text-neutral-600">{c.location.city}{c.location.district ?? ''}，{TYPE[c.type]}，{feeText(c)}{needsNet(c.net_type) ? '，要帶網' : ''}{fixedIds.has(c.id) ? '，有固定球敘' : ''}</small>
                   </span>
                   {km !== null && <span className="flex-none font-round tabular-nums text-[15px] font-bold text-deck">{km < 10 ? km.toFixed(1) : Math.round(km)} 公里</span>}
                 </button>
@@ -295,7 +296,7 @@ export default function PlayCreate() {
           <section>
             <h2 className="font-round text-[34px] leading-tight md:text-[48px]">幾面場、幾個人？</h2>
             <p className="mb-6 mt-2 text-[17px] leading-relaxed">人數上限預設「面數 × 4 ＋ 2」，多出來的人在休息區輪替。額滿後自動轉候補。</p>
-            <Stepper label="訂了幾面場" sub={`這座球場共 ${court.courts_count} 面`} value={courtsBooked} min={1} max={Math.max(1, Math.min(court.courts_count, 12))}
+            <Stepper label="訂了幾面場" sub={court.courts_count ? `這座球場共 ${court.courts_count} 面` : '這座球場的面數官方沒公告'} value={courtsBooked} min={1} max={Math.max(1, Math.min(court.courts_count ?? 12, 12))}
               onChange={(v) => { setCourtsBooked(v); setCapacity(v * 4 + 2); }} />
             <Stepper label="人數上限" sub="包含你自己" value={capacity} min={2} max={courtsBooked * 8} onChange={setCapacity} />
             <p className="mb-2 mt-5 font-round text-xl">賽制</p>

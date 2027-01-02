@@ -11,6 +11,7 @@ import PageHero from '../components/layout/PageHero';
 import QaList from '../components/common/QaList';
 import SEOHead from '../components/common/SEOHead';
 import { setJsonLd } from '../utils/initialPage';
+import { byCount } from '../utils/courtText';
 
 const CityCourts = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -31,7 +32,7 @@ const CityCourts = () => {
       .sort((a, b) => {
         if (!!a.is_new !== !!b.is_new) return a.is_new ? -1 : 1;
         if ((a.fee === 'free') !== (b.fee === 'free')) return a.fee === 'free' ? -1 : 1;
-        return b.courts_count - a.courts_count;
+        return byCount(a, b);
       });
   }, [courts, cityInfo]);
 
@@ -43,7 +44,7 @@ const CityCourts = () => {
 
   const stats = useMemo(() => ({
     indoor: cityCourts.filter(c => c.type === 'indoor').length,
-    outdoor: cityCourts.filter(c => c.type !== 'indoor').length,
+    outdoor: cityCourts.filter(c => c.type === 'outdoor' || c.type === 'covered').length,
     free: cityCourts.filter(c => c.fee === 'free').length,
     open24h: cityCourts.filter(c => is24h(c.opening_hours)).length,
   }), [cityCourts]);
@@ -97,7 +98,7 @@ const CityCourts = () => {
               addressRegion: c.location.city,
               addressCountry: 'TW',
             },
-            isAccessibleForFree: c.fee === 'free',
+            ...(c.fee ? { isAccessibleForFree: c.fee === 'free' } : {}),
             url: `${base}/courts/${courtSlug(c.id)}/`,
           })),
         },
@@ -135,7 +136,7 @@ const CityCourts = () => {
     <div className="bg-white">
       <SEOHead
         page="courts"
-        customTitle={`${cityInfo.city}匹克球場地圖 2026｜${cityCourts.length || ''} 座場地完整名單（免費/室內/收費）`}
+        customTitle={`${cityInfo.city}匹克球場地圖 2027｜${cityCourts.length || ''} 座場地完整名單（免費/室內/收費）`}
         customDescription={`${cityInfo.city}匹克球場（皮克球場）完整攻略：免費戶外場 ${stats.free} 座、室內場 ${stats.indoor} 座${stats.open24h ? `、24 小時場 ${stats.open24h} 座` : ''}。地址、開放時間、費用、特色一次看，附 GPS 導航。`}
       />
 

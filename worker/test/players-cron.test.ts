@@ -81,7 +81,7 @@ describe('排程', () => {
   it('每週固定團開打後，自動開好下一週，團主自動報名、原管理連結繼續有效', async () => {
     const host = await newPlayer('固定團主');
     const start = inDays(1);
-    const { game, manageKey } = await newGame(host, { startsAt: start, recurWeekly: true, minPlayers: 2, courtId: 15 });
+    const { game, manageKey } = await newGame(host, { startsAt: start, recurWeekly: true, minPlayers: 2, courtId: 45 });
     await api(`/api/games/${game.id}/join`, { token: await newPlayer(), method: 'POST' });
 
     await runMaintenance(E, start - HOUR);

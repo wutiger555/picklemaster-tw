@@ -4,7 +4,7 @@ import type { Court } from '../../types';
 import { courtSlug } from '../../utils/slugify';
 import { is24h } from '../../utils/courtAttributes';
 import CourtStrip from './CourtStrip';
-import { TYPE_NAME } from './courtTypes';
+import { feeText, sizeText } from '../../utils/courtText';
 
 const CourtCard = ({ court }: { court: Court }) => (
   <article className="flex flex-col border-t-[3px] border-ink pb-6 pt-4">
@@ -16,7 +16,7 @@ const CourtCard = ({ court }: { court: Court }) => (
       {court.is_new && <span className="ml-2 inline-block rounded-full bg-ball px-2 align-middle text-sm">新</span>}
     </h3>
     <p className="mt-1.5 text-[15px] font-bold">
-      {TYPE_NAME[court.type] ?? '戶外'} {court.courts_count} 面，{court.fee === 'free' ? '免費' : '付費'}
+      {sizeText(court)}，{feeText(court)}
       {is24h(court.opening_hours) && '，24 小時'}
     </p>
     <p className="mt-0.5 line-clamp-1 text-[15px] text-neutral-600">{court.location.address}</p>

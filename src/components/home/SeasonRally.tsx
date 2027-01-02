@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AEPL_STATIONS, AEPL_STATION_REPORTS } from '../../data/aeplData';
 import { ROUTES } from '../../utils/constants';
@@ -7,6 +7,7 @@ import { PickleBall } from '../board/CourtBoard';
 /** AEPL 整季畫成一個來回球：每一站是一個落點，選一站看冠軍戰比分 */
 const STOPS = AEPL_STATIONS.filter((s) => s.status !== 'tba');
 const champion = (note?: string) => note?.match(/冠軍：(.+)$/)?.[1];
+const stop = (s: (typeof STOPS)[number]) => s.name ?? `第 ${s.station} 站`;
 const report = (n: number) => AEPL_STATION_REPORTS.find((r) => r.station === n);
 
 const GAP = 126;
@@ -26,6 +27,12 @@ const SeasonRally = ({ full = false }: { full?: boolean }) => {
   const lastDone = STOPS.reduce((a, s, i) => (s.status === 'done' ? i : a), 0);
   const [i, setI] = useState(lastDone);
   const s = STOPS[i];
+  // 手機一開始就捲到選中的那一站，不然看到的是第一站、下面寫的卻是總決賽
+  const strip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = strip.current;
+    if (el) el.scrollLeft = (pt(lastDone)[0] / W) * el.scrollWidth - el.clientWidth / 2;
+  }, [lastDone]);
   const r = report(s.station);
   const champ = champion(s.note);
 
@@ -33,7 +40,7 @@ const SeasonRally = ({ full = false }: { full?: boolean }) => {
     <section className="bg-ink text-white" aria-labelledby="season">
       <div className="container mx-auto max-w-6xl px-4 py-14 md:py-20">
         <h2 id="season" className="font-round text-[40px] leading-[1.08] tracking-[-0.02em] md:text-6xl">
-          {full ? '選一站，看怎麼贏的' : 'AEPL 這一季打到哪'}
+          {full ? '選一站，看怎麼贏的' : 'AEPL 第一季怎麼打的'}
         </h2>
         <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-1.5 text-[17px]">
           {CHAMPS.map((c, k) => (
@@ -45,7 +52,7 @@ const SeasonRally = ({ full = false }: { full?: boolean }) => {
           ))}
         </ul>
 
-        <div className="no-scrollbar -mx-4 mt-6 overflow-x-auto px-4" data-lenis-prevent-touch>
+        <div ref={strip} className="no-scrollbar -mx-4 mt-6 overflow-x-auto px-4" data-lenis-prevent-touch>
           <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" style={{ minWidth: 760 }} role="group" aria-label="各站冠軍">
             <line x1={0} x2={W} y1={H / 2} y2={H / 2} stroke="#fff" strokeWidth={5} />
             <line x1={0} x2={W} y1={H / 2} y2={H / 2} stroke="#10263D" strokeWidth={1.5} strokeDasharray="4 5" />
@@ -59,12 +66,12 @@ const SeasonRally = ({ full = false }: { full?: boolean }) => {
               const on = k === i;
               const up = k % 2 === 0;
               return (
-                <g key={x.station} role="button" tabIndex={0} aria-pressed={on} aria-label={`第 ${x.station} 站 ${x.city}${champion(x.note) ? `，冠軍 ${champion(x.note)}` : ''}`} onClick={() => setI(k)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setI(k))} className="cursor-pointer outline-offset-4">
+                <g key={x.station} role="button" tabIndex={0} aria-pressed={on} aria-label={`${stop(x)} ${x.city}${champion(x.note) ? `，冠軍 ${champion(x.note)}` : ''}`} onClick={() => setI(k)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setI(k))} className="cursor-pointer outline-offset-4">
                   <rect x={cx - 50} y={up ? 0 : H - 100} width={100} height={100} fill="transparent" />
                   <circle cx={cx} cy={cy} r={on ? 24 : 17} fill={colorOf(x)} stroke="#fff" strokeWidth={3} strokeDasharray={x.status === 'done' ? undefined : '4 5'} className="transition-all duration-200" />
                   {on && x.status === 'done' && <PickleBall x={cx + 20} y={cy - 18} r={9} />}
                   <text x={cx} y={up ? 18 : H - 6} textAnchor="middle" fontSize={19} fontWeight={800} fill="#fff" dy={up ? 0 : 0}>
-                    {x.city}
+                    {x.name ? '總決賽' : x.city}
                   </text>
                 </g>
               );
@@ -75,7 +82,7 @@ const SeasonRally = ({ full = false }: { full?: boolean }) => {
         <div className="mt-6 grid gap-4 border-t-4 border-white pt-6 md:grid-cols-[1fr_auto] md:items-end">
           <div>
             <p className="text-lg text-white/85">
-              第 {s.station} 站，{s.dateLabel}，{s.venue}
+              {stop(s)}，{s.dateLabel}，{s.venue}
             </p>
             <p className="mt-1 font-round text-[26px] leading-tight md:text-4xl">{champ ? `${champ} 奪冠` : '賽果還沒更新'}</p>
             {r && (

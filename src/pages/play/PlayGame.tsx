@@ -267,11 +267,11 @@ export default function PlayGame({ id }: { id: string }) {
           <h2 id="prep" className="mb-3 font-round text-[28px] leading-tight md:text-[36px]">行前準備</h2>
           <ul className="text-[17px]">
             <li className="flex items-center gap-3 border-b border-neutral-300 py-3.5">
-              <span className="flex-1"><b className="block text-ink">球網</b><small className="text-[15px]">{needsNet(game.court.net) ? (game.court.net === 'self' ? '這座球場要自備球網，請跟團主確認誰帶' : '場地是移動式網，需要有人帶或現場架') : game.court.net === 'provided' ? '場館提供' : '常設球網'}</small></span>
+              <span className="flex-1"><b className="block text-ink">球網</b><small className="text-[15px]">{needsNet(game.court.net) ? (game.court.net === 'self' ? '這座球場要自備球網，請跟團主確認誰帶' : '場地是移動式網，需要有人帶或現場架') : game.court.net === 'provided' ? '場館提供' : game.court.net === 'permanent' ? '常設球網' : '球網狀況還沒查到，請問團主'}</small></span>
               {needsNet(game.court.net) && <span className="rounded-full bg-rally px-4 py-1.5 font-bold">要確認</span>}
             </li>
             <li className="flex items-center gap-3 border-b border-neutral-300 py-3.5">
-              <span className="flex-1"><b className="block text-ink">球</b><small className="text-[15px]">{game.court.type === 'indoor' ? '室內球（26 孔，較軟）' : '戶外球（40 孔，較硬、抗風）'}</small></span>
+              <span className="flex-1"><b className="block text-ink">球</b><small className="text-[15px]">{!game.court.type ? '室內外還沒確認，用哪種球請問團主' : game.court.type === 'indoor' ? '室內球（26 孔，較軟）' : '戶外球（40 孔，較硬、抗風）'}</small></span>
             </li>
             <li className="flex items-center gap-3 border-b border-neutral-300 py-3.5">
               <span className="flex-1"><b className="block text-ink">鞋子</b><small className="text-[15px]">穿網球鞋或室內球鞋，跑鞋側向支撐不夠容易扭傷</small></span>

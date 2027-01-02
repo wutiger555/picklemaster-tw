@@ -11,7 +11,7 @@ import { getCityByName } from '../utils/cityData';
 import PageHero from '../components/layout/PageHero';
 import SEOHead from '../components/common/SEOHead';
 import CourtStrip from '../components/court/CourtStrip';
-import { TYPE_NAME } from '../components/court/courtTypes';
+import { feeText, sizeText } from '../utils/courtText';
 import WeatherBadge from '../components/court/WeatherBadge';
 import CourtQuickSheet from '../components/court/CourtQuickSheet';
 import { NEW_COURT_FORM_URL, REPORT_FORM_URL } from '../config/community';
@@ -28,7 +28,7 @@ const bookingHref = (c: Court): string | null => {
   return null;
 };
 // 縣市由北到南
-const CITY_ORDER = ['台北市', '新北市', '基隆市', '桃園市', '新竹縣', '新竹市', '苗栗縣', '台中市', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣', '台南市', '高雄市', '屏東縣', '宜蘭縣', '花蓮縣', '台東縣'];
+const CITY_ORDER = ['台北市', '新北市', '基隆市', '桃園市', '新竹縣', '新竹市', '苗栗縣', '台中市', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣', '台南市', '高雄市', '屏東縣', '宜蘭縣', '花蓮縣', '台東縣', '連江縣'];
 const PAGE = 15;
 const cityPath = (city: string) => `/courts/${getCityByName(city)?.slug ?? ''}`;
 
@@ -295,12 +295,12 @@ const Courts = () => {
           <span className="mt-2 flex items-center gap-3">
             <CourtStrip court={court} />
             <span className="shrink-0 text-[15px] font-bold">
-              {TYPE_NAME[court.type] ?? '戶外'} {court.courts_count} 面，{court.fee === 'free' ? '免費' : '付費'}
+              {sizeText(court)}，{feeText(court)}
             </span>
           </span>
           <span className="mt-1.5 flex flex-wrap items-center gap-x-4">
             {court.status ? <CourtStatusChip status={court.status} /> : <OpenNowBadge openingHours={court.opening_hours} />}
-            {court.type !== 'indoor' && <WeatherBadge lat={court.location.lat} lng={court.location.lng} weather={weatherMap.get(weatherKey(court.location.lat, court.location.lng))} />}
+            {(court.type === 'outdoor' || court.type === 'covered') && <WeatherBadge lat={court.location.lat} lng={court.location.lng} weather={weatherMap.get(weatherKey(court.location.lat, court.location.lng))} />}
           </span>
         </button>
         {on && (

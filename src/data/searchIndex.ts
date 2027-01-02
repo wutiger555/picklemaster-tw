@@ -5,8 +5,9 @@ import { TECHNIQUES } from './techniquesData';
 import { ARTICLES } from './articlesData';
 import { GLOSSARY } from './glossaryData';
 import { ROUTES } from '../utils/constants';
-import type { CourtsData, Court } from '../types';
+import type { CourtsData } from '../types';
 import type { SearchEntry } from './searchFilter';
+import { countText, feeText, typeText } from '../utils/courtText';
 
 export type { SearchEntry } from './searchFilter';
 
@@ -19,7 +20,7 @@ const STATIC_PAGES: SearchEntry[] = [
   { title: '學習路徑', description: '從新手到進階的完整學習系統', path: ROUTES.LEARNING_PATHS, category: '學習', keywords: ['學習', 'learning', '新手', '進階', '課程'] },
   { title: '技巧教學', description: '3D 互動教學與技巧訓練', path: ROUTES.LEARNING, category: '學習', keywords: ['技巧', '教學', '訓練', '3D', '互動'] },
   { title: '訓練菜單', description: '系統化每週逐日訓練計畫', path: ROUTES.TRAINING_PROGRAMS, category: '學習', keywords: ['訓練', '菜單', '課表', '練習', 'program'] },
-  { title: '2026 賽事', description: '全台匹克球賽事總覽與行事曆', path: ROUTES.TOURNAMENTS, category: '賽事', keywords: ['賽事', '比賽', '報名', 'tournament', '賽程'] },
+  { title: '賽事總覽', description: '全台匹克球賽事總覽與行事曆', path: ROUTES.TOURNAMENTS, category: '賽事', keywords: ['賽事', '比賽', '報名', 'tournament', '賽程'] },
   { title: 'AEPL 職業聯賽專區', description: '台灣首個職業聯賽：6 隊戰力卡、8 站賽程、賽前分析', path: ROUTES.AEPL, category: '賽事', keywords: ['AEPL', '職業聯賽', '職業', '雲豹', '旭日雷霆', 'Ahhh', '林志穎', '聯盟'] },
   { title: 'DUPR 評級', description: 'DUPR 評級制度與查詢指南', path: ROUTES.RATINGS, category: '學習', keywords: ['DUPR', '評級', '分級', 'rating', '積分'] },
   { title: '術語字典', description: '匹克球術語完整解釋', path: ROUTES.GLOSSARY, category: '術語', keywords: ['術語', '字典', '名詞', 'glossary'] },
@@ -30,7 +31,6 @@ const STATIC_PAGES: SearchEntry[] = [
 ];
 
 const clean = (arr: (string | undefined)[]): string[] => arr.filter((s): s is string => !!s);
-const typeLabel = (t: Court['type']) => (t === 'indoor' ? '室內' : t === 'covered' ? '風雨' : '戶外');
 
 let cached: SearchEntry[] | null = null;
 
@@ -89,7 +89,7 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
     for (const c of data.courts) {
       entries.push({
         title: c.name,
-        description: `${c.location.city}${c.location.district || ''} · ${typeLabel(c.type)} · ${c.fee === 'free' ? '免費' : '付費'} · ${c.courts_count} 面`,
+        description: `${c.location.city}${c.location.district || ''} · ${typeText(c, true)} · ${feeText(c)} · ${countText(c)}`,
         path: `/courts/court-${c.id}`,
         category: '球場',
         keywords: clean([c.name, c.location.city, c.location.district, c.location.address, ...(c.features || [])]),

@@ -68,8 +68,8 @@ function injectPrerender(content, shellHtml) {
 // SEO Data (Copied from src/utils/seo.ts)
 const pageSEO = {
     courts: {
-        title: '全台匹克球場地圖 2026 » GPS 一鍵找球場 200+ 免費/室內/24H 場地',
-        description: '2026 全台最新匹克球場地圖！收錄 200+ 球場，17 縣市全覆蓋（含花博 MAJI、內湖 PicklePickle、板橋國運、台中 YIYI、雲林 PK Park、花蓮 PKing 等）。GPS 定位找最近球場，篩選室內冷氣、戶外免費、24 小時、風雨球場，桃園/新竹/彰化/嘉義新場全更新。',
+        title: '全台匹克球場地圖 2027 » GPS 一鍵找球場 300+ 免費/室內/24H 場地',
+        description: '2027 全台最新匹克球場地圖！收錄 308 座球場、19 縣市（含花博 MAJI、內湖 PicklePickle、板橋國運、台中 YIYI、雲林 PK Park、花蓮 PKing 等）。GPS 定位找最近球場，篩選室內冷氣、戶外免費、24 小時、風雨球場，桃園/新竹/彰化/嘉義新場全更新。',
         keywords: '匹克球場,匹克球場地,皮克球場地,台灣匹克球場,匹克球場地圖,匹克球場推薦,匹克球場預約,戶外匹克球場,免費匹克球場,室內匹克球場,附近匹克球場,最近匹克球場,24小時匹克球場,台北匹克球場,新北匹克球場,桃園匹克球場地,新竹匹克球場,台中匹克球場,彰化匹克球場,嘉義匹克球場,台南匹克球場,高雄匹克球場,屏東匹克球場,宜蘭匹克球場,花蓮匹克球場,南投匹克球場,天母公園匹克球場,大村匹克球,竹北星空匹克球場,北投匹克球場,信義匹克球場,士林匹克球場,內湖匹克球場,大安匹克球場,松山匹克球場,中和匹克球場,新莊匹克球場,板橋匹克球場,淡水匹克球場,龜山匹克球場,中壢匹克球場,平鎮匹克球場,西屯匹克球場,南屯匹克球場,東區匹克球場,鳳山匹克球場,左營匹克球場,前金匹克球場,埔里匹克球場,大村匹克球場,秀水匹克球場,公園匹克球場,河濱匹克球場,學校匹克球場,運動中心匹克球,網球中心匹克球場,PICKZONE,Pickle Day,Downstairs Pickleball,Social N Pickle,P.dang,Seattle Pickleball,pickleball court taiwan,pickleball court taipei,pickleball court kaohsiung,pickleball court taichung,pickleball court taoyuan,pickleball court hsinchu,pickleball near me',
         structuredData: {
             "@context": "https://schema.org",
@@ -78,7 +78,7 @@ const pageSEO = {
                     "@type": "WebPage",
                     "@id": "https://picklemastertw.com/courts#webpage",
                     "url": "https://picklemastertw.com/courts/",
-                    "name": "台灣匹克球場地圖 2026 | 全台 200+ 球場完整資訊",
+                    "name": "台灣匹克球場地圖 2027 | 全台 300+ 球場完整資訊",
                     "description": "2026 年台灣最完整的匹克球場地圖！GPS 定位找最近球場、篩選室內/戶外/免費/24 小時/公園/河濱場地。",
                     "isPartOf": { "@id": "https://picklemastertw.com/#website" },
                     "inLanguage": "zh-TW"
@@ -93,7 +93,7 @@ const pageSEO = {
                 {
                     "@type": "SportsActivityLocation",
                     "name": "台灣匹克球場地圖",
-                    "description": "提供全台灣超過 130 個匹克球場的詳細資訊與地圖，涵蓋雙北、桃竹、中彰投、雲嘉南、高屏、宜花東",
+                    "description": "提供全台灣 308 座匹克球場的詳細資訊與地圖，涵蓋雙北、桃竹、中彰投、雲嘉南、高屏、宜花東",
                     "geo": { "@type": "GeoCoordinates", "latitude": "23.5", "longitude": "121.0" },
                     "address": { "@type": "PostalAddress", "addressCountry": "TW", "addressRegion": "台灣" }
                 },
@@ -448,7 +448,7 @@ const pageSEO = {
     },
     aepl: {
         title: 'AEPL 職業聯賽專區｜台灣匹克球職業聯盟 球隊・賽程・戰力分析',
-        description: '台灣第一個匹克球職業聯賽 AEPL 完整追蹤：七站戰罷桃園永豐雲豹五冠，新竹 YANKEY ACE 兩冠。6 隊戰力卡、各站戰報與比分、賽程（第 8 站 12/5-6 台南）、Dreambreaker 賽制解說、選手焦點。',
+        description: '台灣第一個匹克球職業聯賽 AEPL 完整追蹤：創始賽季由台南旭日雷霆奪下年度總冠軍，桃園永豐雲豹八個分站六冠。6 隊戰力卡、八站與總決賽戰報、比分、Dreambreaker 賽制解說、選手焦點。',
         keywords: 'AEPL,亞洲菁英匹克球聯盟,台灣匹克球職業聯賽,匹克球職業,桃園雲豹,台南旭日雷霆,Ahhh,蘆沐,富瑞特科技,鍾振煒,蔡萱,邱子恩,林志穎,匹克球隊,職業匹克球選手,台中火車站 匹克球,高雄駁二 匹克球',
         structuredData: {
             "@context": "https://schema.org",
@@ -473,9 +473,9 @@ const pageSEO = {
         }
     },
     tournaments: {
-        title: '2026 台灣匹克球賽事總覽 | CTPF 全年認證賽、國際積分賽',
-        description: '完整掌握 2026 台灣匹克球 32 場賽事：AEPL 職業聯賽、台中國際公開賽、星動盃明星公益賽、三運盃、TMLP 年終邀請賽、全國共融盃，以及臺北公開賽、新光認真盃等完賽紀錄。報名時間、場地、組別、獎金一次看。',
-        keywords: '2026匹克球賽事,台灣匹克球比賽,CTPF賽事,臺灣盃匹克球,NAPA盃,港都盃,中正盃,噶瑪蘭盃,臺北匹克球公開賽,APG 亞洲匹克球運動會,匹克球錦標賽,匹克球報名',
+        title: '2027 台灣匹克球賽事總覽｜2026 賽果、報名時間、場地',
+        description: '2027 台灣匹克球賽事一次看：臺灣盃 1/30-31 高雄、台萬盃青少年、全國錦標賽、元智盃等 10 場的日期、場地、組別與報名截止，並收錄 2026 年 32 場賽事：AEPL 職業聯賽、台中國際公開賽、大專盃、全國共融盃的紀錄。',
+        keywords: '2027匹克球賽事,2026匹克球賽事,台灣匹克球比賽,匹克球報名,CTPF賽事,2027臺灣盃匹克球,全國匹克球錦標賽,台萬盃,元智盃匹克球,NAPA盃,港都盃,中正盃,臺北匹克球公開賽,AEPL,TMLP,星動盃,共融盃,大專匹克球,匹克球錦標賽,匹克球職業聯賽',
         structuredData: {
             "@context": "https://schema.org",
             "@graph": [
@@ -483,22 +483,22 @@ const pageSEO = {
                     "@type": "WebPage",
                     "@id": "https://picklemastertw.com/tournaments#webpage",
                     "url": "https://picklemastertw.com/tournaments/",
-                    "name": "2026 台灣匹克球賽事總覽",
+                    "name": "2027 台灣匹克球賽事總覽",
                     "isPartOf": { "@id": "https://picklemastertw.com/#website" }
                 },
                 {
                     "@type": "BreadcrumbList",
                     "itemListElement": [
                         { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://picklemastertw.com/" },
-                        { "@type": "ListItem", "position": 2, "name": "2026 賽事", "item": "https://picklemastertw.com/tournaments/" }
+                        { "@type": "ListItem", "position": 2, "name": "賽事總覽", "item": "https://picklemastertw.com/tournaments/" }
                     ]
                 },
                 {
                     "@type": "ItemList",
-                    "name": "2026 台灣匹克球賽事",
+                    "name": "2026–2027 台灣匹克球賽事",
                     // 由 tournamentsData.ts 產生（與 src/utils/seo.ts 同形），避免手抄清單漏 location 被 Search Console 判重大錯誤。
                     // 用 getter 延後到序列化時才載入：此物件在 loadTsModule 的 tsModuleCache 宣告之前就會被求值。
-                    get numberOfItems() { return loadTsModule('src/data/tournamentsData.ts').TOURNAMENTS_2026.length; },
+                    get numberOfItems() { return loadTsModule('src/data/tournamentsData.ts').TOURNAMENTS.length; },
                     get itemListElement() { return tournamentEvents(); }
                 }
             ]
@@ -595,14 +595,14 @@ const pageSEO = {
         }
     },
     paddles: {
-        title: '匹克球拍完整資料庫 | 27 大品牌 55 款規格對照、並排比較',
-        description: 'JOOLA、Selkirk、Paddletek、Vatic Pro、Ronbus、Niupipo、Facolos、ProKennex 等 27 大品牌 55 款球拍。小紅書熱門、高 CP 值新手拍完整收錄，附拍型定位與六軸專業篩選，支援 2-4 支規格並排比較。',
+        title: '匹克球拍完整資料庫 | 28 個品牌 69 款規格對照、並排比較',
+        description: 'JOOLA、Selkirk、Paddletek、Vatic Pro、Ronbus、Niupipo、Facolos、ProKennex 等 28 個品牌 69 款球拍。小紅書熱門、高 CP 值新手拍完整收錄，附拍型定位與六軸專業篩選，支援 2-4 支規格並排比較。',
         keywords: '匹克球拍資料庫,球拍規格,匹克球拍比較,匹克球拍推薦,新手匹克球拍,JOOLA Perseus,Vatic Pro,Ronbus,Niupipo,高CP值球拍,pickleball paddle database,paddle comparison',
         structuredData: {
             "@context": "https://schema.org",
             "@type": "ItemList",
             "name": "匹克球拍完整資料庫",
-            "description": "27 大品牌 55 款熱門匹克球拍完整規格對照",
+            "description": "28 個品牌 69 款熱門匹克球拍完整規格對照",
             "numberOfItems": 45,
             "url": "https://picklemastertw.com/paddles/"
         }
@@ -937,7 +937,7 @@ function gameStructuredData() {
 
 /** 賽事 SportsEvent：只放資料裡真的有的欄位（image、performer、offers 沒有就不寫，不捏造）。 */
 function tournamentEvents() {
-    return loadTsModule('src/data/tournamentsData.ts').TOURNAMENTS_2026.map((t, i) => ({
+    return loadTsModule('src/data/tournamentsData.ts').TOURNAMENTS.map((t, i) => ({
         "@type": "SportsEvent",
         "position": i + 1,
         "name": t.name,
@@ -1041,6 +1041,7 @@ const CITY_SLUG_MAP = [
     { slug: 'taoyuan', city: '桃園市' },
     { slug: 'hsinchu', city: '新竹縣' },
     { slug: 'hsinchu-city', city: '新竹市' },
+    { slug: 'miaoli', city: '苗栗縣' },
     { slug: 'taichung', city: '台中市' },
     { slug: 'changhua', city: '彰化縣' },
     { slug: 'nantou', city: '南投縣' },
@@ -1052,6 +1053,7 @@ const CITY_SLUG_MAP = [
     { slug: 'pingtung', city: '屏東縣' },
     { slug: 'yilan', city: '宜蘭縣' },
     { slug: 'hualien', city: '花蓮縣' },
+    { slug: 'lienchiang', city: '連江縣' },
 ];
 
 // Techniques (per-slug static pages) — mirror of src/data/techniquesData.ts (minimal subset for SEO)
@@ -1360,7 +1362,7 @@ async function generateStaticPages() {
             <li>重量：${esc(pd.weight)}</li>${full_.gripLength ? `
             <li>握把長度／周長：${esc(full_.gripLength)}／${esc(full_.gripSize || '')}</li>` : ''}
             <li>USAP 認證：${full_.usapApproved ? '通過' : '未列入 USAP 核准清單'}</li>
-            <li>台灣行情參考價：NT$ ${Number(full_.priceTWD || 0).toLocaleString('en-US')}${full_.priceUSD ? `（約 US$${esc(full_.priceUSD)}）` : ''}</li>
+            <li>${full_.priceTWD ? `台灣行情參考價：NT$ ${Number(full_.priceTWD).toLocaleString('en-US')}${full_.priceUSD ? `（美國定價 US$${esc(full_.priceUSD)}）` : ''}` : `美國定價：US$${esc(full_.priceUSD)}（還沒查到台灣通路）`}</li>
           </ul>
         </section>${r.power != null ? `
         <section style="margin-bottom:24px;">
@@ -1501,7 +1503,7 @@ async function generateStaticPages() {
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">其他最新消息</h2>
           <ul style="margin:0;padding-left:20px;font-size:15px;">${others.map(o => `<li style="margin-bottom:6px;"><a href="/news/${o.id}" style="color:#0d9488;">${esc(o.title)}</a>（${esc(o.date)}）</li>`).join('')}</ul>
         </section>
-        <p style="font-size:15px;"><a href="/" style="color:#0d9488;">回首頁看所有消息</a>　·　<a href="/tournaments" style="color:#0d9488;">2026 賽事總覽</a>　·　<a href="/aepl" style="color:#0d9488;">AEPL 職業聯賽專區</a></p>`;
+        <p style="font-size:15px;"><a href="/" style="color:#0d9488;">回首頁看所有消息</a>　·　<a href="/tournaments" style="color:#0d9488;">賽事總覽</a>　·　<a href="/aepl" style="color:#0d9488;">AEPL 職業聯賽專區</a></p>`;
                 content = injectPrerender(content, prerenderShell({
                     crumbs: [{ name: '首頁', href: '/' }, { name: '最新消息', href: '/' }, { name: nw.title }],
                     h1: nw.title, bodyHtml: body,
@@ -1588,16 +1590,16 @@ async function generateStaticPages() {
         const INDEX_PAGES = [
             {
                 route: 'aepl', h1: 'AEPL 職業聯賽專區', crumb: 'AEPL 職業聯賽',
-                intro: '台灣第一個匹克球職業聯賽：AEPL 亞洲菁英匹克球聯盟 2026 創始賽季（8-12 月），6 支企業隊、全台 8 站巡迴、總獎金新台幣 100 萬元。前三站台中（8/30）、高雄（9/20）、宜蘭（10/4）冠軍皆為桃園永豐雲豹，三場冠軍戰都以 3:2 在第 5 回合 Dreambreaker 分出勝負；第 4 站新竹（10/18）由 YANKEY ACE 主場奪冠，第 5 站新北（11/1）、第 6 站台北（因雨延至 11/20 在桃園補賽）雲豹再奪兩冠；第 7 站桃園（11/22）YANKEY ACE 以 Dreambreaker 22:20 擊敗雲豹拿下第 2 冠；第 8 站 12 月 5-6 日台南。藝人林志穎擔任賽事大使。',
+                intro: '台灣第一個匹克球職業聯賽：AEPL 亞洲菁英匹克球聯盟 2026 創始賽季（8-12 月），6 支企業隊、全台 8 站巡迴、總獎金新台幣 100 萬元。前三站台中（8/30）、高雄（9/20）、宜蘭（10/4）冠軍皆為桃園永豐雲豹，三場冠軍戰都以 3:2 在第 5 回合 Dreambreaker 分出勝負；第 4 站新竹（10/18）由 YANKEY ACE 主場奪冠，第 5 站新北（11/1）、第 6 站台北（因雨延至 11/20 在桃園補賽）雲豹再奪兩冠；第 7 站桃園（11/22）YANKEY ACE 以 Dreambreaker 22:20 擊敗雲豹拿下第 2 冠；第 8 站台南（12/6）雲豹 3:0 勝新北蘆沐，本季第 6 冠。年度總決賽 12 月 20 日在宜蘭運動公園舉行，台南旭日雷霆 3:0（21:10、21:20、21:13）擊敗新北蘆沐，拿下 AEPL 第一個年度總冠軍，季軍是桃園永豐雲豹。藝人林志穎擔任賽事大使。',
                 items: [
-                    { href: '/aepl', label: '桃園永豐雲豹', sub: '🏆 台中、高雄、宜蘭、新北、台北五冠，新竹、桃園站亞軍。TPBL 雲豹體系，隊長鍾振煒、決勝回合王牌林洸賢、15 歲小將邱子恩（宜蘭站拿下冠軍點）' },
-                    { href: '/aepl', label: '台南旭日雷霆', sub: '🥈🥉🥈🥉 台中亞軍、高雄季軍、宜蘭亞軍、新竹季軍。尚騰汽車集團×寶嘉聯合共同成立，隊長蔡萱' },
-                    { href: '/aepl', label: '新竹 YANKEY ACE', sub: '🏆 新竹、桃園兩站冠軍，兩度在冠軍戰擊敗雲豹' },
-                    { href: '/aepl', label: '新北蘆沐', sub: '🥈 台北站亞軍（隊史首度打進冠軍戰）；新北站季軍' },
+                    { href: '/aepl', label: '台南旭日雷霆', sub: '年度總冠軍。台中、宜蘭站亞軍，高雄、新竹、台南站季軍。尚騰汽車集團×寶嘉聯合共同成立，隊長蔡萱' },
+                    { href: '/aepl', label: '桃園永豐雲豹', sub: '台中、高雄、宜蘭、新北、台北、台南六站冠軍，新竹、桃園站亞軍，年度總決賽季軍。TPBL 雲豹體系，隊長鍾振煒、決勝回合王牌林洸賢、15 歲小將邱子恩（宜蘭站拿下冠軍點）' },
+                    { href: '/aepl', label: '新竹 YANKEY ACE', sub: '新竹、桃園兩站冠軍，兩度在冠軍戰擊敗雲豹' },
+                    { href: '/aepl', label: '新北蘆沐', sub: '年度總決賽、台北站、台南站亞軍；新北站季軍' },
                     { href: '/aepl', label: 'Ahhh', sub: '台北 Ahhh Social Pickleball Hub 場館品牌跨足職業球隊；桃園站季軍（本季首度站上頒獎台）' },
                     { href: '/aepl', label: '富瑞特科技', sub: '科技產業企業隊；新竹站 4 強' },
                 ],
-                foot: '<a href="/articles/taiwan-pro-pickleball-2026" style="color:#0d9488;">深度專欄：台灣匹克球職業元年全解析</a>　·　<a href="/tournaments" style="color:#0d9488;">2026 賽事總覽</a>',
+                foot: '<a href="/articles/taiwan-pro-pickleball-2026" style="color:#0d9488;">深度專欄：台灣匹克球職業元年全解析</a>　·　<a href="/tournaments" style="color:#0d9488;">賽事總覽</a>',
             },
             {
                 route: 'contact', h1: '聯絡我們', crumb: '聯絡我們',
@@ -1665,7 +1667,7 @@ async function generateStaticPages() {
         {
             const FAQ = loadTsModule('src/data/faqData.ts').FAQ_DATA;
             const VIDEOS = loadTsModule('src/data/videosData.ts').VIDEO_TUTORIALS;
-            const TOURN = loadTsModule('src/data/tournamentsData.ts').TOURNAMENTS_2026;
+            const TOURN = loadTsModule('src/data/tournamentsData.ts').TOURNAMENTS;
             const PLAYBOOK = loadTsModule('src/data/playbookData.ts').PLAYBOOK;
             const HISTORY = loadTsModule('src/data/historyData.ts').HISTORY_TIMELINE;
             const PATHS = loadTsModule('src/data/learning-modules.tsx').learningPaths;
@@ -1694,8 +1696,8 @@ async function generateStaticPages() {
                     foot: foot('rules', 'newcomer', 'glossary'),
                 },
                 {
-                    route: 'tournaments', h1: '2026 台灣匹克球賽事總覽', crumb: '賽事總覽',
-                    intro: `2026 年全台 ${TOURN.length} 場匹克球賽事：日期、場地、主辦單位、分組與報名截止一次看，含 CTPF 認證賽事與 AEPL 職業聯賽。`,
+                    route: 'tournaments', h1: '台灣匹克球賽事總覽', crumb: '賽事總覽',
+                    intro: `2026 到 2027 年全台 ${TOURN.length} 場匹克球賽事：日期、場地、主辦單位、分組與報名截止一次看，含 CTPF 認證賽事與 AEPL 職業聯賽。`,
                     termsHeading: `賽事列表（${TOURN.length}）`,
                     terms: TOURN.map(t => ({
                         t: t.name,
@@ -1837,7 +1839,7 @@ async function generateStaticPages() {
                     intro: '辦球友聚會或社區小型比賽用的籤表工具：輸入參賽者或隊伍名單，自動產生單淘汰或循環賽籤表，可直接列印。',
                     itemsHeading: '延伸閱讀',
                     items: [
-                        { href: '/tournaments', label: '2026 賽事總覽', sub: '全台正式賽事的日期與報名資訊' },
+                        { href: '/tournaments', label: '賽事總覽', sub: '全台正式賽事的日期與報名資訊' },
                         { href: '/tools/rotation', label: '輪場排點器', sub: '一般球敘輪場用這個' },
                     ],
                     sections: [
@@ -1970,7 +1972,7 @@ async function generateStaticPages() {
                         { href: '/videos', label: '教學影片精選', sub: '國內外教學頻道逐支評註' },
                         { href: '/glossary', label: '中英術語字典', sub: '看英文教學前先補術語' },
                         { href: '/ratings', label: 'DUPR 評級說明', sub: '國際通用的技術分級' },
-                        { href: '/tournaments', label: '2026 賽事總覽', sub: '全台賽事日期與報名' },
+                        { href: '/tournaments', label: '賽事總覽', sub: '全台賽事日期與報名' },
                     ],
                     foot: foot('courts', 'faq'),
                 },
@@ -2170,7 +2172,8 @@ async function generateStaticPages() {
             const courtsData = JSON.parse(fs.readFileSync(path.join(BUILD_DIR, 'data', 'courts.json'), 'utf-8'));
 
             // --- SEO helpers（球場頁：預渲染內容 + 結構化資料，讓不執行 JS 的爬蟲/AI 引擎也讀得到）---
-            const typeLabelOf = (t) => t === 'indoor' ? '室內' : t === 'covered' ? '風雨' : '戶外';
+            const { typeText, countText, feeText: feeTextOf, courtSentence, titleTail, byCount } = loadTsModule('src/utils/courtText.ts');
+            const typeLabelOf = (t) => typeText({ type: t }, true);
             const ownLabelOf = (o) => ({ public: '公營', private: '民營', school: '學校', community: '社區' }[o] || o || '');
             // 與 src/utils/courtAttributes.ts 共用同一條規則，城市頁的「24 小時場 N 座」
             // 才不會跟 /courts/24h 列出的數量對不起來。
@@ -2193,7 +2196,7 @@ async function generateStaticPages() {
             const buildCityFaqs = (city, cityCourts) => {
                 const shortName = shortNameOf(city);
                 const indoor = cityCourts.filter(c => c.type === 'indoor').length;
-                const outdoor = cityCourts.filter(c => c.type !== 'indoor').length;
+                const outdoor = cityCourts.filter(c => c.type === 'outdoor' || c.type === 'covered').length;
                 const freeCourts = cityCourts.filter(c => c.fee === 'free');
                 const indoorCourts = cityCourts.filter(c => c.type === 'indoor' || c.type === 'covered');
                 const faqs = [{
@@ -2216,7 +2219,7 @@ async function generateStaticPages() {
                 const shortName = shortNameOf(city);
                 const free = cityCourts.filter(c => c.fee === 'free').length;
                 const indoor = cityCourts.filter(c => c.type === 'indoor').length;
-                const outdoor = cityCourts.filter(c => c.type !== 'indoor').length;
+                const outdoor = cityCourts.filter(c => c.type === 'outdoor' || c.type === 'covered').length;
                 const open24 = cityCourts.filter(c => courtIs24h(c.opening_hours)).length;
                 return `
       <main style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;color:#1f2937;line-height:1.7;">
@@ -2230,7 +2233,7 @@ async function generateStaticPages() {
         <p style="color:#6b7280;font-size:14px;margin:0 0 20px;">室內 ${indoor} 座・戶外/風雨 ${outdoor} 座・免費 ${free} 座${open24 ? `・24 小時 ${open24} 座` : ''}</p>
         <section style="margin-bottom:24px;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">${esc(city)}匹克球場完整名單</h2>
-          <ul style="margin:0;padding-left:20px;font-size:15px;">${cityCourts.map(c => `<li style="margin-bottom:6px;"><a href="/courts/court-${c.id}" style="color:#0d9488;font-weight:600;">${esc(c.name)}</a>（${typeLabelOf(c.type)}・${c.courts_count} 面・${c.fee === 'free' ? '免費' : '收費'}）— ${esc(c.location.address)}</li>`).join('')}</ul>
+          <ul style="margin:0;padding-left:20px;font-size:15px;">${cityCourts.map(c => `<li style="margin-bottom:6px;"><a href="/courts/court-${c.id}" style="color:#0d9488;font-weight:600;">${esc(c.name)}</a>（${typeLabelOf(c.type)}・${countText(c)}・${feeTextOf(c)}）— ${esc(c.location.address)}</li>`).join('')}</ul>
         </section>
         ${(() => {
                     // 屬性分組：直接回答「台中免費匹克球場地」這類查詢（GSC 上該查詢 73 曝光、排名 9.7）。
@@ -2265,7 +2268,7 @@ async function generateStaticPages() {
                 const citySlug = citySlugOf(city);
                 const typeLabel = typeLabelOf(court.type);
                 const ownLabel = ownLabelOf(court.ownership);
-                const feeText = court.fee === 'free' ? '免費' : (court.price || '付費');
+                const feeText = court.fee === 'free' ? '免費' : (court.price || feeTextOf(court));
                 const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${court.location.lat},${court.location.lng}`;
                 return `
       <main style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;color:#1f2937;line-height:1.7;">
@@ -2278,14 +2281,14 @@ async function generateStaticPages() {
         <h1 style="font-size:30px;font-weight:800;margin:0 0 8px;">${esc(court.name)}</h1>
         ${court.status ? `<p style="margin:0 0 10px;padding:10px 14px;border:2px solid #fecdd3;background:#fff1f2;border-radius:10px;color:#881337;font-size:15px;"><strong>⚠️ 此場地目前${court.status === 'permanently_closed' ? '已歇業' : '暫時關閉'}</strong>${court.status_note ? `　${esc(court.status_note)}` : ''}${court.status_verified ? `（查證日期 ${esc(court.status_verified)}）` : ''}</p>` : ''}
         <p style="color:#4b5563;margin:0 0 4px;">📍 ${esc(court.location.address)}</p>
-        <p style="color:#6b7280;font-size:14px;margin:0 0 20px;">${esc(city)}${esc(district)}・${typeLabel}球場・${court.courts_count} 面・${esc(feeText)}${courtIs24h(court.opening_hours) ? '・24 小時開放' : ''}</p>
+        <p style="color:#6b7280;font-size:14px;margin:0 0 20px;">${esc(city)}${esc(district)}・${typeLabel}・${countText(court)}・${esc(feeText)}${courtIs24h(court.opening_hours) ? '・24 小時開放' : ''}</p>
         <section style="margin-bottom:24px;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">基本資訊</h2>
           <ul style="list-style:none;padding:0;margin:0;font-size:15px;">
             <li><strong>地址：</strong>${esc(court.location.address)}</li>
             <li><strong>開放時間：</strong>${esc(court.opening_hours || '依現場公告')}</li>
             <li><strong>費用：</strong>${esc(feeText)}</li>
-            <li><strong>球場數：</strong>${court.courts_count} 面</li>
+            <li><strong>球場數：</strong>${countText(court)}</li>
             <li><strong>類型：</strong>${typeLabel}${court.surface ? `（${esc(court.surface)}）` : ''}</li>
             ${ownLabel ? `<li><strong>經營類型：</strong>${esc(ownLabel)}</li>` : ''}
             ${court.contact ? `<li><strong>聯絡電話：</strong>${esc(court.contact)}</li>` : ''}
@@ -2325,7 +2328,7 @@ async function generateStaticPages() {
         ${siblings && siblings.length ? `
         <section style="margin-bottom:24px;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">${esc(city)}其他匹克球場</h2>
-          <ul style="margin:0;padding-left:20px;font-size:15px;">${siblings.map(s => `<li><a href="/courts/court-${s.id}" style="color:#0d9488;">${esc(s.name)}</a>（${typeLabelOf(s.type)}・${s.courts_count} 面・${s.fee === 'free' ? '免費' : '收費'}）</li>`).join('')}</ul>
+          <ul style="margin:0;padding-left:20px;font-size:15px;">${siblings.map(s => `<li><a href="/courts/court-${s.id}" style="color:#0d9488;">${esc(s.name)}</a>（${typeLabelOf(s.type)}・${countText(s)}・${feeTextOf(s)}）</li>`).join('')}</ul>
           ${citySlug ? `<p style="margin:12px 0 0;font-size:15px;"><a href="/courts/${citySlug}" style="color:#0d9488;font-weight:600;">查看${esc(city)}全部匹克球場 →</a></p>` : ''}
         </section>` : ''}
         <p style="font-size:14px;"><a href="/courts" style="color:#0d9488;">← 返回全台匹克球場地圖</a></p>
@@ -2351,12 +2354,11 @@ async function generateStaticPages() {
                             "@id": `${canonical}#place`,
                             "name": court.name,
                             "sport": "Pickleball",
-                            "description": `${court.name}是位於${city}${court.location.district || ''}的${typeLabel}匹克球場，共 ${court.courts_count} 面球場，${court.fee === 'free' ? '免費開放' : '收費'}。`,
+                            "description": `${court.name}是位於${city}${court.location.district || ''}的${courtSentence(court)}。`,
                             "address": { "@type": "PostalAddress", "streetAddress": court.location.address, "addressLocality": court.location.district, "addressRegion": city, "addressCountry": "TW" },
                             "geo": { "@type": "GeoCoordinates", "latitude": court.location.lat, "longitude": court.location.lng },
                             ...(court.status ? {} : { "openingHours": court.opening_hours }),
-                            "isAccessibleForFree": court.fee === 'free',
-                            "priceRange": court.fee === 'free' ? '免費' : (court.price || '付費'),
+                            ...(court.fee ? { "isAccessibleForFree": court.fee === 'free', "priceRange": court.fee === 'free' ? '免費' : (court.price || '付費') } : {}),
                             "url": canonical,
                             "hasMap": `https://www.google.com/maps/search/?api=1&query=${court.location.lat},${court.location.lng}`,
                             ...(court.contact ? { "telephone": court.contact } : {}),
@@ -2379,13 +2381,12 @@ async function generateStaticPages() {
                 const city = court.location.city || '';
                 const district = court.location.district || '';
                 const typeLabel = typeLabelOf(court.type);
-                const feeLabel = court.fee === 'free' ? '免費' : '收費';
                 const siblings = courtsData.courts.filter(c => c.location.city === city && c.id !== court.id).slice(0, 6);
                 const statusTag = court.status === 'permanently_closed' ? '【已歇業】' : court.status === 'temporarily_closed' ? '【暫時關閉】' : '';
                 // 場館名本身已含「匹克球」時不再補「匹克球場」，避免標題重複同一個詞被行動版截掉
-                const title = `${statusTag}${court.name}｜${city}${district}${court.name.includes('匹克球') ? '' : '匹克球場'}・${typeLabel}${court.courts_count}面${feeLabel}`;
+                const title = `${statusTag}${court.name}｜${city}${district}${court.name.includes('匹克球') ? '' : '匹克球場'}・${titleTail(court)}`;
                 const statusDesc = court.status ? `${court.status === 'permanently_closed' ? '【本站查證：已歇業】' : '【本站查證：暫時關閉】'}${court.status_verified ? `（${court.status_verified}）` : ''}` : '';
-                const desc = `${statusDesc}${court.name}位於${court.location.address}，為${typeLabel}${feeLabel}匹克球場，共 ${court.courts_count} 面。開放時間：${court.opening_hours || '依現場公告'}。${court.fee !== 'free' && court.price ? `費用：${court.price}。` : ''}${court.facilities && court.facilities.length ? `設施：${court.facilities.slice(0, 4).join('、')}。` : ''}`;
+                const desc = `${statusDesc}${court.name}位於${court.location.address}，為${courtSentence(court)}。開放時間：${court.opening_hours || '依現場公告'}。${court.fee !== 'free' && court.price ? `費用：${court.price}。` : ''}${court.facilities && court.facilities.length ? `設施：${court.facilities.slice(0, 4).join('、')}。` : ''}`;
                 const canonical = `${BASE_URL}/courts/${slug}/`;
                 let content = template;
                 content = content.replace(/<title>.*<\/title>/, `<title>${esc(title)}</title>`);
@@ -2398,7 +2399,7 @@ async function generateStaticPages() {
                 content = content.replace('<div id="root"></div>', `<div id="root">${courtPrerender(court, siblings)}</div>`);
                 content = applyOg(content, `og/court-${court.id}.png`, {
                     title: court.name, type: 'court', badge: '球場',
-                    subtitle: `${city}${district} · ${typeLabel} · ${court.fee === 'free' ? '免費' : '付費'} · ${court.courts_count} 面`,
+                    subtitle: `${city}${district} · ${typeLabel} · ${feeTextOf(court)} · ${countText(court)}`,
                 });
                 fs.writeFileSync(path.join(dirPath, 'index.html'), content);
             }
@@ -2417,7 +2418,7 @@ async function generateStaticPages() {
                     .sort((a, b) => {
                         if (!!a.is_new !== !!b.is_new) return a.is_new ? -1 : 1;
                         if ((a.fee === 'free') !== (b.fee === 'free')) return a.fee === 'free' ? -1 : 1;
-                        return b.courts_count - a.courts_count;
+                        return byCount(a, b);
                     });
                 if (cityCourts.length === 0) continue;
                 const dirPath = path.join(BUILD_DIR, 'courts', slug);
@@ -2429,7 +2430,7 @@ async function generateStaticPages() {
                 const otherCities = CITY_SLUG_MAP
                     .filter(o => o.city !== city && (cityCountMap[o.city] || 0) > 0)
                     .map(o => ({ slug: o.slug, city: o.city, count: cityCountMap[o.city] }));
-                const title = `${city}匹克球場地圖 2026｜${cityCourts.length} 座場地完整名單（免費/室內/收費）`;
+                const title = `${city}匹克球場地圖 2027｜${cityCourts.length} 座場地完整名單（免費/室內/收費）`;
                 // 「皮克球」是 Pickleball 的常見錯字寫法，GSC 上有可觀曝光但站內從未出現，
                 // 搜尋結果摘要因此不會標粗任何字。這裡在描述帶一次，不做關鍵字堆疊。
                 const desc = `${city}匹克球場（皮克球場）完整攻略：免費場 ${free} 座、室內場 ${indoor} 座${open24 ? `、24 小時場 ${open24} 座` : ''}，共 ${cityCourts.length} 座場地。地址、開放時間、費用、特色一次看，附 GPS 導航。`;
@@ -2450,7 +2451,7 @@ async function generateStaticPages() {
                             "itemListElement": cityCourts.map((c, i) => ({
                                 "@type": "SportsActivityLocation", "position": i + 1, "name": c.name, "sport": "Pickleball",
                                 "address": { "@type": "PostalAddress", "streetAddress": c.location.address, "addressLocality": c.location.district, "addressRegion": c.location.city, "addressCountry": "TW" },
-                                "isAccessibleForFree": c.fee === 'free',
+                                ...(c.fee ? { "isAccessibleForFree": c.fee === 'free' } : {}),
                                 "url": `${BASE_URL}/courts/court-${c.id}/`
                             }))
                         },
@@ -2490,7 +2491,7 @@ async function generateStaticPages() {
                             slug, city,
                             list: courtsData.courts
                                 .filter(c => c.location.city === city)
-                                .sort((a, b) => b.courts_count - a.courts_count),
+                                .sort(byCount),
                         }))
                         .filter(c => c.list.length > 0);
                     const total = courtsData.courts.length;
@@ -2513,7 +2514,7 @@ async function generateStaticPages() {
         ${cities.map(c => `
         <section style="margin-bottom:20px;">
           <h2 style="font-size:18px;font-weight:700;margin:0 0 8px;"><a href="/courts/${c.slug}" style="color:#1f2937;text-decoration:none;">${esc(c.city)}匹克球場（${c.list.length} 座）</a></h2>
-          <ul style="margin:0;padding-left:20px;font-size:15px;">${c.list.map(x => `<li style="margin-bottom:4px;"><a href="/courts/court-${x.id}" style="color:#0d9488;">${esc(x.name)}</a>（${typeLabelOf(x.type)}・${x.courts_count} 面・${x.fee === 'free' ? '免費' : '收費'}）</li>`).join('')}</ul>
+          <ul style="margin:0;padding-left:20px;font-size:15px;">${c.list.map(x => `<li style="margin-bottom:4px;"><a href="/courts/court-${x.id}" style="color:#0d9488;">${esc(x.name)}</a>（${typeLabelOf(x.type)}・${countText(x)}・${feeTextOf(x)}）</li>`).join('')}</ul>
         </section>`).join('')}
         <p style="font-size:15px;"><a href="/rules" style="color:#0d9488;">匹克球規則教學</a>　·　<a href="/newcomer-guide" style="color:#0d9488;">新手入門指南</a>　·　<a href="/equipment" style="color:#0d9488;">裝備選購</a></p>`;
                     const content = injectPrerender(fs.readFileSync(indexPath, 'utf-8'), prerenderShell({
@@ -2537,13 +2538,13 @@ async function generateStaticPages() {
                     const byCity = CITY_SLUG_MAP
                         .map(({ slug, city }) => ({
                             slug, city,
-                            list: matched.filter(c => c.location.city === city).sort((a, b) => b.courts_count - a.courts_count),
+                            list: matched.filter(c => c.location.city === city).sort(byCount),
                         }))
                         .filter(g => g.list.length > 0)
                         .sort((a, b) => b.list.length - a.list.length);
                     const surfaces = matched.reduce((n, c) => n + (c.courts_count || 0), 0);
                     const canonical = `${BASE_URL}/courts/${attr.slug}/`;
-                    const title = `${attr.h1} 2026｜${matched.length} 座完整名單、地址與開放時間`;
+                    const title = `${attr.h1} 2027｜${matched.length} 座完整名單、地址與開放時間`;
                     const desc = `${attr.intro}本站收錄 ${matched.length} 座，分布 ${byCity.length} 個縣市，每座標示最後查證日期。`;
                     const faqs = [
                         {
@@ -2565,7 +2566,7 @@ async function generateStaticPages() {
         ${byCity.map(g => `
         <section style="margin-bottom:20px;">
           <h2 style="font-size:18px;font-weight:700;margin:0 0 8px;"><a href="/courts/${g.slug}" style="color:#1f2937;text-decoration:none;">${esc(g.city)}</a>（${g.list.length} 座）</h2>
-          <ul style="margin:0;padding-left:20px;font-size:15px;">${g.list.map(c => `<li style="margin-bottom:6px;"><a href="/courts/court-${c.id}" style="color:#0d9488;font-weight:600;">${esc(c.name)}</a>（${typeLabelOf(c.type)}・${c.courts_count} 面・${c.fee === 'free' ? '免費' : '收費'}・${esc(c.opening_hours || '依現場公告')}）— ${esc(c.location.address)}</li>`).join('')}</ul>
+          <ul style="margin:0;padding-left:20px;font-size:15px;">${g.list.map(c => `<li style="margin-bottom:6px;"><a href="/courts/court-${c.id}" style="color:#0d9488;font-weight:600;">${esc(c.name)}</a>（${typeLabelOf(c.type)}・${countText(c)}・${feeTextOf(c)}・${esc(c.opening_hours || '依現場公告')}）— ${esc(c.location.address)}</li>`).join('')}</ul>
         </section>`).join('')}
         <section style="margin-bottom:24px;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">常見問題</h2>
@@ -2579,7 +2580,7 @@ async function generateStaticPages() {
                                 "itemListElement": matched.map((c, i) => ({
                                     "@type": "SportsActivityLocation", "position": i + 1, "name": c.name, "sport": "Pickleball",
                                     "address": { "@type": "PostalAddress", "streetAddress": c.location.address, "addressLocality": c.location.district, "addressRegion": c.location.city, "addressCountry": "TW" },
-                                    "isAccessibleForFree": c.fee === 'free',
+                                    ...(c.fee ? { "isAccessibleForFree": c.fee === 'free' } : {}),
                                     "url": `${BASE_URL}/courts/court-${c.id}/`,
                                 })),
                             },
@@ -2629,7 +2630,7 @@ async function generateStaticPages() {
                 }
                 const canonical = `${BASE_URL}/courts/updates/`;
                 const lastDate = COURT_UPDATES[0].date;
-                const title = '匹克球場動態 2026｜新開球場、位置修正與歇業紀錄';
+                const title = '匹克球場動態 2027｜新開球場、位置修正與歇業紀錄';
                 const desc = `台灣匹克球場地變動很快。這裡按月記錄本站新增的球場、修正的位置與地址、以及確認歇業或重複而移除的資料，最近更新 ${lastDate}。`;
                 const body = `
         <p style="font-size:17px;color:#4b5563;margin:0 0 20px;">台灣的匹克球場一個月就能多出十幾座，舊資料也常有地址或位置對不上。這裡記錄本站每一次新增、修正與移除，每筆都經過查證才上線。目前收錄 ${courtsData.courts.length} 座。</p>
@@ -2695,7 +2696,7 @@ async function generateStaticPages() {
                         { href: '/rules', label: '匹克球規則教學', sub: '3D 互動式教學，秒懂雙彈跳、廚房區與發球順序' },
                         { href: '/newcomer-guide', label: '新手入門指南', sub: '第一次打匹克球需要準備什麼、怎麼找人一起打' },
                         { href: '/equipment', label: '裝備選購指南', sub: '球拍、球鞋、球的選購重點與台灣購買管道' },
-                        { href: '/tournaments', label: '2026 賽事總覽', sub: 'CTPF 認證賽事、AEPL 職業聯賽賽程與戰報' },
+                        { href: '/tournaments', label: '賽事總覽', sub: 'CTPF 認證賽事、AEPL 職業聯賽賽程與戰報' },
                         { href: '/glossary', label: '中英術語字典', sub: 'dink、ATP、第三球下切等術語的中英對照與解釋' },
                     ];
                     const body = `

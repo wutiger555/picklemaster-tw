@@ -12,6 +12,7 @@ import PageHero from '../components/layout/PageHero';
 import QaList from '../components/common/QaList';
 import SEOHead from '../components/common/SEOHead';
 import { setJsonLd } from '../utils/initialPage';
+import { byCount } from '../utils/courtText';
 
 const citySlugOf = (city: string) => CITY_INFO.find(c => c.city === city)?.slug;
 
@@ -44,7 +45,7 @@ const AttributeCourts = () => {
       .map(([city, list]) => ({
         city,
         slug: citySlugOf(city),
-        list: list.sort((a, b) => b.courts_count - a.courts_count),
+        list: list.sort(byCount),
       }))
       .sort((a, b) => b.list.length - a.list.length);
   }, [matched]);
@@ -93,7 +94,7 @@ const AttributeCourts = () => {
               addressRegion: c.location.city,
               addressCountry: 'TW',
             },
-            isAccessibleForFree: c.fee === 'free',
+            ...(c.fee ? { isAccessibleForFree: c.fee === 'free' } : {}),
             url: `${base}/courts/${courtSlug(c.id)}/`,
           })),
         },
@@ -131,7 +132,7 @@ const AttributeCourts = () => {
     <div className="bg-white">
       <SEOHead
         page="courts"
-        customTitle={`${attr.h1} 2026｜${matched.length || ''} 座完整名單、地址與開放時間`}
+        customTitle={`${attr.h1} 2027｜${matched.length || ''} 座完整名單、地址與開放時間`}
         customDescription={`${attr.intro}本站收錄 ${matched.length} 座，分布 ${byCity.length} 個縣市，每座標示最後查證日期。`}
       />
 

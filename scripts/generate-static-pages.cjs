@@ -2513,7 +2513,7 @@ async function generateStaticPages() {
                     const cell = 'style="padding:10px 12px 10px 0;border-bottom:1px solid #d4d4d4;vertical-align:top;text-align:left;"';
                     const body = `
         <p style="font-size:17px;color:#4b5563;margin:0 0 20px;">${esc(v.lead)}</p>
-        ${section('價錢、時間排在一起看', `<div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;font-size:15px;"><thead><tr>${['球場', '收費', '場地', '開放時間'].map(x => `<th ${cell}>${x}</th>`).join('')}</tr></thead><tbody>${v.courts.map(c => `<tr><td ${cell}><a href="/courts/court-${c.id}" style="color:#0d9488;font-weight:600;">${esc(c.name)}</a><br />${esc(c.location.address)}</td><td ${cell}>${c.status ? (c.status === 'permanently_closed' ? '已歇業' : '暫時關閉') : esc(priceLine(c))}</td><td ${cell}>${typeLabelOf(c.type)}，${countText(c)}${hasAircon(c) ? '，有冷氣' : ''}</td><td ${cell}>${esc(c.status ? c.status_note || '' : c.opening_hours || '')}</td></tr>`).join('')}</tbody></table></div><p style="font-size:14px;color:#6b7280;">價格和時段以場館公告為準。學校場地的金額多半是每人一次的球敘費，不是包場費。</p>`)}
+        ${section('價錢、時間排在一起看', `<div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;font-size:15px;"><thead><tr>${['球場', '收費', '場地', '開放時間'].map(x => `<th ${cell}>${x}</th>`).join('')}</tr></thead><tbody>${v.courts.map(c => `<tr><td ${cell}><a href="/courts/court-${c.id}" style="color:#0d9488;font-weight:600;">${esc(c.name)}</a><br />${esc(c.location.address)}</td><td ${cell}>${c.status ? (c.status === 'permanently_closed' ? '已歇業' : '暫時關閉') : esc(priceLine(c))}</td><td ${cell}>${typeLabelOf(c.type)}，${countText(c)}${hasAircon(c) ? '，有冷氣' : ''}</td><td ${cell}>${esc(c.status ? c.status_note || '' : c.opening_hours || '')}</td></tr>`).join('')}</tbody></table></div><p style="font-size:14px;color:#6b7280;">價格和時段以場館公告為準。學校場地的金額多半是每人一次的球敘費，不是包場費。想知道貴不貴，可以對照<a href="/courts/fees" ${A}>全台場地費行情</a>。</p>`)}
         ${v.sessions.length ? section('一個人也能去的固定球敘', `<ul ${UL}>${v.sessions.map(s => `<li><a href="/courts/court-${s.courtId}" ${A}>${esc(s.courtName)}</a>：${esc(s.schedule)}${s.organizer ? `（${esc(s.organizer)}）` : ''}</li>`).join('')}</ul><p style="font-size:15px;"><a href="/play" ${A}>找人一起打</a></p>`) : ''}
         ${v.transit.length ? section('不開車怎麼去', `<ul ${UL}>${v.transit.map(x => `<li><strong>${esc(x.court.name)}：</strong>${esc(x.text)}</li>`).join('')}</ul><p style="font-size:14px;color:#6b7280;">交通說明來自運動部全國運動場館資訊網 iPlay。</p>`) : ''}
         ${v.nearby.length ? section('附近其他區的球場', `<ul ${UL}>${v.nearby.map(({ court: c, km }) => `<li><a href="/courts/court-${c.id}" ${A}>${esc(c.name)}</a>（${esc(c.location.district || '')}，直線 ${kmText(km)}，${typeLabelOf(c.type)}，${feeTextOf(c)}）</li>`).join('')}</ul>`) : ''}
@@ -2686,6 +2686,50 @@ async function generateStaticPages() {
                     fs.writeFileSync(path.join(dirPath, 'index.html'), content);
                 }
                 console.log(`  Prerendered ${COURT_ATTRIBUTES.length} attribute court pages`);
+            }
+
+            // ===== 場地費行情 /courts/fees：數字與文字都來自 src/data/courtPrices.ts，React 頁面讀同一份 =====
+            {
+                const { feeView, priceProblems, rangeText, statText } = loadTsModule('src/data/courtPrices.ts');
+                const problems = priceProblems(courtsData.courts);
+                if (problems.length) throw new Error(`場地費對照表和 courts.json 原文對不上，請更新 src/data/courtPrices.ts：\n${problems.join('\n')}`);
+                const v = feeView(courtsData.courts);
+                const canonical = `${BASE_URL}/courts/fees/`;
+                const cell = 'style="padding:8px 12px 8px 0;border-bottom:1px solid #d4d4d4;vertical-align:top;text-align:left;"';
+                const table = (head, rows) => `<div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;font-size:15px;"><thead><tr>${head.map(h => `<th ${cell}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(x => `<td ${cell}>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+                const section = (title, inner) => `<section style="margin-bottom:24px;"><h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">${esc(title)}</h2>${inner}</section>`;
+                const cityLink = (city) => citySlugOf(city) ? `<a href="/courts/${citySlugOf(city)}" style="color:#0d9488;">${esc(city)}</a>` : esc(city);
+                const body = `
+        <p style="font-size:17px;color:#4b5563;margin:0 0 20px;">${esc(v.lead)}</p>
+        ${section('各縣市行情', `<p style="font-size:15px;">一面場一小時的中位數，從離峰到尖峰。</p>${table(['縣市', '公營', '民營'], v.cities.map(c => [cityLink(c.city), ...[c.pub, c.pri].map(s => `${esc(statText(s))}${s.n >= 3 ? `（${s.n} 座）` : ''}`)]))}`)}
+        ${section('每一座的價格', table(['球場', '地點', '類型', '一小時'], v.fees.map(f => [`<a href="/courts/court-${f.court.id}" style="color:#0d9488;font-weight:600;">${esc(f.court.name)}</a>`, esc(`${f.court.location.city}${f.court.location.district || ''}`), f.isPublic ? '公營' : '民營', `${esc(rangeText(f))}${f.note ? `<br />${esc(f.note)}` : ''}`])))}
+        ${section('場地費常見問題', v.faqs.map(f => `<h3 style="font-size:16px;font-weight:600;margin:12px 0 4px;">${esc(f.q)}</h3><p style="font-size:15px;margin:0;color:#4b5563;">${esc(f.a)}</p>`).join(''))}
+        ${section('這些數字怎麼來的', `<ul style="margin:0;padding-left:20px;font-size:15px;">${v.method.map(m => `<li>${esc(m)}</li>`).join('')}</ul><p style="font-size:15px;">最近一次更新是 ${v.updated}。</p>`)}`;
+                const ld = {
+                    "@context": "https://schema.org",
+                    "@graph": [
+                        { "@type": "Dataset", "name": "台灣匹克球場每小時場地費", "description": v.description, "url": canonical, "dateModified": v.updated, "inLanguage": "zh-TW", "isAccessibleForFree": true, "spatialCoverage": { "@type": "Country", "name": "台灣" }, "variableMeasured": "一面雙打場一小時租金（新台幣）", "creator": { "@type": "Organization", "name": "匹克大師台灣", "url": `${BASE_URL}/` } },
+                        { "@type": "BreadcrumbList", "itemListElement": [['首頁', `${BASE_URL}/`], ['球場地圖', `${BASE_URL}/courts/`], ['場地費行情', canonical]].map(([name, item], i) => ({ "@type": "ListItem", "position": i + 1, name, item })) },
+                    ],
+                };
+                let content = template;
+                content = content.replace(/<title>.*<\/title>/, `<title>${esc(v.title)}</title>`);
+                content = content.replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${esc(v.description)}" />`);
+                content = content.replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${canonical}" />`);
+                content = content.replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${esc(v.title)}" />`);
+                content = content.replace(/<meta property="og:description" content=".*?" \/>/, () => `<meta property="og:description" content="${esc(v.description)}" />`);
+                content = content.replace(/<meta property="og:url" content=".*?" \/>/, `<meta property="og:url" content="${canonical}" />`);
+                content = content.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`);
+                content = injectPrerender(content, prerenderShell({
+                    crumbs: [{ name: '首頁', href: '/' }, { name: '球場地圖', href: '/courts' }, { name: '場地費行情' }],
+                    h1: '匹克球場地費行情',
+                    bodyHtml: body,
+                }));
+                content = applyOg(content, 'og/courts-fees.png', { title: '匹克球場地費行情', type: 'city', badge: '每小時租金', subtitle: `全台 ${v.fees.length} 座公告價 · 公營 ${v.pub.n} · 民營 ${v.pri.n}` });
+                const dirPath = path.join(BUILD_DIR, 'courts', 'fees');
+                fs.mkdirSync(dirPath, { recursive: true });
+                fs.writeFileSync(path.join(dirPath, 'index.html'), content);
+                console.log(`  Prerendered /courts/fees (${v.fees.length} courts)`);
             }
 
             // ===== 球場動態 /courts/updates =====
@@ -2939,6 +2983,10 @@ async function generateStaticPages() {
                 lastmod: newestOf(matched), changefreq: 'weekly', priority: '0.9',
             });
         }
+
+        sitemapContent += urlEntry(`${BASE_URL}/courts/fees/`, {
+            lastmod: loadTsModule('src/data/courtPrices.ts').feeView(courtsForSitemap).updated, changefreq: 'weekly', priority: '0.9',
+        });
 
         // 球場動態：lastmod 用最新一筆異動的實際日期
         sitemapContent += urlEntry(`${BASE_URL}/courts/updates/`, {

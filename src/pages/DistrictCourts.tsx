@@ -151,6 +151,9 @@ const DistrictCourts = () => {
               </ul>
               {shown.length === 0 && <p className="py-8 text-lg">沒有同時符合的球場，少選一個條件試試。</p>}
               <p className="mt-4 text-[15px] leading-relaxed text-neutral-600">價格和時段以場館公告為準。學校場地的金額多半是每人一次的球敘費，不是包場費。</p>
+              <Link to="/courts/fees" className={`mt-2 inline-flex min-h-[44px] items-center text-[17px] ${LINK}`}>
+                對照全台場地費行情
+              </Link>
             </section>
 
             {view.sessions.length > 0 && (

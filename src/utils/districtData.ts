@@ -170,18 +170,22 @@ export const districtView = (d: District, all: Court[]): DistrictView => {
     faqs.push({ q: `一個人去${d.district}，找得到人一起打嗎？`, a: `可以參加固定球敘：\n${sessions.map((s) => `${s.courtName}：${s.schedule}`).join('\n')}` });
 
   const has = [free.length && `免費 ${free.length} 座`, h24.length && `24 小時 ${h24.length} 座`, aircon.length && `有冷氣 ${aircon.length} 座`].filter(Boolean);
+  const transit = open.filter((c) => c.iplay?.transit).map((court) => ({ court, text: court.iplay!.transit! }));
+  const nearby = nearestCourts(center, all.filter((c) => !ids.has(c.id)), 6, 8);
+  // 摘要只寫這一區真的有的資料
+  const extrasText = [sessions.length && '固定球敘', transit.length && '大眾運輸', nearby.length && '附近球場'].filter(Boolean).join('、');
   return {
     name,
     title: `${name}匹克球場 2027｜${courts.length} 座收費、時間、面數比較`,
-    description: `${name}匹克球場（皮克球場）${courts.length} 座比較表：${has.length ? `${has.join('、')}。` : ''}每座的收費、開放時間、面數、地址和交通一次看完，附固定球敘與附近球場。`,
+    description: `${name}匹克球場（皮克球場）${courts.length} 座比較表：${has.length ? `${has.join('、')}。` : ''}每座的收費、開放時間、面數和地址一次看完${extrasText ? `，附${extrasText}` : ''}。`,
     lead,
     courts,
     open,
     closed,
     stats: { indoor: indoor.length, outdoor: outdoor.length, free: free.length, open24h: h24.length, aircon: aircon.length },
     sessions,
-    transit: open.filter((c) => c.iplay?.transit).map((court) => ({ court, text: court.iplay!.transit! })),
-    nearby: nearestCourts(center, all.filter((c) => !ids.has(c.id)), 6, 8),
+    transit,
+    nearby,
     faqs,
   };
 };

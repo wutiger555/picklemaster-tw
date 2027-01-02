@@ -9,6 +9,7 @@
 import type { Court } from '../types';
 import { is24h } from './courtAttributes';
 import { byCount } from './courtText';
+import { dataYear } from './dataYear';
 import { getFixedSessions, type FixedSession } from './fixedSessions';
 import { distanceKm } from './geo';
 
@@ -176,7 +177,7 @@ export const districtView = (d: District, all: Court[]): DistrictView => {
   const extrasText = [sessions.length && '固定球敘', transit.length && '大眾運輸', nearby.length && '附近球場'].filter(Boolean).join('、');
   return {
     name,
-    title: `${name}匹克球場 2027｜${courts.length} 座收費、時間、面數比較`,
+    title: `${name}匹克球場 ${dataYear(all)}｜${courts.length} 座收費、時間、面數比較`,
     description: `${name}匹克球場（皮克球場）${courts.length} 座比較表：${has.length ? `${has.join('、')}。` : ''}每座的收費、開放時間、面數和地址一次看完${extrasText ? `，另有${extrasText}` : ''}。`,
     lead,
     courts,

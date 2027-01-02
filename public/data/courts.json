@@ -49,6 +49,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "體驗課 $600起/人，場地租借 $1200/小時",
+      "hourly_rate": {
+        "min": 1200,
+        "max": 1500
+      },
       "price_details": {
         "weekday": "場租 $1200/hr",
         "weekend": "場租 $1500/hr",
@@ -96,6 +100,9 @@
       "type": "indoor",
       "fee": "paid",
       "price": "場地租借 $1000/小時起",
+      "hourly_rate": {
+        "min": 1000
+      },
       "courts_count": 3,
       "surface": "wood",
       "net_type": "permanent",
@@ -169,6 +176,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "平日 NT$700、平日 18:00–22:00 與週末 NT$900（每小時）",
+      "hourly_rate": {
+        "min": 700,
+        "max": 900
+      },
       "courts_count": 2,
       "surface": "synthetic",
       "net_type": "permanent",
@@ -241,6 +252,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "平日離峰 $250/hr，尖峰 $400/hr",
+      "hourly_rate": {
+        "min": 250,
+        "max": 400
+      },
       "price_details": {
         "offpeak": "$250/hr",
         "peak": "$400/hr",
@@ -319,6 +334,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $200-350",
+      "hourly_rate": {
+        "min": 200,
+        "max": 350
+      },
       "courts_count": 4,
       "surface": "wood",
       "net_type": "provided",
@@ -436,6 +455,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $350",
+      "hourly_rate": {
+        "min": 350,
+        "max": 350
+      },
       "price_details": {
         "weekday": "$350/hr (12:00-17:00)",
         "rental": "球拍租借"
@@ -708,6 +731,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $200-350",
+      "hourly_rate": {
+        "min": 200,
+        "max": 350
+      },
       "courts_count": 4,
       "surface": "wood",
       "net_type": "provided",
@@ -843,6 +870,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $250-400",
+      "hourly_rate": {
+        "min": 250,
+        "max": 400
+      },
       "courts_count": 4,
       "surface": "wood",
       "net_type": "provided",
@@ -902,6 +933,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $250-400",
+      "hourly_rate": {
+        "min": 250,
+        "max": 400
+      },
       "courts_count": 4,
       "surface": "wood",
       "net_type": "provided",
@@ -1061,6 +1096,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $250-350",
+      "hourly_rate": {
+        "min": 250,
+        "max": 350
+      },
       "courts_count": 6,
       "surface": "wood",
       "net_type": "provided",
@@ -1256,6 +1295,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $150-250",
+      "hourly_rate": {
+        "min": 150,
+        "max": 250
+      },
       "courts_count": 6,
       "surface": "wood",
       "net_type": "provided",
@@ -1291,6 +1334,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $150-250",
+      "hourly_rate": {
+        "min": 150,
+        "max": 250
+      },
       "courts_count": 6,
       "surface": "wood",
       "net_type": "provided",
@@ -1351,6 +1398,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $200-300",
+      "hourly_rate": {
+        "min": 200,
+        "max": 300
+      },
       "courts_count": 6,
       "surface": "wood",
       "net_type": "provided",
@@ -1492,6 +1543,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $250-400",
+      "hourly_rate": {
+        "min": 250,
+        "max": 400
+      },
       "courts_count": 4,
       "surface": "wood",
       "net_type": "provided",
@@ -1659,6 +1714,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $200-350",
+      "hourly_rate": {
+        "min": 200,
+        "max": 350
+      },
       "courts_count": 4,
       "surface": "wood",
       "net_type": "provided",
@@ -1725,6 +1784,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $200-350",
+      "hourly_rate": {
+        "min": 200,
+        "max": 350
+      },
       "courts_count": 6,
       "surface": "wood",
       "net_type": "provided",
@@ -1754,6 +1817,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $200-300",
+      "hourly_rate": {
+        "min": 200,
+        "max": 300
+      },
       "courts_count": 6,
       "surface": "wood",
       "net_type": "provided",
@@ -1823,6 +1890,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $200",
+      "hourly_rate": {
+        "min": 200,
+        "max": 200
+      },
       "courts_count": 6,
       "surface": "wood",
       "net_type": "provided",
@@ -1852,6 +1923,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每面每小時離峰 NT$280／尖峰 NT$350",
+      "hourly_rate": {
+        "min": 280,
+        "max": 350
+      },
       "courts_count": 8,
       "surface": "wood",
       "net_type": "provided",
@@ -2080,6 +2155,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "$200-300/小時",
+      "hourly_rate": null,
       "courts_count": 4,
       "surface": "wood",
       "net_type": "provided",
@@ -2437,6 +2513,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時離峰 NT$880、18:00 後與假日 NT$1,190",
+      "hourly_rate": {
+        "min": 880,
+        "max": 1190
+      },
       "courts_count": 4,
       "surface": "synthetic",
       "net_type": "permanent",
@@ -2773,6 +2853,11 @@
       "type": "outdoor",
       "fee": "paid",
       "price": "每面每小時 NT$50，18:00 後另加燈光費 NT$50（第三方整理，以竹北市公所公告為準）",
+      "hourly_rate": {
+        "min": 50,
+        "max": 100,
+        "note": "18:00 後另加燈光費 50 元，合計 100 元"
+      },
       "courts_count": 1,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -2817,6 +2902,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "平日 10:00–18:00 NT$800、平日晚間與假日 NT$1,000（每小時）",
+      "hourly_rate": {
+        "min": 800,
+        "max": 1000
+      },
       "courts_count": 2,
       "surface": "synthetic",
       "net_type": "permanent",
@@ -3028,6 +3117,10 @@
       "type": "covered",
       "fee": "paid",
       "price": "平日離峰 NT$1,100/時、平日尖峰 NT$1,300/時、假日 NT$1,400/時",
+      "hourly_rate": {
+        "min": 1100,
+        "max": 1400
+      },
       "courts_count": 3,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -3075,6 +3168,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每面每小時離峰 NT$300／尖峰 NT$500（以館方公告為準）",
+      "hourly_rate": {
+        "min": 300,
+        "max": 500
+      },
       "courts_count": 8,
       "surface": "wood",
       "net_type": "portable",
@@ -3143,6 +3240,11 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$700/小時/面（須同時租 2 面）",
+      "hourly_rate": {
+        "min": 700,
+        "max": 700,
+        "note": "須同時租 2 面"
+      },
       "price_details": {
         "rental": "球拍組 NT$50/組（1 拍 1 球）"
       },
@@ -3624,6 +3726,11 @@
       "type": "indoor",
       "fee": "paid",
       "price": "室內每面每小時 NT$700；戶外離峰 NT$250／尖峰 NT$500",
+      "hourly_rate": {
+        "min": 250,
+        "max": 700,
+        "note": "戶外 250 到 500 元，室內 700 元"
+      },
       "courts_count": 3,
       "surface": "wood",
       "net_type": "portable",
@@ -3793,6 +3900,9 @@
       "type": "indoor",
       "fee": "paid",
       "price": "離峰約 NT$290/時起（依場館公告）",
+      "hourly_rate": {
+        "min": 290
+      },
       "courts_count": 2,
       "surface": "wood",
       "net_type": "portable",
@@ -3904,6 +4014,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "Open Play NT$150-250/人；場地租借 NT$800-1,000/時",
+      "hourly_rate": {
+        "min": 800,
+        "max": 1000
+      },
       "courts_count": 4,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -3984,6 +4098,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每面每小時離峰 NT$800／尖峰 NT$1,000（第 2 小時起尖峰遞減）",
+      "hourly_rate": {
+        "min": 800,
+        "max": 1000
+      },
       "courts_count": 3,
       "surface": "synthetic",
       "net_type": "permanent",
@@ -4043,6 +4161,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$300-450/時",
+      "hourly_rate": {
+        "min": 300,
+        "max": 450
+      },
       "courts_count": 4,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -4083,6 +4205,11 @@
       "type": "indoor",
       "fee": "paid",
       "price": "離峰 2 小時 NT$800／尖峰 2 小時 NT$1,400",
+      "hourly_rate": {
+        "min": 400,
+        "max": 700,
+        "note": "公告為 2 小時 800、1,400 元，除以 2"
+      },
       "courts_count": 2,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -4121,6 +4248,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 NT$600／700，C 練習場 NT$500／600（離峰／尖峰）",
+      "hourly_rate": {
+        "min": 600,
+        "max": 700
+      },
       "courts_count": 3,
       "surface": "synthetic",
       "net_type": "permanent",
@@ -4356,6 +4487,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$300-700/時",
+      "hourly_rate": {
+        "min": 300,
+        "max": 700
+      },
       "courts_count": 4,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -4396,6 +4531,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$300-700/時（依時段）",
+      "hourly_rate": {
+        "min": 300,
+        "max": 700
+      },
       "courts_count": 4,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -4438,6 +4577,11 @@
       "type": "indoor",
       "fee": "paid",
       "price": "臨打 NT$200/2 小時；租場 NT$400/30 分鐘",
+      "hourly_rate": {
+        "min": 800,
+        "max": 800,
+        "note": "公告為 30 分鐘 400 元，乘以 2"
+      },
       "courts_count": 6,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -4474,6 +4618,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$400-600/時",
+      "hourly_rate": {
+        "min": 400,
+        "max": 600
+      },
       "courts_count": 5,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -4568,6 +4716,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "離峰 NT$300/時、尖峰 NT$400/時（每場）",
+      "hourly_rate": {
+        "min": 300,
+        "max": 400
+      },
       "courts_count": 2,
       "surface": "synthetic",
       "net_type": "permanent",
@@ -4606,6 +4758,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$300/時",
+      "hourly_rate": {
+        "min": 300,
+        "max": 300
+      },
       "courts_count": 2,
       "surface": "synthetic",
       "net_type": "permanent",
@@ -4644,6 +4800,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$300-400/時",
+      "hourly_rate": {
+        "min": 300,
+        "max": 400
+      },
       "courts_count": 2,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -4683,6 +4843,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$400/時",
+      "hourly_rate": {
+        "min": 400,
+        "max": 400
+      },
       "courts_count": 2,
       "surface": "synthetic",
       "net_type": "permanent",
@@ -4778,6 +4942,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$300-400/時",
+      "hourly_rate": {
+        "min": 300,
+        "max": 400
+      },
       "courts_count": 4,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -5223,6 +5391,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "球敘約 NT$500/人；VIP 包場約 NT$3000/時（依 goBooking 公告）",
+      "hourly_rate": null,
       "courts_count": 2,
       "surface": "synthetic",
       "net_type": "permanent",
@@ -5296,6 +5465,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "平日每小時 NT$480–880（依時段）",
+      "hourly_rate": {
+        "min": 480,
+        "max": 880
+      },
       "courts_count": 3,
       "surface": "synthetic",
       "net_type": "permanent",
@@ -5393,6 +5566,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "尖峰 NT$400/小時、離峰 NT$300/小時（試營運價）",
+      "hourly_rate": {
+        "min": 300,
+        "max": 400
+      },
       "price_details": {
         "peak": "尖峰 NT$400/小時",
         "offpeak": "離峰 NT$300/小時"
@@ -5472,6 +5649,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "旗艦場 NT$1,200/小時、標準場 NT$1,000/小時",
+      "hourly_rate": {
+        "min": 1000,
+        "max": 1200
+      },
       "price_details": {
         "peak": "旗艦場 NT$1,200/小時（兩側，附獨立草地與專屬休憩桌椅）",
         "offpeak": "標準場 NT$1,000/小時（中間場，休息需至場外用餐區）"
@@ -5516,6 +5697,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "平日日間 $600/小時、平日夜間與假日 $800/小時（固定月租 $500／$700）",
+      "hourly_rate": {
+        "min": 600,
+        "max": 800
+      },
       "price_details": {
         "weekday": "平日 08:00-17:00　單次 $600/小時（固定月租 $500）",
         "peak": "平日 17:00-22:00　單次 $800/小時（固定月租 $700）",
@@ -6329,6 +6514,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$200/30分鐘（約 NT$400/小時）",
+      "hourly_rate": {
+        "min": 400,
+        "max": 400
+      },
       "courts_count": 2,
       "surface": "synthetic",
       "net_type": "permanent",
@@ -6452,6 +6641,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "標準場每小時 NT$650／850，3 號場 NT$450／650（離峰／尖峰）",
+      "hourly_rate": {
+        "min": 650,
+        "max": 850
+      },
       "courts_count": 3,
       "net_type": "permanent",
       "ownership": "private",
@@ -6933,6 +7126,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "Open Play NT$350 起；包場 NT$1,300/時（離峰買 2 送 1）",
+      "hourly_rate": {
+        "min": 1300,
+        "max": 1300
+      },
       "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
@@ -6981,6 +7178,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "平日 NT$600-750/時，假日 NT$750/時",
+      "hourly_rate": {
+        "min": 600,
+        "max": 750
+      },
       "courts_count": 3,
       "net_type": "permanent",
       "ownership": "private",
@@ -7270,6 +7471,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依運動中心公告（羽球場尖峰 NT$350／離峰 NT$280 每小時，匹克球請洽中心）",
+      "hourly_rate": null,
       "courts_count": 8,
       "net_type": "provided",
       "ownership": "public",
@@ -7307,6 +7509,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 NT$800（23–07 時）／1,000（07–16 時）／1,200（16–23 時）",
+      "hourly_rate": {
+        "min": 800,
+        "max": 1200
+      },
       "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
@@ -7424,6 +7630,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "平日 06:00–19:00 NT$900、平日晚間 NT$1,280（每小時），假日依官方預約頁",
+      "hourly_rate": {
+        "min": 900,
+        "max": 1280
+      },
       "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
@@ -7453,6 +7663,11 @@
       "type": "indoor",
       "fee": "paid",
       "price": "開幕優惠 NT$600/時（依官方公告）",
+      "hourly_rate": {
+        "min": 600,
+        "max": 600,
+        "note": "開幕優惠價"
+      },
       "courts_count": 3,
       "net_type": "permanent",
       "ownership": "private",
@@ -7484,6 +7699,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "離峰 NT$850／尖峰 NT$1,150 每小時（試營運 NT$800）",
+      "hourly_rate": {
+        "min": 850,
+        "max": 1150
+      },
       "courts_count": 4,
       "net_type": "permanent",
       "ownership": "private",
@@ -7553,6 +7772,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "1 號場每小時 NT$600／800，2 號場 NT$750／950（離峰／尖峰）",
+      "hourly_rate": {
+        "min": 600,
+        "max": 950
+      },
       "courts_count": 2,
       "net_type": "permanent",
       "ownership": "private",
@@ -7612,6 +7835,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "離峰 NT$600／尖峰 NT$880 每小時（依球友貼文）",
+      "hourly_rate": {
+        "min": 600,
+        "max": 880
+      },
       "courts_count": 3,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -7676,6 +7903,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時早鳥 NT$450、離峰 NT$550、尖峰與假日 NT$700",
+      "hourly_rate": {
+        "min": 450,
+        "max": 700
+      },
       "courts_count": 4,
       "net_type": "provided",
       "ownership": "private",
@@ -7982,6 +8213,9 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 NT$280 起，依官方訂場頁",
+      "hourly_rate": {
+        "min": 280
+      },
       "courts_count": 4,
       "net_type": "provided",
       "ownership": "private",
@@ -8016,6 +8250,11 @@
       "type": "indoor",
       "fee": "paid",
       "price": "平日離峰 NT$430、假日與平日晚間 NT$600（每小時，試營運價）",
+      "hourly_rate": {
+        "min": 430,
+        "max": 600,
+        "note": "試營運價"
+      },
       "courts_count": 5,
       "net_type": "permanent",
       "ownership": "private",
@@ -8106,6 +8345,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$500/時",
+      "hourly_rate": {
+        "min": 500,
+        "max": 500
+      },
       "courts_count": null,
       "net_type": "provided",
       "ownership": "public",
@@ -8394,6 +8637,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "標準場每小時 NT$980／1,180，3 號場 NT$680／880（離峰／尖峰）",
+      "hourly_rate": {
+        "min": 980,
+        "max": 1180
+      },
       "courts_count": 3,
       "net_type": "permanent",
       "ownership": "private",
@@ -8544,6 +8791,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每面每小時離峰 NT$900／尖峰 NT$1,200",
+      "hourly_rate": {
+        "min": 900,
+        "max": 1200
+      },
       "courts_count": 4,
       "net_type": "permanent",
       "ownership": "private",
@@ -8765,6 +9016,9 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時尖峰 NT$500，離峰依訂場頁",
+      "hourly_rate": {
+        "max": 500
+      },
       "courts_count": 5,
       "net_type": "permanent",
       "ownership": "private",
@@ -8792,6 +9046,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時離峰 NT$250／尖峰 NT$350",
+      "hourly_rate": {
+        "min": 250,
+        "max": 350
+      },
       "courts_count": 1,
       "net_type": "provided",
       "ownership": "public",
@@ -8826,6 +9084,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "標準場每小時 NT$550／750，3 號場 NT$300／500（離峰／尖峰）",
+      "hourly_rate": {
+        "min": 550,
+        "max": 750
+      },
       "courts_count": 3,
       "net_type": "permanent",
       "ownership": "private",
@@ -8862,6 +9124,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 NT$800–1,100（一般場）／NT$1,100–1,400（VIP 場）",
+      "hourly_rate": {
+        "min": 800,
+        "max": 1100
+      },
       "courts_count": 4,
       "net_type": "permanent",
       "ownership": "private",
@@ -8892,6 +9158,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "全場每小時 NT$980／1,380，練習場與丁克場 NT$680／880（離峰／尖峰）",
+      "hourly_rate": {
+        "min": 980,
+        "max": 1380
+      },
       "courts_count": 6,
       "net_type": "permanent",
       "ownership": "private",
@@ -8924,6 +9194,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "雙打場每小時 NT$800–1,800、單人練習場 NT$400–600（依時段）",
+      "hourly_rate": {
+        "min": 800,
+        "max": 1800
+      },
       "courts_count": 2,
       "net_type": "permanent",
       "ownership": "private",
@@ -8985,6 +9259,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時凌晨 NT$800／離峰 NT$1,100／尖峰 NT$1,500（依第三方整理，以預約頁為準）",
+      "hourly_rate": {
+        "min": 800,
+        "max": 1500
+      },
       "courts_count": 1,
       "net_type": "permanent",
       "ownership": "private",
@@ -9013,6 +9291,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時離峰 NT$800／尖峰 NT$1,000",
+      "hourly_rate": {
+        "min": 800,
+        "max": 1000
+      },
       "courts_count": 3,
       "net_type": "permanent",
       "ownership": "private",
@@ -9043,6 +9325,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "戶外 NT$300／400、室內 NT$300／500 每小時（離峰／尖峰）",
+      "hourly_rate": {
+        "min": 300,
+        "max": 500
+      },
       "courts_count": 5,
       "net_type": "permanent",
       "ownership": "public",
@@ -9073,6 +9359,10 @@
       "type": "covered",
       "fee": "paid",
       "price": "每小時 NT$400（平日 06–17 時、假日 06–08 時）、其他時段 NT$800",
+      "hourly_rate": {
+        "min": 400,
+        "max": 800
+      },
       "courts_count": 4,
       "net_type": "permanent",
       "ownership": "public",
@@ -9103,6 +9393,11 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每面每小時 NT$550（場館優惠至 2027/2/28，原價 NT$1,200）",
+      "hourly_rate": {
+        "min": 550,
+        "max": 550,
+        "note": "優惠價到 2027/2/28，原價 1,200 元"
+      },
       "courts_count": 2,
       "net_type": "provided",
       "ownership": "public",
@@ -9157,6 +9452,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時離峰 NT$900／尖峰 NT$1,300",
+      "hourly_rate": {
+        "min": 900,
+        "max": 1300
+      },
       "courts_count": 3,
       "net_type": "permanent",
       "ownership": "private",
@@ -9219,6 +9518,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時約 NT$400–800（依時段）",
+      "hourly_rate": {
+        "min": 400,
+        "max": 800
+      },
       "courts_count": 2,
       "net_type": "permanent",
       "ownership": "private",
@@ -9249,6 +9552,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 NT$600–800（依時段）",
+      "hourly_rate": {
+        "min": 600,
+        "max": 800
+      },
       "courts_count": 2,
       "net_type": "permanent",
       "ownership": "private",
@@ -9279,6 +9586,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每面每小時 NT$800",
+      "hourly_rate": {
+        "min": 800,
+        "max": 800
+      },
       "courts_count": 4,
       "net_type": "permanent",
       "ownership": "private",
@@ -9331,6 +9642,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 NT$600（平日 08:00–18:00）、其他時段 NT$800",
+      "hourly_rate": {
+        "min": 600,
+        "max": 800
+      },
       "courts_count": 2,
       "net_type": "permanent",
       "ownership": "private",
@@ -9389,6 +9704,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 NT$450／550／750（依時段）",
+      "hourly_rate": {
+        "min": 450,
+        "max": 750
+      },
       "courts_count": 2,
       "net_type": "permanent",
       "ownership": "private",
@@ -9417,6 +9736,9 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每面每小時 NT$650 起",
+      "hourly_rate": {
+        "min": 650
+      },
       "courts_count": 6,
       "net_type": "permanent",
       "ownership": "private",
@@ -9507,6 +9829,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每面每小時離峰 NT$280／尖峰 NT$430",
+      "hourly_rate": {
+        "min": 280,
+        "max": 430
+      },
       "courts_count": null,
       "net_type": "provided",
       "ownership": "public",
@@ -9537,6 +9863,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 NT$350–500（依時段）",
+      "hourly_rate": {
+        "min": 350,
+        "max": 500
+      },
       "courts_count": 2,
       "net_type": "permanent",
       "ownership": "private",
@@ -9568,6 +9898,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 NT$300（平日日間）、NT$400（平日晚間與假日）",
+      "hourly_rate": {
+        "min": 300,
+        "max": 400
+      },
       "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
@@ -9598,6 +9932,9 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 NT$300 起",
+      "hourly_rate": {
+        "min": 300
+      },
       "courts_count": 2,
       "net_type": "permanent",
       "ownership": "private",
@@ -9628,6 +9965,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每面每小時離峰 NT$200／尖峰 NT$300",
+      "hourly_rate": {
+        "min": 200,
+        "max": 300
+      },
       "courts_count": null,
       "net_type": "provided",
       "ownership": "public",
@@ -9734,6 +10075,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每場每小時 NT$250",
+      "hourly_rate": {
+        "min": 250,
+        "max": 250
+      },
       "courts_count": 2,
       "net_type": "provided",
       "ownership": "public",
@@ -9762,6 +10107,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每場每小時 NT$290",
+      "hourly_rate": {
+        "min": 290,
+        "max": 290
+      },
       "courts_count": 2,
       "net_type": "provided",
       "ownership": "public",
@@ -9820,6 +10169,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每面每小時離峰 NT$300／尖峰 NT$500",
+      "hourly_rate": {
+        "min": 300,
+        "max": 500
+      },
       "courts_count": 3,
       "net_type": "provided",
       "ownership": "public",
@@ -9848,6 +10201,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每場每小時離峰 NT$300／尖峰 NT$500",
+      "hourly_rate": {
+        "min": 300,
+        "max": 500
+      },
       "courts_count": null,
       "net_type": "provided",
       "ownership": "public",
@@ -9876,6 +10233,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每場每小時離峰 NT$300／尖峰 NT$500",
+      "hourly_rate": {
+        "min": 300,
+        "max": 500
+      },
       "courts_count": null,
       "net_type": "provided",
       "ownership": "public",
@@ -9904,6 +10265,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每面每小時離峰 NT$300／尖峰 NT$500",
+      "hourly_rate": {
+        "min": 300,
+        "max": 500
+      },
       "courts_count": null,
       "net_type": "provided",
       "ownership": "public",
@@ -9932,6 +10297,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每場每小時 NT$500",
+      "hourly_rate": {
+        "min": 500,
+        "max": 500
+      },
       "courts_count": null,
       "net_type": "provided",
       "ownership": "public",
@@ -9960,6 +10329,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每面每小時離峰 NT$300／尖峰 NT$500",
+      "hourly_rate": {
+        "min": 300,
+        "max": 500
+      },
       "courts_count": null,
       "net_type": "provided",
       "ownership": "public",
@@ -10092,6 +10465,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每面離峰 NT$280／尖峰 NT$350",
+      "hourly_rate": {
+        "min": 280,
+        "max": 350
+      },
       "courts_count": null,
       "net_type": "provided",
       "ownership": "public",
@@ -10121,6 +10498,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每面每小時離峰 NT$250／尖峰 NT$350",
+      "hourly_rate": {
+        "min": 250,
+        "max": 350
+      },
       "courts_count": null,
       "net_type": "provided",
       "ownership": "public",
@@ -10151,6 +10532,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每面每小時 NT$250",
+      "hourly_rate": {
+        "min": 250,
+        "max": 250
+      },
       "courts_count": null,
       "net_type": "provided",
       "ownership": "public",

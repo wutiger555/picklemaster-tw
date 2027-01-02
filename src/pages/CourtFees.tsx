@@ -6,7 +6,7 @@ import HeroStats from '../components/layout/HeroStats';
 import PageHero from '../components/layout/PageHero';
 import QaList from '../components/common/QaList';
 import SEOHead from '../components/common/SEOHead';
-import { feeView, rangeText, statText, type Fee, type FeeStat } from '../data/courtPrices';
+import { feeView, MIN_SAMPLE, rangeText, statText, type Fee, type FeeStat } from '../utils/courtFees';
 import { getCityByName } from '../utils/cityData';
 import { courtSlug } from '../utils/slugify';
 
@@ -100,7 +100,7 @@ const CourtFees = () => {
 
   return (
     <div className="bg-white">
-      <SEOHead page="courts" customTitle={view?.title ?? '匹克球場地費行情 2027'} customDescription={view?.description} />
+      <SEOHead page="courts" customTitle={view?.title ?? '匹克球場地費行情'} customDescription={view?.description} />
       <PageHero title="匹克球場地費行情" keep="場地費" lead={view?.lead}>
         {view && (
           <HeroStats
@@ -148,9 +148,9 @@ const CourtFees = () => {
                           )}
                         </th>
                         {[c.pub, c.pri].map((s, i) => (
-                          <td key={i} className={`py-3 pr-3 tabular-nums ${s.n >= 3 ? 'font-bold' : 'text-neutral-600'}`}>
+                          <td key={i} className={`py-3 pr-3 tabular-nums ${s.n >= MIN_SAMPLE ? 'font-bold' : 'text-neutral-600'}`}>
                             {statText(s)}
-                            {s.n >= 3 && <span className="block text-[15px] font-normal">{s.n} 座</span>}
+                            {s.n >= MIN_SAMPLE && <span className="block text-[15px] font-normal">{s.n} 座</span>}
                           </td>
                         ))}
                       </tr>

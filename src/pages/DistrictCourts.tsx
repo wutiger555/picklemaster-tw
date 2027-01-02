@@ -102,7 +102,7 @@ const DistrictCourts = () => {
 
   return (
     <div className="bg-white">
-      <SEOHead page="courts" customTitle={view?.title ?? `${d.city}${d.district}匹克球場 2027`} customDescription={view?.description} />
+      <SEOHead page="courts" customTitle={view?.title ?? `${d.city}${d.district}匹克球場`} customDescription={view?.description} />
       <PageHero title={`${d.city}${d.district}匹克球場`} keep={d.district} lead={view?.lead} aside={<TaiwanMini city={d.city} className="mx-auto hidden h-72 md:block" />}>
         {view && (
           <HeroStats

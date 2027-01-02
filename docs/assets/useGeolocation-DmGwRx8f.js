@@ -1,0 +1,2 @@
+import{r as o}from"./vendor-react-BVxit8Ub.js";function f(){const[r,c]=o.useState(null),[s,e]=o.useState(!1),[l,a]=o.useState(null),u=o.useCallback(i=>{if(!navigator.geolocation){a("您的瀏覽器不支援定位功能");return}e(!0),a(null),navigator.geolocation.getCurrentPosition(t=>{const n={lat:t.coords.latitude,lng:t.coords.longitude};c(n),e(!1),i?.(n)},t=>{e(!1),a(t.code===1?"請允許位置存取權限":"無法取得位置")},{enableHighAccuracy:!0,timeout:1e4,maximumAge:6e4})},[]);return{location:r,isLocating:s,error:l,locate:u}}export{f as u};
+//# sourceMappingURL=useGeolocation-DmGwRx8f.js.map

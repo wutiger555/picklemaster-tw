@@ -1,0 +1,2 @@
+import{j as l}from"./vendor-three-fiber-W1DDNHUy.js";const t=({value:r,max:a=5,className:s=""})=>l.jsx("span",{role:"img","aria-label":`難度 ${r}，滿分 ${a}`,className:`inline-flex gap-1 ${s}`,children:Array.from({length:a},(n,e)=>l.jsx("span",{className:`h-3.5 w-3.5 rounded-full border-2 border-ink ${e<r?"bg-ball":"bg-transparent opacity-30"}`},e))});export{t as L};
+//# sourceMappingURL=LevelBalls-BXEERpF2.js.map

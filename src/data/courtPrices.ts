@@ -110,6 +110,7 @@ export const feeView = (courts: Court[]) => {
     .sort((a, b) => b.n - a.n);
   const free = courts.filter((c) => c.fee === 'free' && !c.status).length;
   const updated = fees.reduce((d, f) => ((f.court.last_updated ?? '') > d ? f.court.last_updated! : d), '');
+  const oldest = fees.reduce((d, f) => (f.court.last_updated && f.court.last_updated < d ? f.court.last_updated : d), updated);
   const each = (n?: number) => (n === undefined ? '' : money(n / 4));
   return {
     fees,
@@ -118,6 +119,7 @@ export const feeView = (courts: Court[]) => {
     cities,
     free,
     updated,
+    checked: `各家價格在 ${oldest} 到 ${updated} 之間查證。`,
     title: `匹克球場地費行情 2027｜全台 ${fees.length} 座每小時租金比較`,
     description: `租一面匹克球場一小時多少錢？整理全台 ${fees.length} 座公告價：公營運動中心中位數 ${rangeText(pub)}，民營球館 ${rangeText(pri)}。可以按縣市比較，也能算每個人要分多少。`,
     lead: `整理全台 ${fees.length} 座球場公告的每小時租金，中位數是公營 ${rangeText(pub)}、民營 ${rangeText(pri)}，前面是離峰價，後面是尖峰價。`,

@@ -172,9 +172,14 @@ const DistrictCourts = () => {
                     </li>
                   ))}
                 </ul>
-                <Link to="/play" className="mt-5 inline-flex h-12 items-center rounded-full bg-ink px-6 text-[17px] font-bold text-white hover:bg-deck">
-                  找人一起打
-                </Link>
+                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+                  <Link to="/play" className="inline-flex h-12 items-center rounded-full bg-ink px-6 text-[17px] font-bold text-white hover:bg-deck">
+                    找人一起打
+                  </Link>
+                  <Link to="/courts/sessions" className={`inline-flex min-h-[44px] items-center text-[17px] ${LINK}`}>
+                    看全台每天的球敘
+                  </Link>
+                </div>
               </section>
             )}
 

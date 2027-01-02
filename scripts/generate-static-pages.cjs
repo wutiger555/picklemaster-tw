@@ -2036,7 +2036,7 @@ async function generateStaticPages() {
                             })),
                         };
                     })(),
-                    foot: '<a href="/courts" style="color:#0d9488;">全台球場地圖</a>　·　<a href="/tools/rotation" style="color:#0d9488;">輪場排點器</a>　·　<a href="/ratings" style="color:#0d9488;">程度（DUPR）說明</a>',
+                    foot: '<a href="/courts/sessions" style="color:#0d9488;">每天的球敘時間表</a>　·　<a href="/courts" style="color:#0d9488;">全台球場地圖</a>　·　<a href="/tools/rotation" style="color:#0d9488;">輪場排點器</a>　·　<a href="/ratings" style="color:#0d9488;">程度（DUPR）說明</a>',
                 },
                 {
                     route: 'about', h1: '關於 Picklemaster', crumb: '關於我們',
@@ -2514,7 +2514,7 @@ async function generateStaticPages() {
                     const body = `
         <p style="font-size:17px;color:#4b5563;margin:0 0 20px;">${esc(v.lead)}</p>
         ${section('價錢、時間排在一起看', `<div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;font-size:15px;"><thead><tr>${['球場', '收費', '場地', '開放時間'].map(x => `<th ${cell}>${x}</th>`).join('')}</tr></thead><tbody>${v.courts.map(c => `<tr><td ${cell}><a href="/courts/court-${c.id}" style="color:#0d9488;font-weight:600;">${esc(c.name)}</a><br />${esc(c.location.address)}</td><td ${cell}>${c.status ? (c.status === 'permanently_closed' ? '已歇業' : '暫時關閉') : esc(priceLine(c))}</td><td ${cell}>${typeLabelOf(c.type)}，${countText(c)}${hasAircon(c) ? '，有冷氣' : ''}</td><td ${cell}>${esc(c.status ? c.status_note || '' : c.opening_hours || '')}</td></tr>`).join('')}</tbody></table></div><p style="font-size:14px;color:#6b7280;">價格和時段以場館公告為準。學校場地的金額多半是每人一次的球敘費，不是包場費。想知道貴不貴，可以對照<a href="/courts/fees" ${A}>全台場地費行情</a>。</p>`)}
-        ${v.sessions.length ? section('一個人也能去的固定球敘', `<ul ${UL}>${v.sessions.map(s => `<li><a href="/courts/court-${s.courtId}" ${A}>${esc(s.courtName)}</a>：${esc(s.schedule)}${s.organizer ? `（${esc(s.organizer)}）` : ''}</li>`).join('')}</ul><p style="font-size:15px;"><a href="/play" ${A}>找人一起打</a></p>`) : ''}
+        ${v.sessions.length ? section('一個人也能去的固定球敘', `<ul ${UL}>${v.sessions.map(s => `<li><a href="/courts/court-${s.courtId}" ${A}>${esc(s.courtName)}</a>：${esc(s.schedule)}${s.organizer ? `（${esc(s.organizer)}）` : ''}</li>`).join('')}</ul><p style="font-size:15px;"><a href="/play" ${A}>找人一起打</a>，<a href="/courts/sessions" ${A}>看全台每天的球敘</a></p>`) : ''}
         ${v.transit.length ? section('不開車怎麼去', `<ul ${UL}>${v.transit.map(x => `<li><strong>${esc(x.court.name)}：</strong>${esc(x.text)}</li>`).join('')}</ul><p style="font-size:14px;color:#6b7280;">交通說明來自運動部全國運動場館資訊網 iPlay。</p>`) : ''}
         ${v.nearby.length ? section('附近其他區的球場', `<ul ${UL}>${v.nearby.map(({ court: c, km }) => `<li><a href="/courts/court-${c.id}" ${A}>${esc(c.name)}</a>（${esc(c.location.district || '')}，直線 ${kmText(km)}，${typeLabelOf(c.type)}，${feeTextOf(c)}）</li>`).join('')}</ul>`) : ''}
         ${section(`${d.district}匹克球常見問題`, v.faqs.map(f => `<h3 style="font-size:16px;font-weight:600;margin:12px 0 4px;">${esc(f.q)}</h3><p style="font-size:15px;margin:0;color:#4b5563;white-space:pre-line;">${esc(f.a)}</p>`).join(''))}
@@ -2704,7 +2704,7 @@ async function generateStaticPages() {
         ${section('各縣市行情', `<p style="font-size:15px;">一面場一小時的中位數，從離峰到尖峰。</p>${table(['縣市', '公營', '民營'], v.cities.map(c => [cityLink(c.city), ...[c.pub, c.pri].map(s => `${esc(statText(s))}${s.n >= 3 ? `（${s.n} 座）` : ''}`)]))}`)}
         ${section('每一座的價格', table(['球場', '地點', '類型', '一小時'], v.fees.map(f => [`<a href="/courts/court-${f.court.id}" style="color:#0d9488;font-weight:600;">${esc(f.court.name)}</a>`, esc(`${f.court.location.city}${f.court.location.district || ''}`), f.isPublic ? '公營' : '民營', `${esc(rangeText(f))}${f.note ? `<br />${esc(f.note)}` : ''}`])))}
         ${section('場地費常見問題', v.faqs.map(f => `<h3 style="font-size:16px;font-weight:600;margin:12px 0 4px;">${esc(f.q)}</h3><p style="font-size:15px;margin:0;color:#4b5563;">${esc(f.a)}</p>`).join(''))}
-        ${section('這些數字怎麼來的', `<ul style="margin:0;padding-left:20px;font-size:15px;">${v.method.map(m => `<li>${esc(m)}</li>`).join('')}</ul><p style="font-size:15px;">最近一次更新是 ${v.updated}。</p>`)}`;
+        ${section('這些數字怎麼來的', `<ul style="margin:0;padding-left:20px;font-size:15px;">${v.method.map(m => `<li>${esc(m)}</li>`).join('')}</ul><p style="font-size:15px;">${v.checked}</p>`)}`;
                 const ld = {
                     "@context": "https://schema.org",
                     "@graph": [
@@ -2730,6 +2730,45 @@ async function generateStaticPages() {
                 fs.mkdirSync(dirPath, { recursive: true });
                 fs.writeFileSync(path.join(dirPath, 'index.html'), content);
                 console.log(`  Prerendered /courts/fees (${v.fees.length} courts)`);
+            }
+
+            // ===== 每週球敘時刻表 /courts/sessions：資料與文字來自 src/utils/sessionBoard.ts，React 頁面讀同一份 =====
+            {
+                const { sessionBoard, timesText, DAY_NAMES, DAY_ORDER } = loadTsModule('src/utils/sessionBoard.ts');
+                const v = sessionBoard(courtsData.courts);
+                const canonical = `${BASE_URL}/courts/sessions/`;
+                const cell = 'style="padding:8px 12px 8px 0;border-bottom:1px solid #d4d4d4;vertical-align:top;text-align:left;"';
+                const section = (title, inner) => `<section style="margin-bottom:24px;"><h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">${esc(title)}</h2>${inner}</section>`;
+                const body = `
+        <p style="font-size:17px;color:#4b5563;margin:0 0 20px;">${esc(v.lead)}</p>
+        ${DAY_ORDER.map(d => section(`${DAY_NAMES[d]}的匹克球球敘（${v.days[d].length} 個）`, `<div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;font-size:15px;"><thead><tr>${['地點', '縣市', '時間', '每人費用'].map(h => `<th ${cell}>${h}</th>`).join('')}</tr></thead><tbody>${v.days[d].map(r => `<tr><td ${cell}><a href="/courts/court-${r.courtId}" style="color:#0d9488;font-weight:600;">${esc(r.name)}</a></td><td ${cell}>${esc(`${r.city}${r.district || ''}`)}</td><td ${cell}>${esc(timesText(r))}</td><td ${cell}>${esc(r.fee || '沒有公告')}</td></tr>`).join('')}</tbody></table></div>`)).join('')}
+        <p style="font-size:14px;color:#6b7280;">${v.checked}遇到連假、學校活動或下雨可能停辦，出發前先問主辦的人。時間都對不上，可以<a href="/play" style="color:#0d9488;">自己開一團</a>。</p>
+        ${section('第一次參加球敘', v.faqs.map(f => `<h3 style="font-size:16px;font-weight:600;margin:12px 0 4px;">${esc(f.q)}</h3><p style="font-size:15px;margin:0;color:#4b5563;">${esc(f.a)}</p>`).join(''))}`;
+                const ld = {
+                    "@context": "https://schema.org",
+                    "@graph": [
+                        { "@type": "WebPage", "name": v.title, "description": v.description, "url": canonical, "dateModified": v.updated, "inLanguage": "zh-TW" },
+                        { "@type": "BreadcrumbList", "itemListElement": [['首頁', `${BASE_URL}/`], ['球場地圖', `${BASE_URL}/courts/`], ['球敘時間表', canonical]].map(([name, item], i) => ({ "@type": "ListItem", "position": i + 1, name, item })) },
+                    ],
+                };
+                let content = template;
+                content = content.replace(/<title>.*<\/title>/, `<title>${esc(v.title)}</title>`);
+                content = content.replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(v.description)}" />`);
+                content = content.replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${canonical}" />`);
+                content = content.replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${esc(v.title)}" />`);
+                content = content.replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${esc(v.description)}" />`);
+                content = content.replace(/<meta property="og:url" content=".*?" \/>/, `<meta property="og:url" content="${canonical}" />`);
+                content = content.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`);
+                content = injectPrerender(content, prerenderShell({
+                    crumbs: [{ name: '首頁', href: '/' }, { name: '球場地圖', href: '/courts' }, { name: '球敘時間表' }],
+                    h1: '今天哪裡有球敘',
+                    bodyHtml: body,
+                }));
+                content = applyOg(content, 'og/courts-sessions.png', { title: '今天哪裡有球敘', type: 'city', badge: '每週固定', subtitle: `全台 ${v.total} 個固定球敘 · 週末 ${v.weekend} 個` });
+                const dirPath = path.join(BUILD_DIR, 'courts', 'sessions');
+                fs.mkdirSync(dirPath, { recursive: true });
+                fs.writeFileSync(path.join(dirPath, 'index.html'), content);
+                console.log(`  Prerendered /courts/sessions (${v.total} places)`);
             }
 
             // ===== 球場動態 /courts/updates =====
@@ -2986,6 +3025,10 @@ async function generateStaticPages() {
 
         sitemapContent += urlEntry(`${BASE_URL}/courts/fees/`, {
             lastmod: loadTsModule('src/data/courtPrices.ts').feeView(courtsForSitemap).updated, changefreq: 'weekly', priority: '0.9',
+        });
+
+        sitemapContent += urlEntry(`${BASE_URL}/courts/sessions/`, {
+            lastmod: loadTsModule('src/utils/sessionBoard.ts').sessionBoard(courtsForSitemap).updated, changefreq: 'weekly', priority: '0.9',
         });
 
         // 球場動態：lastmod 用最新一筆異動的實際日期

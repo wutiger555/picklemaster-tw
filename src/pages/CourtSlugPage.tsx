@@ -9,6 +9,7 @@ import DistrictCourts from './DistrictCourts';
 import AttributeCourts from './AttributeCourts';
 import CourtUpdates from './CourtUpdates';
 import CourtFees from './CourtFees';
+import SessionBoard from './SessionBoard';
 
 // /courts/:slug 分派器：
 //   court-{id}          → 球場詳細頁
@@ -17,10 +18,12 @@ import CourtFees from './CourtFees';
 //   屬性 slug（free）    → 屬性清單頁
 //   updates             → 球場動態（異動紀錄）
 //   fees                → 場地費行情
-// 這幾組 slug 不會撞名：court- 有前綴，城市與屬性各自在 CITY_INFO / COURT_ATTRIBUTES 裡列舉，updates、fees 是固定字串。
+//   sessions            → 每週球敘時刻表
+// 這幾組 slug 不會撞名：court- 有前綴，城市與屬性各自在 CITY_INFO / COURT_ATTRIBUTES 裡列舉，updates、fees、sessions 是固定字串。
 const CourtSlugPage = () => {
   const { slug } = useParams<{ slug: string }>();
   if (slug === 'updates') return <CourtUpdates />;
+  if (slug === 'sessions') return <SessionBoard />;
   if (slug === 'fees') return <CourtFees />;
   if (slug && !parseCourtSlug(slug)) {
     if (getCityBySlug(slug)) return <CityCourts />;

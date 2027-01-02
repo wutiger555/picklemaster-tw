@@ -89,6 +89,7 @@ export const ZONES: Zone[] = [
         title: '找人打',
         links: [
           ...playLink,
+          { path: '/courts/sessions', label: '今天的球敘', desc: '每週固定開打，一個人去也能打', key: true },
           { path: '/courts/updates', label: '球場動態', desc: '新開、搬家、歇業紀錄', key: true },
           { path: ROUTES.DATA_METHOD, label: '資料怎麼查證', desc: '每座球場都標查證日期' },
         ],

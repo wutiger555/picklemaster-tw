@@ -244,7 +244,7 @@ const CourtFees = () => {
                 ))}
               </ul>
               <p className="mt-4 text-[17px]">
-                最近一次更新是 <time dateTime={view.updated}>{view.updated}</time>。想引用這份數字，註明「匹克大師台灣」並附上這一頁的連結就可以，不用另外問。
+                {view.checked}想引用這份數字，註明「匹克大師台灣」並附上這一頁的連結就可以，不用另外問。
               </p>
             </section>
           </>

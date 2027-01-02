@@ -1,6 +1,7 @@
 // 每週球敘時刻表（/courts/sessions）：把各球場的固定球敘依星期排好。
 // React 頁面和 scripts/generate-static-pages.cjs 讀同一份，文字與數字才會一致。
 import type { Court } from '../types';
+import { dataYear } from './dataYear';
 import { getFixedSessions } from './fixedSessions';
 
 export const DAY_NAMES = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
@@ -70,7 +71,7 @@ export const sessionBoard = (courts: Court[]) => {
     free,
     updated,
     checked: `時段在 ${oldest} 到 ${updated} 之間查證。`,
-    title: `匹克球球敘時間表 2027｜全台 ${places.size} 個固定球敘，週一到週日`,
+    title: `匹克球球敘時間表 ${dataYear(courts)}｜全台 ${places.size} 個固定球敘，週一到週日`,
     description: `一個人也能打匹克球。全台 ${places.size} 個每週固定球敘，${top}，依星期和縣市查時間、地點、每人費用，不用自己湊四個人。`,
     lead: `全台 ${places.size} 個地方每週固定開打，一個人也能參加，不用自己湊四個人。`,
     faqs: [

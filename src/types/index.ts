@@ -12,6 +12,14 @@ export interface Court {
   type: 'indoor' | 'outdoor' | 'covered' | 'unknown'; // covered = 風雨球場；unknown = 還沒確認室內外
   fee: 'free' | 'paid' | null; // null = 官方沒公告收不收費
   price: string;
+  /**
+   * 一面雙打場整面包一小時的價格（新台幣），給 /courts/fees 統計用。
+   * 只有 price 原文算得出「一面場一小時」才填；每人計費、課程、年費都不填。
+   * 有練習場或 VIP 場的取一般雙打場；只公告「多少起」的不填 max。
+   * null = 看過了，原文不是整面場的時租（例如羽球場價格、每人計費），不用再提醒。
+   * 數字要跟 price 原文一致，自己換算過的寫 note（npm run check:data 會檢查）。
+   */
+  hourly_rate?: { min?: number; max?: number; note?: string } | null;
   price_details?: {
     weekday?: string; // 平日價格
     weekend?: string; // 假日價格

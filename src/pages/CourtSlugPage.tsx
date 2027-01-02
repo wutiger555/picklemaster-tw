@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react';
 import { useParams } from 'react-router-dom';
 import { parseCourtSlug } from '../utils/slugify';
 import { getCityBySlug } from '../utils/cityData';
@@ -20,11 +21,12 @@ import SessionBoard from './SessionBoard';
 //   fees                → 場地費行情
 //   sessions            → 每週球敘時刻表
 // 這幾組 slug 不會撞名：court- 有前綴，城市與屬性各自在 CITY_INFO / COURT_ATTRIBUTES 裡列舉，updates、fees、sessions 是固定字串。
+const FIXED_PAGES: Record<string, ComponentType | undefined> = { updates: CourtUpdates, fees: CourtFees, sessions: SessionBoard };
+
 const CourtSlugPage = () => {
   const { slug } = useParams<{ slug: string }>();
-  if (slug === 'updates') return <CourtUpdates />;
-  if (slug === 'sessions') return <SessionBoard />;
-  if (slug === 'fees') return <CourtFees />;
+  const Fixed = slug ? FIXED_PAGES[slug] : undefined;
+  if (Fixed) return <Fixed />;
   if (slug && !parseCourtSlug(slug)) {
     if (getCityBySlug(slug)) return <CityCourts />;
     if (getDistrictBySlug(slug)) return <DistrictCourts />;

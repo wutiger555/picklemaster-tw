@@ -42,7 +42,7 @@ const SessionBoard = () => {
 
   return (
     <div className="bg-white">
-      <SEOHead page="courts" customTitle={view?.title ?? '匹克球球敘時間表 2027'} customDescription={view?.description} />
+      <SEOHead page="courts" customTitle={view?.title ?? '匹克球球敘時間表'} customDescription={view?.description} />
       <PageHero title="今天哪裡有球敘" keep="球敘" lead={view?.lead}>
         {view && (
           <HeroStats

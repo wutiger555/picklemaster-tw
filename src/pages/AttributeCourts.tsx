@@ -132,7 +132,7 @@ const AttributeCourts = () => {
     <div className="bg-white">
       <SEOHead
         page="courts"
-        customTitle={`${attr.h1} 2026｜${matched.length || ''} 座完整名單、地址與開放時間`}
+        customTitle={`${attr.h1} 2027｜${matched.length || ''} 座完整名單、地址與開放時間`}
         customDescription={`${attr.intro}本站收錄 ${matched.length} 座，分布 ${byCity.length} 個縣市，每座標示最後查證日期。`}
       />
 

@@ -68,7 +68,7 @@ function injectPrerender(content, shellHtml) {
 // SEO Data (Copied from src/utils/seo.ts)
 const pageSEO = {
     courts: {
-        title: '全台匹克球場地圖 2026 » GPS 一鍵找球場 200+ 免費/室內/24H 場地',
+        title: '全台匹克球場地圖 2027 » GPS 一鍵找球場 300+ 免費/室內/24H 場地',
         description: '2027 全台最新匹克球場地圖！收錄 308 座球場、19 縣市（含花博 MAJI、內湖 PicklePickle、板橋國運、台中 YIYI、雲林 PK Park、花蓮 PKing 等）。GPS 定位找最近球場，篩選室內冷氣、戶外免費、24 小時、風雨球場，桃園/新竹/彰化/嘉義新場全更新。',
         keywords: '匹克球場,匹克球場地,皮克球場地,台灣匹克球場,匹克球場地圖,匹克球場推薦,匹克球場預約,戶外匹克球場,免費匹克球場,室內匹克球場,附近匹克球場,最近匹克球場,24小時匹克球場,台北匹克球場,新北匹克球場,桃園匹克球場地,新竹匹克球場,台中匹克球場,彰化匹克球場,嘉義匹克球場,台南匹克球場,高雄匹克球場,屏東匹克球場,宜蘭匹克球場,花蓮匹克球場,南投匹克球場,天母公園匹克球場,大村匹克球,竹北星空匹克球場,北投匹克球場,信義匹克球場,士林匹克球場,內湖匹克球場,大安匹克球場,松山匹克球場,中和匹克球場,新莊匹克球場,板橋匹克球場,淡水匹克球場,龜山匹克球場,中壢匹克球場,平鎮匹克球場,西屯匹克球場,南屯匹克球場,東區匹克球場,鳳山匹克球場,左營匹克球場,前金匹克球場,埔里匹克球場,大村匹克球場,秀水匹克球場,公園匹克球場,河濱匹克球場,學校匹克球場,運動中心匹克球,網球中心匹克球場,PICKZONE,Pickle Day,Downstairs Pickleball,Social N Pickle,P.dang,Seattle Pickleball,pickleball court taiwan,pickleball court taipei,pickleball court kaohsiung,pickleball court taichung,pickleball court taoyuan,pickleball court hsinchu,pickleball near me',
         structuredData: {
@@ -78,7 +78,7 @@ const pageSEO = {
                     "@type": "WebPage",
                     "@id": "https://picklemastertw.com/courts#webpage",
                     "url": "https://picklemastertw.com/courts/",
-                    "name": "台灣匹克球場地圖 2026 | 全台 200+ 球場完整資訊",
+                    "name": "台灣匹克球場地圖 2027 | 全台 300+ 球場完整資訊",
                     "description": "2026 年台灣最完整的匹克球場地圖！GPS 定位找最近球場、篩選室內/戶外/免費/24 小時/公園/河濱場地。",
                     "isPartOf": { "@id": "https://picklemastertw.com/#website" },
                     "inLanguage": "zh-TW"
@@ -93,7 +93,7 @@ const pageSEO = {
                 {
                     "@type": "SportsActivityLocation",
                     "name": "台灣匹克球場地圖",
-                    "description": "提供全台灣超過 130 個匹克球場的詳細資訊與地圖，涵蓋雙北、桃竹、中彰投、雲嘉南、高屏、宜花東",
+                    "description": "提供全台灣 308 座匹克球場的詳細資訊與地圖，涵蓋雙北、桃竹、中彰投、雲嘉南、高屏、宜花東",
                     "geo": { "@type": "GeoCoordinates", "latitude": "23.5", "longitude": "121.0" },
                     "address": { "@type": "PostalAddress", "addressCountry": "TW", "addressRegion": "台灣" }
                 },
@@ -2430,7 +2430,7 @@ async function generateStaticPages() {
                 const otherCities = CITY_SLUG_MAP
                     .filter(o => o.city !== city && (cityCountMap[o.city] || 0) > 0)
                     .map(o => ({ slug: o.slug, city: o.city, count: cityCountMap[o.city] }));
-                const title = `${city}匹克球場地圖 2026｜${cityCourts.length} 座場地完整名單（免費/室內/收費）`;
+                const title = `${city}匹克球場地圖 2027｜${cityCourts.length} 座場地完整名單（免費/室內/收費）`;
                 // 「皮克球」是 Pickleball 的常見錯字寫法，GSC 上有可觀曝光但站內從未出現，
                 // 搜尋結果摘要因此不會標粗任何字。這裡在描述帶一次，不做關鍵字堆疊。
                 const desc = `${city}匹克球場（皮克球場）完整攻略：免費場 ${free} 座、室內場 ${indoor} 座${open24 ? `、24 小時場 ${open24} 座` : ''}，共 ${cityCourts.length} 座場地。地址、開放時間、費用、特色一次看，附 GPS 導航。`;
@@ -2544,7 +2544,7 @@ async function generateStaticPages() {
                         .sort((a, b) => b.list.length - a.list.length);
                     const surfaces = matched.reduce((n, c) => n + (c.courts_count || 0), 0);
                     const canonical = `${BASE_URL}/courts/${attr.slug}/`;
-                    const title = `${attr.h1} 2026｜${matched.length} 座完整名單、地址與開放時間`;
+                    const title = `${attr.h1} 2027｜${matched.length} 座完整名單、地址與開放時間`;
                     const desc = `${attr.intro}本站收錄 ${matched.length} 座，分布 ${byCity.length} 個縣市，每座標示最後查證日期。`;
                     const faqs = [
                         {
@@ -2630,7 +2630,7 @@ async function generateStaticPages() {
                 }
                 const canonical = `${BASE_URL}/courts/updates/`;
                 const lastDate = COURT_UPDATES[0].date;
-                const title = '匹克球場動態 2026｜新開球場、位置修正與歇業紀錄';
+                const title = '匹克球場動態 2027｜新開球場、位置修正與歇業紀錄';
                 const desc = `台灣匹克球場地變動很快。這裡按月記錄本站新增的球場、修正的位置與地址、以及確認歇業或重複而移除的資料，最近更新 ${lastDate}。`;
                 const body = `
         <p style="font-size:17px;color:#4b5563;margin:0 0 20px;">台灣的匹克球場一個月就能多出十幾座，舊資料也常有地址或位置對不上。這裡記錄本站每一次新增、修正與移除，每筆都經過查證才上線。目前收錄 ${courtsData.courts.length} 座。</p>

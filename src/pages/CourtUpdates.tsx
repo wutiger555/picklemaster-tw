@@ -100,7 +100,7 @@ const CourtUpdates = () => {
     <div className="bg-white">
       <SEOHead
         page="courts"
-        customTitle="匹克球場動態 2026｜新開球場、位置修正與歇業紀錄"
+        customTitle="匹克球場動態 2027｜新開球場、位置修正與歇業紀錄"
         customDescription={`台灣匹克球場地變動很快。這裡按月記錄本站新增的球場、修正的位置與地址、以及確認歇業或重複而移除的資料，最近更新 ${lastDate}。`}
       />
 

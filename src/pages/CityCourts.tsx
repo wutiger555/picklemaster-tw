@@ -136,7 +136,7 @@ const CityCourts = () => {
     <div className="bg-white">
       <SEOHead
         page="courts"
-        customTitle={`${cityInfo.city}匹克球場地圖 2026｜${cityCourts.length || ''} 座場地完整名單（免費/室內/收費）`}
+        customTitle={`${cityInfo.city}匹克球場地圖 2027｜${cityCourts.length || ''} 座場地完整名單（免費/室內/收費）`}
         customDescription={`${cityInfo.city}匹克球場（皮克球場）完整攻略：免費戶外場 ${stats.free} 座、室內場 ${stats.indoor} 座${stats.open24h ? `、24 小時場 ${stats.open24h} 座` : ''}。地址、開放時間、費用、特色一次看，附 GPS 導航。`}
       />
 

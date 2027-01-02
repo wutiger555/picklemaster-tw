@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- Icons -->
+  <link rel="icon" type="image/x-icon" href="/favicon-v2.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-v2-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-v2-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v2.png" />
+  <link rel="manifest" href="/manifest.json" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- iOS PWA Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Picklemaster TW" />
+
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#2C7A57" />
+
+  <!-- Google AdSense（帳號驗證 + 廣告腳本） -->
+  <meta name="google-adsense-account" content="ca-pub-1245763004722958">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1245763004722958"
+    crossorigin="anonymous"></script>
+
+  <!-- SEO Meta Tags (2026 Revision) -->
+  <meta name="description" content="把青年公園、臺中車站、鹿江光電球場、新生公園搬進瀏覽器，走進去逛、看球員對打，找找藏在場邊的製作紀錄。3D 模型可以免費下載。" />
+  <meta name="keywords" content="匹克球場 3D,匹克球 3D 模型下載,青年公園匹克球,臺中車站匹克球,鹿江光電球場,新生公園匹克球" />
+  <meta name="author" content="Picklemaster Taiwan" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="geo.region" content="TW" />
+  <meta name="geo.placename" content="Taiwan" />
+  <meta name="geo.position" content="23.5;121.0" />
+  <meta name="ICBM" content="23.5, 121.0" />
+  <meta name="language" content="zh-TW" />
+  <meta name="revisit-after" content="3 days" />
+  <meta name="rating" content="general" />
+  <meta name="distribution" content="global" />
+  <!-- AI Crawler friendly hints -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://picklemastertw.com/court-tour/" />
+  <meta property="og:title" content="走進球場｜用 3D 逛台灣的匹克球場" />
+  <meta property="og:description" content="把青年公園、臺中車站、鹿江光電球場、新生公園搬進瀏覽器，走進去逛、看球員對打，找找藏在場邊的製作紀錄。3D 模型可以免費下載。" />
+  <meta property="og:image" content="https://picklemastertw.com/og/page-court-tour.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="走進球場" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:site_name" content="Picklemaster Taiwan" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://picklemastertw.com/court-tour/" />
+  <meta name="twitter:title" content="走進球場｜用 3D 逛台灣的匹克球場" />
+  <meta name="twitter:description" content="把青年公園、臺中車站、鹿江光電球場、新生公園搬進瀏覽器，走進去逛、看球員對打，找找藏在場邊的製作紀錄。3D 模型可以免費下載。" />
+  <meta name="twitter:image" content="https://picklemastertw.com/og/page-court-tour.png" />
+  <meta name="twitter:image:alt" content="Picklemaster Taiwan" />
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://picklemastertw.com/court-tour/" />
+
+  <!-- Preconnect to critical external origins (saves ~100-300ms on first paint) -->
+  <link rel="dns-prefetch" href="https://images.unsplash.com">
+  <link rel="dns-prefetch" href="https://api.open-meteo.com">
+  <link rel="dns-prefetch" href="https://www.youtube.com">
+
+  <!-- 標題字：昭源環方。非阻塞載入，載到之前先用系統字 -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@900&display=swap"
+    media="print" onload="this.media='all'">
+
+  <!-- JSON-LD Structured Data (2026 AI-Search Optimized) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://picklemastertw.com/#website",
+          "url": "https://picklemastertw.com/",
+          "name": "匹克大師台灣 | Picklemaster Taiwan",
+          "alternateName": ["Picklemaster TW", "匹克球台灣", "台灣匹克球"],
+          "description": "台灣最完整的匹克球權威資訊平台，提供 308 座球場地圖、2026–2027 賽事總覽、DUPR 評級、3D 互動規則、術語字典與裝備指南",
+          "inLanguage": "zh-TW",
+          "publisher": { "@id": "https://picklemastertw.com/#organization" },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://picklemastertw.com/?s={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://picklemastertw.com/#organization",
+          "name": "Picklemaster Taiwan",
+          "alternateName": "匹克大師台灣",
+          "url": "https://picklemastertw.com/",
+          "foundingDate": "2024-06",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://picklemastertw.com/android-chrome-v2-512x512.png",
+            "width": 512,
+            "height": 512
+          },
+          "image": "https://picklemastertw.com/og-image.png",
+          "description": "台灣匹克球權威資訊平台，涵蓋球場、賽事、教學、裝備、評級與術語。",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "url": "https://picklemastertw.com/contact/",
+            "availableLanguage": ["zh-TW", "en"]
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Taiwan"
+          },
+          "knowsAbout": [
+            "Pickleball", "匹克球", "匹克球規則", "匹克球場地", "DUPR 評級",
+            "匹克球裝備", "匹克球技巧", "匹克球戰術", "CTPF", "Taiwan Pickleball"
+          ],
+          "sameAs": [
+            "https://github.com/wutiger555/picklemaster-tw"
+          ]
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "@id": "https://picklemastertw.com/#navigation",
+          "name": ["球場地圖", "2026 賽事", "新手入門", "規則教學", "術語字典", "DUPR 評級", "裝備指南", "學習路徑"],
+          "url": [
+            "https://picklemastertw.com/courts/",
+            "https://picklemastertw.com/tournaments/",
+            "https://picklemastertw.com/newcomer-guide/",
+            "https://picklemastertw.com/rules/",
+            "https://picklemastertw.com/glossary/",
+            "https://picklemastertw.com/ratings/",
+            "https://picklemastertw.com/equipment/",
+            "https://picklemastertw.com/learning-paths/"
+          ]
+        },
+        {
+          "@type": "SportsOrganization",
+          "@id": "https://picklemastertw.com/#sports-info",
+          "name": "Taiwan Pickleball Information Hub",
+          "sport": "Pickleball",
+          "areaServed": { "@type": "Country", "name": "Taiwan" },
+          "parentOrganization": {
+            "@type": "SportsOrganization",
+            "name": "中華民國匹克球協會",
+            "alternateName": "Chinese Taipei Pickleball Federation (CTPF)",
+            "url": "https://www.ctpf.org.tw/"
+          }
+        },
+        {
+          "@type": "AboutPage",
+          "@id": "https://picklemastertw.com/#sport",
+          "about": {
+            "@type": "Sport",
+            "name": "匹克球 (Pickleball)",
+            "description": "結合網球、羽毛球與桌球特色的球拍運動，1965 年發源於美國華盛頓州。場地 20×44 英尺，使用實心球拍與有孔塑膠球。適合各年齡層，易學易玩。"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Speakable Schema for AI voice readers -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": ["h1", "h2", ".speakable"]
+      }
+    }
+    </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  </noscript>
+
+  <title>走進球場｜用 3D 逛台灣的匹克球場</title>
+  <script type="module" crossorigin src="/assets/index-BFLYmMjK.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/vendor-react-BVxit8Ub.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-three-core-CsNT9nIR.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-three-fiber-W1DDNHUy.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-three-drei-DWvPtVtg.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-framer-Cbk5_WXC.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-lenis-BbENNM21.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CeX3mRZF.css">
+</head>
+
+<body>
+  <!-- GitHub Pages SPA 路由恢復腳本 -->
+  <script>
+    // 檢查是否有從 404.html 重定向過來的路徑
+    (function () {
+      var redirect = sessionStorage.getItem('redirect');
+      if (redirect) {
+        sessionStorage.removeItem('redirect');
+        history.replaceState(null, '', redirect);
+      }
+    })();
+  </script>
+  <div id="root">
+      <main style="max-width:880px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;color:#1f2937;line-height:1.7;">
+        <nav aria-label="breadcrumb" style="font-size:13px;color:#6b7280;margin-bottom:16px;"><a href="/" style="color:#0d9488;text-decoration:none;">首頁</a> › <span>走進球場</span></nav>
+        <h1 style="font-size:30px;font-weight:800;margin:0 0 12px;">走進球場</h1>
+        
+        <p style="font-size:17px;color:#4b5563;margin:0 0 24px;">4 座台灣的匹克球場，用 3D 走進去逛：可以從場邊、高處看球員對打，也可以走進場裡。每座球場的場邊藏了 3 顆小黃球，點開是當初的製作紀錄。球場和兩位球員的 3D 模型可以免費下載，用 CC BY 4.0 授權，註明出處就能使用、修改，商業用途也可以。</p>
+        
+        
+        <section style="margin-bottom:24px;">
+          <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">可以逛的球場</h2>
+          <dl style="margin:0;"><dt style="font-weight:600;font-size:16px;margin:12px 0 2px;">青年公園<span style="color:#6b7280;font-weight:400;font-size:14px;"> — 台北萬華</span></dt><dd style="margin:0;font-size:15px;color:#4b5563;">紅色走道夾著四面綠色球場，旁邊就是大樹和青年路。羽球和匹克球共用，廚房線畫成黃色。</dd><dt style="font-weight:600;font-size:16px;margin:12px 0 2px;">臺中車站<span style="color:#6b7280;font-weight:400;font-size:14px;"> — 台中，二樓廣場</span></dt><dd style="margin:0;font-size:15px;color:#4b5563;">2026 年 8 月，亞洲菁英匹克球聯盟首站把球場搬進車站二樓。抬頭就是白色拱桁架。</dd><dt style="font-weight:600;font-size:16px;margin:12px 0 2px;">鹿江光電球場<span style="color:#6b7280;font-weight:400;font-size:14px;"> — 彰化鹿港</span></dt><dd style="margin:0;font-size:15px;color:#4b5563;">學校裡的光電大棚，底下排得下 17 面匹克球場，下雨也能打。</dd><dt style="font-weight:600;font-size:16px;margin:12px 0 2px;">新生公園<span style="color:#6b7280;font-weight:400;font-size:14px;"> — 台北中山，玫瑰園旁</span></dt><dd style="margin:0;font-size:15px;color:#4b5563;">三面羽球場頭尾相接，中間那面用黃膠帶貼出匹克球線。旁邊有噴水池和玫瑰花圃。</dd></dl>
+        </section>
+        
+        
+        <p style="font-size:15px;"><a href="/courts/" style="color:#0d9488;">全台球場地圖</a>　·　<a href="/techniques/" style="color:#0d9488;">技巧百科</a></p>
+      </main></div>
+
+  <!-- Service Worker Registration for PWA -->
+  <!-- 只在正式 build 註冊；dev 時 SW 會快取舊的 Vite 模組，所以主動解除既有註冊（true 由 Vite 代換） -->
+  <script>
+    if ('serviceWorker' in navigator && 'true' !== 'true') {
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        if (!regs.length) return;
+        Promise.all(regs.map(r => r.unregister())).then(() => {
+          // 目前頁面若仍被舊 SW 控制，重載一次改由 dev server 直接提供
+          if (navigator.serviceWorker.controller) location.reload();
+        });
+      });
+    } else if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js')
+          .then(registration => {
+            console.log('Service Worker registered:', registration);
+          })
+          .catch(error => {
+            console.log('Service Worker registration failed:', error);
+          });
+      });
+    }
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,2 @@
+function M(t,n,a,o){const s=(a-t)*Math.PI/180,c=(o-n)*Math.PI/180,r=Math.sin(s/2)*Math.sin(s/2)+Math.cos(t*Math.PI/180)*Math.cos(a*Math.PI/180)*Math.sin(c/2)*Math.sin(c/2);return 6371*(2*Math.atan2(Math.sqrt(r),Math.sqrt(1-r)))}function e(t){return t<1?`${Math.round(t*1e3)} m`:t<10?`${t.toFixed(1)} km`:`${Math.round(t)} km`}const i=t=>`court-${t}`,d=t=>{const n=t.match(/^court-(\d+)$/);return n?parseInt(n[1],10):null};export{i as c,M as d,e as f,d as p};
+//# sourceMappingURL=slugify-Dbn-mQU3.js.map

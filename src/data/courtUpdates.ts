@@ -29,6 +29,20 @@ export const COURT_UPDATE_KIND_LABEL: Record<CourtUpdateKind, string> = {
 // 新的在前
 export const COURT_UPDATES: CourtUpdate[] = [
   {
+    date: '2027-01-02',
+    kind: 'corrected',
+    title: 'DOPE 水獺綠洲換了訂場系統；哈赫拿爾補上「竹溪」別名註記',
+    detail: 'DOPE 原本的 bookfastpos 訂場連結回 HTTP 401（同系統的其他場館正常），場館已改用自家官網 dopepb.com 訂場；營業時間也依官網更正為每日 07:00 - 隔日 02:00，並補上先前缺的官網欄位。另外 Google 地圖上的「竹溪匹克球場」與哈赫拿爾同址（南區體育路 90 號、座標相距約 150 公尺），是同一座球場的別名，在場地說明標註以免日後比對名錄時重複收錄。',
+    courtIds: [41, 54],
+  },
+  {
+    date: '2027-01-02',
+    kind: 'corrected',
+    title: '清掉兩筆連不上的官方網址：DNA 與竹南鎮全民運動館',
+    detail: 'DNA 雖已標記暫時關閉，但 website 與 booking_url 仍指向 dnapickleball.club，該站台已整個撤下（回 HTTP 404），移除後保留電話與社群管道。竹南鎮全民運動館的 www.znsc.chunan.gov.tw 沒有 DNS 紀錄（母網域 chunan.gov.tw 正常），也查不到替代官網，先移除並在聯絡方式註明請去電；該館 2026 年 12 月 29 日才開幕，3 樓多功能球場可打匹克球。',
+    courtIds: [161, 262],
+  },
+  {
     date: '2027-01-01',
     kind: 'status',
     title: '6 座暫時關閉：萬華、新莊、永和、中山四座運動中心，以及兩座民營館',

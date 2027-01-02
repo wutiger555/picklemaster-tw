@@ -2002,14 +2002,15 @@
       ],
       "is_new": false,
       "added_date": "2026-01",
-      "last_updated": "2026-09-19",
+      "last_updated": "2027-01-02",
       "reviews": "台南專用匹克球場，會員制經營",
       "iplay": {
         "verified": "2026-09-02",
         "note": "座標依 OpenStreetMap「哈赫拿爾森林」與 iPlay 永華體育園區（體育路）交叉定位，兩者相距約 400 公尺；園區型場地實際球場位置可能略有差異"
       },
       "features": [
-        "球敘時段：平日 07:00~09:00、17:00~22:00／假日 07:00~11:00、17:00~22:00（陳俊欽 0937-562-012）"
+        "球敘時段：平日 07:00~09:00、17:00~22:00／假日 07:00~11:00、17:00~22:00（陳俊欽 0937-562-012）",
+        "Google 地圖另有「竹溪匹克球場」的標示，與本場同址（南區體育路 90 號），是同一座球場的別名"
       ]
     },
     {
@@ -2521,7 +2522,7 @@
       "surface": "synthetic",
       "net_type": "permanent",
       "ownership": "private",
-      "opening_hours": "10:00-23:30",
+      "opening_hours": "每日 07:00 - 隔日 02:00",
       "contact": "LINE @dopepb／線上預約",
       "facilities": [
         "冷氣",
@@ -2537,13 +2538,15 @@
       ],
       "is_new": false,
       "added_date": "2025-11",
-      "last_updated": "2027-01-01",
+      "last_updated": "2027-01-02",
       "reviews": "新莊高端匹克球會館，裝潢精緻",
       "contact_details": {
         "line": "@dopepb",
-        "instagram": "https://www.threads.com/@dope_pickleballclub"
+        "instagram": "https://www.threads.com/@dope_pickleballclub",
+        "website": "https://dopepb.com/"
       },
-      "booking_url": "https://ec.bookfastpos.com/G9AnG2r5eg"
+      "booking_url": "https://dopepb.com/booking",
+      "website": "https://dopepb.com/"
     },
     {
       "id": 55,
@@ -6566,7 +6569,7 @@
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "依官方線上預約頁開放時段",
-      "contact": "03-355-5374／LINE 官方帳號／IG",
+      "contact": "官網已撤下；電話 03-355-5374，或透過 LINE／IG 私訊確認",
       "contact_details": {
         "phone": "03-355-5374",
         "line": "https://lin.ee/UOgTefa",
@@ -6583,11 +6586,9 @@
         "入門體驗課",
         "Open Play 球敘"
       ],
-      "booking_url": "https://dnapickleball.club/",
-      "website": "https://dnapickleball.club/",
       "is_new": false,
       "added_date": "2026-10",
-      "last_updated": "2027-01-01",
+      "last_updated": "2027-01-02",
       "reviews": "桃園區春日路的匹克球專用館，由兩位教練共同經營，提供場地租借、私人教練課、入門體驗課與 Open Play 球敘。官網標示 2 面標準場，收費與開放時段以官方線上預約頁為準。地板材質官方未公告，暫記待查證。",
       "status": "temporarily_closed",
       "status_note": "Google 地圖標示「暫時關閉」，官網已無法開啟。前往前請先向場館確認。",
@@ -9844,11 +9845,11 @@
         "室內",
         "停車場"
       ],
-      "website": "https://www.znsc.chunan.gov.tw/",
       "reviews": "崁頂公園內的運動館，試營運 2 個月後於 2026 年 12 月 29 日正式開幕。3 樓綜合球場可打匹克球，與羽球、籃球、五人制足球共用。面數官方未公告。",
       "is_new": true,
       "added_date": "2027-01",
-      "last_updated": "2027-01-01"
+      "last_updated": "2027-01-02",
+      "contact": "037-638-677（官網網域目前無法連線，請去電確認）"
     },
     {
       "id": 263,

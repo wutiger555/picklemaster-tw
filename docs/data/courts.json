@@ -49,6 +49,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "體驗課 $600起/人，場地租借 $1200/小時",
+      "hourly_rate": {
+        "min": 1200,
+        "max": 1500
+      },
       "price_details": {
         "weekday": "場租 $1200/hr",
         "weekend": "場租 $1500/hr",
@@ -96,6 +100,9 @@
       "type": "indoor",
       "fee": "paid",
       "price": "場地租借 $1000/小時起",
+      "hourly_rate": {
+        "min": 1000
+      },
       "courts_count": 3,
       "surface": "wood",
       "net_type": "permanent",
@@ -168,16 +175,16 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "場租 $400-800/hr",
-      "price_details": {
-        "weekday": "$400/hr",
-        "weekend": "$600-800/hr"
+      "price": "平日 NT$700、平日 18:00–22:00 與週末 NT$900（每小時）",
+      "hourly_rate": {
+        "min": 700,
+        "max": 900
       },
-      "courts_count": 4,
+      "courts_count": 2,
       "surface": "synthetic",
       "net_type": "permanent",
       "ownership": "private",
-      "opening_hours": "09:00-22:00",
+      "opening_hours": "24 小時",
       "contact": "線上預約",
       "facilities": [
         "冷氣",
@@ -192,7 +199,7 @@
       ],
       "is_new": false,
       "added_date": "2024-08",
-      "last_updated": "2026-11-05",
+      "last_updated": "2027-01-01",
       "reviews": "桃園專業民營球場，工業風設計超有氛圍"
     },
     {
@@ -208,7 +215,7 @@
       "type": "outdoor",
       "fee": "free",
       "price": "免費",
-      "courts_count": 4,
+      "courts_count": 1,
       "surface": "concrete",
       "net_type": "self",
       "ownership": "public",
@@ -229,7 +236,7 @@
       ],
       "is_new": false,
       "added_date": "2025-12",
-      "last_updated": "2025-12-10",
+      "last_updated": "2027-01-01",
       "reviews": "2025年12月10日起開放匹克球使用"
     },
     {
@@ -245,12 +252,16 @@
       "type": "indoor",
       "fee": "paid",
       "price": "平日離峰 $250/hr，尖峰 $400/hr",
+      "hourly_rate": {
+        "min": 250,
+        "max": 400
+      },
       "price_details": {
         "offpeak": "$250/hr",
         "peak": "$400/hr",
         "rental": "球拍租借 $50"
       },
-      "courts_count": 6,
+      "courts_count": 1,
       "surface": "wood",
       "net_type": "provided",
       "ownership": "public",
@@ -259,7 +270,6 @@
       "facilities": [
         "更衣室",
         "淋浴間",
-        "停車場",
         "飲水機",
         "冷氣",
         "球具租借"
@@ -272,8 +282,8 @@
       "website": "https://xysc.teamxports.com/",
       "booking_url": "https://booking-tpsc.sporetrofit.com/",
       "booking_method": "現場或電話預約，僅開放三日內場地預約",
-      "last_updated": "2026-09-19",
-      "reviews": "台北市設施最完善的匹克球場之一",
+      "last_updated": "2027-01-01",
+      "reviews": "頂樓的匹克球場，館方沒有附設停車場，請停三張里公園或信義廣場停車場。",
       "iplay": {
         "venue": "臺北市信義運動中心",
         "authority": "臺北市政府體育局",
@@ -324,6 +334,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $200-350",
+      "hourly_rate": {
+        "min": 200,
+        "max": 350
+      },
       "courts_count": 4,
       "surface": "wood",
       "net_type": "provided",
@@ -441,6 +455,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $350",
+      "hourly_rate": {
+        "min": 350,
+        "max": 350
+      },
       "price_details": {
         "weekday": "$350/hr (12:00-17:00)",
         "rental": "球拍租借"
@@ -544,7 +562,7 @@
         "8面球場",
         "景觀優美",
         "國際賽事場地",
-        "縣府增建 1,500㎡ 風雨多元球場（至少 6 面），預計 2026 年底完工"
+        "縣府計畫增建風雨多元球場，報導說預計 2027 年完工"
       ],
       "last_updated": "2026-09-02",
       "reviews": "宜蘭地區最大匹克球場，曾舉辦國際賽事",
@@ -633,7 +651,7 @@
       "id": 15,
       "name": "台北市萬華運動中心",
       "location": {
-        "address": "台北市萬華區西藏路125-1號",
+        "address": "台北市萬華區西寧南路6之1號",
         "lat": 25.047518,
         "lng": 121.506751,
         "city": "台北市",
@@ -656,7 +674,7 @@
         "冷氣"
       ],
       "booking_url": "https://booking-tpsc.sporetrofit.com/",
-      "last_updated": "2026-09-19",
+      "last_updated": "2027-01-01",
       "reviews": "萬華區運動中心，社區球友活躍",
       "iplay": {
         "venue": "臺北市萬華運動中心",
@@ -695,7 +713,10 @@
       },
       "features": [
         "球敘時段：每週三 16:00~18:00，NT$150~200（臺北市匹克球協會）"
-      ]
+      ],
+      "status": "temporarily_closed",
+      "status_note": "Google 地圖標示「暫時關閉」，體育局先前說過將閉館整修，正式公告未查到。前往前請先向場館確認。",
+      "status_verified": "2027-01-01"
     },
     {
       "id": 16,
@@ -710,6 +731,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $200-350",
+      "hourly_rate": {
+        "min": 200,
+        "max": 350
+      },
       "courts_count": 4,
       "surface": "wood",
       "net_type": "provided",
@@ -845,6 +870,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $250-400",
+      "hourly_rate": {
+        "min": 250,
+        "max": 400
+      },
       "courts_count": 4,
       "surface": "wood",
       "net_type": "provided",
@@ -904,6 +933,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $250-400",
+      "hourly_rate": {
+        "min": 250,
+        "max": 400
+      },
       "courts_count": 4,
       "surface": "wood",
       "net_type": "provided",
@@ -1063,6 +1096,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $250-350",
+      "hourly_rate": {
+        "min": 250,
+        "max": 350
+      },
       "courts_count": 6,
       "surface": "wood",
       "net_type": "provided",
@@ -1088,7 +1125,7 @@
       "id": 25,
       "name": "新北市新莊國民運動中心",
       "location": {
-        "address": "新北市新莊區中華路一段75號",
+        "address": "新北市新莊區公園路11號",
         "lat": 25.039576,
         "lng": 121.448348,
         "city": "新北市",
@@ -1111,7 +1148,7 @@
         "冷氣"
       ],
       "website": "https://www.xzsports.com.tw/",
-      "last_updated": "2026-09-19",
+      "last_updated": "2027-01-01",
       "reviews": "新莊區大型運動中心，球場數量充足",
       "iplay": {
         "venue": "新莊國民運動中心",
@@ -1135,7 +1172,10 @@
       },
       "features": [
         "球敘時段：星期二、四 13:00~16:00，NT$200~250（新北市匹克球 LINE @579urgnx）"
-      ]
+      ],
+      "status": "temporarily_closed",
+      "status_note": "2026 年 10 月 31 日營運期滿後全館整修（含停車場），市府預估閉館後 150 天內完成修繕與試營運。",
+      "status_verified": "2027-01-01"
     },
     {
       "id": 26,
@@ -1210,9 +1250,9 @@
       "id": 27,
       "name": "新北市永和運動中心",
       "location": {
-        "address": "新北市永和區得和路208號",
-        "lat": 25.0098,
-        "lng": 121.5156,
+        "address": "新北市永和區永利路250號",
+        "lat": 25.0031513,
+        "lng": 121.5241966,
         "city": "新北市",
         "district": "永和區"
       },
@@ -1235,9 +1275,12 @@
       "features": [
         "近捷運頂溪站"
       ],
-      "website": "https://www.yhsports.com.tw/",
-      "last_updated": "2025-12-10",
-      "reviews": "永和區優質球場，近捷運頂溪站"
+      "website": "https://yhcsc.cyc.org.tw/",
+      "last_updated": "2027-01-01",
+      "reviews": "永和區優質球場，近捷運頂溪站",
+      "status": "temporarily_closed",
+      "status_note": "2026 年 12 月 13 日起閉館整修，市府預估閉館後 150 天內完成修繕與試營運。",
+      "status_verified": "2027-01-01"
     },
     {
       "id": 28,
@@ -1252,6 +1295,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $150-250",
+      "hourly_rate": {
+        "min": 150,
+        "max": 250
+      },
       "courts_count": 6,
       "surface": "wood",
       "net_type": "provided",
@@ -1287,6 +1334,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $150-250",
+      "hourly_rate": {
+        "min": 150,
+        "max": 250
+      },
       "courts_count": 6,
       "surface": "wood",
       "net_type": "provided",
@@ -1338,7 +1389,7 @@
       "id": 31,
       "name": "新竹縣竹北國民運動中心",
       "location": {
-        "address": "新竹縣竹北市福興路920號",
+        "address": "新竹縣竹北市莊敬南路18號",
         "lat": 24.820622,
         "lng": 121.021762,
         "city": "新竹縣",
@@ -1347,6 +1398,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $200-300",
+      "hourly_rate": {
+        "min": 200,
+        "max": 300
+      },
       "courts_count": 6,
       "surface": "wood",
       "net_type": "provided",
@@ -1360,7 +1415,7 @@
         "飲水機",
         "冷氣"
       ],
-      "last_updated": "2026-09-02",
+      "last_updated": "2027-01-01",
       "reviews": "竹北地區新穎運動中心",
       "iplay": {
         "venue": "新竹縣竹北國民運動中心",
@@ -1488,6 +1543,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $250-400",
+      "hourly_rate": {
+        "min": 250,
+        "max": 400
+      },
       "courts_count": 4,
       "surface": "wood",
       "net_type": "provided",
@@ -1571,19 +1630,19 @@
       "type": "covered",
       "fee": "free",
       "price": "免費",
-      "courts_count": 6,
+      "courts_count": 8,
       "surface": "acrylic",
       "net_type": "permanent",
       "ownership": "public",
       "is_upcoming": true,
-      "opening_hours": "興建規劃中，預計 2026 年底完工",
+      "opening_hours": "興建規劃中，預計 2027 年完工（報導說法不一：2 月或 6 月）",
       "contact": "宜蘭縣政府",
       "features": [
         "4500萬重點建設",
         "風雨球場設計",
         "羽匹共用多元規劃"
       ],
-      "last_updated": "2026-07-30",
+      "last_updated": "2027-01-01",
       "reviews": "宜蘭縣政府重點體育建設，免受風雨影響"
     },
     {
@@ -1616,7 +1675,7 @@
         "近捷運雙連站"
       ],
       "booking_url": "https://booking-tpsc.sporetrofit.com/",
-      "last_updated": "2026-09-02",
+      "last_updated": "2027-01-01",
       "reviews": "中山區中心位置，近捷運雙連站",
       "iplay": {
         "venue": "臺北市中山運動中心",
@@ -1637,7 +1696,10 @@
         "air_conditioning": true,
         "open_time": "06:00-22:00",
         "page": "https://iplay.sports.gov.tw/GymInfo/Index/10271"
-      }
+      },
+      "status": "temporarily_closed",
+      "status_note": "2026 年 10 月 1 日起全面封館整修，重新開放時間未公告。",
+      "status_verified": "2027-01-01"
     },
     {
       "id": 36,
@@ -1652,6 +1714,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $200-350",
+      "hourly_rate": {
+        "min": 200,
+        "max": 350
+      },
       "courts_count": 4,
       "surface": "wood",
       "net_type": "provided",
@@ -1718,6 +1784,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $200-350",
+      "hourly_rate": {
+        "min": 200,
+        "max": 350
+      },
       "courts_count": 6,
       "surface": "wood",
       "net_type": "provided",
@@ -1738,7 +1808,7 @@
       "id": 38,
       "name": "桃園市蘆竹國民運動中心",
       "location": {
-        "address": "桃園市蘆竹區中正路1號",
+        "address": "桃園市蘆竹區仁愛路一段49號",
         "lat": 25.051168,
         "lng": 121.294411,
         "city": "桃園市",
@@ -1747,6 +1817,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $200-300",
+      "hourly_rate": {
+        "min": 200,
+        "max": 300
+      },
       "courts_count": 6,
       "surface": "wood",
       "net_type": "provided",
@@ -1764,7 +1838,7 @@
         "冷氣充足"
       ],
       "website": "https://www.tyfa.com.tw/",
-      "last_updated": "2026-09-02",
+      "last_updated": "2027-01-01",
       "reviews": "桃園地區優質室內球場",
       "iplay": {
         "venue": "桃園市蘆竹國民運動中心",
@@ -1816,6 +1890,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時 $200",
+      "hourly_rate": {
+        "min": 200,
+        "max": 200
+      },
       "courts_count": 6,
       "surface": "wood",
       "net_type": "provided",
@@ -1844,7 +1922,11 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "每小時 $200-300",
+      "price": "每面每小時離峰 NT$280／尖峰 NT$350",
+      "hourly_rate": {
+        "min": 280,
+        "max": 350
+      },
       "courts_count": 8,
       "surface": "wood",
       "net_type": "provided",
@@ -1863,7 +1945,7 @@
         "場地數量多"
       ],
       "website": "https://www.tcsc.com.tw/",
-      "last_updated": "2026-09-02",
+      "last_updated": "2027-01-01",
       "reviews": "台中地區場地數量最多",
       "iplay": {
         "venue": "臺中市北區國民運動中心",
@@ -1920,14 +2002,15 @@
       ],
       "is_new": false,
       "added_date": "2026-01",
-      "last_updated": "2026-09-19",
+      "last_updated": "2027-01-02",
       "reviews": "台南專用匹克球場，會員制經營",
       "iplay": {
         "verified": "2026-09-02",
         "note": "座標依 OpenStreetMap「哈赫拿爾森林」與 iPlay 永華體育園區（體育路）交叉定位，兩者相距約 400 公尺；園區型場地實際球場位置可能略有差異"
       },
       "features": [
-        "球敘時段：平日 07:00~09:00、17:00~22:00／假日 07:00~11:00、17:00~22:00（陳俊欽 0937-562-012）"
+        "球敘時段：平日 07:00~09:00、17:00~22:00／假日 07:00~11:00、17:00~22:00（陳俊欽 0937-562-012）",
+        "Google 地圖另有「竹溪匹克球場」的標示，與本場同址（南區體育路 90 號），是同一座球場的別名"
       ]
     },
     {
@@ -2073,6 +2156,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "$200-300/小時",
+      "hourly_rate": null,
       "courts_count": 4,
       "surface": "wood",
       "net_type": "provided",
@@ -2136,7 +2220,7 @@
       "type": "outdoor",
       "fee": "free",
       "price": "免費",
-      "courts_count": 4,
+      "courts_count": 1,
       "surface": "concrete",
       "net_type": "permanent",
       "ownership": "public",
@@ -2148,7 +2232,7 @@
       ],
       "is_new": false,
       "added_date": "2026-01",
-      "last_updated": "2026-09-19",
+      "last_updated": "2027-01-01",
       "reviews": "河濱公園空氣好，週末晨練好去處",
       "features": [
         "2026/3/16 起 2 號羽球場改為羽球/匹克球共用",
@@ -2429,12 +2513,16 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "NT$400-900/時（依時段）",
+      "price": "每小時離峰 NT$880、18:00 後與假日 NT$1,190",
+      "hourly_rate": {
+        "min": 880,
+        "max": 1190
+      },
       "courts_count": 4,
       "surface": "synthetic",
       "net_type": "permanent",
       "ownership": "private",
-      "opening_hours": "10:00-23:30",
+      "opening_hours": "每日 07:00 - 隔日 02:00",
       "contact": "LINE @dopepb／線上預約",
       "facilities": [
         "冷氣",
@@ -2450,16 +2538,15 @@
       ],
       "is_new": false,
       "added_date": "2025-11",
-      "last_updated": "2026-11-05",
+      "last_updated": "2027-01-02",
       "reviews": "新莊高端匹克球會館，裝潢精緻",
       "contact_details": {
         "line": "@dopepb",
-        "instagram": "https://www.threads.com/@dope_pickleballclub"
+        "instagram": "https://www.threads.com/@dope_pickleballclub",
+        "website": "https://dopepb.com/"
       },
-      "booking_url": "https://ec.bookfastpos.com/G9AnG2r5eg",
-      "price_details": {
-        "weekday": "NT$400-900/小時（依時段）"
-      }
+      "booking_url": "https://dopepb.com/booking",
+      "website": "https://dopepb.com/"
     },
     {
       "id": 55,
@@ -2554,12 +2641,12 @@
       ],
       "is_new": false,
       "added_date": "2026-01",
-      "last_updated": "2026-11-05",
+      "last_updated": "2027-01-01",
       "reviews": "石牌捷運站旁地下室專用館，北投區第一座室內匹克球俱樂部",
       "website": "https://downstairspickleballclub.com/",
       "status": "temporarily_closed",
       "status_note": "Google 地圖標示暫時關閉，恢復營業前請先向官方確認",
-      "status_verified": "2026-11-05"
+      "status_verified": "2027-01-01"
     },
     {
       "id": 60,
@@ -2574,11 +2661,11 @@
       "type": "outdoor",
       "fee": "free",
       "price": "免費",
-      "courts_count": 2,
+      "courts_count": 3,
       "surface": "concrete",
       "net_type": "shared",
       "ownership": "public",
-      "opening_hours": "06:00-24:00",
+      "opening_hours": "08:00–22:00",
       "facilities": [
         "夜間照明",
         "停車場",
@@ -2593,8 +2680,8 @@
       ],
       "is_new": false,
       "added_date": "2026-02",
-      "last_updated": "2026-11-05",
-      "reviews": "青年公園內羽球場改打匹克球，開放至凌晨，市區免費首選之一",
+      "last_updated": "2027-01-01",
+      "reviews": "青年公園內的免費球場，2 面匹克球專用、1 面與羽球共用，先到先用、輪流使用。",
       "iplay": {
         "venue": "青年公園棒球場",
         "authority": "臺北市政府體育局",
@@ -2767,8 +2854,13 @@
         "district": "竹北市"
       },
       "type": "outdoor",
-      "fee": "free",
-      "price": "試營運免費（2026/3/27-4/30），之後線上預約",
+      "fee": "paid",
+      "price": "每面每小時 NT$50，18:00 後另加燈光費 NT$50（第三方整理，以竹北市公所公告為準）",
+      "hourly_rate": {
+        "min": 50,
+        "max": 100,
+        "note": "18:00 後另加燈光費 50 元，合計 100 元"
+      },
       "courts_count": 1,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -2787,7 +2879,7 @@
       ],
       "is_new": false,
       "added_date": "2026-03",
-      "last_updated": "2026-09-02",
+      "last_updated": "2027-01-01",
       "reviews": "竹北市公所打造，2026/3/27 啟用，大新竹地區唯一公立匹克球場",
       "iplay": {
         "venue": "公25網球(匹克球)場",
@@ -2812,12 +2904,16 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "離峰 NT$800/時、尖峰 NT$1,000/時",
+      "price": "平日 10:00–18:00 NT$800、平日晚間與假日 NT$1,000（每小時）",
+      "hourly_rate": {
+        "min": 800,
+        "max": 1000
+      },
       "courts_count": 2,
       "surface": "synthetic",
       "net_type": "permanent",
       "ownership": "private",
-      "opening_hours": "依預約",
+      "opening_hours": "10:00–23:00",
       "contact_details": {
         "line": "@912cgfpw",
         "instagram": "https://www.instagram.com/inazuma.pickleball",
@@ -2833,13 +2929,9 @@
       ],
       "is_new": false,
       "added_date": "2026-04",
-      "last_updated": "2026-09-02",
+      "last_updated": "2027-01-01",
       "reviews": "新竹寶山鄉室內匹克球館，2026 年 6 月 6 日正式開幕",
-      "contact": "LINE @912cgfpw",
-      "price_details": {
-        "offpeak": "離峰時段：NT$800/小時",
-        "peak": "尖峰時段：NT$1,000/小時"
-      }
+      "contact": "LINE @912cgfpw"
     },
     {
       "id": 67,
@@ -3028,6 +3120,10 @@
       "type": "covered",
       "fee": "paid",
       "price": "平日離峰 NT$1,100/時、平日尖峰 NT$1,300/時、假日 NT$1,400/時",
+      "hourly_rate": {
+        "min": 1100,
+        "max": 1400
+      },
       "courts_count": 3,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -3074,7 +3170,11 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "依運動中心公告",
+      "price": "每面每小時離峰 NT$300／尖峰 NT$500（以館方公告為準）",
+      "hourly_rate": {
+        "min": 300,
+        "max": 500
+      },
       "courts_count": 8,
       "surface": "wood",
       "net_type": "portable",
@@ -3095,7 +3195,7 @@
       ],
       "is_new": false,
       "added_date": "2026-07",
-      "last_updated": "2026-09-11",
+      "last_updated": "2027-01-01",
       "reviews": "2025 年封館整修後於 2026 年 1 月試營運重啟，正式支援匹克球",
       "iplay": {
         "venue": "淡水國民運動中心",
@@ -3143,6 +3243,11 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$700/小時/面（須同時租 2 面）",
+      "hourly_rate": {
+        "min": 700,
+        "max": 700,
+        "note": "須同時租 2 面"
+      },
       "price_details": {
         "rental": "球拍組 NT$50/組（1 拍 1 球）"
       },
@@ -3179,12 +3284,12 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "試營運部分免費，正式收費依運動發展局公告",
+      "price": "依高雄市運動發展局公告",
       "courts_count": 2,
       "surface": "wood",
       "net_type": "portable",
       "ownership": "public",
-      "opening_hours": "08:00-20:00（試營運期間）",
+      "opening_hours": "06:00–22:00（以館方公告為準）",
       "contact": "依高雄市運動發展局公告",
       "facilities": [
         "冷氣",
@@ -3200,7 +3305,7 @@
       ],
       "is_new": false,
       "added_date": "2026-07",
-      "last_updated": "2026-07-14",
+      "last_updated": "2027-01-01",
       "reviews": "高雄楠梓全新運動中心，2026 年 6 月試營運，綜合球場含匹克球場地"
     },
     {
@@ -3256,7 +3361,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官網公告",
-      "courts_count": 2,
+      "courts_count": 3,
       "surface": "synthetic",
       "net_type": "permanent",
       "ownership": "private",
@@ -3272,7 +3377,7 @@
       ],
       "is_new": false,
       "added_date": "2026-07",
-      "last_updated": "2026-09-11",
+      "last_updated": "2027-01-01",
       "reviews": "新竹寶山 24 小時智能匹克球場，2026 年新開幕（部分資訊待官方公告）",
       "website": "https://ppclub.tw/"
     },
@@ -3623,7 +3728,12 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "3F 室內 NT$700/時/面；5F 露天尖峰 NT$500、離峰 NT$250/時/面",
+      "price": "室內每面每小時 NT$700；戶外離峰 NT$250／尖峰 NT$500",
+      "hourly_rate": {
+        "min": 250,
+        "max": 700,
+        "note": "戶外 250 到 500 元，室內 700 元"
+      },
       "courts_count": 3,
       "surface": "wood",
       "net_type": "portable",
@@ -3642,11 +3752,8 @@
       ],
       "is_new": false,
       "added_date": "2026-07",
-      "last_updated": "2026-09-02",
+      "last_updated": "2027-01-01",
       "reviews": "板橋國運中心官方開放匹克球租用，室內露天雙選擇",
-      "price_details": {
-        "rental": "球拍組 NT$50"
-      },
       "iplay": {
         "venue": "板橋國民運動中心",
         "authority": "新北市政府體育局",
@@ -3796,6 +3903,9 @@
       "type": "indoor",
       "fee": "paid",
       "price": "離峰約 NT$290/時起（依場館公告）",
+      "hourly_rate": {
+        "min": 290
+      },
       "courts_count": 2,
       "surface": "wood",
       "net_type": "portable",
@@ -3839,7 +3949,7 @@
       "id": 90,
       "name": "蘆洲國民運動中心匹克球場",
       "location": {
-        "address": "新北市蘆洲區長樂路103號",
+        "address": "新北市蘆洲區長樂路235-1號",
         "lat": 25.091118,
         "lng": 121.462398,
         "city": "新北市",
@@ -3863,7 +3973,7 @@
       ],
       "is_new": false,
       "added_date": "2026-07",
-      "last_updated": "2026-09-02",
+      "last_updated": "2027-01-01",
       "reviews": "蘆洲國運中心週二開放匹克球",
       "iplay": {
         "venue": "蘆洲國民運動中心",
@@ -3907,6 +4017,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "Open Play NT$150-250/人；場地租借 NT$800-1,000/時",
+      "hourly_rate": {
+        "min": 800,
+        "max": 1000
+      },
       "courts_count": 4,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -3963,7 +4077,7 @@
       ],
       "is_new": false,
       "added_date": "2026-07",
-      "last_updated": "2026-11-23",
+      "last_updated": "2027-01-01",
       "reviews": "五股室內館，Open Play 250 元打 4 小時",
       "price_details": {
         "weekday": "一般開放時段 NT$250/人",
@@ -3972,7 +4086,7 @@
       },
       "status": "temporarily_closed",
       "status_note": "Google 地圖標示「暫時關閉」，官方 Facebook 粉專已移除、LINE 官方帳號亦查無。前往前務必先電話確認。",
-      "status_verified": "2026-10-01"
+      "status_verified": "2027-01-01"
     },
     {
       "id": 93,
@@ -3986,8 +4100,12 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "臨打 NT$250-400（2-3 小時）；租場 NT$800-1,000/時",
-      "courts_count": 2,
+      "price": "每面每小時離峰 NT$800／尖峰 NT$1,000（第 2 小時起尖峰遞減）",
+      "hourly_rate": {
+        "min": 800,
+        "max": 1000
+      },
+      "courts_count": 3,
       "surface": "synthetic",
       "net_type": "permanent",
       "ownership": "private",
@@ -4001,13 +4119,8 @@
       ],
       "is_new": false,
       "added_date": "2026-07",
-      "last_updated": "2026-11-05",
-      "reviews": "板橋浮州的室內臨打館（樂活二館，一館在中壢）",
-      "price_details": {
-        "weekday": "臨打 NT$250-400（2-3 小時）",
-        "rental": "租場 NT$800-1,000/小時",
-        "membership": "教學課程 NT$3,500-4,000"
-      }
+      "last_updated": "2027-01-01",
+      "reviews": "板橋浮州的室內臨打館（樂活二館，一館在中壢）"
     },
     {
       "id": 94,
@@ -4051,6 +4164,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$300-450/時",
+      "hourly_rate": {
+        "min": 300,
+        "max": 450
+      },
       "courts_count": 4,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -4091,6 +4208,11 @@
       "type": "indoor",
       "fee": "paid",
       "price": "離峰 2 小時 NT$800／尖峰 2 小時 NT$1,400",
+      "hourly_rate": {
+        "min": 400,
+        "max": 700,
+        "note": "公告為 2 小時 800、1,400 元，除以 2"
+      },
       "courts_count": 2,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -4128,8 +4250,12 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "依官方公告",
-      "courts_count": 2,
+      "price": "每小時 NT$600／700，C 練習場 NT$500／600（離峰／尖峰）",
+      "hourly_rate": {
+        "min": 600,
+        "max": 700
+      },
+      "courts_count": 3,
       "surface": "synthetic",
       "net_type": "permanent",
       "ownership": "private",
@@ -4143,7 +4269,7 @@
       ],
       "is_new": false,
       "added_date": "2026-07",
-      "last_updated": "2026-11-05",
+      "last_updated": "2027-01-01",
       "reviews": "中壢室內館（樂活一館），另有板橋浮州二館",
       "website": "https://zhongli.loho-pickleball.com/",
       "contact_details": {
@@ -4214,9 +4340,9 @@
       "id": 100,
       "name": "Pickle-Topia 匹克星球",
       "location": {
-        "address": "新竹縣新豐鄉（詳細地址依官方公告）",
-        "lat": 24.9002,
-        "lng": 120.9842,
+        "address": "新竹縣新豐鄉松柏村康樂路一段399號",
+        "lat": 24.872968,
+        "lng": 120.9851165,
         "city": "新竹縣",
         "district": "新豐鄉"
       },
@@ -4237,7 +4363,7 @@
       ],
       "is_new": false,
       "added_date": "2026-07",
-      "last_updated": "2026-07-14",
+      "last_updated": "2027-01-01",
       "reviews": "新豐鄉室內匹克球館，每天開放"
     },
     {
@@ -4364,6 +4490,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$300-700/時",
+      "hourly_rate": {
+        "min": 300,
+        "max": 700
+      },
       "courts_count": 4,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -4404,6 +4534,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$300-700/時（依時段）",
+      "hourly_rate": {
+        "min": 300,
+        "max": 700
+      },
       "courts_count": 4,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -4446,6 +4580,11 @@
       "type": "indoor",
       "fee": "paid",
       "price": "臨打 NT$200/2 小時；租場 NT$400/30 分鐘",
+      "hourly_rate": {
+        "min": 800,
+        "max": 800,
+        "note": "公告為 30 分鐘 400 元，乘以 2"
+      },
       "courts_count": 6,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -4482,7 +4621,11 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$400-600/時",
-      "courts_count": 2,
+      "hourly_rate": {
+        "min": 400,
+        "max": 600
+      },
+      "courts_count": 5,
       "surface": "acrylic",
       "net_type": "permanent",
       "ownership": "private",
@@ -4498,7 +4641,7 @@
       ],
       "is_new": false,
       "added_date": "2026-07",
-      "last_updated": "2026-11-05",
+      "last_updated": "2027-01-01",
       "reviews": "烏日專用館，新手免帶裝備也能打",
       "price_details": {
         "weekday": "NT$400-600/小時（依時段）"
@@ -4576,6 +4719,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "離峰 NT$300/時、尖峰 NT$400/時（每場）",
+      "hourly_rate": {
+        "min": 300,
+        "max": 400
+      },
       "courts_count": 2,
       "surface": "synthetic",
       "net_type": "permanent",
@@ -4614,6 +4761,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$300/時",
+      "hourly_rate": {
+        "min": 300,
+        "max": 300
+      },
       "courts_count": 2,
       "surface": "synthetic",
       "net_type": "permanent",
@@ -4652,6 +4803,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$300-400/時",
+      "hourly_rate": {
+        "min": 300,
+        "max": 400
+      },
       "courts_count": 2,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -4691,6 +4846,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$400/時",
+      "hourly_rate": {
+        "min": 400,
+        "max": 400
+      },
       "courts_count": 2,
       "surface": "synthetic",
       "net_type": "permanent",
@@ -4786,6 +4945,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$300-400/時",
+      "hourly_rate": {
+        "min": 300,
+        "max": 400
+      },
       "courts_count": 4,
       "surface": "acrylic",
       "net_type": "permanent",
@@ -5122,8 +5285,8 @@
       "name": "東峰羽球館匹克球場",
       "location": {
         "address": "宜蘭縣員山鄉頭分村永同路二段238號",
-        "lat": 24.7462,
-        "lng": 121.7442,
+        "lat": 24.759657,
+        "lng": 121.719514,
         "city": "宜蘭縣",
         "district": "員山鄉"
       },
@@ -5144,7 +5307,7 @@
       ],
       "is_new": false,
       "added_date": "2026-07",
-      "last_updated": "2026-09-02",
+      "last_updated": "2027-01-01",
       "reviews": "宜蘭市羽球館開放匹克球，時段極長"
     },
     {
@@ -5231,6 +5394,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "球敘約 NT$500/人；VIP 包場約 NT$3000/時（依 goBooking 公告）",
+      "hourly_rate": null,
       "courts_count": 2,
       "surface": "synthetic",
       "net_type": "permanent",
@@ -5303,8 +5467,12 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "依線上預約系統公告",
-      "courts_count": 2,
+      "price": "平日每小時 NT$480–880（依時段）",
+      "hourly_rate": {
+        "min": 480,
+        "max": 880
+      },
+      "courts_count": 3,
       "surface": "synthetic",
       "net_type": "permanent",
       "ownership": "private",
@@ -5323,7 +5491,7 @@
       ],
       "is_new": false,
       "added_date": "2026-08",
-      "last_updated": "2026-09-02",
+      "last_updated": "2027-01-01",
       "booking_url": "https://p9arena.linkcourt.app/",
       "reviews": "新竹寶山 2026 年 8 月 1 日新開幕的複合式運動館，一樓為匹克球場、二樓為棒球練習區，附寬敞淋浴間。採線上預約制（面數與收費以官方公告為準）。"
     },
@@ -5357,7 +5525,7 @@
         "國際標準室內匹克球場",
         "新北市八里區公所管理"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-02",
       "reviews": "原八里運動中心（東海運動休閒中心）室內泳池因使用率低停止營運，空間改建為室內匹克球場，2026 年 7 月啟用。費用與開放時段尚未查得官方公告，前往前建議先電話確認。",
@@ -5401,11 +5569,15 @@
       "type": "indoor",
       "fee": "paid",
       "price": "尖峰 NT$400/小時、離峰 NT$300/小時（試營運價）",
+      "hourly_rate": {
+        "min": 300,
+        "max": 400
+      },
       "price_details": {
         "peak": "尖峰 NT$400/小時",
         "offpeak": "離峰 NT$300/小時"
       },
-      "courts_count": 2,
+      "courts_count": null,
       "surface": "synthetic",
       "net_type": "permanent",
       "ownership": "private",
@@ -5424,8 +5596,8 @@
         "有揪球 LINE 群組，人不夠館主可陪打",
         "三小時全新手體驗班"
       ],
-      "reviews": "北屯專業室內館，試營運中。場地面數尚未由官方公告，本站暫記 2 面待查證。",
-      "is_new": true,
+      "reviews": "北屯專業室內館，試營運中。場地面數尚未由官方公告。",
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-02"
     },
@@ -5463,7 +5635,7 @@
         "附設小朋友遊戲區"
       ],
       "reviews": "烏日區室內專業館，官網可直接查當月空場後用 LINE 預約",
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-02"
     },
@@ -5480,6 +5652,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "旗艦場 NT$1,200/小時、標準場 NT$1,000/小時",
+      "hourly_rate": {
+        "min": 1000,
+        "max": 1200
+      },
       "price_details": {
         "peak": "旗艦場 NT$1,200/小時（兩側，附獨立草地與專屬休憩桌椅）",
         "offpeak": "標準場 NT$1,000/小時（中間場，休息需至場外用餐區）"
@@ -5507,7 +5683,7 @@
         "無差別臨打社群"
       ],
       "reviews": "南屯區匹克球運動餐廳，Google 地圖 121 則評論。場地分旗艦場（兩側）與標準場（中間），本站暫記 3 面待官方確認。",
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-02"
     },
@@ -5524,6 +5700,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "平日日間 $600/小時、平日夜間與假日 $800/小時（固定月租 $500／$700）",
+      "hourly_rate": {
+        "min": 600,
+        "max": 800
+      },
       "price_details": {
         "weekday": "平日 08:00-17:00　單次 $600/小時（固定月租 $500）",
         "peak": "平日 17:00-22:00　單次 $800/小時（固定月租 $700）",
@@ -5554,7 +5734,7 @@
         "每週六有球敘",
         "前世界排名第 33 網球選手盧彥勳創辦"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-06",
       "reviews": "淡水真理大學旁，2025 年 11 月開幕。全台少數匹克球與網球共構的室內館，定位偏長期訓練。"
@@ -5588,7 +5768,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "臺北市匹克球協會固定球敘點。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。"
@@ -5622,7 +5802,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "臺北市匹克球協會固定球敘點，大學體育館。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。",
@@ -5659,7 +5839,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "新北市匹克球社群開團。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。"
@@ -5693,7 +5873,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "新北市匹克球社群開團。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。"
@@ -5727,7 +5907,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "新北市匹克球社群開團，有新手教學場。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。",
@@ -5765,7 +5945,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "新北市匹克球社群開團。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。"
@@ -5799,7 +5979,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "新北市匹克球社群開團。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。"
@@ -5833,7 +6013,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "新北市匹克球社群開團。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。"
@@ -5867,7 +6047,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "新北市匹克球社群開團。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。"
@@ -5901,7 +6081,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "新北市匹克球社群開團，場次最多的學校場之一。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。",
@@ -5939,7 +6119,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "新北市匹克球社群開團。與本站收錄的「新北市三重運動中心」（大同南路195號）是不同場館。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。"
@@ -5973,7 +6153,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "新北市匹克球社群開團。與「泰山運動中心」（全興路167號）是不同場館。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。"
@@ -6007,7 +6187,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "新北市匹克球社群開團。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。"
@@ -6041,7 +6221,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "新北市匹克球社群開團。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。"
@@ -6075,7 +6255,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "新北市匹克球社群開團。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。"
@@ -6109,7 +6289,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "新北市匹克球社群開團。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。"
@@ -6144,7 +6324,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "大學體育館，需事先約定。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。",
@@ -6182,7 +6362,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "里民活動中心，FB 社團開團報名。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。"
@@ -6216,7 +6396,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "埔里在地社群固定球敘點。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。"
@@ -6251,7 +6431,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "非固定開放，需先聯繫確認是否有開團。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。"
@@ -6285,7 +6465,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "台南在地社群固定球敘點。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。"
@@ -6319,7 +6499,7 @@
         "社群固定球敘",
         "需透過帶團者參加"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-19",
       "reviews": "社區活動中心，高雄在地社群固定球敘點。資料來源：中華民國匹克球協會「找球場」（pickleball.org.tw/stadium）。場地數與設施細節官方未公告，本站暫記 1 面待查證。"
@@ -6337,6 +6517,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$200/30分鐘（約 NT$400/小時）",
+      "hourly_rate": {
+        "min": 400,
+        "max": 400
+      },
       "courts_count": 2,
       "surface": "synthetic",
       "net_type": "permanent",
@@ -6362,7 +6546,7 @@
         "新手友善"
       ],
       "booking_url": "https://trainge.com/gymtrainer/sunset",
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-09",
       "last_updated": "2026-09-23",
       "reviews": "台中南屯 24 小時自助匹克球館，向上路（精銳汽車音響）與嶺東路97號（順風停車場）兩處入口。租場即附球拍與練習球。官方 Trainge 預約系統目前列 1、2 號場，本站暫記 2 面待查證。",
@@ -6385,7 +6569,7 @@
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "依官方線上預約頁開放時段",
-      "contact": "03-355-5374／LINE 官方帳號／IG",
+      "contact": "官網已撤下；電話 03-355-5374，或透過 LINE／IG 私訊確認",
       "contact_details": {
         "phone": "03-355-5374",
         "line": "https://lin.ee/UOgTefa",
@@ -6402,12 +6586,13 @@
         "入門體驗課",
         "Open Play 球敘"
       ],
-      "booking_url": "https://dnapickleball.club/",
-      "website": "https://dnapickleball.club/",
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-10",
-      "last_updated": "2026-10-06",
-      "reviews": "桃園區春日路的匹克球專用館，由兩位教練共同經營，提供場地租借、私人教練課、入門體驗課與 Open Play 球敘。官網標示 2 面標準場，收費與開放時段以官方線上預約頁為準。地板材質官方未公告，暫記待查證。"
+      "last_updated": "2027-01-02",
+      "reviews": "桃園區春日路的匹克球專用館，由兩位教練共同經營，提供場地租借、私人教練課、入門體驗課與 Open Play 球敘。官網標示 2 面標準場，收費與開放時段以官方線上預約頁為準。地板材質官方未公告，暫記待查證。",
+      "status": "temporarily_closed",
+      "status_note": "Google 地圖標示「暫時關閉」，官網已無法開啟。前往前請先向場館確認。",
+      "status_verified": "2027-01-01"
     },
     {
       "id": 162,
@@ -6440,7 +6625,7 @@
       "booking_url": "https://goodink.ainfolink.net/",
       "website": "https://goodink.ainfolink.net/",
       "reviews": "西屯甘河路的匹克球專用館，1、2 樓共 5 面場，透過官方線上系統預約。收費與開放時段以預約頁為準，地板材質待查證。",
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-05"
     },
@@ -6456,11 +6641,15 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "依官方線上預約頁公告",
+      "price": "標準場每小時 NT$650／850，3 號場 NT$450／650（離峰／尖峰）",
+      "hourly_rate": {
+        "min": 650,
+        "max": 850
+      },
       "courts_count": 3,
       "net_type": "permanent",
       "ownership": "private",
-      "opening_hours": "依官方線上預約頁開放時段",
+      "opening_hours": "09:00–21:00",
       "contact": "線上預約（官方未公告電話）",
       "facilities": [
         "室內",
@@ -6470,10 +6659,10 @@
       "features": [
         "匹克球專用館"
       ],
-      "reviews": "龜山大華里的匹克球專用館，採線上預約。場地面數官方未公告，本站暫記 3 面待查證；收費以預約頁為準。",
-      "is_new": true,
+      "reviews": "龜山大華里的匹克球專用館，採線上預約。3 號場價格較低。",
+      "is_new": false,
       "added_date": "2026-10",
-      "last_updated": "2026-10-05"
+      "last_updated": "2027-01-01"
     },
     {
       "id": 164,
@@ -6488,7 +6677,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依 gobooking 預約頁公告",
-      "courts_count": 2,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "24 小時營業（以 gobooking 可預約時段為準）",
@@ -6506,8 +6695,8 @@
         "24 小時可預約"
       ],
       "booking_url": "https://gobooking.tw/",
-      "reviews": "南屯龍德路的冷氣室內匹克球場，標示 24 小時營業、透過 gobooking 預約。場地面數官方未公告，本站暫記 2 面待查證。",
-      "is_new": true,
+      "reviews": "南屯龍德路的冷氣室內匹克球場，標示 24 小時營業、透過 gobooking 預約。場地面數官方未公告。",
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-05"
     },
@@ -6524,7 +6713,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方粉專公告",
-      "courts_count": 2,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "約至 23:00（詳細時段依官方公告）",
@@ -6540,8 +6729,8 @@
         "匹克球專用館",
         "親子友善"
       ],
-      "reviews": "永康塩行的室內冷氣匹克球館，台南少數的專用室內場。場地面數官方未公告，本站暫記 2 面待查證。",
-      "is_new": true,
+      "reviews": "永康塩行的室內冷氣匹克球館，台南少數的專用室內場。場地面數官方未公告。",
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-05"
     },
@@ -6558,7 +6747,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "洽官方 LINE",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "provided",
       "ownership": "private",
       "opening_hours": "週一至週五 09:00-24:00，週六日 07:00-24:00",
@@ -6583,8 +6772,8 @@
       ],
       "website": "https://xylclub.lovable.app/",
       "booking_method": "LINE 或電話專人預約",
-      "reviews": "新店安康的羽球館，官網列有匹克球場地、器材租借與初階／進階課程。匹克球可用面數未公告，本站暫記 1 面待查證。",
-      "is_new": true,
+      "reviews": "新店安康的羽球館，官網列有匹克球場地、器材租借與初階／進階課程。匹克球可用面數未公告。",
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-05"
     },
@@ -6601,7 +6790,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "洽官方 LINE",
-      "courts_count": 1,
+      "courts_count": 2,
       "net_type": "provided",
       "ownership": "private",
       "opening_hours": "約至 01:00（詳細時段依官方公告）",
@@ -6615,10 +6804,10 @@
       "features": [
         "羽球館兼營匹克球"
       ],
-      "reviews": "泰山楓江路的羽球館，提供羽球與匹克球場地租借。匹克球可用面數未公告，本站暫記 1 面待查證。",
-      "is_new": true,
+      "reviews": "泰山楓江路的羽球館，提供羽球與匹克球場地租借，訂場頁列出 A、B 兩面。",
+      "is_new": false,
       "added_date": "2026-10",
-      "last_updated": "2026-10-05"
+      "last_updated": "2027-01-01"
     },
     {
       "id": 168,
@@ -6633,7 +6822,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方線上預約頁公告",
-      "courts_count": 1,
+      "courts_count": null,
       "surface": "wood",
       "net_type": "permanent",
       "ownership": "private",
@@ -6654,8 +6843,8 @@
       ],
       "booking_url": "https://pawsports.17fit.com/01?tab=appointments",
       "website": "https://pawsports.com.tw/pickleball-court/",
-      "reviews": "竹北昌益園區的綜合運動會館，設有依規範劃線的匹克球場、專業球網與木質地板，現場可租球拍。場地面數官方未公告，本站暫記 1 面待查證。",
-      "is_new": true,
+      "reviews": "竹北昌益園區的綜合運動會館，設有依規範劃線的匹克球場、專業球網與木質地板，現場可租球拍。場地面數官方未公告。",
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-05"
     },
@@ -6693,7 +6882,7 @@
         "定期球聚與 DJ 夜"
       ],
       "reviews": "Draft Land 在花博 Maji Square 的新空間，2026/10/4 開幕，以一座戶外匹克球場為核心結合酒吧，定期辦球聚與訓練。打球收費與預約方式官方尚未公告。與本站「花博 MAJI 匹克庭園」為不同經營者。",
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-05"
     },
@@ -6710,7 +6899,7 @@
       "type": "outdoor",
       "fee": "free",
       "price": "免費",
-      "courts_count": 2,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "public",
       "opening_hours": "約至 21:30（待查證）",
@@ -6721,8 +6910,8 @@
       "features": [
         "公園內免費場"
       ],
-      "reviews": "大里國光公園內的戶外匹克球場（與本站「大里二二八公園」為不同地點）。場地面數未見官方公告，本站暫記 2 面待查證。",
-      "is_new": true,
+      "reviews": "大里國光公園內的戶外匹克球場（與本站「大里二二八公園」為不同地點）。場地面數未見官方公告。",
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-05"
     },
@@ -6739,7 +6928,7 @@
       "type": "outdoor",
       "fee": "free",
       "price": "免費",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "public",
       "opening_hours": "約至 22:00（待查證）",
@@ -6750,8 +6939,8 @@
       "features": [
         "公園內免費場"
       ],
-      "reviews": "新店友誼交通公園內的戶外匹克球場。場地面數與網子形式未見官方公告，本站暫記 1 面待查證。",
-      "is_new": true,
+      "reviews": "新店友誼交通公園內的戶外匹克球場。場地面數與網子形式未見官方公告。",
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-05"
     },
@@ -6768,7 +6957,7 @@
       "type": "outdoor",
       "fee": "free",
       "price": "免費",
-      "courts_count": 2,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "community",
       "opening_hours": "約至 22:00（待查證）",
@@ -6779,8 +6968,8 @@
       "features": [
         "安平免費場"
       ],
-      "reviews": "安平府平路上的戶外匹克球場，距府平公園專用場約 300 公尺，為不同場地。場地面數未見官方公告，本站暫記 2 面待查證。",
-      "is_new": true,
+      "reviews": "安平府平路上的戶外匹克球場，距府平公園專用場約 300 公尺，為不同場地。場地面數未見官方公告。",
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-05"
     },
@@ -6797,7 +6986,7 @@
       "type": "outdoor",
       "fee": "free",
       "price": "免費",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "public",
       "opening_hours": "約至 22:00（待查證）",
@@ -6808,8 +6997,8 @@
       "features": [
         "與籃球場共用"
       ],
-      "reviews": "安平王城里水鳥公園一帶的戶外場，匹克球與籃球共用。場地面數未見官方公告，本站暫記 1 面待查證。",
-      "is_new": true,
+      "reviews": "安平王城里水鳥公園一帶的戶外場，匹克球與籃球共用。場地面數未見官方公告。",
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-05"
     },
@@ -6842,7 +7031,7 @@
         "匹克球專用場",
         "LUZZ 球拍合作場域"
       ],
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-05",
       "reviews": "台南南區鯤鯓路的匹克球專用場，為 LUZZ 球拍免費體驗合作場域之一。官方未公告是否為室內場與場地面數，本站依建物型態暫列室內、2 面，皆待查證。"
@@ -6883,9 +7072,12 @@
       ],
       "website": "https://picklemode.io/zh/about",
       "reviews": "內湖行愛路的室內冷氣專用館，2026 年 8 月試營運。3 面標準場加 1 面教練訓練場，一般時段 06:00-23:00，深夜可預訂自主練習。",
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-10",
-      "last_updated": "2026-10-06"
+      "last_updated": "2027-01-01",
+      "status": "temporarily_closed",
+      "status_note": "官網公告即日起休業，因主管機關來函要求補正行政作業，復業時間未定；VIP 會員可申請退費或延期。",
+      "status_verified": "2027-01-01"
     },
     {
       "id": 176,
@@ -6918,7 +7110,7 @@
       ],
       "booking_url": "https://ec.bookfastpos.com/9aY5KAjEqP/?type=venue",
       "reviews": "蘆洲復興路的室內冷氣專用館，最晚 2026 年 7 月已在營運，球友社群活躍。面數依球友貼文暫記 4 面，待查證。",
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-06"
     },
@@ -6935,7 +7127,11 @@
       "type": "indoor",
       "fee": "paid",
       "price": "Open Play NT$350 起；包場 NT$1,300/時（離峰買 2 送 1）",
-      "courts_count": 2,
+      "hourly_rate": {
+        "min": 1300,
+        "max": 1300
+      },
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "price_details": {
@@ -6965,8 +7161,8 @@
       ],
       "website": "https://muzoclub.tw/",
       "booking_url": "https://muzoclub.tw/",
-      "reviews": "蘆洲中山一路的室內社交型球館，有 Open Play 單人報名、場邊吧檯與二樓看台。官網未標示面數，本站暫記 2 面待查證。",
-      "is_new": true,
+      "reviews": "蘆洲中山一路的室內社交型球館，有 Open Play 單人報名、場邊吧檯與二樓看台。官網未標示面數。",
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-06"
     },
@@ -6983,6 +7179,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "平日 NT$600-750/時，假日 NT$750/時",
+      "hourly_rate": {
+        "min": 600,
+        "max": 750
+      },
       "courts_count": 3,
       "net_type": "permanent",
       "ownership": "private",
@@ -7010,7 +7210,7 @@
       "website": "https://www.clike.club/",
       "booking_url": "https://www.clike.club/",
       "reviews": "三民區的室內專用館，標準場 A、B 加一面金卡專屬場，燈光與冷氣依預約自動控制。",
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-06"
     },
@@ -7046,7 +7246,7 @@
       ],
       "booking_url": "https://app.trainge.com/",
       "reviews": "鳥松的室內冷氣專用館，2026 年 5 月開幕，透過 Trainge 預約。面數依開幕資訊記 4 面。",
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-06"
     },
@@ -7063,7 +7263,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方線上預約頁公告",
-      "courts_count": 2,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "24 小時營業（以預約時段為準）",
@@ -7080,8 +7280,8 @@
       ],
       "website": "https://sportspickme.com/",
       "booking_url": "https://sportspickme.com/",
-      "reviews": "三民灣興街的室內專用館，透過官網線上預約。面數官方未公告，本站暫記 2 面待查證。",
-      "is_new": true,
+      "reviews": "三民灣興街的室內專用館，透過官網線上預約。面數官方未公告。",
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-06"
     },
@@ -7098,7 +7298,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依運動中心公告",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "public",
       "opening_hours": "約至 22:00（依運動中心公告）",
@@ -7116,8 +7316,8 @@
         "公營運動中心"
       ],
       "website": "https://teamweb.sporetrofit.com/",
-      "reviews": "高雄市 2026 年 5 月啟用的鼓山運動中心，設有室內匹克球場（與本站「高雄市鼓山匹克球場」戶外免費場為不同地點）。面數市府未公告，本站暫記 1 面待查證。",
-      "is_new": true,
+      "reviews": "高雄市 2026 年 5 月啟用的鼓山運動中心，設有室內匹克球場（與本站「高雄市鼓山匹克球場」戶外免費場為不同地點）。面數市府未公告。",
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-06"
     },
@@ -7134,7 +7334,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "洽官方 LINE",
-      "courts_count": 2,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "24 小時營業（以預約時段為準）",
@@ -7152,8 +7352,8 @@
         "24 小時"
       ],
       "website": "https://badminton.yuchung.com.tw/index.php",
-      "reviews": "羽潮在永康勁拍羽球館同址開設的匹克球館，2026 年 7 月開放預約。面數官方未公告，本站暫記 2 面待查證。",
-      "is_new": true,
+      "reviews": "羽潮在永康勁拍羽球館同址開設的匹克球館，2026 年 7 月開放預約。面數官方未公告。",
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-06"
     },
@@ -7170,7 +7370,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依線上預約頁公告",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "provided",
       "ownership": "private",
       "opening_hours": "依線上預約時段",
@@ -7186,8 +7386,8 @@
         "羽球與匹克球共用"
       ],
       "booking_url": "https://app.hengfu-i.com/",
-      "reviews": "台中北區的羽球、匹克球共用館。匹克球可用面數未公告，本站暫記 1 面待查證。",
-      "is_new": true,
+      "reviews": "台中北區的羽球、匹克球共用館。匹克球可用面數未公告。",
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-06"
     },
@@ -7220,7 +7420,7 @@
         "閒置籃球場改建"
       ],
       "reviews": "花蓮市公所將大陳二村活動中心旁的閒置籃球場改建為匹克球場，2026 年 3 月啟用，3 組固定式球網、彈性地坪，9 月加裝護欄圍網。",
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-06"
     },
@@ -7237,7 +7437,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方線上預約頁公告",
-      "courts_count": 2,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "24 小時營業（以預約時段為準）",
@@ -7254,8 +7454,8 @@
       ],
       "booking_url": "https://court.napaofficial.com/",
       "website": "https://www.napaofficial.com/",
-      "reviews": "台灣匹克球裝備品牌 NAPA 在花壇開設的球館，透過官方線上系統預約。面數官方未公告，本站暫記 2 面待查證。",
-      "is_new": true,
+      "reviews": "台灣匹克球裝備品牌 NAPA 在花壇開設的球館，透過官方線上系統預約。面數官方未公告。",
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-06"
     },
@@ -7272,6 +7472,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依運動中心公告（羽球場尖峰 NT$350／離峰 NT$280 每小時，匹克球請洽中心）",
+      "hourly_rate": null,
       "courts_count": 8,
       "net_type": "provided",
       "ownership": "public",
@@ -7292,7 +7493,7 @@
       ],
       "website": "https://www.qccscservice.com/",
       "reviews": "台中海線首座國民運動中心，2025 年 9 月底試營運。臺中市運動局公告綜合球場可容納 8 面羽球／匹克球場，2026 年 2 月 NAPA 盃全國匹克球錦標賽即在此舉行。匹克球與羽球共用場地，時段與收費請洽中心。",
-      "is_new": true,
+      "is_new": false,
       "added_date": "2026-10",
       "last_updated": "2026-10-06"
     },
@@ -7308,8 +7509,12 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "依官方預約頁公告",
-      "courts_count": 1,
+      "price": "每小時 NT$800（23–07 時）／1,000（07–16 時）／1,200（16–23 時）",
+      "hourly_rate": {
+        "min": 800,
+        "max": 1200
+      },
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "24 小時營業（以預約時段為準）",
@@ -7321,10 +7526,10 @@
         "匹克球專用場",
         "24 小時"
       ],
-      "reviews": "內湖行善路的室內匹克球場，Google 地圖標示 24 小時營業。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "內湖行善路的室內匹克球場，Google 地圖標示 24 小時營業。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
-      "last_updated": "2026-11-05"
+      "last_updated": "2027-01-01"
     },
     {
       "id": 188,
@@ -7339,7 +7544,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "私人俱樂部，依官方公告",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "依官方預約時段",
@@ -7350,7 +7555,7 @@
       "features": [
         "私人俱樂部"
       ],
-      "reviews": "士林社子的私人匹克球俱樂部，採會員／預約制，非會員能否使用請先洽詢。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "士林社子的私人匹克球俱樂部，採會員／預約制，非會員能否使用請先洽詢。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -7368,7 +7573,7 @@
       "type": "outdoor",
       "fee": "free",
       "price": "免費",
-      "courts_count": 1,
+      "courts_count": 2,
       "net_type": "permanent",
       "ownership": "public",
       "opening_hours": "全天開放（夜間照明時段待查證）",
@@ -7379,10 +7584,10 @@
       "features": [
         "與羽球場共用"
       ],
-      "reviews": "北投立農公園內的戶外匹克球／羽球共用場。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "北投立農公園內的戶外球場，2 面與羽球共用，先到先用、輪流使用。",
       "is_new": true,
       "added_date": "2026-11",
-      "last_updated": "2026-11-05"
+      "last_updated": "2027-01-01"
     },
     {
       "id": 190,
@@ -7397,7 +7602,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方預約頁公告",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "依官方預約時段",
@@ -7408,7 +7613,7 @@
       "features": [
         "自主訓練館"
       ],
-      "reviews": "中和景新街的室內自主訓練館，在地球友評價很高。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "中和景新街的室內自主訓練館，在地球友評價很高。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -7425,11 +7630,15 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "依官方預約頁公告",
-      "courts_count": 1,
+      "price": "平日 06:00–19:00 NT$900、平日晚間 NT$1,280（每小時），假日依官方預約頁",
+      "hourly_rate": {
+        "min": 900,
+        "max": 1280
+      },
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
-      "opening_hours": "約至 24:00（依預約時段）",
+      "opening_hours": "06:00–24:00",
       "contact": "依官方社群公告",
       "facilities": [
         "室內"
@@ -7437,10 +7646,10 @@
       "features": [
         "匹克球專用場"
       ],
-      "reviews": "新莊中華路的室內匹克球俱樂部。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "新莊中華路的室內匹克球俱樂部。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
-      "last_updated": "2026-11-05"
+      "last_updated": "2027-01-01"
     },
     {
       "id": 192,
@@ -7455,6 +7664,11 @@
       "type": "indoor",
       "fee": "paid",
       "price": "開幕優惠 NT$600/時（依官方公告）",
+      "hourly_rate": {
+        "min": 600,
+        "max": 600,
+        "note": "開幕優惠價"
+      },
       "courts_count": 3,
       "net_type": "permanent",
       "ownership": "private",
@@ -7486,6 +7700,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "離峰 NT$850／尖峰 NT$1,150 每小時（試營運 NT$800）",
+      "hourly_rate": {
+        "min": 850,
+        "max": 1150
+      },
       "courts_count": 4,
       "net_type": "permanent",
       "ownership": "private",
@@ -7526,7 +7744,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方預約頁公告",
-      "courts_count": 2,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "依官方預約時段",
@@ -7537,7 +7755,7 @@
       "features": [
         "匹克球專用場"
       ],
-      "reviews": "林口後湖路的室內匹克球場。面數官方未公告，本站暫記 2 面待查證。",
+      "reviews": "林口後湖路的室內匹克球場。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -7554,11 +7772,15 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "依官方預約頁公告",
+      "price": "1 號場每小時 NT$600／800，2 號場 NT$750／950（離峰／尖峰）",
+      "hourly_rate": {
+        "min": 600,
+        "max": 950
+      },
       "courts_count": 2,
       "net_type": "permanent",
       "ownership": "private",
-      "opening_hours": "約至 24:00（依預約時段）",
+      "opening_hours": "06:00–24:00",
       "contact": "依官方社群公告",
       "facilities": [
         "室內",
@@ -7567,10 +7789,10 @@
       "features": [
         "瘋匹克連鎖館"
       ],
-      "reviews": "瘋匹克在林口的分館（與本站龜山館同品牌）。面數官方未公告，本站暫記 2 面待查證。",
+      "reviews": "瘋匹克在林口的分館（與本站龜山館同品牌），1、2 號場價格不同。",
       "is_new": true,
       "added_date": "2026-11",
-      "last_updated": "2026-11-05"
+      "last_updated": "2027-01-01"
     },
     {
       "id": 196,
@@ -7585,7 +7807,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方預約頁公告",
-      "courts_count": 2,
+      "courts_count": 1,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "約至 02:00（依預約時段）",
@@ -7596,16 +7818,16 @@
       "features": [
         "營業至深夜"
       ],
-      "reviews": "三重光復路的室內匹克球俱樂部，營業到凌晨 2 點。面數官方未公告，本站暫記 2 面待查證。",
+      "reviews": "三重光復路的室內匹克球俱樂部，營業到凌晨 2 點。1 面完整球場，另有發球機練習區。",
       "is_new": true,
       "added_date": "2026-11",
-      "last_updated": "2026-11-05"
+      "last_updated": "2027-01-01"
     },
     {
       "id": 197,
       "name": "貫匹克俱樂部 Grand Pickleball Club",
       "location": {
-        "address": "新北市樹林區民權街37巷附近（詳細門牌待查證）",
+        "address": "新北市樹林區民權街37巷10之25號",
         "lat": 24.9602553,
         "lng": 121.3977106,
         "city": "新北市",
@@ -7614,11 +7836,15 @@
       "type": "indoor",
       "fee": "paid",
       "price": "離峰 NT$600／尖峰 NT$880 每小時（依球友貼文）",
+      "hourly_rate": {
+        "min": 600,
+        "max": 880
+      },
       "courts_count": 3,
       "surface": "acrylic",
       "net_type": "permanent",
       "ownership": "private",
-      "opening_hours": "依官方預約時段",
+      "opening_hours": "24 小時（需線上預約）",
       "contact": "依官方社群公告",
       "facilities": [
         "室內",
@@ -7628,10 +7854,10 @@
         "工廠改建",
         "3 面壓克力場"
       ],
-      "reviews": "樹林的工廠改建室內館，2026 年 10 月開幕；面數、地板與價格依球友貼文，門牌待查證。",
+      "reviews": "樹林的工廠改建室內館，24 小時、3 面，2026 年 10 月開幕。地板與價格依球友貼文。",
       "is_new": true,
       "added_date": "2026-11",
-      "last_updated": "2026-11-05"
+      "last_updated": "2027-01-01"
     },
     {
       "id": 198,
@@ -7646,7 +7872,7 @@
       "type": "outdoor",
       "fee": "free",
       "price": "免費",
-      "courts_count": 2,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "public",
       "opening_hours": "約至 22:00",
@@ -7660,7 +7886,7 @@
       "features": [
         "公園內免費場"
       ],
-      "reviews": "桃園區南昌森林運動公園內的戶外匹克球場。面數官方未公告，本站暫記 2 面待查證。",
+      "reviews": "桃園區南昌森林運動公園內的戶外匹克球場。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -7677,11 +7903,15 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "洽官方",
-      "courts_count": 1,
+      "price": "每小時早鳥 NT$450、離峰 NT$550、尖峰與假日 NT$700",
+      "hourly_rate": {
+        "min": 450,
+        "max": 700
+      },
+      "courts_count": 4,
       "net_type": "provided",
       "ownership": "private",
-      "opening_hours": "依官方預約時段",
+      "opening_hours": "06:00–23:00",
       "contact": "0983-127-230",
       "contact_details": {
         "phone": "0983-127-230"
@@ -7692,10 +7922,10 @@
       "features": [
         "羽球與匹克球共用"
       ],
-      "reviews": "中壢的羽球、匹克球共用館。匹克球可用面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "中壢的羽球、匹克球共用館，2 樓有 4 面匹克球場。",
       "is_new": true,
       "added_date": "2026-11",
-      "last_updated": "2026-11-05"
+      "last_updated": "2027-01-01"
     },
     {
       "id": 200,
@@ -7710,7 +7940,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "洽官方",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "provided",
       "ownership": "private",
       "opening_hours": "約至 23:00",
@@ -7724,7 +7954,7 @@
       "features": [
         "匹克球、羽球、排球共用"
       ],
-      "reviews": "平鎮龍平路的匹克球／羽球／排球綜合館。匹克球可用面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "平鎮龍平路的匹克球／羽球／排球綜合館。匹克球可用面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -7742,7 +7972,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方預約頁公告",
-      "courts_count": 2,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "24 小時營業",
@@ -7754,7 +7984,7 @@
         "匹克球與羽球",
         "24 小時"
       ],
-      "reviews": "北屯漢神洲際附近的匹克球／羽球館，24 小時營業。匹克球面數官方未公告，本站暫記 2 面待查證。",
+      "reviews": "北屯漢神洲際附近的匹克球／羽球館，24 小時營業。匹克球面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -7772,7 +8002,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方預約頁公告",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "provided",
       "ownership": "private",
       "opening_hours": "24 小時營業（預約制）",
@@ -7786,7 +8016,7 @@
       "features": [
         "室內籃球場兼匹克球"
       ],
-      "reviews": "北屯和順路的預約制室內籃球場，同時提供匹克球。匹克球面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "北屯和順路的預約制室內籃球場，同時提供匹克球。匹克球面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -7804,7 +8034,7 @@
       "type": "outdoor",
       "fee": "free",
       "price": "免費",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "public",
       "opening_hours": "依公園開放時間",
@@ -7815,7 +8045,7 @@
       "features": [
         "公園內免費場"
       ],
-      "reviews": "台中北區天祥街的戶外公共匹克球場。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "台中北區天祥街的戶外公共匹克球場。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -7833,7 +8063,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方公告",
-      "courts_count": 2,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "依官方預約時段",
@@ -7844,7 +8074,7 @@
       "features": [
         "球友會"
       ],
-      "reviews": "太平中山路綜合球場 3 樓的匹克球球友會，在地評價很高。面數官方未公告，本站暫記 2 面待查證。",
+      "reviews": "太平中山路綜合球場 3 樓的匹克球球友會，在地評價很高。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -7862,7 +8092,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方預約頁公告",
-      "courts_count": 2,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "依官方預約時段",
@@ -7873,7 +8103,7 @@
       "features": [
         "匹克球專用館"
       ],
-      "reviews": "太平永豐路的室內匹克球館。面數官方未公告，本站暫記 2 面待查證。",
+      "reviews": "太平永豐路的室內匹克球館。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -7891,7 +8121,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方預約頁公告",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "依官方預約時段",
@@ -7902,7 +8132,7 @@
       "features": [
         "匹克球專用場"
       ],
-      "reviews": "西屯安和三街的匹克球場。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "西屯安和三街的匹克球場。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -7952,7 +8182,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "洽官方",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "provided",
       "ownership": "private",
       "opening_hours": "依官方預約時段",
@@ -7966,7 +8196,7 @@
       "features": [
         "羽球與匹克球共用"
       ],
-      "reviews": "彰化市彰草路的羽球、匹克球休閒館。匹克球可用面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "彰化市彰草路的羽球、匹克球休閒館。匹克球可用面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -7983,11 +8213,14 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "洽官方",
-      "courts_count": 2,
+      "price": "每小時 NT$280 起，依官方訂場頁",
+      "hourly_rate": {
+        "min": 280
+      },
+      "courts_count": 4,
       "net_type": "provided",
       "ownership": "private",
-      "opening_hours": "24 小時營業",
+      "opening_hours": "24 小時（需線上預約）",
       "contact": "06-243-6086",
       "contact_details": {
         "phone": "06-243-6086"
@@ -8000,10 +8233,10 @@
         "24 小時",
         "停車場在對面"
       ],
-      "reviews": "永康尚頂路的匹克球／羽球場，24 小時營業，停車場在對面。匹克球面數官方未公告，本站暫記 2 面待查證。",
+      "reviews": "永康尚頂路的匹克球／羽球場，24 小時營業，停車場在對面。訂場頁列出 4 面匹克球場。",
       "is_new": true,
       "added_date": "2026-11",
-      "last_updated": "2026-11-05"
+      "last_updated": "2027-01-01"
     },
     {
       "id": 210,
@@ -8017,11 +8250,16 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "依官方預約頁公告",
-      "courts_count": 2,
+      "price": "平日離峰 NT$430、假日與平日晚間 NT$600（每小時，試營運價）",
+      "hourly_rate": {
+        "min": 430,
+        "max": 600,
+        "note": "試營運價"
+      },
+      "courts_count": 5,
       "net_type": "permanent",
       "ownership": "private",
-      "opening_hours": "約至 01:00（依預約時段）",
+      "opening_hours": "09:00–隔日 02:00",
       "contact": "依官方社群公告",
       "facilities": [
         "室內"
@@ -8029,10 +8267,10 @@
       "features": [
         "匹克球專用館"
       ],
-      "reviews": "永康中華路的室內匹克球館，營業到凌晨 1 點。面數官方未公告，本站暫記 2 面待查證。",
+      "reviews": "永康中華路的室內匹克球館，5 面，營業到凌晨 2 點。",
       "is_new": true,
       "added_date": "2026-11",
-      "last_updated": "2026-11-05"
+      "last_updated": "2027-01-01"
     },
     {
       "id": 211,
@@ -8047,7 +8285,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方預約頁公告",
-      "courts_count": 2,
+      "courts_count": 3,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "約至 24:00（依預約時段）",
@@ -8058,10 +8296,10 @@
       "features": [
         "匹克球專用館"
       ],
-      "reviews": "鳳山鳳屏一路的室內匹克球俱樂部。面數官方未公告，本站暫記 2 面待查證。",
+      "reviews": "鳳山鳳屏一路的室內匹克球俱樂部，訂場頁列出 3 面。",
       "is_new": true,
       "added_date": "2026-11",
-      "last_updated": "2026-11-05"
+      "last_updated": "2027-01-01"
     },
     {
       "id": 212,
@@ -8076,7 +8314,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方預約頁公告",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "24 小時營業",
@@ -8090,7 +8328,7 @@
       "features": [
         "24 小時"
       ],
-      "reviews": "鳳山水管路的 24 小時匹克球場。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "鳳山水管路的 24 小時匹克球場。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -8108,7 +8346,11 @@
       "type": "indoor",
       "fee": "paid",
       "price": "NT$500/時",
-      "courts_count": 1,
+      "hourly_rate": {
+        "min": 500,
+        "max": 500
+      },
+      "courts_count": null,
       "net_type": "provided",
       "ownership": "public",
       "opening_hours": "10:00-22:00",
@@ -8127,7 +8369,7 @@
         "2026/6/29 開放匹克球"
       ],
       "booking_url": "https://bwd.xuanen.com.tw/wd16.aspx",
-      "reviews": "苓雅運動中心 2026 年 6 月 29 日公告室內綜合球館正式開放匹克球，10:00-22:00、每小時 NT$500，線上預約。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "苓雅運動中心 2026 年 6 月 29 日公告室內綜合球館正式開放匹克球，10:00-22:00、每小時 NT$500，線上預約。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -8145,7 +8387,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "洽官方",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "依官方預約時段",
@@ -8159,7 +8401,7 @@
       "features": [
         "匹克球場"
       ],
-      "reviews": "嘉義市民族路大樓 7 樓的室內匹克球場。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "嘉義市民族路大樓 7 樓的室內匹克球場。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -8177,7 +8419,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "洽官方",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "provided",
       "ownership": "private",
       "opening_hours": "依官方預約時段",
@@ -8188,7 +8430,7 @@
       "features": [
         "匹克球與排球共用"
       ],
-      "reviews": "水上鄉的匹克球、排球場館。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "水上鄉的匹克球、排球場館。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -8206,7 +8448,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "洽官方（預約制）",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "預約制",
@@ -8221,7 +8463,7 @@
         "預約制",
         "兼售匹克球用品"
       ],
-      "reviews": "花蓮市林森路的預約制匹克球場，兼售球具，在地評價很高。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "花蓮市林森路的預約制匹克球場，兼售球具，在地評價很高。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -8239,7 +8481,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "洽官方",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "provided",
       "ownership": "private",
       "opening_hours": "依官方預約時段",
@@ -8253,7 +8495,7 @@
       "features": [
         "網球與匹克球教學"
       ],
-      "reviews": "花蓮市國興五街的室內網球、匹克球教學場地。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "花蓮市國興五街的室內網球、匹克球教學場地。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -8271,7 +8513,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "洽官方",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "約至 22:00",
@@ -8282,7 +8524,7 @@
       "features": [
         "匹克球俱樂部"
       ],
-      "reviews": "新城鄉嘉里的匹克球俱樂部（與吉安鄉的 PKing 匹克俱樂部為不同場地）。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "新城鄉嘉里的匹克球俱樂部（與吉安鄉的 PKing 匹克俱樂部為不同場地）。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-05"
@@ -8395,7 +8637,11 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "每小時 NT$790–990（依時段）",
+      "price": "標準場每小時 NT$980／1,180，3 號場 NT$680／880（離峰／尖峰）",
+      "hourly_rate": {
+        "min": 980,
+        "max": 1180
+      },
       "courts_count": 3,
       "net_type": "permanent",
       "ownership": "private",
@@ -8415,10 +8661,10 @@
       ],
       "website": "https://picklefun.tw/v/picklefun-zhongxing",
       "booking_url": "https://picklefun.tw/book",
-      "reviews": "瘋匹克連鎖的三重新館，3 面室內場（含 1 面教學場），品牌館皆為匹克球專用硬地、全館空調。每小時 790 到 990 元，開放 07:00–22:00，線上預約。",
+      "reviews": "瘋匹克連鎖的三重新館，3 面室內場（含 1 面教學場），品牌館皆為匹克球專用硬地、全館空調。開放 07:00–22:00，線上預約。",
       "is_new": true,
       "added_date": "2026-11",
-      "last_updated": "2026-11-23"
+      "last_updated": "2027-01-01"
     },
     {
       "id": 226,
@@ -8433,7 +8679,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方公告",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "依官方公告（Google 地圖標示至 21:00）",
@@ -8444,7 +8690,7 @@
       "features": [
         "商場內球館"
       ],
-      "reviews": "新店京站小碧潭 5 樓的室內匹克球場，Google 地圖登錄為匹克球場。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "新店京站小碧潭 5 樓的室內匹克球場，Google 地圖登錄為匹克球場。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-23"
@@ -8462,7 +8708,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方公告",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "依官方公告",
@@ -8474,7 +8720,7 @@
         "匹克球教學",
         "羽球"
       ],
-      "reviews": "林口南勢的運動培訓基地，Google 地圖登錄為匹克球場，官方 LINE 社群有匹克球教學與零打團。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "林口南勢的運動培訓基地，Google 地圖登錄為匹克球場，官方 LINE 社群有匹克球教學與零打團。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-23"
@@ -8492,7 +8738,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方公告",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "依官方公告",
@@ -8501,7 +8747,7 @@
         "室內"
       ],
       "features": [],
-      "reviews": "板橋僑中一街的匹克球場館，室內外依建物型態暫判為室內。面數官方未公告，本站暫記 1 面待查證。同巷 27-5 號是排球俱樂部，非同一家。",
+      "reviews": "板橋僑中一街的匹克球場館，室內外依建物型態暫判為室內。面數官方未公告。同巷 27-5 號是排球俱樂部，非同一家。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-23"
@@ -8519,7 +8765,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方公告",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "依官方公告",
@@ -8528,7 +8774,7 @@
         "室內"
       ],
       "features": [],
-      "reviews": "位於林口與龜山交界頂湖路的匹克球俱樂部，設在 2 樓，暫判為室內。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "位於林口與龜山交界頂湖路的匹克球俱樂部，設在 2 樓，暫判為室內。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-23"
@@ -8546,6 +8792,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每面每小時離峰 NT$900／尖峰 NT$1,200",
+      "hourly_rate": {
+        "min": 900,
+        "max": 1200
+      },
       "courts_count": 4,
       "net_type": "permanent",
       "ownership": "private",
@@ -8611,7 +8861,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方公告",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "依官方公告（Google 地圖標示至 23:00）",
@@ -8620,7 +8870,7 @@
         "室內"
       ],
       "features": [],
-      "reviews": "西屯西平南巷的匹克球場，室內外依營業時間暫判為室內。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "西屯西平南巷的匹克球場，室內外依營業時間暫判為室內。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-23"
@@ -8710,7 +8960,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依官方公告",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "permanent",
       "ownership": "private",
       "opening_hours": "依官方公告",
@@ -8719,7 +8969,7 @@
         "室內"
       ],
       "features": [],
-      "reviews": "左營自由二路大樓 3 樓的匹克球生活館。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "左營自由二路大樓 3 樓的匹克球生活館。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-23"
@@ -8737,7 +8987,7 @@
       "type": "indoor",
       "fee": "paid",
       "price": "依線上預訂頁公告",
-      "courts_count": 1,
+      "courts_count": null,
       "net_type": "shared",
       "ownership": "private",
       "opening_hours": "24 小時（依 Google 地圖）",
@@ -8749,7 +8999,7 @@
         "24 小時",
         "羽球／匹克球共用"
       ],
-      "reviews": "鳳山的匹克球與羽球共享空間，Google 地圖標示 24 小時營業並提供線上預訂。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "鳳山的匹克球與羽球共享空間，Google 地圖標示 24 小時營業並提供線上預訂。面數官方未公告。",
       "is_new": true,
       "added_date": "2026-11",
       "last_updated": "2026-11-23"
@@ -8766,20 +9016,23 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "依官方公告",
-      "courts_count": 1,
+      "price": "每小時尖峰 NT$500，離峰依訂場頁",
+      "hourly_rate": {
+        "max": 500
+      },
+      "courts_count": 5,
       "net_type": "permanent",
       "ownership": "private",
-      "opening_hours": "依官方公告（Google 地圖標示至 23:00）",
+      "opening_hours": "07:00–23:00",
       "contact": "官方聯絡管道未公開，請先洽場館",
       "facilities": [
         "室內"
       ],
       "features": [],
-      "reviews": "橋頭里芋寮路的匹克球俱樂部，室內外依營業時間暫判為室內。行政區依地圖位置判定。面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "橋頭里芋寮路的匹克球俱樂部，訂場頁列出 5 面。",
       "is_new": true,
       "added_date": "2026-11",
-      "last_updated": "2026-11-23"
+      "last_updated": "2027-01-01"
     },
     {
       "id": 238,
@@ -8794,6 +9047,10 @@
       "type": "indoor",
       "fee": "paid",
       "price": "每小時離峰 NT$250／尖峰 NT$350",
+      "hourly_rate": {
+        "min": 250,
+        "max": 350
+      },
       "courts_count": 1,
       "net_type": "provided",
       "ownership": "public",
@@ -8827,11 +9084,15 @@
       },
       "type": "indoor",
       "fee": "paid",
-      "price": "每小時 NT$650–850（依時段）",
-      "courts_count": 1,
+      "price": "標準場每小時 NT$550／750，3 號場 NT$300／500（離峰／尖峰）",
+      "hourly_rate": {
+        "min": 550,
+        "max": 750
+      },
+      "courts_count": 3,
       "net_type": "permanent",
       "ownership": "private",
-      "opening_hours": "06:00–23:00（官方頁面資料不一致，以預約頁為準）",
+      "opening_hours": "06:00–24:00",
       "contact": "LINE @picklefun",
       "contact_details": {
         "line": "@picklefun"
@@ -8846,10 +9107,2161 @@
       ],
       "website": "https://picklefun.tw/YL",
       "booking_url": "https://picklefun.tw/book",
-      "reviews": "瘋匹克連鎖的宜蘭館，品牌館皆為匹克球專用硬地、全館空調。每小時 650 到 850 元。官方頁面的面數與營業時間前後不一致，面數官方未公告，本站暫記 1 面待查證。",
+      "reviews": "瘋匹克連鎖的宜蘭館，2 面標準場加 1 面非標準場。3 號場只適合上課和練丁克。官網可線上訂場，也有球敘。",
       "is_new": true,
       "added_date": "2026-11",
-      "last_updated": "2026-11-23"
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 240,
+      "name": "The Kitchen 灶咖匹克球俱樂部",
+      "location": {
+        "address": "新北市新店區安華路40號",
+        "lat": 24.9563074,
+        "lng": 121.5183995,
+        "city": "新北市",
+        "district": "新店區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每小時 NT$800–1,100（一般場）／NT$1,100–1,400（VIP 場）",
+      "hourly_rate": {
+        "min": 800,
+        "max": 1100
+      },
+      "courts_count": 4,
+      "net_type": "permanent",
+      "ownership": "private",
+      "opening_hours": "週日至週四 08:00–24:00，週五、六 08:00–隔日 02:00",
+      "contact_details": {
+        "line": "@thekitchenpk"
+      },
+      "facilities": [
+        "室內"
+      ],
+      "website": "https://kitchenpickle.club/",
+      "booking_url": "https://kitchenpickle.club/",
+      "reviews": "新店安坑的室內館，2026 年 12 月 5 日起試營運。共 4 面，3 面一般場加 1 面 VIP 場。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 241,
+      "name": "蜂匹克俱樂部 PickleBee Club",
+      "location": {
+        "address": "新北市汐止區新台五路一段93號3樓（U-TOWN D棟）",
+        "lat": 25.0617688,
+        "lng": 121.6479622,
+        "city": "新北市",
+        "district": "汐止區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "全場每小時 NT$980／1,380，練習場與丁克場 NT$680／880（離峰／尖峰）",
+      "hourly_rate": {
+        "min": 980,
+        "max": 1380
+      },
+      "courts_count": 6,
+      "net_type": "permanent",
+      "ownership": "private",
+      "opening_hours": "試營運至 2027/2/10：週一、四 06:00–22:00，其他平日 10:00–22:00，假日 08:00–22:00",
+      "contact_details": {
+        "phone": "02-2697-1060"
+      },
+      "facilities": [
+        "室內",
+        "冷氣",
+        "停車場（B4）"
+      ],
+      "website": "https://picklebee.tw/",
+      "booking_url": "https://picklebee.tw/pricing",
+      "reviews": "汐止 U-TOWN 內的室內館，2026 年 10 月 25 日起試營運。共 6 面，含 3 面全場、2 面練習場、1 面丁克場。官網公告 2027 年 2 月 11 日起營業時間改為 06:00–24:00。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 242,
+      "name": "PICKLE POP",
+      "location": {
+        "address": "台北市內湖區瑞湖街58號1樓",
+        "lat": 25.074159,
+        "lng": 121.5755879,
+        "city": "台北市",
+        "district": "內湖區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "雙打場每小時 NT$800–1,800、單人練習場 NT$400–600（依時段）",
+      "hourly_rate": {
+        "min": 800,
+        "max": 1800
+      },
+      "courts_count": 2,
+      "net_type": "permanent",
+      "ownership": "private",
+      "opening_hours": "24 小時（需線上預約）",
+      "contact_details": {
+        "line": "@picklepop"
+      },
+      "facilities": [
+        "室內",
+        "發球機"
+      ],
+      "website": "https://picklepop.tw/",
+      "booking_url": "https://picklepop.tw/",
+      "reviews": "內湖瑞湖街的室內館，試營運中。有 2 面雙打場，另有 1 面附發球機的單人練習場。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 243,
+      "name": "PGC 大直館",
+      "location": {
+        "address": "台北市中山區敬業二路60號（忠泰世界廣場）",
+        "lat": 25.0814622,
+        "lng": 121.5546526,
+        "city": "台北市",
+        "district": "中山區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依官方預約系統（APT）公告",
+      "courts_count": 2,
+      "net_type": "permanent",
+      "ownership": "private",
+      "opening_hours": "依官方預約系統開放時段（Google 地圖標示 24 小時）",
+      "contact_details": {
+        "phone": "0918-603-539"
+      },
+      "facilities": [
+        "室內",
+        "線上預約"
+      ],
+      "website": "https://pgctw.com/dazhi/",
+      "reviews": "PGC 皮果匹克在大直的新館，2027 年 1 月 1 日起試營運。有 VIP A、VIP B 兩面室內球場，用 APT 訂場。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 244,
+      "name": "Pickle Sun 匹克桑",
+      "location": {
+        "address": "台北市內湖區陽光街347號1樓",
+        "lat": 25.073091,
+        "lng": 121.577684,
+        "city": "台北市",
+        "district": "內湖區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每小時凌晨 NT$800／離峰 NT$1,100／尖峰 NT$1,500（依第三方整理，以預約頁為準）",
+      "hourly_rate": {
+        "min": 800,
+        "max": 1500
+      },
+      "courts_count": 1,
+      "net_type": "permanent",
+      "ownership": "private",
+      "opening_hours": "24 小時（需線上預約）",
+      "facilities": [
+        "室內",
+        "線上預約"
+      ],
+      "website": "https://picklesun.ainfolink.net/",
+      "booking_url": "https://picklesun.ainfolink.net/guestBooking",
+      "reviews": "內湖陽光街的單面室內館，港墘站步行約 12 分鐘。24 小時線上訂場，試營運期間提供球具。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 245,
+      "name": "PickleFun 瘋匹克 板橋動力館",
+      "location": {
+        "address": "新北市板橋區大觀路一段38巷200弄79號之5",
+        "lat": 25.0096064,
+        "lng": 121.4426383,
+        "city": "新北市",
+        "district": "板橋區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每小時離峰 NT$800／尖峰 NT$1,000",
+      "hourly_rate": {
+        "min": 800,
+        "max": 1000
+      },
+      "courts_count": 3,
+      "net_type": "permanent",
+      "ownership": "private",
+      "opening_hours": "06:00–24:00",
+      "contact_details": {
+        "line": "@picklefun"
+      },
+      "facilities": [
+        "線上預約"
+      ],
+      "website": "https://picklefun.tw/BQ",
+      "booking_url": "https://picklefun.tw/book",
+      "reviews": "瘋匹克在板橋的新館，3 面標準球場。官網可線上訂場，也有球敘和新手教學。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 246,
+      "name": "臺北市新生運動館",
+      "location": {
+        "address": "台北市中山區新生北路三段105號",
+        "lat": 25.0686674,
+        "lng": 121.5314417,
+        "city": "台北市",
+        "district": "中山區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "戶外 NT$300／400、室內 NT$300／500 每小時（離峰／尖峰）",
+      "hourly_rate": {
+        "min": 300,
+        "max": 500
+      },
+      "courts_count": 5,
+      "net_type": "permanent",
+      "ownership": "public",
+      "opening_hours": "06:00–22:00（室內匹克球時段依預約系統）",
+      "contact_details": {
+        "phone": "02-7742-0029"
+      },
+      "facilities": [
+        "室內",
+        "戶外"
+      ],
+      "website": "https://www.ymca-xssc.org/",
+      "reviews": "2026 年 7 月底開幕的運動館，在原新生公園網球場位置。室內、戶外共 5 面匹克球場，戶外場遇雨會受影響。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 247,
+      "name": "臺北市網球中心 匹克球場",
+      "location": {
+        "address": "台北市內湖區民權東路六段208號3樓",
+        "lat": 25.0675708,
+        "lng": 121.596956,
+        "city": "台北市",
+        "district": "內湖區"
+      },
+      "type": "covered",
+      "fee": "paid",
+      "price": "每小時 NT$400（平日 06–17 時、假日 06–08 時）、其他時段 NT$800",
+      "hourly_rate": {
+        "min": 400,
+        "max": 800
+      },
+      "courts_count": 4,
+      "net_type": "permanent",
+      "ownership": "public",
+      "opening_hours": "06:00–22:00",
+      "contact_details": {
+        "phone": "02-2795-1166"
+      },
+      "facilities": [
+        "球具租借"
+      ],
+      "website": "https://www.tsc.taipei/",
+      "booking_method": "電話或 App 預約 7 天內時段",
+      "reviews": "網球中心 3 樓的匹克球場，共 4 面。1、2 號場會受下雨影響，怕下雨可選 3、4 號場。球拍租借每支 NT$50。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 248,
+      "name": "臺北市北投溫泉運動館",
+      "location": {
+        "address": "台北市北投區溫泉路62號",
+        "lat": 25.1351829,
+        "lng": 121.5038579,
+        "city": "台北市",
+        "district": "北投區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每面每小時 NT$550（場館優惠至 2027/2/28，原價 NT$1,200）",
+      "hourly_rate": {
+        "min": 550,
+        "max": 550,
+        "note": "優惠價到 2027/2/28，原價 1,200 元"
+      },
+      "courts_count": 2,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "平日 18:00–22:00，週末 08:00–22:00",
+      "contact_details": {
+        "phone": "02-7702-0807",
+        "line": "@419zsphz"
+      },
+      "facilities": [
+        "室內",
+        "停車場"
+      ],
+      "website": "https://www.beitousportsvenue.com/",
+      "reviews": "北投國中對面的運動館，2026 年 10 月 24 日正式營運。2 樓球場可打匹克球，共 2 面，與籃球、羽球共用。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 249,
+      "name": "道南河濱公園右岸 匹克球場",
+      "location": {
+        "address": "台北市文山區新光路一段166號旁（道南河濱公園右岸）",
+        "lat": 24.9929469,
+        "lng": 121.573538,
+        "city": "台北市",
+        "district": "文山區"
+      },
+      "type": "outdoor",
+      "fee": "free",
+      "price": "免費",
+      "courts_count": 3,
+      "net_type": "permanent",
+      "ownership": "public",
+      "opening_hours": "08:00–22:00",
+      "booking_method": "不開放租借，現場輪流使用",
+      "reviews": "道南河濱公園右岸的戶外場，1 面匹克球專用，另 2 面與羽球共用。先到先用、輪流使用。地圖上標的是大概位置。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 250,
+      "name": "Pickle Fever 泰山",
+      "location": {
+        "address": "新北市泰山區楓江路86巷18-1-1號",
+        "lat": 25.0620433,
+        "lng": 121.4373991,
+        "city": "新北市",
+        "district": "泰山區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每小時離峰 NT$900／尖峰 NT$1,300",
+      "hourly_rate": {
+        "min": 900,
+        "max": 1300
+      },
+      "courts_count": 3,
+      "net_type": "permanent",
+      "ownership": "private",
+      "opening_hours": "07:00–22:00",
+      "contact_details": {
+        "line": "@537ieoyi",
+        "email": "picklefever.tw@gmail.com"
+      },
+      "facilities": [
+        "室內",
+        "冷氣",
+        "線上預約"
+      ],
+      "website": "https://picklefever.tw/",
+      "booking_url": "https://picklefever.tw/booking",
+      "reviews": "泰山楓江路的室內館，場內有空調。可線上訂場，也能報名現成球局。價格引自第三方整理，去之前請再跟場館確認。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 251,
+      "name": "輕鬆羽球俱樂部 Chill Badminton Club",
+      "location": {
+        "address": "新北市樹林區西圳街二段42巷14-1號",
+        "lat": 24.9607708,
+        "lng": 121.3859811,
+        "city": "新北市",
+        "district": "樹林區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": 8,
+      "net_type": "provided",
+      "ownership": "private",
+      "opening_hours": "08:00–24:00",
+      "contact_details": {
+        "phone": "02-2680-3131"
+      },
+      "facilities": [
+        "室內"
+      ],
+      "website": "https://chillbadminton.com.tw/",
+      "reviews": "樹林的羽球館，8 面 PU 場地羽球、匹克球共用。訂場時請先說明要打匹克球。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 252,
+      "name": "舞羽倫比匹克球場 中和館",
+      "location": {
+        "address": "新北市中和區員山路9-7號",
+        "lat": 24.9857136,
+        "lng": 121.4806852,
+        "city": "新北市",
+        "district": "中和區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每小時約 NT$400–800（依時段）",
+      "hourly_rate": {
+        "min": 400,
+        "max": 800
+      },
+      "courts_count": 2,
+      "net_type": "permanent",
+      "ownership": "private",
+      "opening_hours": "24 小時（需線上預約）",
+      "contact_details": {
+        "phone": "0967-333-678"
+      },
+      "facilities": [
+        "室內",
+        "線上預約"
+      ],
+      "booking_url": "https://gobooking.tw/bestlunbi/bestlunbi.html",
+      "reviews": "舞羽倫比在中和的匹克球館，2 面，24 小時線上訂場。價格引自第三方整理，去之前請再跟場館確認。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 253,
+      "name": "舞羽倫比匹克球場 永安館",
+      "location": {
+        "address": "新北市蘆洲區永安南路一段148-4號",
+        "lat": 25.075761,
+        "lng": 121.4722615,
+        "city": "新北市",
+        "district": "蘆洲區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每小時 NT$600–800（依時段）",
+      "hourly_rate": {
+        "min": 600,
+        "max": 800
+      },
+      "courts_count": 2,
+      "net_type": "permanent",
+      "ownership": "private",
+      "opening_hours": "07:00–24:00",
+      "contact_details": {
+        "phone": "0967-333-678"
+      },
+      "facilities": [
+        "室內",
+        "線上預約"
+      ],
+      "booking_url": "https://gobooking.tw/bestlunbi/bestlunbi.html",
+      "reviews": "舞羽倫比在蘆洲的匹克球館，2 面，線上訂場。價格引自第三方整理，去之前請再跟場館確認。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 254,
+      "name": "同樂山莊",
+      "location": {
+        "address": "基隆市七堵區華新二路121之1號",
+        "lat": 25.118684,
+        "lng": 121.6607387,
+        "city": "基隆市",
+        "district": "七堵區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每面每小時 NT$800",
+      "hourly_rate": {
+        "min": 800,
+        "max": 800
+      },
+      "courts_count": 4,
+      "net_type": "permanent",
+      "ownership": "private",
+      "opening_hours": "09:00–22:00",
+      "contact_details": {
+        "phone": "0975-122-612"
+      },
+      "facilities": [
+        "室內",
+        "停車場"
+      ],
+      "booking_url": "https://pickdog.tw/book/keelung-tong-le-shan-zhuang",
+      "reviews": "七堵的室內匹克球場，4 面，可免費停車。線上送出預約後要等館方確認。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 255,
+      "name": "東明路社區匹克球場",
+      "location": {
+        "address": "基隆市信義區東明路86號公寓後方",
+        "lat": 25.128007,
+        "lng": 121.760968,
+        "city": "基隆市",
+        "district": "信義區"
+      },
+      "type": "outdoor",
+      "fee": "free",
+      "price": "免費",
+      "courts_count": 1,
+      "net_type": "portable",
+      "ownership": "public",
+      "opening_hours": "開放時間官方未公告",
+      "reviews": "基隆信義區第一座社區匹克球場，2026 年 11 月啟用。戶外 1 面，沒有固定球網，請自備球具和球網。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 256,
+      "name": "A21 角落匹克俱樂部",
+      "location": {
+        "address": "桃園市中壢區下興南42-18號",
+        "lat": 24.9718268,
+        "lng": 121.2207906,
+        "city": "桃園市",
+        "district": "中壢區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每小時 NT$600（平日 08:00–18:00）、其他時段 NT$800",
+      "hourly_rate": {
+        "min": 600,
+        "max": 800
+      },
+      "courts_count": 2,
+      "net_type": "permanent",
+      "ownership": "private",
+      "opening_hours": "08:00–24:00",
+      "contact_details": {
+        "phone": "0985-766-541"
+      },
+      "facilities": [
+        "室內",
+        "球具租借",
+        "線上預約"
+      ],
+      "booking_url": "https://zhongli-pickle.linkcourt.app/",
+      "reviews": "近機捷 A21 環北站的室內館，2 面。球拍租借每支 NT$50，有分級球敘。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 257,
+      "name": "邷力豹匹克球館 桃園館",
+      "location": {
+        "address": "桃園市桃園區大原路22巷88-1號",
+        "lat": 24.972608,
+        "lng": 121.317354,
+        "city": "桃園市",
+        "district": "桃園區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "離峰場次每人 2 小時 NT$200，尖峰依場次標示",
+      "courts_count": 2,
+      "net_type": "permanent",
+      "ownership": "private",
+      "opening_hours": "依報名系統場次",
+      "facilities": [
+        "室內",
+        "線上預約"
+      ],
+      "booking_url": "https://www.aligh.co/zh-TW/venue/1800",
+      "reviews": "邷力豹的桃園館，E、F 兩面場地，以報名場次為主。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 258,
+      "name": "TT匹克",
+      "location": {
+        "address": "新竹縣寶山鄉大雅路二段49號",
+        "lat": 24.754454,
+        "lng": 121.0077343,
+        "city": "新竹縣",
+        "district": "寶山鄉"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每小時 NT$450／550／750（依時段）",
+      "hourly_rate": {
+        "min": 450,
+        "max": 750
+      },
+      "courts_count": 2,
+      "net_type": "permanent",
+      "ownership": "private",
+      "opening_hours": "24 小時（需線上預約）",
+      "facilities": [
+        "室內",
+        "球具借用",
+        "線上預約"
+      ],
+      "booking_url": "https://tt.linkcourt.app/",
+      "reviews": "寶山交流道旁的無人球館，2 面標準場加 1 面半場練習場。免費借拍。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 259,
+      "name": "竹北東尼匹克球館",
+      "location": {
+        "address": "新竹縣竹北市莊敬南路18號1樓",
+        "lat": 24.8204848,
+        "lng": 121.0217785,
+        "city": "新竹縣",
+        "district": "竹北市"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每面每小時 NT$650 起",
+      "hourly_rate": {
+        "min": 650
+      },
+      "courts_count": 6,
+      "net_type": "permanent",
+      "ownership": "private",
+      "opening_hours": "10:00–23:00",
+      "contact_details": {
+        "phone": "03-668-5866"
+      },
+      "facilities": [
+        "室內",
+        "停車場",
+        "線上預約"
+      ],
+      "website": "https://tonypickleball.com/",
+      "booking_url": "https://tonypickleball.com/",
+      "reviews": "在竹北國民運動中心 1 樓的獨立球館，6 面室內場。有分級暢打，一個人也能報名。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 260,
+      "name": "動智複合運動館（竹科二館）",
+      "location": {
+        "address": "新竹縣寶山鄉雙園路二段179-3號",
+        "lat": 24.7673107,
+        "lng": 120.9985729,
+        "city": "新竹縣",
+        "district": "寶山鄉"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依官方訂場系統",
+      "courts_count": null,
+      "net_type": "provided",
+      "ownership": "private",
+      "opening_hours": "24 小時（需線上預約）",
+      "contact_details": {
+        "phone": "03-275-6583"
+      },
+      "facilities": [
+        "室內",
+        "線上預約"
+      ],
+      "website": "https://hsp.sportxai.com/",
+      "reviews": "羽球、匹克球共用的 24 小時球館，訂場要選標明可打匹克球的場地。面數官方未公告。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 261,
+      "name": "極光匹克球館 AURORA",
+      "location": {
+        "address": "苗栗縣頭份市大同路125巷30號",
+        "lat": 24.6965251,
+        "lng": 120.9140039,
+        "city": "苗栗縣",
+        "district": "頭份市"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依官方預約頁",
+      "courts_count": null,
+      "net_type": "permanent",
+      "ownership": "private",
+      "opening_hours": "06:00–22:00",
+      "facilities": [
+        "室內",
+        "線上預約"
+      ],
+      "website": "https://aurorapb.tw/",
+      "booking_url": "https://aurorapb.tw/",
+      "reviews": "頭份的室內匹克球館，藍色球場、透明隔簾分隔。線上訂場付款。面數官方未公告。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 262,
+      "name": "竹南鎮全民運動館",
+      "location": {
+        "address": "苗栗縣竹南鎮公北二路150號",
+        "lat": 24.6925121,
+        "lng": 120.886478,
+        "city": "苗栗縣",
+        "district": "竹南鎮"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每面每小時離峰 NT$280／尖峰 NT$430",
+      "hourly_rate": {
+        "min": 280,
+        "max": 430
+      },
+      "courts_count": null,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "依館方公告",
+      "contact_details": {
+        "phone": "037-638-677"
+      },
+      "facilities": [
+        "室內",
+        "停車場"
+      ],
+      "reviews": "崁頂公園內的運動館，試營運 2 個月後於 2026 年 12 月 29 日正式開幕。3 樓綜合球場可打匹克球，與羽球、籃球、五人制足球共用。面數官方未公告。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-02",
+      "contact": "037-638-677（官網網域目前無法連線，請去電確認）"
+    },
+    {
+      "id": 263,
+      "name": "布布匹克 BUBU PICKLE",
+      "location": {
+        "address": "台中市南屯區永春南路430巷60號",
+        "lat": 24.1448765,
+        "lng": 120.5987257,
+        "city": "台中市",
+        "district": "南屯區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每小時 NT$350–500（依時段）",
+      "hourly_rate": {
+        "min": 350,
+        "max": 500
+      },
+      "courts_count": 2,
+      "net_type": "permanent",
+      "ownership": "private",
+      "opening_hours": "24 小時（需線上預約）",
+      "contact_details": {
+        "line": "@118pnslh"
+      },
+      "facilities": [
+        "室內",
+        "線上預約"
+      ],
+      "website": "https://www.bubupickle.com/",
+      "booking_url": "https://www.bubupickle.com/",
+      "reviews": "南屯永春南路的室內館，2 面，試營運中。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 264,
+      "name": "帝寶匹克球場（斗六）",
+      "location": {
+        "address": "雲林縣斗六市保長路51號",
+        "lat": 23.7050007,
+        "lng": 120.528951,
+        "city": "雲林縣",
+        "district": "斗六市"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每小時 NT$300（平日日間）、NT$400（平日晚間與假日）",
+      "hourly_rate": {
+        "min": 300,
+        "max": 400
+      },
+      "courts_count": null,
+      "net_type": "permanent",
+      "ownership": "private",
+      "opening_hours": "09:00–隔日 01:00（22:00 後請先電話洽詢）",
+      "contact_details": {
+        "phone": "0918-918-766"
+      },
+      "facilities": [
+        "室內",
+        "冷氣"
+      ],
+      "website": "https://www.aligh.co/zh-TW/dibao/official",
+      "reviews": "斗六的室內冷氣匹克球場，可線上或電話預約。面數官方未公告。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 265,
+      "name": "INSIDE SPORT",
+      "location": {
+        "address": "高雄市鳥松區水管路1-17號",
+        "lat": 22.6475574,
+        "lng": 120.3880093,
+        "city": "高雄市",
+        "district": "鳥松區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每小時 NT$300 起",
+      "hourly_rate": {
+        "min": 300
+      },
+      "courts_count": 2,
+      "net_type": "permanent",
+      "ownership": "private",
+      "opening_hours": "依官方預約頁開放時段",
+      "facilities": [
+        "室內",
+        "冷氣",
+        "停車場",
+        "更衣室",
+        "球具租借"
+      ],
+      "booking_url": "https://tinybot.cc/insidesport/",
+      "reviews": "排球、匹克球共館，匹克球 A、B 兩面。可租球拍，斜對面有約 8 到 10 個汽車位。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 266,
+      "name": "嘉義市西區全民運動館",
+      "location": {
+        "address": "嘉義市西區大富路230號",
+        "lat": 23.4646347,
+        "lng": 120.4153086,
+        "city": "嘉義市",
+        "district": "西區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每面每小時離峰 NT$200／尖峰 NT$300",
+      "hourly_rate": {
+        "min": 200,
+        "max": 300
+      },
+      "courts_count": null,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "06:00–22:00",
+      "contact_details": {
+        "phone": "05-284-3456"
+      },
+      "facilities": [
+        "室內",
+        "球具租借"
+      ],
+      "website": "https://cywcscwdyg.com.tw/",
+      "reviews": "2026 年 11 月啟用的運動館，在羽球場地上打匹克球。租球具一次 NT$50，要押證件。面數官方未公告。價格引自第三方整理，去之前請再跟場館確認。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 267,
+      "name": "麥寮城鄉運動公園 匹克球場",
+      "location": {
+        "address": "雲林縣麥寮鄉泰順路214號",
+        "lat": 23.7522956,
+        "lng": 120.2538924,
+        "city": "雲林縣",
+        "district": "麥寮鄉"
+      },
+      "type": "outdoor",
+      "fee": "free",
+      "price": "免費",
+      "courts_count": null,
+      "net_type": "permanent",
+      "ownership": "public",
+      "opening_hours": "公園全天開放",
+      "contact_details": {
+        "phone": "05-693-4495"
+      },
+      "reviews": "麥寮城鄉運動公園內的匹克球場，2026 年 10 月啟用。面數官方未公告。地圖上標的是大概位置。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 268,
+      "name": "霧峰國道三號橋下匹克球場",
+      "location": {
+        "address": "台中市霧峰區四德路498巷（國道三號高架橋下）",
+        "lat": 24.062436,
+        "lng": 120.668935,
+        "city": "台中市",
+        "district": "霧峰區"
+      },
+      "type": "covered",
+      "fee": null,
+      "price": "收費與否官方未公告",
+      "courts_count": 3,
+      "net_type": "portable",
+      "ownership": "public",
+      "opening_hours": "開放時間請洽霧峰區公所",
+      "reviews": "國道三號高架橋下的簡易劃線場，3 面，2026 年 8 月啟用。橋面可遮陽，球網建議自備。地圖上標的是大概位置。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 269,
+      "name": "和美全民運動館",
+      "location": {
+        "address": "彰化縣和美鎮西興路321號",
+        "lat": 24.1301691,
+        "lng": 120.4841419,
+        "city": "彰化縣",
+        "district": "和美鎮"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依館方公告",
+      "courts_count": 8,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "06:00–22:00",
+      "contact_details": {
+        "phone": "04-756-1555"
+      },
+      "facilities": [
+        "室內",
+        "球具租借"
+      ],
+      "reviews": "和美的全民運動館，匹克球與籃球、羽球共用場地，現場可租球拍。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 270,
+      "name": "雲林縣國民運動中心",
+      "location": {
+        "address": "雲林縣斗六市莊敬路353號",
+        "lat": 23.7031431,
+        "lng": 120.54414,
+        "city": "雲林縣",
+        "district": "斗六市"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每場每小時 NT$250",
+      "hourly_rate": {
+        "min": 250,
+        "max": 250
+      },
+      "courts_count": 2,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "離峰時段：平日 06:00–18:00、假日 06:00–12:00（公告至 2026/12/31，之後請先確認）",
+      "contact_details": {
+        "phone": "05-532-5888"
+      },
+      "facilities": [
+        "室內"
+      ],
+      "reviews": "4 樓 1、2 號場可打匹克球，只開離峰時段，用電話、LINE 或現場預約。價格引自第三方整理，去之前請再跟場館確認。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 271,
+      "name": "林口國民運動中心",
+      "location": {
+        "address": "新北市林口區文化二路二段299號",
+        "lat": 25.0860421,
+        "lng": 121.3805613,
+        "city": "新北市",
+        "district": "林口區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每場每小時 NT$290",
+      "hourly_rate": {
+        "min": 290,
+        "max": 290
+      },
+      "courts_count": 2,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "依館方公告時段",
+      "contact_details": {
+        "phone": "02-2602-9092"
+      },
+      "facilities": [
+        "室內"
+      ],
+      "website": "https://lkcsc.cyc.org.tw/",
+      "reviews": "匹克球與排球共用場地，有人訂排球時只能訂剩下的時間。請自備球拍和球，並自行架網。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 272,
+      "name": "臺中市朝馬國民運動中心",
+      "location": {
+        "address": "台中市西屯區朝貴路199號",
+        "lat": 24.167763,
+        "lng": 120.633834,
+        "city": "台中市",
+        "district": "西屯區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依館方公告",
+      "courts_count": 3,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "06:00–22:00（匹克球時段請先洽中心）",
+      "contact_details": {
+        "phone": "04-2253-6789"
+      },
+      "facilities": [
+        "室內"
+      ],
+      "website": "https://cmcsc.cyc.org.tw/",
+      "reviews": "匹克球場在籃球 A 場。2026 年 10 月底公告球網損耗，暫時只開 3 組場地。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 273,
+      "name": "桃園國民運動中心",
+      "location": {
+        "address": "桃園市桃園區中山東路233號",
+        "lat": 24.998045,
+        "lng": 121.3208775,
+        "city": "桃園市",
+        "district": "桃園區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每面每小時離峰 NT$300／尖峰 NT$500",
+      "hourly_rate": {
+        "min": 300,
+        "max": 500
+      },
+      "courts_count": 3,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "06:00–22:00",
+      "contact_details": {
+        "phone": "03-339-5877"
+      },
+      "facilities": [
+        "室內"
+      ],
+      "reviews": "羽球 4、5、6 號場與匹克球共用，共 3 面。球架要自己搬、自己收。價格引自第三方整理，去之前請再跟場館確認。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 274,
+      "name": "中壢國民運動中心",
+      "location": {
+        "address": "桃園市中壢區三光路350號",
+        "lat": 24.9642409,
+        "lng": 121.2155697,
+        "city": "桃園市",
+        "district": "中壢區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每場每小時離峰 NT$300／尖峰 NT$500",
+      "hourly_rate": {
+        "min": 300,
+        "max": 500
+      },
+      "courts_count": null,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "06:00–22:00",
+      "contact_details": {
+        "phone": "03-495-1930"
+      },
+      "facilities": [
+        "室內"
+      ],
+      "reviews": "3 樓可打匹克球，電話洽業務組租借。面數官方未公告。價格引自第三方整理，去之前請再跟場館確認。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 275,
+      "name": "平鎮國民運動中心",
+      "location": {
+        "address": "桃園市平鎮區中庸路18號",
+        "lat": 24.9138933,
+        "lng": 121.2092936,
+        "city": "桃園市",
+        "district": "平鎮區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每場每小時離峰 NT$300／尖峰 NT$500",
+      "hourly_rate": {
+        "min": 300,
+        "max": 500
+      },
+      "courts_count": null,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "06:00–22:00",
+      "contact_details": {
+        "phone": "03-439-6175"
+      },
+      "facilities": [
+        "室內"
+      ],
+      "reviews": "4 樓可打匹克球，官網、APP 或現場預約。面數官方未公告。價格引自第三方整理，去之前請再跟場館確認。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 276,
+      "name": "八德國民運動中心",
+      "location": {
+        "address": "桃園市八德區廣福路230號",
+        "lat": 24.9600097,
+        "lng": 121.2934908,
+        "city": "桃園市",
+        "district": "八德區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每面每小時離峰 NT$300／尖峰 NT$500",
+      "hourly_rate": {
+        "min": 300,
+        "max": 500
+      },
+      "courts_count": null,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "匹克球時段請先洽館方",
+      "contact_details": {
+        "phone": "03-275-3363"
+      },
+      "facilities": [
+        "室內"
+      ],
+      "reviews": "3 樓設有匹克球場地，請先電話確認可用時段。面數官方未公告。價格引自第三方整理，去之前請再跟場館確認。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 277,
+      "name": "觀音國民運動中心",
+      "location": {
+        "address": "桃園市觀音區桃科三路2號",
+        "lat": 25.0344646,
+        "lng": 121.0718547,
+        "city": "桃園市",
+        "district": "觀音區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每場每小時 NT$500",
+      "hourly_rate": {
+        "min": 500,
+        "max": 500
+      },
+      "courts_count": null,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "匹克球時段請先洽館方",
+      "contact_details": {
+        "phone": "03-473-1513"
+      },
+      "facilities": [
+        "室內"
+      ],
+      "reviews": "3 樓可打匹克球，電話預約。面數官方未公告。價格引自第三方整理，去之前請再跟場館確認。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 278,
+      "name": "龍潭體育園區",
+      "location": {
+        "address": "桃園市龍潭區双連街582巷131號",
+        "lat": 24.8557263,
+        "lng": 121.2314701,
+        "city": "桃園市",
+        "district": "龍潭區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每面每小時離峰 NT$300／尖峰 NT$500",
+      "hourly_rate": {
+        "min": 300,
+        "max": 500
+      },
+      "courts_count": null,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "匹克球時段請先洽園區",
+      "contact_details": {
+        "phone": "03-499-0517"
+      },
+      "facilities": [
+        "室內"
+      ],
+      "reviews": "管理中心 3 樓可打匹克球，與羽球共用空間。面數官方未公告。價格引自第三方整理，去之前請再跟場館確認。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 279,
+      "name": "桃園市立蘆竹羽球館",
+      "location": {
+        "address": "桃園市蘆竹區錦溪路69號",
+        "lat": 25.052334,
+        "lng": 121.290479,
+        "city": "桃園市",
+        "district": "蘆竹區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "請洽櫃台",
+      "courts_count": null,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "平日清晨 06:00–09:00（請先電話確認）",
+      "contact_details": {
+        "phone": "03-352-0922"
+      },
+      "facilities": [
+        "室內"
+      ],
+      "reviews": "台茂購物中心旁的羽球館，匹克球只開平日清晨。面數官方未公告。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 280,
+      "name": "國立嘉義大學蘭潭校區 匹克球場",
+      "location": {
+        "address": "嘉義市東區學府路300號",
+        "lat": 23.4659861,
+        "lng": 120.4840749,
+        "city": "嘉義市",
+        "district": "東區"
+      },
+      "type": "outdoor",
+      "fee": null,
+      "price": "對外開放與收費辦法未公告",
+      "courts_count": 6,
+      "net_type": "permanent",
+      "ownership": "school",
+      "opening_hours": "對外開放時段未公告",
+      "reviews": "蘭潭校區由網球練習牆改建的 6 面戶外球場，2026 年 11 月 19 日啟用。以教學和學生使用為主，校外人士前往前請先洽學校體育室。地圖上標的是大概位置。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 281,
+      "name": "連江縣民樂活體育館",
+      "location": {
+        "address": "連江縣南竿鄉介壽村353-5號",
+        "lat": 26.154398,
+        "lng": 119.9510736,
+        "city": "連江縣",
+        "district": "南竿鄉"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依館方公告",
+      "courts_count": null,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "依館方公告（使用匹克球場地請先詢問）",
+      "facilities": [
+        "室內"
+      ],
+      "reviews": "南竿的多功能體育館，2026 年新增匹克球畫線，與其他球類共用。面數官方未公告。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 282,
+      "name": "高雄市小港運動中心",
+      "location": {
+        "address": "高雄市小港區松園八路1號",
+        "lat": 22.5684785,
+        "lng": 120.3699897,
+        "city": "高雄市",
+        "district": "小港區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依館方公告",
+      "courts_count": null,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "06:00–22:00（匹克球時段依預約系統）",
+      "contact_details": {
+        "phone": "07-807-0222"
+      },
+      "facilities": [
+        "室內"
+      ],
+      "website": "https://wssgsc.com.tw/",
+      "reviews": "2026 年 10 月底試營運的新館，綜合球場與羽球、籃球共用，線上可訂 7 天內場地。面數官方未公告。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 283,
+      "name": "大里國民暨兒童運動中心",
+      "location": {
+        "address": "台中市大里區國光路一段258號",
+        "lat": 24.1000581,
+        "lng": 120.6833838,
+        "city": "台中市",
+        "district": "大里區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每面離峰 NT$280／尖峰 NT$350",
+      "hourly_rate": {
+        "min": 280,
+        "max": 350
+      },
+      "courts_count": null,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "06:00–22:00",
+      "contact_details": {
+        "phone": "04-2482-3900"
+      },
+      "facilities": [
+        "室內"
+      ],
+      "website": "https://dlcscwdyg.com.tw/",
+      "reviews": "3 樓可打匹克球，電話或現場登記 7 天內場地，不提供網路預約。面數官方未公告。價格引自第三方整理，去之前請再跟場館確認。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 284,
+      "name": "臺南市新市全民運動中心",
+      "location": {
+        "address": "台南市新市區中華路49號",
+        "lat": 23.0668983,
+        "lng": 120.2995864,
+        "city": "台南市",
+        "district": "新市區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每面每小時離峰 NT$250／尖峰 NT$350",
+      "hourly_rate": {
+        "min": 250,
+        "max": 350
+      },
+      "courts_count": null,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "開放時段依官方預約系統",
+      "contact_details": {
+        "phone": "0910-376-831"
+      },
+      "facilities": [
+        "室內",
+        "線上預約"
+      ],
+      "booking_url": "https://xinshisports.17fit.com/",
+      "reviews": "2026 年 10 月起提供匹克球場，採預約制。面數官方未公告。價格引自第三方整理，去之前請再跟場館確認。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 285,
+      "name": "臺南市歸仁區全民運動中心",
+      "location": {
+        "address": "台南市歸仁區長大路1號（長榮大學體育館1樓）",
+        "lat": 22.9047697,
+        "lng": 120.2750805,
+        "city": "台南市",
+        "district": "歸仁區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "每面每小時 NT$250",
+      "hourly_rate": {
+        "min": 250,
+        "max": 250
+      },
+      "courts_count": null,
+      "net_type": "provided",
+      "ownership": "public",
+      "opening_hours": "週一休館，學期間時段請先洽館方",
+      "contact_details": {
+        "phone": "06-278-5123"
+      },
+      "facilities": [
+        "室內",
+        "球具租借"
+      ],
+      "reviews": "設在長榮大學體育館，校外人士也能租。租球拍 2 支含球 NT$50。面數官方未公告。價格引自第三方整理，去之前請再跟場館確認。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 286,
+      "name": "土城線形公園匹克球場",
+      "location": {
+        "address": "新北市土城區貨饒里土城線形公園",
+        "lat": 24.9926473,
+        "lng": 121.449298,
+        "city": "新北市",
+        "district": "土城區"
+      },
+      "type": "outdoor",
+      "fee": null,
+      "price": "收費與否官方未公告",
+      "courts_count": null,
+      "net_type": "permanent",
+      "ownership": "public",
+      "opening_hours": "開放時間官方未公告",
+      "reviews": "土城線形公園整建後的戶外球場，2026 年 10 月 28 日啟用，與籃球共用。面數官方未公告。地圖上標的是大概位置。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 287,
+      "name": "國豐羽球、匹克球場館",
+      "location": {
+        "address": "彰化縣線西鄉沿海路一段728巷52弄198號",
+        "lat": 24.128167,
+        "lng": 120.4623768,
+        "city": "彰化縣",
+        "district": "線西鄉"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "net_type": "provided",
+      "ownership": "private",
+      "opening_hours": "08:00–22:00（依 Google 地圖）",
+      "contact_details": {
+        "phone": "04-758-2267"
+      },
+      "facilities": [
+        "室內"
+      ],
+      "reviews": "線西的羽球、匹克球館，有固定匹克球團。面數官方未公告。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 288,
+      "name": "成功科技羽球館／匹克球館",
+      "location": {
+        "address": "苗栗縣頭份市大園街22號",
+        "lat": 24.6950856,
+        "lng": 120.9035487,
+        "city": "苗栗縣",
+        "district": "頭份市"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "net_type": "provided",
+      "ownership": "private",
+      "opening_hours": "24 小時（依 Google 地圖）",
+      "contact_details": {
+        "phone": "0966-440-599"
+      },
+      "facilities": [
+        "室內"
+      ],
+      "reviews": "頭份的羽球、匹克球館。面數官方未公告。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 289,
+      "name": "匹克立 PickleRi",
+      "location": {
+        "address": "新北市泰山區中港南路172-7號",
+        "lat": 25.0601998,
+        "lng": 121.4427313,
+        "city": "新北市",
+        "district": "泰山區"
+      },
+      "type": "unknown",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "24 小時（依 Google 地圖）",
+      "contact_details": {
+        "phone": "0911-729-728"
+      },
+      "reviews": "泰山的匹克球場。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 290,
+      "name": "DROP 匹克球俱樂部",
+      "location": {
+        "address": "新北市新莊區新北大道七段174號",
+        "lat": 25.0319626,
+        "lng": 121.4158703,
+        "city": "新北市",
+        "district": "新莊區"
+      },
+      "type": "unknown",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "依場館公告",
+      "reviews": "新莊新北大道的匹克球俱樂部。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 291,
+      "name": "LOOP Pickleball 匹克球俱樂部",
+      "location": {
+        "address": "新北市林口區大水湳路29號",
+        "lat": 25.0834321,
+        "lng": 121.3481587,
+        "city": "新北市",
+        "district": "林口區"
+      },
+      "type": "unknown",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "24 小時（依 Google 地圖）",
+      "reviews": "林口的匹克球俱樂部。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 292,
+      "name": "奧創土城館",
+      "location": {
+        "address": "新北市土城區民生街1號",
+        "lat": 24.9591781,
+        "lng": 121.4149731,
+        "city": "新北市",
+        "district": "土城區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "週五 09:00–23:30（依 Google 地圖）",
+      "contact_details": {
+        "phone": "0965-710-303"
+      },
+      "reviews": "土城的羽球、匹克球館。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 293,
+      "name": "匹克兄弟 PICKLE BRO",
+      "location": {
+        "address": "桃園市龜山區振興路379巷46弄7-1號",
+        "lat": 25.0119811,
+        "lng": 121.3562937,
+        "city": "桃園市",
+        "district": "龜山區"
+      },
+      "type": "unknown",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "10:00–21:00（依 Google 地圖）",
+      "booking_url": "https://picklebro.ainfolink.net/",
+      "reviews": "龜山的匹克球場，官方系統可線上訂場。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 294,
+      "name": "星際綠洲匹克球",
+      "location": {
+        "address": "桃園市蘆竹區大新路399號",
+        "lat": 25.0243421,
+        "lng": 121.2496239,
+        "city": "桃園市",
+        "district": "蘆竹區"
+      },
+      "type": "unknown",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "依場館公告",
+      "contact_details": {
+        "phone": "03-263-6736"
+      },
+      "booking_url": "https://app.trainge.com/galaxy",
+      "reviews": "蘆竹的智慧匹克球館，用 Trainge 訂場。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 295,
+      "name": "跑跑 pickle",
+      "location": {
+        "address": "桃園市桃園區中正路1650號",
+        "lat": 25.0292621,
+        "lng": 121.2931866,
+        "city": "桃園市",
+        "district": "桃園區"
+      },
+      "type": "unknown",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "依場館公告",
+      "contact_details": {
+        "phone": "0981-905-625"
+      },
+      "reviews": "桃園中正路的匹克球場。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 296,
+      "name": "超競界 北屯正道館",
+      "location": {
+        "address": "台中市北屯區正道街76號",
+        "lat": 24.1795383,
+        "lng": 120.7267,
+        "city": "台中市",
+        "district": "北屯區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "06:00–23:00（依 Google 地圖）",
+      "contact_details": {
+        "phone": "0902-277-780"
+      },
+      "reviews": "超競界在北屯的匹克球館。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 297,
+      "name": "超競界 神岡館",
+      "location": {
+        "address": "台中市神岡區中山路667巷82-1號",
+        "lat": 24.2450516,
+        "lng": 120.6712482,
+        "city": "台中市",
+        "district": "神岡區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "24 小時（依 Google 地圖）",
+      "contact_details": {
+        "phone": "0902-277-780"
+      },
+      "reviews": "超競界在神岡的羽球、匹克球館。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 298,
+      "name": "Pickle Camp 匹克營地",
+      "location": {
+        "address": "台中市大里區西湖路327號",
+        "lat": 24.0772054,
+        "lng": 120.6791806,
+        "city": "台中市",
+        "district": "大里區"
+      },
+      "type": "unknown",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "08:00–22:00（依 Google 地圖）",
+      "reviews": "大里的匹克球場。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 299,
+      "name": "下羽天複合式球館",
+      "location": {
+        "address": "台中市大里區樹王路405-3號",
+        "lat": 24.109661,
+        "lng": 120.664221,
+        "city": "台中市",
+        "district": "大里區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "24 小時（依 Google 地圖）",
+      "reviews": "羽球、匹克球、桌球複合館。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 300,
+      "name": "飛爾運動館 FLYER SPORTS CENTER",
+      "location": {
+        "address": "台中市霧峰區峰堤路649號",
+        "lat": 24.0723558,
+        "lng": 120.6784425,
+        "city": "台中市",
+        "district": "霧峰區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "24 小時（依 Google 地圖）",
+      "reviews": "羽球、匹克球館。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 301,
+      "name": "VGOATS PICKLEBALL CLUB",
+      "location": {
+        "address": "台中市烏日區五光路復光六巷208-1號",
+        "lat": 24.1003453,
+        "lng": 120.6403399,
+        "city": "台中市",
+        "district": "烏日區"
+      },
+      "type": "unknown",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "依場館公告",
+      "reviews": "烏日的匹克球俱樂部。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 302,
+      "name": "捷拍匹克球館",
+      "location": {
+        "address": "台中市烏日區太明路226巷68弄3號",
+        "lat": 24.060062,
+        "lng": 120.6491512,
+        "city": "台中市",
+        "district": "烏日區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "24 小時（依 Google 地圖）",
+      "reviews": "烏日的匹克球館。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 303,
+      "name": "幸運匹克球館",
+      "location": {
+        "address": "南投縣草屯鎮石川路10-5號",
+        "lat": 23.9925081,
+        "lng": 120.6565233,
+        "city": "南投縣",
+        "district": "草屯鎮"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "06:00–22:00（依 Google 地圖）",
+      "reviews": "草屯的匹克球館。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 304,
+      "name": "LPS 匹克球場",
+      "location": {
+        "address": "雲林縣大埤鄉三結村26-60號",
+        "lat": 23.6697048,
+        "lng": 120.4448934,
+        "city": "雲林縣",
+        "district": "大埤鄉"
+      },
+      "type": "unknown",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "依場館公告",
+      "contact_details": {
+        "phone": "0930-021-299"
+      },
+      "reviews": "大埤的匹克球場。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 305,
+      "name": "VAMOS! Pickleball Club",
+      "location": {
+        "address": "台南市仁德區中正路一段585號",
+        "lat": 22.9397379,
+        "lng": 120.2481982,
+        "city": "台南市",
+        "district": "仁德區"
+      },
+      "type": "unknown",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "09:00–24:00（依 Google 地圖）",
+      "reviews": "仁德的匹克球俱樂部。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 306,
+      "name": "176dink pickleball 東璘運動城",
+      "location": {
+        "address": "台南市麻豆區文昌路18-1號",
+        "lat": 23.1874121,
+        "lng": 120.253842,
+        "city": "台南市",
+        "district": "麻豆區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "依場館公告",
+      "contact_details": {
+        "phone": "0979-555-512"
+      },
+      "reviews": "麻豆東璘運動城內的匹克球場。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 307,
+      "name": "PICK ME 匹克球 仁武館",
+      "location": {
+        "address": "高雄市仁武區京吉五路169號",
+        "lat": 22.6824327,
+        "lng": 120.3441695,
+        "city": "高雄市",
+        "district": "仁武區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "24 小時（依 Google 地圖）",
+      "contact_details": {
+        "instagram": "https://www.instagram.com/p/DhCNxZfyxiI"
+      },
+      "reviews": "PICK ME 在仁武的分館。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 308,
+      "name": "神綺匹克球場",
+      "location": {
+        "address": "高雄市鳥松區神農路333-5號",
+        "lat": 22.6600446,
+        "lng": 120.3766412,
+        "city": "高雄市",
+        "district": "鳥松區"
+      },
+      "type": "unknown",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "依場館公告",
+      "reviews": "鳥松的匹克球場。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 309,
+      "name": "新力羽球 岡山館",
+      "location": {
+        "address": "高雄市岡山區大德一路338號C棟",
+        "lat": 22.7944976,
+        "lng": 120.305723,
+        "city": "高雄市",
+        "district": "岡山區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "24 小時（依 Google 地圖）",
+      "contact_details": {
+        "phone": "0965-340-150"
+      },
+      "reviews": "岡山的羽球館，附設匹克球和桌球。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 310,
+      "name": "宏如匹克球館",
+      "location": {
+        "address": "高雄市梓官區信義路1巷97號",
+        "lat": 22.7600708,
+        "lng": 120.2587252,
+        "city": "高雄市",
+        "district": "梓官區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "24 小時（依 Google 地圖）",
+      "contact_details": {
+        "phone": "0910-723-333"
+      },
+      "reviews": "與宏如羽球全方位運動館同址。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 311,
+      "name": "凱富羽球 匹克球館",
+      "location": {
+        "address": "高雄市大寮區中正路89-5號",
+        "lat": 22.6217211,
+        "lng": 120.3883652,
+        "city": "高雄市",
+        "district": "大寮區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "依場館公告",
+      "contact_details": {
+        "phone": "07-701-0123"
+      },
+      "reviews": "大寮的羽球、匹克球館。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 312,
+      "name": "揪羽球館・匹克球",
+      "location": {
+        "address": "高雄市大寮區濱北街122號",
+        "lat": 22.6406473,
+        "lng": 120.397616,
+        "city": "高雄市",
+        "district": "大寮區"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "週五 09:00–22:30（依 Google 地圖）",
+      "contact_details": {
+        "phone": "0928-007-889"
+      },
+      "reviews": "大寮的羽球、匹克球館。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 313,
+      "name": "One丹匹克球俱樂部",
+      "location": {
+        "address": "屏東縣萬丹鄉磚寮村屏47鄉道1188號",
+        "lat": 22.627861,
+        "lng": 120.46075,
+        "city": "屏東縣",
+        "district": "萬丹鄉"
+      },
+      "type": "unknown",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "依場館公告",
+      "reviews": "萬丹的匹克球俱樂部。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 314,
+      "name": "花蓮港灣運動藝術文化館 匹克球館",
+      "location": {
+        "address": "花蓮縣花蓮市港口路8號",
+        "lat": 23.994695,
+        "lng": 121.635898,
+        "city": "花蓮縣",
+        "district": "花蓮市"
+      },
+      "type": "indoor",
+      "fee": "paid",
+      "price": "依場館公告",
+      "courts_count": null,
+      "ownership": "private",
+      "opening_hours": "10:00–23:00（依 Google 地圖）",
+      "contact_details": {
+        "phone": "0982-785-858"
+      },
+      "reviews": "花蓮港區的室內匹克球館。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 315,
+      "name": "大甲青年路公園匹克球場",
+      "location": {
+        "address": "台中市大甲區日南里青年路公園",
+        "lat": 24.4035535,
+        "lng": 120.6466765,
+        "city": "台中市",
+        "district": "大甲區"
+      },
+      "type": "outdoor",
+      "fee": null,
+      "price": "收費與否官方未公告",
+      "courts_count": null,
+      "ownership": "public",
+      "opening_hours": "24 小時（依 Google 地圖）",
+      "reviews": "大甲日南的公園匹克球場。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
+    },
+    {
+      "id": 316,
+      "name": "夢裡森林匹克球場",
+      "location": {
+        "address": "高雄市鳥松區夢裡里夢裡森林公園",
+        "lat": 22.6705786,
+        "lng": 120.3511032,
+        "city": "高雄市",
+        "district": "鳥松區"
+      },
+      "type": "outdoor",
+      "fee": null,
+      "price": "收費與否官方未公告",
+      "courts_count": null,
+      "ownership": "public",
+      "opening_hours": "依場館公告",
+      "reviews": "鳥松夢裡森林公園內的匹克球場。本站只查到 Google 地圖的商家頁，面數和收費還沒有官方資料，去之前請先問場館。",
+      "is_new": true,
+      "added_date": "2027-01",
+      "last_updated": "2027-01-01"
     }
   ]
 }

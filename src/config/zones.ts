@@ -81,6 +81,7 @@ export const ZONES: Zone[] = [
           { path: '/courts/free', label: '免費球場', desc: '不用場地費就能打', key: true },
           { path: '/courts/indoor', label: '室內球場', desc: '下雨、大太陽都能打' },
           { path: '/courts/24h', label: '24 小時球場', desc: '清晨、深夜也有場' },
+          { path: '/courts/fees', label: '場地費行情', desc: '租一面場一小時多少錢，各縣市比一比', key: true },
           { path: ROUTES.COURT_TOUR, label: '走進球場', desc: '用 3D 逛台灣的球場，找找藏在場邊的小球', key: true },
         ],
       },

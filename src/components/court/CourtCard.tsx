@@ -4,6 +4,7 @@ import type { Court } from '../../types';
 import { courtSlug } from '../../utils/slugify';
 import { is24h } from '../../utils/courtAttributes';
 import CourtStrip from './CourtStrip';
+import { CourtStatusChip } from './CourtStatusNotice';
 import { feeText, sizeText } from '../../utils/courtText';
 
 const CourtCard = ({ court }: { court: Court }) => (
@@ -15,6 +16,7 @@ const CourtCard = ({ court }: { court: Court }) => (
       </Link>
       {court.is_new && <span className="ml-2 inline-block rounded-full bg-ball px-2 align-middle text-sm">新</span>}
     </h3>
+    {court.status && <p className="mt-1"><CourtStatusChip status={court.status} /></p>}
     <p className="mt-1.5 text-[15px] font-bold">
       {sizeText(court)}，{feeText(court)}
       {is24h(court.opening_hours) && '，24 小時'}

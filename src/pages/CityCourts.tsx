@@ -12,6 +12,7 @@ import QaList from '../components/common/QaList';
 import SEOHead from '../components/common/SEOHead';
 import { setJsonLd } from '../utils/initialPage';
 import { byCount } from '../utils/courtText';
+import { districtsIn } from '../utils/districtData';
 
 const CityCourts = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -159,6 +160,21 @@ const CityCourts = () => {
         </Link>
       </PageHero>
       <div className="container mx-auto max-w-6xl px-4 py-10 md:py-16">
+        {districtsIn(cityInfo.city).length > 0 && (
+          <nav aria-label={`${cityInfo.city}各區球場`} className="mb-12">
+            <h2 className="font-round text-[32px] leading-tight md:text-5xl">直接看哪一區</h2>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {districtsIn(cityInfo.city).map((d) => (
+                <li key={d.slug}>
+                  <Link to={`/courts/${d.slug}`} className="inline-flex h-12 items-center gap-2 rounded-full bg-neutral-100 px-5 text-[17px] font-bold hover:bg-ball">
+                    {d.district}
+                    {cityCourts.length > 0 && <span className="font-normal tabular-nums">{cityCourts.filter((c) => c.location.district === d.district).length}</span>}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
         {courts === null ? (
           <p className="py-16 text-lg font-bold">球場載入中</p>
         ) : cityCourts.length === 0 ? (

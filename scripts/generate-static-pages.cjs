@@ -2179,6 +2179,7 @@ async function generateStaticPages() {
             // 才不會跟 /courts/24h 列出的數量對不起來。
             const courtIs24h = loadTsModule('src/utils/courtAttributes.ts').is24h;
             const ATTRS_FOR_CITY = loadTsModule('src/utils/courtAttributes.ts').COURT_ATTRIBUTES;
+            const { DISTRICTS, MIN_COURTS, districtView, districtsIn, getDistrictOf, hasAircon, kmText, nearestCourts, priceLine } = loadTsModule('src/utils/districtData.ts');
             const citySlugOf = (cityName) => (CITY_SLUG_MAP.find(c => c.city === cityName) || {}).slug;
 
             // 城市 hub：導言／簡稱取自 src/utils/cityData.ts（單一資料來源，避免重複維護）
@@ -2231,9 +2232,14 @@ async function generateStaticPages() {
         <h1 style="font-size:30px;font-weight:800;margin:0 0 8px;">${esc(city)}匹克球場地圖｜${cityCourts.length} 座場地</h1>
         ${meta.intro ? `<p style="color:#4b5563;margin:0 0 12px;">${esc(meta.intro)}</p>` : ''}
         <p style="color:#6b7280;font-size:14px;margin:0 0 20px;">室內 ${indoor} 座・戶外/風雨 ${outdoor} 座・免費 ${free} 座${open24 ? `・24 小時 ${open24} 座` : ''}</p>
+        ${districtsIn(city).length ? `
+        <section style="margin-bottom:24px;">
+          <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">${esc(city)}各區匹克球場</h2>
+          <ul style="margin:0;padding-left:20px;font-size:15px;">${districtsIn(city).map(d => `<li><a href="/courts/${d.slug}" style="color:#0d9488;">${esc(d.district)}匹克球場</a>（${cityCourts.filter(c => c.location.district === d.district).length} 座）</li>`).join('')}</ul>
+        </section>` : ''}
         <section style="margin-bottom:24px;">
           <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">${esc(city)}匹克球場完整名單</h2>
-          <ul style="margin:0;padding-left:20px;font-size:15px;">${cityCourts.map(c => `<li style="margin-bottom:6px;"><a href="/courts/court-${c.id}" style="color:#0d9488;font-weight:600;">${esc(c.name)}</a>（${typeLabelOf(c.type)}・${countText(c)}・${feeTextOf(c)}）— ${esc(c.location.address)}</li>`).join('')}</ul>
+          <ul style="margin:0;padding-left:20px;font-size:15px;">${cityCourts.map(c => `<li style="margin-bottom:6px;"><a href="/courts/court-${c.id}" style="color:#0d9488;font-weight:600;">${esc(c.name)}</a>（${c.status ? `${c.status === 'permanently_closed' ? '已歇業' : '暫時關閉'}・` : ''}${typeLabelOf(c.type)}・${countText(c)}・${feeTextOf(c)}）— ${esc(c.location.address)}</li>`).join('')}</ul>
         </section>
         ${(() => {
                     // 屬性分組：直接回答「台中免費匹克球場地」這類查詢（GSC 上該查詢 73 曝光、排名 9.7）。
@@ -2266,6 +2272,7 @@ async function generateStaticPages() {
                 const city = court.location.city || '';
                 const district = court.location.district || '';
                 const citySlug = citySlugOf(city);
+                const inDistrict = getDistrictOf(court);
                 const typeLabel = typeLabelOf(court.type);
                 const ownLabel = ownLabelOf(court.ownership);
                 const feeText = court.fee === 'free' ? '免費' : (court.price || feeTextOf(court));
@@ -2276,6 +2283,7 @@ async function generateStaticPages() {
           <a href="/" style="color:#0d9488;text-decoration:none;">首頁</a> ›
           <a href="/courts" style="color:#0d9488;text-decoration:none;">球場地圖</a> ›
           ${citySlug ? `<a href="/courts/${citySlug}" style="color:#0d9488;text-decoration:none;">${esc(city)}匹克球場</a> ›` : ''}
+          ${inDistrict ? `<a href="/courts/${inDistrict.slug}" style="color:#0d9488;text-decoration:none;">${esc(district)}匹克球場</a> ›` : ''}
           <span>${esc(court.name)}</span>
         </nav>
         <h1 style="font-size:30px;font-weight:800;margin:0 0 8px;">${esc(court.name)}</h1>
@@ -2327,8 +2335,9 @@ async function generateStaticPages() {
         </section>
         ${siblings && siblings.length ? `
         <section style="margin-bottom:24px;">
-          <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">${esc(city)}其他匹克球場</h2>
-          <ul style="margin:0;padding-left:20px;font-size:15px;">${siblings.map(s => `<li><a href="/courts/court-${s.id}" style="color:#0d9488;">${esc(s.name)}</a>（${typeLabelOf(s.type)}・${countText(s)}・${feeTextOf(s)}）</li>`).join('')}</ul>
+          <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">離這裡最近的匹克球場</h2>
+          <ul style="margin:0;padding-left:20px;font-size:15px;">${siblings.map(({ court: s, km }) => `<li><a href="/courts/court-${s.id}" style="color:#0d9488;">${esc(s.name)}</a>（${typeLabelOf(s.type)}・${countText(s)}・${feeTextOf(s)}，直線 ${kmText(km)}）</li>`).join('')}</ul>
+          ${inDistrict ? `<p style="margin:12px 0 0;font-size:15px;"><a href="/courts/${inDistrict.slug}" style="color:#0d9488;font-weight:600;">比較${esc(district)}全部匹克球場</a></p>` : ''}
           ${citySlug ? `<p style="margin:12px 0 0;font-size:15px;"><a href="/courts/${citySlug}" style="color:#0d9488;font-weight:600;">查看${esc(city)}全部匹克球場 →</a></p>` : ''}
         </section>` : ''}
         <p style="font-size:14px;"><a href="/courts" style="color:#0d9488;">← 返回全台匹克球場地圖</a></p>
@@ -2345,6 +2354,8 @@ async function generateStaticPages() {
                     { "@type": "ListItem", "position": 2, "name": "球場地圖", "item": BASE_URL + "/courts/" },
                 ];
                 if (citySlug) crumbs.push({ "@type": "ListItem", "position": 3, "name": `${city}匹克球場`, "item": `${BASE_URL}/courts/${citySlug}/` });
+                const inDistrict = getDistrictOf(court);
+                if (inDistrict) crumbs.push({ "@type": "ListItem", "position": crumbs.length + 1, "name": `${inDistrict.district}匹克球場`, "item": `${BASE_URL}/courts/${inDistrict.slug}/` });
                 crumbs.push({ "@type": "ListItem", "position": crumbs.length + 1, "name": court.name, "item": canonical });
                 return {
                     "@context": "https://schema.org",
@@ -2381,7 +2392,7 @@ async function generateStaticPages() {
                 const city = court.location.city || '';
                 const district = court.location.district || '';
                 const typeLabel = typeLabelOf(court.type);
-                const siblings = courtsData.courts.filter(c => c.location.city === city && c.id !== court.id).slice(0, 6);
+                const siblings = nearestCourts(court.location, courtsData.courts.filter(c => c.id !== court.id));
                 const statusTag = court.status === 'permanently_closed' ? '【已歇業】' : court.status === 'temporarily_closed' ? '【暫時關閉】' : '';
                 // 場館名本身已含「匹克球」時不再補「匹克球場」，避免標題重複同一個詞被行動版截掉
                 const title = `${statusTag}${court.name}｜${city}${district}${court.name.includes('匹克球') ? '' : '匹克球場'}・${titleTail(court)}`;
@@ -2479,6 +2490,65 @@ async function generateStaticPages() {
                 cityPageCount++;
             }
             console.log(`  Generated ${cityPageCount} city hub pages`);
+
+            // ===== 行政區頁 /courts/taipei-neihu 等：內容全部由 src/utils/districtData.ts 算出來，React 頁面讀同一份 =====
+            {
+                const perDistrict = new Map();
+                for (const c of courtsData.courts) {
+                    const key = `${c.location.city}${c.location.district || ''}`;
+                    perDistrict.set(key, (perDistrict.get(key) || 0) + 1);
+                }
+                for (const [key, n] of perDistrict) {
+                    if (n >= MIN_COURTS && !DISTRICTS.some(d => `${d.city}${d.district}` === key)) console.warn(`  ! ${key} 已有 ${n} 座球場，可以加進 src/utils/districtData.ts 的 DISTRICTS`);
+                }
+                const H2 = 'style="font-size:20px;font-weight:700;margin:0 0 12px;"';
+                const A = 'style="color:#0d9488;"';
+                const UL = 'style="margin:0;padding-left:20px;font-size:15px;"';
+                const section = (title, inner) => `<section style="margin-bottom:24px;"><h2 ${H2}>${esc(title)}</h2>${inner}</section>`;
+                for (const d of DISTRICTS) {
+                    const v = districtView(d, courtsData.courts);
+                    if (!v.courts.length) throw new Error(`行政區頁沒有球場：${d.slug}`);
+                    const citySlug = citySlugOf(d.city);
+                    const canonical = `${BASE_URL}/courts/${d.slug}/`;
+                    const cell = 'style="padding:10px 12px 10px 0;border-bottom:1px solid #d4d4d4;vertical-align:top;text-align:left;"';
+                    const body = `
+        <p style="font-size:17px;color:#4b5563;margin:0 0 20px;">${esc(v.lead)}</p>
+        ${section('價錢、時間排在一起看', `<div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;font-size:15px;"><thead><tr>${['球場', '收費', '場地', '開放時間'].map(x => `<th ${cell}>${x}</th>`).join('')}</tr></thead><tbody>${v.courts.map(c => `<tr><td ${cell}><a href="/courts/court-${c.id}" style="color:#0d9488;font-weight:600;">${esc(c.name)}</a><br />${esc(c.location.address)}</td><td ${cell}>${c.status ? (c.status === 'permanently_closed' ? '已歇業' : '暫時關閉') : esc(priceLine(c))}</td><td ${cell}>${typeLabelOf(c.type)}，${countText(c)}${hasAircon(c) ? '，有冷氣' : ''}</td><td ${cell}>${esc(c.status ? c.status_note || '' : c.opening_hours || '')}</td></tr>`).join('')}</tbody></table></div><p style="font-size:14px;color:#6b7280;">價格和時段以場館公告為準。學校場地的金額多半是每人一次的球敘費，不是包場費。</p>`)}
+        ${v.sessions.length ? section('一個人也能去的固定球敘', `<ul ${UL}>${v.sessions.map(s => `<li><a href="/courts/court-${s.courtId}" ${A}>${esc(s.courtName)}</a>：${esc(s.schedule)}${s.organizer ? `（${esc(s.organizer)}）` : ''}</li>`).join('')}</ul><p style="font-size:15px;"><a href="/play" ${A}>找人一起打</a></p>`) : ''}
+        ${v.transit.length ? section('不開車怎麼去', `<ul ${UL}>${v.transit.map(x => `<li><strong>${esc(x.court.name)}：</strong>${esc(x.text)}</li>`).join('')}</ul><p style="font-size:14px;color:#6b7280;">交通說明來自運動部全國運動場館資訊網 iPlay。</p>`) : ''}
+        ${v.nearby.length ? section('附近其他區的球場', `<ul ${UL}>${v.nearby.map(({ court: c, km }) => `<li><a href="/courts/court-${c.id}" ${A}>${esc(c.name)}</a>（${esc(c.location.district || '')}，直線 ${kmText(km)}，${typeLabelOf(c.type)}，${feeTextOf(c)}）</li>`).join('')}</ul>`) : ''}
+        ${section(`${d.district}匹克球常見問題`, v.faqs.map(f => `<h3 style="font-size:16px;font-weight:600;margin:12px 0 4px;">${esc(f.q)}</h3><p style="font-size:15px;margin:0;color:#4b5563;white-space:pre-line;">${esc(f.a)}</p>`).join(''))}
+        ${section(`${d.city}其他地方`, `<ul ${UL}><li><a href="/courts/${citySlug}" ${A}>${esc(d.city)}全部球場</a></li>${districtsIn(d.city).filter(x => x.slug !== d.slug).map(x => `<li><a href="/courts/${x.slug}" ${A}>${esc(x.district)}匹克球場</a></li>`).join('')}</ul>`)}`;
+                    const ld = {
+                        "@context": "https://schema.org",
+                        "@graph": [
+                            { "@type": "ItemList", "name": `${v.name}匹克球場`, "numberOfItems": v.courts.length, "itemListElement": v.courts.map((c, i) => ({ "@type": "ListItem", "position": i + 1, "name": c.name, "url": `${BASE_URL}/courts/court-${c.id}/` })) },
+                            { "@type": "BreadcrumbList", "itemListElement": [['首頁', `${BASE_URL}/`], ['球場地圖', `${BASE_URL}/courts/`], [`${d.city}匹克球場`, `${BASE_URL}/courts/${citySlug}/`], [`${d.district}匹克球場`, canonical]].map(([name, item], i) => ({ "@type": "ListItem", "position": i + 1, name, item })) },
+                        ],
+                    };
+                    let content = template;
+                    content = content.replace(/<title>.*<\/title>/, `<title>${esc(v.title)}</title>`);
+                    content = content.replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(v.description)}" />`);
+                    content = content.replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${canonical}" />`);
+                    content = content.replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${esc(v.title)}" />`);
+                    content = content.replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${esc(v.description)}" />`);
+                    content = content.replace(/<meta property="og:url" content=".*?" \/>/, `<meta property="og:url" content="${canonical}" />`);
+                    content = content.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`);
+                    content = injectPrerender(content, prerenderShell({
+                        crumbs: [{ name: '首頁', href: '/' }, { name: '球場地圖', href: '/courts' }, { name: `${d.city}匹克球場`, href: `/courts/${citySlug}` }, { name: `${d.district}匹克球場` }],
+                        h1: `${v.name}匹克球場`,
+                        bodyHtml: body,
+                    }));
+                    content = applyOg(content, `og/district-${d.slug}.png`, {
+                        title: `${v.name}匹克球場`, type: 'city', badge: '行政區',
+                        subtitle: `${v.courts.length} 座場地 · 室內 ${v.stats.indoor} · 免費 ${v.stats.free}${v.stats.open24h ? ` · 24H ${v.stats.open24h}` : ''}`,
+                    });
+                    const dirPath = path.join(BUILD_DIR, 'courts', d.slug);
+                    fs.mkdirSync(dirPath, { recursive: true });
+                    fs.writeFileSync(path.join(dirPath, 'index.html'), content);
+                }
+                console.log(`  Generated ${DISTRICTS.length} district pages`);
+            }
 
             // ===== Prerender /courts =====
             // 這頁原本只送空的 #root 給爬蟲，而它是全站曝光第三高的頁，
@@ -2851,6 +2921,13 @@ async function generateStaticPages() {
             if (!cityCourts.length) continue;
             sitemapContent += urlEntry(`${BASE_URL}/courts/${slug}/`, {
                 lastmod: newestOf(cityCourts), changefreq: 'weekly', priority: '0.95',
+            });
+        }
+
+        // 行政區頁（/courts/taipei-neihu 等）
+        for (const d of loadTsModule('src/utils/districtData.ts').DISTRICTS) {
+            sitemapContent += urlEntry(`${BASE_URL}/courts/${d.slug}/`, {
+                lastmod: newestOf(courtsForSitemap.filter(c => c.location.city === d.city && c.location.district === d.district)), changefreq: 'weekly', priority: '0.9',
             });
         }
 

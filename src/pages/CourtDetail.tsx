@@ -7,7 +7,8 @@ import { getCityByName } from '../utils/cityData';
 import WeatherWidget from '../components/common/WeatherWidget';
 import SEOHead from '../components/common/SEOHead';
 import CourtCard from '../components/court/CourtCard';
-import { byCount, courtSentence, feeText, sizeText, titleTail } from '../utils/courtText';
+import { courtSentence, feeText, sizeText, titleTail } from '../utils/courtText';
+import { getDistrictOf, kmText, nearestCourts } from '../utils/districtData';
 import CourtStatusNotice from '../components/court/CourtStatusNotice';
 import { reportUrl } from '../config/community';
 import CourtReviews from '../components/court/CourtReviews';
@@ -75,17 +76,12 @@ const CourtDetail = () => {
       .catch(() => setCourt('not-found'));
   }, [slug]);
 
-  // 同城其他球場（內部連結 + 使用者延伸探索）
-  const siblings = useMemo(() => {
-    if (!court || court === 'not-found') return [];
-    return allCourts
-      .filter(c => c.location.city === court.location.city && c.id !== court.id)
-      .sort((a, b) => {
-        if (!!a.is_new !== !!b.is_new) return a.is_new ? -1 : 1;
-        return byCount(a, b);
-      })
-      .slice(0, 6);
-  }, [court, allCourts]);
+  // 附近還在營業的球場（內部連結 + 使用者延伸探索）
+  const nearby = useMemo(
+    () => (!court || court === 'not-found' ? [] : nearestCourts(court.location, allCourts.filter((c) => c.id !== court.id))),
+    [court, allCourts],
+  );
+  const district = court && court !== 'not-found' ? getDistrictOf(court) : undefined;
 
   const cityInfo = court && court !== 'not-found' ? getCityByName(court.location.city) : undefined;
 
@@ -100,6 +96,7 @@ const CourtDetail = () => {
       { '@type': 'ListItem', position: 2, name: '球場地圖', item: base + '/courts/' },
     ];
     if (citySlug) crumbs.push({ '@type': 'ListItem', position: 3, name: `${court.location.city}匹克球場`, item: `${base}/courts/${citySlug}/` });
+    if (district) crumbs.push({ '@type': 'ListItem', position: crumbs.length + 1, name: `${district.district}匹克球場`, item: `${base}/courts/${district.slug}/` });
     crumbs.push({ '@type': 'ListItem', position: crumbs.length + 1, name: court.name, item: canonical });
 
     const data = {
@@ -130,7 +127,7 @@ const CourtDetail = () => {
       ],
     };
     return setJsonLd('court-detail', data).remove;
-  }, [court, cityInfo]);
+  }, [court, cityInfo, district]);
 
   if (court === 'not-found') return <Navigate to="/courts" replace />;
   if (!court) return <div className="min-h-[80vh] bg-deck" aria-busy="true" />;
@@ -349,19 +346,29 @@ const CourtDetail = () => {
           </aside>
         </div>
 
-        {siblings.length > 0 && (
+        {nearby.length > 0 && (
           <section className="mt-20">
-            <h2 className={`${H2} mb-6`}>{court.location.city}還有這些</h2>
+            <h2 className={`${H2} mb-6`}>離這裡最近的球場</h2>
             <div className="grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
-              {siblings.map((s) => (
-                <CourtCard key={s.id} court={s} />
+              {nearby.map(({ court: c, km }) => (
+                <div key={c.id}>
+                  <p className="mb-1.5 font-bold">直線 {kmText(km)}</p>
+                  <CourtCard court={c} />
+                </div>
               ))}
             </div>
-            {cityInfo && (
-              <Link to={`/courts/${cityInfo.slug}`} className={`${pill} mt-6 bg-ink text-white hover:bg-deck`}>
-                看{court.location.city}全部球場
-              </Link>
-            )}
+            <div className="mt-6 flex flex-wrap gap-3">
+              {district && (
+                <Link to={`/courts/${district.slug}`} className={`${pill} bg-ink text-white hover:bg-deck`}>
+                  比較{district.district}全部球場
+                </Link>
+              )}
+              {cityInfo && (
+                <Link to={`/courts/${cityInfo.slug}`} className={`${pill} ${district ? 'border-2 border-ink hover:bg-ball' : 'bg-ink text-white hover:bg-deck'}`}>
+                  看{court.location.city}全部球場
+                </Link>
+              )}
+            </div>
           </section>
         )}
       </div>

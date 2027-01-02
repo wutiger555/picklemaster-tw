@@ -177,7 +177,7 @@ export const districtView = (d: District, all: Court[]): DistrictView => {
   return {
     name,
     title: `${name}匹克球場 2027｜${courts.length} 座收費、時間、面數比較`,
-    description: `${name}匹克球場（皮克球場）${courts.length} 座比較表：${has.length ? `${has.join('、')}。` : ''}每座的收費、開放時間、面數和地址一次看完${extrasText ? `，附${extrasText}` : ''}。`,
+    description: `${name}匹克球場（皮克球場）${courts.length} 座比較表：${has.length ? `${has.join('、')}。` : ''}每座的收費、開放時間、面數和地址一次看完${extrasText ? `，另有${extrasText}` : ''}。`,
     lead,
     courts,
     open,
